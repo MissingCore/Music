@@ -6,12 +6,9 @@ import { parseTimestampAsMS } from "./utils";
 
 /** Identifies a lyric line, which may contain words in the form of `<span>`. */
 const PLineRegex = /<p\b([^>]*)>([\s\S]*?)<\/p>/g;
-/**
- * Identifies the representation of a word (or group of words if we get a nested span).
- * Since it's evaluated from left-to-right, we ensure nested span matches are returned first.
- */
+/** Identifies the representation of a word (or group of words if we get a nested span). */
 const SpanLineRegex =
-  /<span\b([^>]*)>([\s\S]*?)(<\/span>\s*){2}|<span\b([^>]*)>([\s\S]*?)<\/span>\s*/g;
+  /\s*<span\b[^>]*>(?:<span\b[^>]*>[^<]*<\/span>|[^<]+|\s)*<\/span>/g;
 /** Identifies inner span contents. */
 const SpanContentsRegex = /<span\b[^>]*>([\s\S]*)<\/span>\s*/;
 
@@ -37,7 +34,12 @@ export function parseTTML(lyrics: string): SynchronizedLine[] {
   };
   const pushWordsAsLine = () => {
     if (lineWords.length === 0) return;
-    formattedLines.push({ timeMS: lineWords[0]!.timeMS, words: lineWords });
+    formattedLines.push({
+      timeMS: lineWords[0]!.timeMS,
+      words: lineWords.map((syncWord, idx) =>
+        idx === 0 ? { ...syncWord, word: syncWord.word.trimStart() } : syncWord,
+      ),
+    });
     lineWords = [];
   };
 
