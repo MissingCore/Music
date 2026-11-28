@@ -22,6 +22,7 @@ import { useShallow } from "zustand/react/shallow";
 import { getTrack } from "~/data/track/api";
 import { useTrackLyrics } from "~/data/track/queries";
 import { PlaybackControls } from "~/stores/Playback/actions";
+import { useDelayedReady } from "~/hooks/useDelayedReady";
 import { useLyricStore } from "../core/store";
 import { selectLyricProvider, toggleLyricStoreKey } from "../core/actions";
 import { fetchLyricFromProvider } from "../core/data";
@@ -29,7 +30,7 @@ import { fetchLyricFromProvider } from "../core/data";
 import { cn } from "~/lib/style";
 import { bgWait } from "~/utils/promise";
 import type { FlatListProps, FlatListRef } from "~/components/Base/List";
-import { FlatList, useFlatListRef } from "~/components/Base/List";
+import { FlatList, RNGHFlatList, useFlatListRef } from "~/components/Base/List";
 import { Pressable } from "~/components/Base/Pressable";
 import { ExtendedTButton } from "~/components/Form/Button";
 import { IconButton } from "~/components/Form/Button/Icon";
@@ -131,7 +132,7 @@ function LyricsContent({ trackId }: { trackId: string }) {
       {Array.isArray(formattedLyrics) ? (
         <SynchronizedLyrics parsedLines={formattedLyrics} />
       ) : (
-        <FlatList
+        <RNGHFlatList
           data={formattedLyrics?.split("\n")}
           keyExtractor={(_, index) => `${index}`}
           renderItem={({ item }) => <Em className="text-xl">{item}</Em>}
@@ -271,6 +272,22 @@ function LyricsNotFound({ trackId }: { trackId: string }) {
 //#endregion
 
 //#region Synchronized Lyrics
+function useLyricLineIndex(lyrics: SynchronizedLine[], currentTime: number) {
+  const [lineIndex, setLineIndex] = useState(-1);
+
+  useEffect(() => {
+    if (currentTime <= 0) return setLineIndex(-1);
+    let i = 0;
+    for (; i < lyrics.length; i++) {
+      const { timeMS } = lyrics[i]!;
+      if (currentTime * 1000 < timeMS) break;
+    }
+    setLineIndex(i - 1);
+  }, [lyrics, currentTime]);
+
+  return lineIndex;
+}
+
 function SynchronizedLyrics({
   parsedLines,
 }: {
@@ -279,12 +296,16 @@ function SynchronizedLyrics({
   // Use `usePolledProgress` as `Event.PlaybackProgressUpdated` fires once a second.
   const { position } = usePolledProgress(50, false);
   const listRef = useFlatListRef();
-  const [activeLineIndex, setActiveLineIndex] = useState(-1);
-  const prevActiveLineIndex = useRef(-1);
-  const [inActiveWordStartIndex, setInActiveWordStartIndex] = useState(0);
+
+  const currLineIndex = useLyricLineIndex(parsedLines, position);
+  const prevLineIndex = useRef(-1);
+  const activeWordIndex =
+    parsedLines[currLineIndex]?.words.findLastIndex(
+      ({ timeMS }) => timeMS <= position * 1000,
+    ) ?? -1;
 
   //#region Auto Scroll
-  const [canEmitAutoScrollEvent, setCanEmitAutoScrollEvent] = useState(false);
+  const [canEmitAutoScrollEvent, setCanEmitAutoScrollEvent] = useState(true);
   const canResumeTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
 
   const pauseAutoScroll = useCallback(() => {
@@ -296,54 +317,31 @@ function SynchronizedLyrics({
     return () => {
       if (canResumeTimerRef.current) clearTimeout(canResumeTimerRef.current);
       canResumeTimerRef.current = setTimeout(() => {
-        prevActiveLineIndex.current = -1;
+        prevLineIndex.current = -1;
         setCanEmitAutoScrollEvent(true);
-      }, 500);
+      }, 2000);
     };
   }, []);
+
+  //? `scrollToIndex` won't work on mount, so delay the scroll.
+  const shouldBeMounted = useDelayedReady();
+  if (
+    shouldBeMounted &&
+    prevLineIndex.current !== currLineIndex &&
+    canEmitAutoScrollEvent
+  ) {
+    prevLineIndex.current = currLineIndex;
+    if (currLineIndex === -1) {
+      listRef.current?.scrollToOffset({ offset: 0 });
+    } else {
+      listRef.current?.scrollToIndex({
+        index: currLineIndex,
+        viewOffset: (SCROLL_OFFSET + LINE_GAP) / 2,
+        viewPosition: 0.5,
+      });
+    }
+  }
   //#endregion
-
-  //? Delay scroll to active line on mount because sometimes it doesn't work due to
-  //? timings, which is noticeable due to our `scrollToIndex` spam-prevention logic.
-  useEffect(() => {
-    resumeAutoScroll();
-  }, [resumeAutoScroll]);
-
-  useEffect(() => {
-    // Calculate active index.
-    const positionMS = position * 1000;
-    const numLines = parsedLines.length;
-    let newIndex = -1;
-    for (let i = 0; i < numLines; i++) {
-      if (parsedLines[i]!.timeMS > positionMS) break;
-      newIndex += 1;
-    }
-    setActiveLineIndex(newIndex);
-    if (newIndex !== -1) {
-      setInActiveWordStartIndex(
-        parsedLines[newIndex]!.words.findIndex(
-          ({ timeMS }) => timeMS > positionMS,
-        ),
-      );
-    }
-
-    // Checks to see if we should auto-scroll.
-    if (!listRef.current || !canEmitAutoScrollEvent) return;
-    // Scroll to active index.
-    if (newIndex === -1) {
-      listRef.current.scrollToOffset({ offset: 0 });
-      return;
-    }
-    // Prevent spamming `scrollToOffset` due to having a significantly
-    // smaller update interval.
-    if (newIndex === prevActiveLineIndex.current) return;
-    prevActiveLineIndex.current = newIndex;
-    listRef.current.scrollToIndex({
-      index: newIndex,
-      viewOffset: (SCROLL_OFFSET + LINE_GAP) / 2,
-      viewPosition: 0.5,
-    });
-  }, [listRef, parsedLines, position, canEmitAutoScrollEvent]);
 
   // Pre-format the rendered content so that we don't recalculate this
   // on every render.
@@ -357,22 +355,21 @@ function SynchronizedLyrics({
   );
 
   const renderedLines = useMemo(() => {
-    const activeLine = parsedLines[activeLineIndex];
-    if (activeLineIndex === -1 || activeLine === undefined)
+    const activeLine = parsedLines[currLineIndex];
+    if (currLineIndex === -1 || activeLine === undefined)
       return cachedJoinedLines;
 
     const { timeMS, words } = activeLine;
     const formattedLine: [string, string] = ["", ""];
     words.forEach(({ word }, index) => {
-      const hasSeen =
-        inActiveWordStartIndex === -1 || index < inActiveWordStartIndex;
+      const hasSeen = activeWordIndex === -1 || index <= activeWordIndex;
       formattedLine[hasSeen ? 0 : 1] += word;
     });
 
     const copiedJoinLines = [...cachedJoinedLines];
-    copiedJoinLines[activeLineIndex] = { timeMS, line: formattedLine };
+    copiedJoinLines[currLineIndex] = { timeMS, line: formattedLine };
     return copiedJoinLines;
-  }, [parsedLines, cachedJoinedLines, activeLineIndex, inActiveWordStartIndex]);
+  }, [parsedLines, cachedJoinedLines, currLineIndex, activeWordIndex]);
 
   return (
     <MemoLyricList
@@ -380,8 +377,9 @@ function SynchronizedLyrics({
       data={renderedLines}
       //? Force all items to render, allowing `scrollToIndex` to work.
       initialNumToRender={renderedLines.length}
-      onMomentumScrollBegin={pauseAutoScroll}
-      onMomentumScrollEnd={resumeAutoScroll}
+      onTouchStart={pauseAutoScroll}
+      onTouchEnd={resumeAutoScroll} //? Resume auto-scroll if we just tap.
+      onScrollEndDrag={resumeAutoScroll}
     />
   );
 }
@@ -400,7 +398,7 @@ const MemoLyricList = memo(
   ) {
     const { offset, extraTop } = use(LyricOffsetContext);
     return (
-      <FlatList
+      <RNGHFlatList
         {...props}
         keyExtractor={(_, index) => `${index}`}
         renderItem={({ item: { timeMS, line } }) => {

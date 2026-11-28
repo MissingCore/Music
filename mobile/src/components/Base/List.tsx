@@ -3,11 +3,16 @@
 
 import { memo, useRef } from "react";
 import type { ListRenderItemInfo as RawListRenderItemInfo } from "react-native";
+import { FlatList as BaseRNGHFlatList } from "react-native-gesture-handler";
 import type {
   AnimatedRef,
   FlatListPropsWithLayout,
 } from "react-native-reanimated";
-import Animated, { useAnimatedRef } from "react-native-reanimated";
+import Animated, {
+  createAnimatedComponent,
+  useAnimatedRef,
+} from "react-native-reanimated";
+import { withUniwind } from "uniwind";
 
 type FlatListSignature = <T>(
   props: FlatListProps<T> & { ref?: JoinedFlatListRef },
@@ -28,6 +33,24 @@ export type ListRenderItemInfo<T = any> = RawListRenderItemInfo<T>;
 export const FlatList = memo(function FlatList(props) {
   return (
     <Animated.FlatList
+      key={`list-with-${props.numColumns}-cols`}
+      removeClippedSubviews
+      overScrollMode="never"
+      showsHorizontalScrollIndicator={false}
+      showsVerticalScrollIndicator={false}
+      windowSize={7} // We don't need that many screens rendered on mount.
+      {...props}
+    />
+  );
+}) as FlatListSignature;
+
+const WrappedRNGHFlatList = withUniwind(
+  createAnimatedComponent(BaseRNGHFlatList),
+) as FlatListSignature;
+
+export const RNGHFlatList = memo(function RNGHFlatList(props) {
+  return (
+    <WrappedRNGHFlatList
       key={`list-with-${props.numColumns}-cols`}
       removeClippedSubviews
       overScrollMode="never"
