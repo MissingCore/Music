@@ -21,6 +21,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { getTrack } from "~/data/track/api";
 import { useTrackLyrics } from "~/data/track/queries";
+import { playbackStore } from "~/stores/Playback/store";
 import { PlaybackControls } from "~/stores/Playback/actions";
 import { useDelayedReady } from "~/hooks/useDelayedReady";
 import { useLyricStore } from "../core/store";
@@ -313,14 +314,12 @@ function SynchronizedLyrics({
     setCanEmitAutoScrollEvent(false);
   }, []);
 
-  const resumeAutoScroll = useMemo(() => {
-    return () => {
-      if (canResumeTimerRef.current) clearTimeout(canResumeTimerRef.current);
-      canResumeTimerRef.current = setTimeout(() => {
-        prevLineIndex.current = -1;
-        setCanEmitAutoScrollEvent(true);
-      }, 2000);
-    };
+  const resumeAutoScroll = useCallback(() => {
+    if (canResumeTimerRef.current) clearTimeout(canResumeTimerRef.current);
+    canResumeTimerRef.current = setTimeout(() => {
+      if (playbackStore.getState().isPlaying) prevLineIndex.current = -2;
+      setCanEmitAutoScrollEvent(true);
+    }, 2000);
   }, []);
 
   //? `scrollToIndex` won't work on mount, so delay the scroll.
