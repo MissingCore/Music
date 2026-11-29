@@ -28,9 +28,9 @@ import type { ExtractQueryData } from "~/lib/react-query";
 import { clearAllQueries } from "~/lib/react-query";
 import { containSorter } from "~/_next/utils/search";
 import { LegendList } from "~/_next/components/primitives/legend-list";
-import { ImageListItem } from "~/_next/components/image-item";
 import type { SheetRef } from "~/_next/components/sheet";
 import { useSheetRef } from "~/_next/components/sheet";
+import { TrackItem } from "~/_next/components/track-item";
 import { TText } from "~/_next/components/typography";
 import { createTypedFormInputs } from "~/_next/modules/form/form-input";
 import { FormSheet } from "~/_next/modules/form/form-sheet";
@@ -122,7 +122,8 @@ function ScreenContents({
       data={filteredTracks}
       keyExtractor={({ id }) => id}
       renderItem={({ item }) => (
-        <ImageListItem
+        <TrackItem
+          id={item.id}
           artwork={item.artwork}
           label={item.name}
           supporting={item.artistStr ?? "—"}

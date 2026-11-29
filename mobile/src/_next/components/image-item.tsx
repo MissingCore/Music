@@ -1,6 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import type { ViewStyle } from "react-native";
 import { View } from "react-native";
 
 import { useColor } from "~/_next/context/theme-context";
@@ -12,12 +13,13 @@ import { TransitionGradient } from "./gradient";
 import { Ripple } from "./ripple";
 import { Text } from "./typography";
 
-interface ImageItemProps {
+export interface ImageItemProps {
   artwork: string | null;
   label: string;
   supporting?: string;
   onPress: VoidFunction;
   className?: string;
+  style?: ViewStyle;
 }
 
 //#region Card
@@ -26,7 +28,7 @@ export function ImageCard(props: ImageItemProps) {
   return (
     <Ripple
       onPress={props.onPress}
-      style={{ backgroundColor }}
+      style={[{ backgroundColor }, props.style]}
       className={cn(
         "aspect-square size-full overflow-hidden rounded-xl",
         props.className,
@@ -57,6 +59,7 @@ export function ImageListItem(props: ImageItemProps) {
   return (
     <Ripple
       onPress={props.onPress}
+      style={props.style}
       className={cn("flex-row rounded-lg", props.className)}
     >
       <Image
