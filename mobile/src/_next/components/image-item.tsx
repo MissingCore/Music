@@ -55,17 +55,25 @@ export function ImageCard(props: ImageItemProps) {
 //#endregion
 
 //#region List Item
-export function ImageListItem(props: ImageItemProps) {
+export interface ImageListItemProps extends ImageItemProps {
+  Leading?: React.JSX.Element;
+}
+
+export function ImageListItem(props: ImageListItemProps) {
   return (
     <Ripple
       onPress={props.onPress}
       style={props.style}
       className={cn("flex-row rounded-lg", props.className)}
     >
-      <Image
-        source={getImageUri(props.artwork)}
-        className="size-14 rounded-lg"
-      />
+      {props.Leading ? (
+        props.Leading
+      ) : (
+        <Image
+          source={getImageUri(props.artwork)}
+          className="size-14 rounded-lg"
+        />
+      )}
       <View className="shrink grow justify-center px-2">
         <Text numberOfLines={1}>{props.label}</Text>
         {props.supporting ? (

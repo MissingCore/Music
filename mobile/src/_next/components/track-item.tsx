@@ -11,19 +11,25 @@ import {
 import { useColor } from "~/_next/context/theme-context";
 
 import { withAlpha } from "~/_next/utils/color";
-import type { ImageItemProps } from "./image-item";
+import { AnimatedBars } from "./animated-bars";
+import type { ImageListItemProps } from "./image-item";
 import { ImageListItem } from "./image-item";
 
-export interface TrackItemProps extends ImageItemProps {
+export interface TrackItemProps extends ImageListItemProps {
   id: string;
 }
 
-export function TrackItem({ id, ...props }: TrackItemProps) {
+export function TrackItem({ id, Leading, ...props }: TrackItemProps) {
   const backgroundColor = useColor("surface");
   const source = usePlayFromSource();
   const isActiveTrack = usePlaybackStore(
     (s) =>
       arePlayFromSourceEqual(s.playingFrom, source) && s.activeTrack?.id === id,
+  );
+
+  const LeadingSlot = useMemo(
+    () => (isActiveTrack ? <PlayingIndicator /> : Leading),
+    [Leading, isActiveTrack],
   );
 
   const style = useMemo(() => {
@@ -33,5 +39,10 @@ export function TrackItem({ id, ...props }: TrackItemProps) {
     return mergedStyles;
   }, [props.style, backgroundColor, isActiveTrack]);
 
-  return <ImageListItem {...props} style={style} />;
+  return <ImageListItem {...props} Leading={LeadingSlot} style={style} />;
+}
+
+function PlayingIndicator() {
+  const isPlaying = usePlaybackStore((s) => s.isPlaying);
+  return <AnimatedBars active={isPlaying} />;
 }
