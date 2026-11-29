@@ -11,6 +11,7 @@ import { q } from "~/_next/data/key-store";
 import { usePlaybackStore } from "~/stores/Playback/store";
 import { Queue } from "~/stores/Playback/actions";
 import { usePreferenceStore } from "~/stores/Preference/store";
+import { presentTrackSheet } from "~/stores/Session/actions";
 import {
   arePlayFromSourceEqual,
   usePlayFromSource,
@@ -71,7 +72,7 @@ function TrackActions(props: { id: string; name: string }) {
   //? Outer pressable is to prevent touch propagation to parent pressable due to
   //? the icons not taking up the full height.
   return (
-    <Pressable className="h-full flex-row items-center pr-1">
+    <Pressable className="h-full flex-row items-center">
       {quickFavorite && <TrackFavoriteButton id={props.id} />}
       {quickAddQueue && (
         <IconButton
@@ -80,6 +81,11 @@ function TrackActions(props: { id: string; name: string }) {
           onPress={() => Queue.add(props)}
         />
       )}
+      <IconButton
+        icon="more-2"
+        accessibilityLabel={t("template.entrySeeMore", { name: props.name })}
+        onPress={() => presentTrackSheet(props.id)}
+      />
     </Pressable>
   );
 }
