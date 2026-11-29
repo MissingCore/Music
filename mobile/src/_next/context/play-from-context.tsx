@@ -29,3 +29,15 @@ export function usePlayFromSource() {
   return use(PlayFromContext);
 }
 //#endregion
+
+//#region Helpers
+const PlayFromSourceKey = ["id", "type"] as const;
+
+export function arePlayFromSourceEqual(
+  source1: PlayFromSource | undefined,
+  source2: PlayFromSource,
+) {
+  if (!source1) return false;
+  return PlayFromSourceKey.every((key) => source1[key] === source2[key]);
+}
+//#endregion

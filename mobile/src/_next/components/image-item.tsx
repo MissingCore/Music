@@ -1,38 +1,38 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import type { ViewStyle } from "react-native";
 import { View } from "react-native";
 
-import { useColor } from "~/_next/context/theme-context";
-
-import { getImageUri } from "~/lib/file-system";
 import { cn } from "~/_next/utils/style";
-import { Image } from "./primitives/image";
 import { TransitionGradient } from "./gradient";
+import type { Placeholder } from "./media-image";
+import { MediaImage } from "./media-image";
 import { Ripple } from "./ripple";
 import { Text } from "./typography";
 
-interface ImageItemProps {
+export interface ImageItemProps {
   artwork: string | null;
   label: string;
   supporting?: string;
   onPress: VoidFunction;
+  fallback?: Placeholder;
   className?: string;
+  style?: ViewStyle;
 }
 
 //#region Card
 export function ImageCard(props: ImageItemProps) {
-  const backgroundColor = useColor("surface");
   return (
     <Ripple
       onPress={props.onPress}
-      style={{ backgroundColor }}
+      style={props.style}
       className={cn(
         "aspect-square size-full overflow-hidden rounded-xl",
         props.className,
       )}
     >
-      <Image source={getImageUri(props.artwork)} className="size-full" />
+      <MediaImage src={props.artwork} fallback={props.fallback ?? "music"} />
       <TransitionGradient color="#000" className="absolute inset-0" />
       <View
         pointerEvents="none"
@@ -53,16 +53,27 @@ export function ImageCard(props: ImageItemProps) {
 //#endregion
 
 //#region List Item
-export function ImageListItem(props: ImageItemProps) {
+export interface ImageListItemProps extends ImageItemProps {
+  Leading?: React.JSX.Element;
+  Trailing?: React.JSX.Element;
+}
+
+export function ImageListItem(props: ImageListItemProps) {
   return (
     <Ripple
       onPress={props.onPress}
+      style={props.style}
       className={cn("flex-row rounded-lg", props.className)}
     >
-      <Image
-        source={getImageUri(props.artwork)}
-        className="size-14 rounded-lg"
-      />
+      {props.Leading ? (
+        props.Leading
+      ) : (
+        <MediaImage
+          src={props.artwork}
+          fallback={props.fallback ?? "music"}
+          className="size-14 rounded-lg"
+        />
+      )}
       <View className="shrink grow justify-center px-2">
         <Text numberOfLines={1}>{props.label}</Text>
         {props.supporting ? (
@@ -71,6 +82,7 @@ export function ImageListItem(props: ImageItemProps) {
           </Text>
         ) : null}
       </View>
+      {props.Trailing}
     </Ripple>
   );
 }

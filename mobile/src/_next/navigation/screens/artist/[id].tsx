@@ -36,11 +36,12 @@ import { ChipButton } from "~/_next/components/button-chip";
 import { Divider } from "~/_next/components/divider";
 import { Hint } from "~/_next/components/hint";
 import { Icon } from "~/_next/components/icon";
-import { ImageCard, ImageListItem } from "~/_next/components/image-item";
+import { ImageCard } from "~/_next/components/image-item";
 import { Marquee } from "~/_next/components/marquee";
 import { Ripple } from "~/_next/components/ripple";
 import type { SheetRef } from "~/_next/components/sheet";
 import { useSheetRef } from "~/_next/components/sheet";
+import { TrackItem } from "~/_next/components/track-item";
 import { Text, TText } from "~/_next/components/typography";
 import { createTypedFormInputs } from "~/_next/modules/form/form-input";
 import { FormSheet } from "~/_next/modules/form/form-sheet";
@@ -146,6 +147,7 @@ function ScreenContents({
       MediaListLayout.renderItemFactory<MediaItem.DisplayTrack2>({
         getKey: ({ id }) => `track-${id}`,
         getProps: ({ id: trackId, name, artwork, album }) => ({
+          id: trackId,
           artwork,
           label: name,
           supporting: album ?? "—",
@@ -168,11 +170,11 @@ function ScreenContents({
       getItemType={(item: React.JSX.Element) => {
         if (item?.type === MediaListLayout.Label) return "label";
         if (item?.type === ImageCard) return "album-item";
-        else if (item?.type === ImageListItem) return "track-item";
+        else if (item?.type === TrackItem) return "track-item";
       }}
       overrideItemLayout={(layout, item: React.JSX.Element) => {
         if (item?.type === ImageCard) layout.span = trackColCnt;
-        else if (item?.type === ImageListItem) layout.span = albumColCnt;
+        else if (item?.type === TrackItem) layout.span = albumColCnt;
         else if (item) layout.span = totalColumns;
       }}
       ListHeaderComponent={Header}
@@ -269,7 +271,8 @@ function TopTracksScreenContents({ topTracks }: Pick<ScreenData, "topTracks">) {
       data={filteredTracks}
       keyExtractor={({ id }) => id}
       renderItem={({ item }) => (
-        <ImageListItem
+        <TrackItem
+          id={item.id}
           artwork={item.artwork}
           label={item.name}
           supporting={item.album ?? "—"}
