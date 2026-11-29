@@ -15,7 +15,7 @@ import { AnimatedBars } from "./animated-bars";
 import type { ImageListItemProps } from "./image-item";
 import { ImageListItem } from "./image-item";
 
-export interface TrackItemProps extends ImageListItemProps {
+export interface TrackItemProps extends Omit<ImageListItemProps, "fallback"> {
   id: string;
 }
 

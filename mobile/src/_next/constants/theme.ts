@@ -18,6 +18,7 @@ export const ColorRoleOptions = [
   "text",
   "accent",
   "secondary",
+  "placeholder",
 ] as const;
 export type ColorRole = (typeof ColorRoleOptions)[number];
 
@@ -83,6 +84,7 @@ const LIGHT_THEME: Theme = {
     accent: "#D71921",
     secondary: "#FFC700",
     border: "#00000040", // 25% opacity
+    placeholder: "#ADADAD",
   },
   fonts: {
     accent: "NType",
@@ -100,6 +102,7 @@ const DARK_THEME: Theme = {
     accent: "#D71921",
     secondary: "#FFC700",
     border: "#FFFFFF40", // 25% opacity
+    placeholder: "#FFFFFF",
   },
   fonts: {
     accent: "NType",

@@ -105,6 +105,7 @@ function RootThemeProvider(props: { children: React.ReactNode }) {
       text: currentTheme.onSurface,
       accent: currentTheme.primary,
       secondary: currentTheme.secondary,
+      placeholder: currentTheme.placeholder,
     }),
     [currentTheme],
   );

@@ -6,6 +6,8 @@ import { withUniwind } from "uniwind";
 
 const WrappedImage = withUniwind(ExpoImage);
 
-export function Image(props: React.ComponentProps<typeof WrappedImage>) {
+export type ImageProps = React.ComponentProps<typeof WrappedImage>;
+
+export function Image(props: ImageProps) {
   return <WrappedImage {...props} />;
 }

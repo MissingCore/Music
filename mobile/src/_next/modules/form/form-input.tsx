@@ -8,13 +8,13 @@ import { View } from "react-native";
 import { useTheme } from "~/_next/context/theme-context";
 import { useFormContext } from ".";
 
-import { getImageUri, pickImage } from "~/lib/file-system";
+import { pickImage } from "~/lib/file-system";
 import type { KeysOfValue } from "~/utils/types";
 import { cn } from "~/_next/utils/style";
-import { Image } from "~/_next/components/primitives/image";
 import { IconButton } from "~/_next/components/button-icon";
 import { Icon } from "~/_next/components/icon";
 import { TextInput } from "~/_next/components/input";
+import { MediaImage } from "~/_next/components/media-image";
 import { Ripple } from "~/_next/components/ripple";
 import { Text } from "~/_next/components/typography";
 
@@ -77,7 +77,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
   //#region Image
   function ImageInput() {
     const { t } = useTranslation();
-    const { surface, border } = useTheme().colors;
+    const { border } = useTheme().colors;
     const [pending, setPending] = useState(false);
     const { data } = useFormContext<TData>();
     const { value, setField, isSubmitting } =
@@ -117,11 +117,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
         style={{ borderColor: border }}
         className="relative size-28 rounded-xl border"
       >
-        <Image
-          source={getImageUri(value)}
-          style={{ backgroundColor: surface }}
-          className="size-full"
-        />
+        <MediaImage src={value} />
         <Icon
           name="pencil"
           color="#FFF"

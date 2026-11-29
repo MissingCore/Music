@@ -20,6 +20,7 @@ import { BlurContainer } from "~/_next/components/blur-container";
 import { BlurIconButton, IconButton } from "~/_next/components/button-icon";
 import { TransitionGradient } from "~/_next/components/gradient";
 import { Icon } from "~/_next/components/icon";
+import type { ImageItemProps } from "~/_next/components/image-item";
 import { ImageCard } from "~/_next/components/image-item";
 import { TextInput } from "~/_next/components/input";
 import { Marquee } from "~/_next/components/marquee";
@@ -262,7 +263,7 @@ export function renderLabel(label: string, data: readonly unknown[]) {
 /** Helper to map data into render `<ImageCard />` in a lazy LegendList. */
 export function renderCardFactory<TData extends Record<string, any>>(args: {
   getKey: (item: TData) => string;
-  getProps: (item: TData) => React.ComponentProps<typeof ImageCard>;
+  getProps: (item: TData) => ImageItemProps;
 }) {
   return function RenderCard(item: TData) {
     return <ImageCard key={args.getKey(item)} {...args.getProps(item)} />;

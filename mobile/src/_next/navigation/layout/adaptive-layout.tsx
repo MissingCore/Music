@@ -23,6 +23,7 @@ export function AdaptiveLayout(props: AdaptiveLayoutProps) {
         background: backgroundColor,
         surface: "#FFFFFF",
         text: "#FFFFFF",
+        placeholder: "#ADADAD",
       }) as const,
     [backgroundColor],
   );

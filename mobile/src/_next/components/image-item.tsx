@@ -6,10 +6,10 @@ import { View } from "react-native";
 
 import { useColor } from "~/_next/context/theme-context";
 
-import { getImageUri } from "~/lib/file-system";
 import { cn } from "~/_next/utils/style";
-import { Image } from "./primitives/image";
 import { TransitionGradient } from "./gradient";
+import type { Placeholder } from "./media-image";
+import { MediaImage } from "./media-image";
 import { Ripple } from "./ripple";
 import { Text } from "./typography";
 
@@ -18,6 +18,7 @@ export interface ImageItemProps {
   label: string;
   supporting?: string;
   onPress: VoidFunction;
+  fallback?: Placeholder;
   className?: string;
   style?: ViewStyle;
 }
@@ -34,7 +35,7 @@ export function ImageCard(props: ImageItemProps) {
         props.className,
       )}
     >
-      <Image source={getImageUri(props.artwork)} className="size-full" />
+      <MediaImage src={props.artwork} fallback={props.fallback ?? "music"} />
       <TransitionGradient color="#000" className="absolute inset-0" />
       <View
         pointerEvents="none"
@@ -69,8 +70,9 @@ export function ImageListItem(props: ImageListItemProps) {
       {props.Leading ? (
         props.Leading
       ) : (
-        <Image
-          source={getImageUri(props.artwork)}
+        <MediaImage
+          src={props.artwork}
+          fallback={props.fallback ?? "music"}
           className="size-14 rounded-lg"
         />
       )}
