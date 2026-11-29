@@ -30,7 +30,9 @@ import { GoBack } from "~/_next/navigation/components/go-back";
 import type { ExtractQueryData } from "~/lib/react-query";
 import { clearAllQueries } from "~/lib/react-query";
 import { OnRTL } from "~/_next/utils/i18n";
+import { columnMajorOrder } from "~/_next/utils/object";
 import { containSorter } from "~/_next/utils/search";
+import { EmptyItem } from "~/_next/components/primitives/empty";
 import { LegendList } from "~/_next/components/primitives/legend-list";
 import { ChipButton } from "~/_next/components/button-chip";
 import { Divider } from "~/_next/components/divider";
@@ -159,10 +161,22 @@ function ScreenContents({
 
   const renderedTopTracksCnt = trackColCnt * 5;
   const canLinkToTopTracks = topTracks.length > renderedTopTracksCnt;
-  const limitedTopTracks = useMemo(
-    () => topTracks.slice(0, renderedTopTracksCnt),
-    [topTracks, renderedTopTracksCnt],
-  );
+  const limitedTopTracks = useMemo(() => {
+    const colCount = renderedTopTracksCnt / 5;
+    const rowCount = Math.ceil(
+      Math.min(renderedTopTracksCnt, topTracks.length) / colCount,
+    );
+
+    const tracksSegment = topTracks.slice(0, renderedTopTracksCnt);
+    if (colCount === 1 || rowCount === 1) return tracksSegment;
+
+    return columnMajorOrder(tracksSegment, {
+      numCol: colCount,
+      numRow: rowCount,
+      createEmptyItem: ({ row, col }) =>
+        EmptyItem.create(`empty-${row}-${col}`),
+    });
+  }, [topTracks, renderedTopTracksCnt]);
 
   return (
     <LegendList
@@ -171,11 +185,16 @@ function ScreenContents({
         if (item?.type === MediaListLayout.Label) return "label";
         if (item?.type === ImageCard) return "album-item";
         else if (item?.type === TrackItem) return "track-item";
+        else if (item?.type === EmptyItem.Component) return "empty-item";
       }}
       overrideItemLayout={(layout, item: React.JSX.Element) => {
         if (item?.type === ImageCard) layout.span = trackColCnt;
-        else if (item?.type === TrackItem) layout.span = albumColCnt;
-        else if (item) layout.span = totalColumns;
+        else if (
+          item?.type === TrackItem ||
+          item?.type === EmptyItem.Component
+        ) {
+          layout.span = albumColCnt;
+        } else if (item) layout.span = totalColumns;
       }}
       ListHeaderComponent={Header}
       contentContainerClassName="gap-1.5 px-4"

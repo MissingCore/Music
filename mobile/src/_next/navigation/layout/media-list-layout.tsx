@@ -15,6 +15,8 @@ import { getImageUri } from "~/lib/file-system";
 import { Seconds } from "~/_next/utils/date";
 import { OnRTL } from "~/_next/utils/i18n";
 import { cn } from "~/_next/utils/style";
+import type { EmptyItemObj } from "~/_next/components/primitives/empty";
+import { EmptyItem } from "~/_next/components/primitives/empty";
 import { Image } from "~/_next/components/primitives/image";
 import { BlurContainer } from "~/_next/components/blur-container";
 import { BlurIconButton, IconButton } from "~/_next/components/button-icon";
@@ -270,12 +272,17 @@ export function renderCardFactory<TData extends Record<string, any>>(args: {
   };
 }
 
-/** Helper to map data into render `<ImageListItem />` in a lazy LegendList. */
+/**
+ * Helper to map data into render `<ImageListItem />` in a lazy LegendList.
+ *
+ * Supports column-major order if `EmptyItemObj` is part of the rendered data.
+ */
 export function renderItemFactory<TData extends Record<string, any>>(args: {
   getKey: (item: TData) => string;
   getProps: (item: TData) => TrackItemProps;
 }) {
-  return function RenderItem(item: TData) {
+  return function RenderItem(item: TData | EmptyItemObj) {
+    if (EmptyItem.is(item)) return <EmptyItem.Component key={item.id} />;
     return <TrackItem key={args.getKey(item)} {...args.getProps(item)} />;
   };
 }

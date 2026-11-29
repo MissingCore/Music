@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { chunkArray } from "../object";
+import { chunkArray, columnMajorOrder } from "../object";
 
 describe("chunkArray", () => {
   test("splits into chunks and keeps the remainder", () => {
@@ -22,5 +22,30 @@ describe("chunkArray", () => {
     expect(() => chunkArray([], 0)).toThrow();
     expect(() => chunkArray([], -1)).toThrow();
     expect(() => chunkArray([], 1.5)).toThrow();
+  });
+});
+
+describe("columnMajorOrder", () => {
+  test("reorder array in column major order", () => {
+    expect(
+      columnMajorOrder([1, 2, 3, 4, 5, 6, 7, 8, 9], { numCol: 3, numRow: 3 }),
+    ).toEqual([1, 4, 7, 2, 5, 8, 3, 6, 9]);
+  });
+
+  test("no changes if `numCol` or `numRow` is 1", () => {
+    const data = [1, 2];
+
+    expect(columnMajorOrder(data, { numCol: 1, numRow: 2 })).toEqual(data);
+    expect(columnMajorOrder(data, { numCol: 2, numRow: 1 })).toEqual(data);
+  });
+
+  test("include empty slots in result", () => {
+    expect(
+      columnMajorOrder([1, 2, 3, 4, 5, 6, 7], { numCol: 3, numRow: 3 }),
+    ).toEqual([1, 4, 7, 2, 5, undefined, 3, 6, undefined]);
+  });
+
+  test("throws if we pass more data than expected", () => {
+    expect(() => columnMajorOrder([1, 2], { numCol: 1, numRow: 1 })).toThrow();
   });
 });

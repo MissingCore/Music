@@ -12,3 +12,30 @@ export function chunkArray<T>(arr: T[], chunkSize: number) {
   }
   return chunkedArray;
 }
+
+/**
+ * Re-order array content so that when rendered in a list
+ * with `numColumns > 1`, it displays in column-major order
+ * instead of row-major order.
+ */
+export function columnMajorOrder<T, TEmpty = undefined>(
+  arr: T[],
+  opts: {
+    numRow: number;
+    numCol: number;
+    createEmptyItem?: (opts: { row: number; col: number }) => TEmpty;
+  },
+): Array<T | TEmpty> {
+  if (arr.length > opts.numCol * opts.numRow)
+    throw new Error("Received more data than what is transformed.");
+
+  const reordered: Array<T | TEmpty> = [];
+  for (let row = 0; row < opts.numRow; row++) {
+    for (let col = 0; col < opts.numCol; col++) {
+      const idx = col * opts.numRow + row;
+      if (idx < arr.length) reordered.push(arr[idx]!);
+      else reordered.push(opts.createEmptyItem?.({ col, row }) as TEmpty);
+    }
+  }
+  return reordered;
+}
