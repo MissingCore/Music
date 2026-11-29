@@ -55,6 +55,7 @@ export function ImageCard(props: ImageItemProps) {
 //#region List Item
 export interface ImageListItemProps extends ImageItemProps {
   Leading?: React.JSX.Element;
+  Trailing?: React.JSX.Element;
 }
 
 export function ImageListItem(props: ImageListItemProps) {
@@ -81,6 +82,7 @@ export function ImageListItem(props: ImageListItemProps) {
           </Text>
         ) : null}
       </View>
+      {props.Trailing}
     </Ripple>
   );
 }

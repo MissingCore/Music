@@ -3,9 +3,13 @@
 
 import { LocalMediaArtistConnector } from "./connectors/artist";
 import { LocalMediaGenreConnector } from "./connectors/genre";
+import { LocalMediaPlaylistConnector } from "./connectors/playlist";
+import { LocalMediaTrackConnector } from "./connectors/track";
 import type { Adapter } from "../types";
 
 export const LocalMediaAdapter = {
   artist: LocalMediaArtistConnector,
   genre: LocalMediaGenreConnector,
-} as const satisfies Adapter;
+  playlist: LocalMediaPlaylistConnector,
+  track: LocalMediaTrackConnector,
+} as const satisfies Adapter & Record<PropertyKey, unknown>;
