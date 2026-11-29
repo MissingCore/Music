@@ -288,6 +288,9 @@ function UnsavedChangesPrompt() {
 
   useBackHandler(
     () => {
+      //? Block back actions when submitting.
+      if (isSubmitting) return true;
+
       if (!hasChanged || !promptEnabled) goBack();
       else if (!isSubmitting) setShowConfirmation(true);
       return true;
