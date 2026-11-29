@@ -102,6 +102,7 @@ function RootThemeProvider(props: { children: React.ReactNode }) {
     () => ({
       background: currentTheme.surface,
       surface: currentTheme.surfaceContainerLowest,
+      surfaceVariant: currentTheme.surfaceContainerHigh,
       text: currentTheme.onSurface,
       accent: currentTheme.primary,
       secondary: currentTheme.secondary,

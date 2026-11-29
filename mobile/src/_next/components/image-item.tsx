@@ -4,8 +4,6 @@
 import type { ViewStyle } from "react-native";
 import { View } from "react-native";
 
-import { useColor } from "~/_next/context/theme-context";
-
 import { cn } from "~/_next/utils/style";
 import { TransitionGradient } from "./gradient";
 import type { Placeholder } from "./media-image";
@@ -25,11 +23,10 @@ export interface ImageItemProps {
 
 //#region Card
 export function ImageCard(props: ImageItemProps) {
-  const backgroundColor = useColor("surface");
   return (
     <Ripple
       onPress={props.onPress}
-      style={[{ backgroundColor }, props.style]}
+      style={props.style}
       className={cn(
         "aspect-square size-full overflow-hidden rounded-xl",
         props.className,

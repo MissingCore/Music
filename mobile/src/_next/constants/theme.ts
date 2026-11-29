@@ -15,6 +15,7 @@ export type DefaultTheme = (typeof DefaultThemeOptions)[number];
 export const ColorRoleOptions = [
   "background",
   "surface",
+  "surfaceVariant",
   "text",
   "accent",
   "secondary",
@@ -79,12 +80,13 @@ const LIGHT_THEME: Theme = {
   colors: {
     background: "#F2F2F2",
     surface: "#FFFFFF",
+    surfaceVariant: "#D9D9D9",
     text: "#000000",
     textMuted: "#000000BF", // 75% opacity
     accent: "#D71921",
     secondary: "#FFC700",
     border: "#00000040", // 25% opacity
-    placeholder: "#ADADAD",
+    placeholder: "#FFFFFF",
   },
   fonts: {
     accent: "NType",
@@ -97,6 +99,7 @@ const DARK_THEME: Theme = {
   colors: {
     background: "#000000",
     surface: "#1C1C1C",
+    surfaceVariant: "#323232",
     text: "#FFFFFF",
     textMuted: "#FFFFFFBF", // 75% opacity
     accent: "#D71921",

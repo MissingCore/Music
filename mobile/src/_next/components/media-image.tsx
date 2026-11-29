@@ -22,7 +22,7 @@ export interface MediaImageProps extends Omit<ImageProps, "source"> {
 }
 
 export function MediaImage(props: MediaImageProps) {
-  const { surface, placeholder } = useTheme().colors;
+  const { surfaceVariant, placeholder } = useTheme().colors;
   const squareArtwork = usePreferenceStore((s) => s.squareArtwork);
 
   return (
@@ -38,7 +38,7 @@ export function MediaImage(props: MediaImageProps) {
       className={cn("size-full", props.className)}
       style={[
         {
-          backgroundColor: surface,
+          backgroundColor: surfaceVariant,
           tintColor: props.src === null ? placeholder : undefined,
         },
         props.style,
