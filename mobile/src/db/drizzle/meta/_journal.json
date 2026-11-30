@@ -141,6 +141,13 @@
       "when": 1791847353014,
       "tag": "0019_unique_rocket_racer",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1796077271025,
+      "tag": "0020_first_talos",
+      "breakpoints": true
     }
   ]
 }

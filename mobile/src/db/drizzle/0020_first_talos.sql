@@ -1,0 +1,1 @@
+ALTER TABLE `tracks` ADD `added_time` integer DEFAULT -1 NOT NULL;
