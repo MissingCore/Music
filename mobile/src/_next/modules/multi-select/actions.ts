@@ -24,7 +24,7 @@ export const Selected = {
   async hide() {
     const selectedIds = Array.from(multiSelectStore.getState().selected);
     // Dismiss multi-select menu while we hide the tracks in the background.
-    this.clear();
+    Selected.clear();
     if (selectedIds.length === 0) return;
 
     try {
