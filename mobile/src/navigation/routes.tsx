@@ -66,6 +66,7 @@ import { useBackHandler } from "~/hooks/useBackHandler";
 import type { MediaList } from "~/_next/constants/media";
 import { capitalize } from "~/utils/string";
 import type { Tab } from "~/stores/Preference/types";
+import { MultiSelectListeners } from "~/_next/modules/multi-select";
 import { TrackMultiSelectListeners } from "~/modules/media/multiSelect/TrackMultiSelectListeners";
 import { BottomActions } from "./components/BottomActions";
 import { DeferredRender } from "./components/DeferredRender";
@@ -239,6 +240,7 @@ export const RootStack = createNativeStackNavigator({
       <TrackSheet />
       <ArtistsSheet />
       <TrackMultiSelectListeners />
+      <MultiSelectListeners />
       <PortalHost />
       <TeleportHost name="default" style={StyleSheet.absoluteFill} />
     </>

@@ -1,6 +1,8 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { useNavigation } from "@react-navigation/native";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
@@ -12,6 +14,17 @@ import { Text } from "~/_next/components/typography";
 import { MultiSelect, useMultiSelectStore } from "./store";
 
 interface MultiSelectMenuProps {}
+
+export function MultiSelectListeners() {
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener("state", MultiSelect.clear);
+    return () => unsubscribe();
+  }, [navigation]);
+
+  return null;
+}
 
 export function MultiSelectMenu(props: MultiSelectMenuProps) {
   const { t } = useTranslation();
