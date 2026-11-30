@@ -63,7 +63,7 @@ export function TrackItem({ id, onPress, Leading, ...props }: TrackItemProps) {
       ({
         //* This will get triggered after releasing long-press action on
         //* track to enable multi-select.
-        onPress: () => MultiSelect.toggleSelction(id),
+        onPress: () => MultiSelect.toggleSelection(id),
       }) satisfies Partial<ImageListItemProps>,
     [id],
   );

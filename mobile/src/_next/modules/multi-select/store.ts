@@ -28,7 +28,7 @@ export const MultiSelect = {
   clear() {
     multiSelectStore.setState({ active: false, selected: new Set() });
   },
-  toggleSelction(trackId: string) {
+  toggleSelection(trackId: string) {
     multiSelectStore.setState((prev) => {
       const updatedSet = new Set(prev.selected);
       if (updatedSet.has(trackId)) updatedSet.delete(trackId);
