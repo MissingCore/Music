@@ -67,6 +67,7 @@ export function AppBar({ searchEnabled = false }) {
 function SearchBar() {
   const { t } = useTranslation();
   const [searchEnabled, setSearchEnabled] = useState(false);
+  const query = useSearchStore((s) => s.query);
   const setQuery = useSearchStore((s) => s.setQuery);
 
   return (
@@ -82,6 +83,7 @@ function SearchBar() {
             autoFocus
             placeholder={t("feat.search.extra.searchMedia")}
             //? Doesn't need to be controlled as it's only changed here.
+            defaultValue={query}
             onChangeText={setQuery}
             className="size-full"
             style={{ textAlignVertical: "center" }}
