@@ -22,8 +22,8 @@ import { mutateGuard } from "~/lib/react-query";
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
 import { withAlpha } from "~/_next/utils/color";
 import {
-  TrackMultiSelect,
-  useTrackMultiSelectStore,
+  MultiSelect,
+  useMultiSelectStore,
 } from "~/_next/modules/multi-select/store";
 import { Pressable } from "./primitives/pressable";
 import { AnimatedBars } from "./animated-bars";
@@ -45,14 +45,14 @@ export function TrackItem({ id, onPress, Leading, ...props }: TrackItemProps) {
     (s) =>
       arePlayFromSourceEqual(s.playingFrom, source) && s.activeTrack?.id === id,
   );
-  const isMutliSelectActive = useTrackMultiSelectStore((s) => s.enabled);
-  const isSelected = useTrackMultiSelectStore((s) => s.selected.has(id));
+  const isMultiSelectActive = useMultiSelectStore((s) => s.active);
+  const isSelected = useMultiSelectStore((s) => s.selected.has(id));
 
   const normalActions = useMemo(
     () =>
       ({
         onPress,
-        onLongPress: TrackMultiSelect.enable,
+        onLongPress: MultiSelect.activate,
         Trailing: <TrackActions id={id} name={props.label} />,
       }) satisfies Partial<ImageListItemProps>,
     [id, onPress, props.label],
@@ -63,7 +63,7 @@ export function TrackItem({ id, onPress, Leading, ...props }: TrackItemProps) {
       ({
         //* This will get triggered after releasing long-press action on
         //* track to enable multi-select.
-        onPress: () => TrackMultiSelect.toggleSelction(id),
+        onPress: () => MultiSelect.toggleSelction(id),
       }) satisfies Partial<ImageListItemProps>,
     [id],
   );
@@ -75,7 +75,7 @@ export function TrackItem({ id, onPress, Leading, ...props }: TrackItemProps) {
 
   const style = useMemo(() => {
     const mergedStyles = { ...props.style };
-    if (isActiveTrack && !isMutliSelectActive)
+    if (isActiveTrack && !isMultiSelectActive)
       mergedStyles.backgroundColor = withAlpha(backgroundColor, 0.15);
     if (isSelected)
       mergedStyles.backgroundColor = withAlpha(backgroundColor, 0.25);
@@ -84,14 +84,14 @@ export function TrackItem({ id, onPress, Leading, ...props }: TrackItemProps) {
     props.style,
     backgroundColor,
     isActiveTrack,
-    isMutliSelectActive,
+    isMultiSelectActive,
     isSelected,
   ]);
 
   return (
     <ImageListItem
       {...props}
-      {...(isMutliSelectActive ? multiSelectActions : normalActions)}
+      {...(isMultiSelectActive ? multiSelectActions : normalActions)}
       Leading={LeadingSlot}
       style={style}
     />

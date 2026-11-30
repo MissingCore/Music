@@ -4,37 +4,37 @@
 import { useStore } from "zustand";
 import { createStore } from "zustand/vanilla";
 
-interface TrackMultiSelectStore {
-  enabled: boolean;
+interface MultiSelectStore {
+  active: boolean;
   /** Stores the ids of the selected tracks. */
   selected: Set<string>;
 }
 
-const trackMultiSelectStore = createStore<TrackMultiSelectStore>()(() => ({
-  enabled: false,
+const multiSelectStore = createStore<MultiSelectStore>()(() => ({
+  active: false,
   selected: new Set<string>(),
 }));
 
-export function useTrackMultiSelectStore<T>(
-  selector: (state: TrackMultiSelectStore) => T,
+export function useMultiSelectStore<T>(
+  selector: (state: MultiSelectStore) => T,
 ): T {
-  return useStore(trackMultiSelectStore, selector);
+  return useStore(multiSelectStore, selector);
 }
 
 //#region Actions
-export const TrackMultiSelect = {
-  enable() {
-    trackMultiSelectStore.setState({ enabled: true });
+export const MultiSelect = {
+  activate() {
+    multiSelectStore.setState({ active: true });
   },
   clear() {
-    trackMultiSelectStore.setState({ enabled: false, selected: new Set() });
+    multiSelectStore.setState({ active: false, selected: new Set() });
   },
   toggleSelction(trackId: string) {
-    trackMultiSelectStore.setState((prev) => {
+    multiSelectStore.setState((prev) => {
       const updatedSet = new Set(prev.selected);
       if (updatedSet.has(trackId)) updatedSet.delete(trackId);
       else updatedSet.add(trackId);
-      return { enabled: updatedSet.size > 0, selected: updatedSet };
+      return { active: updatedSet.size > 0, selected: updatedSet };
     });
   },
 };

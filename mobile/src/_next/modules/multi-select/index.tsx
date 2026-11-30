@@ -9,22 +9,22 @@ import { useBackHandler } from "~/hooks/useBackHandler";
 import { BlurContainer } from "~/_next/components/blur-container";
 import { IconButton } from "~/_next/components/button-icon";
 import { Text } from "~/_next/components/typography";
-import { TrackMultiSelect, useTrackMultiSelectStore } from "./store";
+import { MultiSelect, useMultiSelectStore } from "./store";
 
 interface MultiSelectMenuProps {}
 
 export function MultiSelectMenu(props: MultiSelectMenuProps) {
   const { t } = useTranslation();
-  const enabled = useTrackMultiSelectStore((s) => s.enabled);
-  const selectedCount = useTrackMultiSelectStore((s) => s.selected.size);
+  const active = useMultiSelectStore((s) => s.active);
+  const selectedCount = useMultiSelectStore((s) => s.selected.size);
 
   useBackHandler(
     () => {
-      TrackMultiSelect.clear();
+      MultiSelect.clear();
       return true;
     },
     [],
-    enabled,
+    active,
   );
 
   return (
@@ -33,7 +33,7 @@ export function MultiSelectMenu(props: MultiSelectMenuProps) {
         <IconButton
           icon="close"
           accessibilityLabel={t("form.close")}
-          onPress={TrackMultiSelect.clear}
+          onPress={MultiSelect.clear}
           className="size-9.5"
         />
         <Text

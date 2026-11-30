@@ -32,7 +32,7 @@ import type { TrackItemProps } from "~/_next/components/track-item";
 import { TrackItem } from "~/_next/components/track-item";
 import { Text, TText } from "~/_next/components/typography";
 import { MultiSelectMenu } from "~/_next/modules/multi-select";
-import { useTrackMultiSelectStore } from "~/_next/modules/multi-select/store";
+import { useMultiSelectStore } from "~/_next/modules/multi-select/store";
 
 //#region App Bar
 /**
@@ -43,11 +43,11 @@ import { useTrackMultiSelectStore } from "~/_next/modules/multi-select/store";
 export function AppBar({ searchEnabled = false }) {
   const { t } = useTranslation();
   const navigation = useNavigation();
-  const isMutliSelectActive = useTrackMultiSelectStore((s) => s.enabled);
+  const isMultiSelectActive = useMultiSelectStore((s) => s.active);
 
   return (
     <View className="absolute inset-x-0 z-100 pt-safe">
-      {isMutliSelectActive ? (
+      {isMultiSelectActive ? (
         <MultiSelectMenu />
       ) : (
         <View className="h-14 w-full flex-row items-center gap-4 px-2">
