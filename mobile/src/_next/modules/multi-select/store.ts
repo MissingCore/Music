@@ -20,20 +20,3 @@ export function useMultiSelectStore<T>(
 ): T {
   return useStore(multiSelectStore, selector);
 }
-
-export const MultiSelect = {
-  activate() {
-    multiSelectStore.setState({ active: true });
-  },
-  clear() {
-    multiSelectStore.setState({ active: false, selected: new Set() });
-  },
-  toggleSelection(trackId: string) {
-    multiSelectStore.setState((prev) => {
-      const updatedSet = new Set(prev.selected);
-      if (updatedSet.has(trackId)) updatedSet.delete(trackId);
-      else updatedSet.add(trackId);
-      return { active: updatedSet.size > 0, selected: updatedSet };
-    });
-  },
-};

@@ -12,14 +12,19 @@ import { Queue } from "~/stores/Playback/actions";
 
 import { clearAllQueries } from "~/lib/react-query";
 import { chunkArray } from "~/_next/utils/object";
-import { MultiSelect, multiSelectStore } from "./store";
+import { multiSelectStore } from "./store";
 
 export const Selected = {
+  /** Resets & close the multi-select menu. */
+  clear() {
+    multiSelectStore.setState({ active: false, selected: new Set() });
+  },
+
   /** Hide all selected tracks & close multi-select menu. */
   async hide() {
     const selectedIds = Array.from(multiSelectStore.getState().selected);
     // Dismiss multi-select menu while we hide the tracks in the background.
-    MultiSelect.clear();
+    this.clear();
     if (selectedIds.length === 0) return;
 
     try {

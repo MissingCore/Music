@@ -16,14 +16,14 @@ import type { SheetRef } from "~/_next/components/sheet";
 import { useSheetRef } from "~/_next/components/sheet";
 import { Text } from "~/_next/components/typography";
 import { AddToPlaylistsSheetBase } from "~/modules/media/components/AddToPlaylistsSheetBase";
-import { MultiSelect, useMultiSelectStore } from "./store";
+import { useMultiSelectStore } from "./store";
 import { Selected } from "./actions";
 
 export function MultiSelectListeners() {
   const navigation = useNavigation();
 
   useEffect(() => {
-    const unsubscribe = navigation.addListener("state", MultiSelect.clear);
+    const unsubscribe = navigation.addListener("state", Selected.clear);
     return () => unsubscribe();
   }, [navigation]);
 
@@ -38,7 +38,7 @@ export function MultiSelectMenu() {
 
   useBackHandler(
     () => {
-      MultiSelect.clear();
+      Selected.clear();
       return true;
     },
     [],
@@ -53,7 +53,7 @@ export function MultiSelectMenu() {
           <IconButton
             icon="close"
             accessibilityLabel={t("form.close")}
-            onPress={MultiSelect.clear}
+            onPress={Selected.clear}
             className="size-9.5"
           />
           <Text
@@ -107,7 +107,7 @@ function AddToPlaylistSheet(props: { ref: SheetRef }) {
     <AddToPlaylistsSheetBase
       ref={props.ref}
       onToggleInPlaylist={toggleInPlaylist}
-      onResolve={MultiSelect.clear}
+      onResolve={Selected.clear}
     />
   );
 }

@@ -22,7 +22,7 @@ import { mutateGuard } from "~/lib/react-query";
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
 import { withAlpha } from "~/_next/utils/color";
 import {
-  MultiSelect,
+  multiSelectStore,
   useMultiSelectStore,
 } from "~/_next/modules/multi-select/store";
 import { Pressable } from "./primitives/pressable";
@@ -52,7 +52,7 @@ export function TrackItem({ id, onPress, Leading, ...props }: TrackItemProps) {
     () =>
       ({
         onPress,
-        onLongPress: MultiSelect.activate,
+        onLongPress: () => multiSelectStore.setState({ active: true }),
         Trailing: <TrackActions id={id} name={props.label} />,
       }) satisfies Partial<ImageListItemProps>,
     [id, onPress, props.label],
@@ -63,7 +63,13 @@ export function TrackItem({ id, onPress, Leading, ...props }: TrackItemProps) {
       ({
         //* This will get triggered after releasing long-press action on
         //* track to enable multi-select.
-        onPress: () => MultiSelect.toggleSelection(id),
+        onPress: () =>
+          multiSelectStore.setState((prev) => {
+            const updatedSet = new Set(prev.selected);
+            if (updatedSet.has(id)) updatedSet.delete(id);
+            else updatedSet.add(id);
+            return { active: updatedSet.size > 0, selected: updatedSet };
+          }),
       }) satisfies Partial<ImageListItemProps>,
     [id],
   );
