@@ -20,17 +20,16 @@ interface AdaptiveLayoutProps {
 /** Generates custom theme based on "primary" artwork on screen. */
 export function AdaptiveLayout(props: AdaptiveLayoutProps) {
   const backgroundColor = useDimmedImageColor(getImageUri(props.artwork));
-  const AdaptiveTheme = useMemo(
-    () =>
-      ({
-        background: backgroundColor,
-        surface: adjustLightness(colord(backgroundColor)).toHex() as HexColor,
-        surfaceVariant: "#D9D9D9",
-        text: "#FFFFFF",
-        placeholder: "#FFFFFF",
-      }) as const,
-    [backgroundColor],
-  );
+  const AdaptiveTheme = useMemo(() => {
+    const asColord = colord(backgroundColor);
+    return {
+      background: backgroundColor,
+      surface: adjustLightness(asColord).toHex() as HexColor,
+      surfaceVariant: adjustLightness(asColord, 15).toHex() as HexColor,
+      text: "#FFFFFF",
+      placeholder: "#FFFFFF",
+    } as const;
+  }, [backgroundColor]);
 
   return (
     <ThemeProvider scheme="dark" colors={AdaptiveTheme}>
