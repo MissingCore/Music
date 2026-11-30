@@ -23,6 +23,7 @@ export type SortedTrack = CommonTrack & {
   /** Used for home screen sorting. */
   artistName: string | null;
   discoverTime: number;
+  addedTime: number;
   modificationTime: number;
 };
 
