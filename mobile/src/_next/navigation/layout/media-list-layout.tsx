@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View, useWindowDimensions } from "react-native";
@@ -43,11 +43,12 @@ import { useMultiSelectStore } from "~/_next/modules/multi-select/store";
 export function AppBar({ searchEnabled = false }) {
   const { t } = useTranslation();
   const navigation = useNavigation();
+  const isFocused = useIsFocused();
   const isMultiSelectActive = useMultiSelectStore((s) => s.active);
 
   return (
     <View className="absolute inset-x-0 z-100 pt-safe">
-      {isMultiSelectActive ? (
+      {isFocused && isMultiSelectActive ? (
         <MultiSelectMenu />
       ) : (
         <View className="h-14 w-full flex-row items-center gap-4 px-2">
