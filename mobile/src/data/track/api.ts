@@ -231,6 +231,7 @@ const UpsertFields = getExcludedColumns([
   "bitrate",
   "sampleRate",
   "uri",
+  "addedTime",
   "modificationTime",
   "fetchedArt",
   "size",
