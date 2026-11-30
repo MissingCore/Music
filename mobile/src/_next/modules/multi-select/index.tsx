@@ -19,8 +19,6 @@ import { AddToPlaylistsSheetBase } from "~/modules/media/components/AddToPlaylis
 import { MultiSelect, useMultiSelectStore } from "./store";
 import { Selected } from "./actions";
 
-interface MultiSelectMenuProps {}
-
 export function MultiSelectListeners() {
   const navigation = useNavigation();
 
@@ -32,7 +30,7 @@ export function MultiSelectListeners() {
   return null;
 }
 
-export function MultiSelectMenu(props: MultiSelectMenuProps) {
+export function MultiSelectMenu() {
   const { t } = useTranslation();
   const active = useMultiSelectStore((s) => s.active);
   const selectedCount = useMultiSelectStore((s) => s.selected.size);
