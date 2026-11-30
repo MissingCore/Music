@@ -21,6 +21,10 @@ import { useColor } from "~/_next/context/theme-context";
 import { mutateGuard } from "~/lib/react-query";
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
 import { withAlpha } from "~/_next/utils/color";
+import {
+  multiSelectStore,
+  useMultiSelectStore,
+} from "~/_next/modules/multi-select/store";
 import { Pressable } from "./primitives/pressable";
 import { AnimatedBars } from "./animated-bars";
 import { IconButton } from "./button-icon";
@@ -34,12 +38,40 @@ export interface TrackItemProps extends Omit<
   id: string;
 }
 
-export function TrackItem({ id, Leading, ...props }: TrackItemProps) {
+export function TrackItem({ id, onPress, Leading, ...props }: TrackItemProps) {
   const backgroundColor = useColor("surface");
   const source = usePlayFromSource();
   const isActiveTrack = usePlaybackStore(
     (s) =>
       arePlayFromSourceEqual(s.playingFrom, source) && s.activeTrack?.id === id,
+  );
+  const isMultiSelectActive = useMultiSelectStore((s) => s.active);
+  const isSelected = useMultiSelectStore((s) => s.selected.has(id));
+
+  const normalActions = useMemo(
+    () =>
+      ({
+        onPress,
+        onLongPress: () => multiSelectStore.setState({ active: true }),
+        Trailing: <TrackActions id={id} name={props.label} />,
+      }) satisfies Partial<ImageListItemProps>,
+    [id, onPress, props.label],
+  );
+
+  const multiSelectActions = useMemo(
+    () =>
+      ({
+        //* This will get triggered after releasing long-press action on
+        //* track to enable multi-select.
+        onPress: () =>
+          multiSelectStore.setState((prev) => {
+            const updatedSet = new Set(prev.selected);
+            if (updatedSet.has(id)) updatedSet.delete(id);
+            else updatedSet.add(id);
+            return { active: updatedSet.size > 0, selected: updatedSet };
+          }),
+      }) satisfies Partial<ImageListItemProps>,
+    [id],
   );
 
   const LeadingSlot = useMemo(
@@ -49,16 +81,22 @@ export function TrackItem({ id, Leading, ...props }: TrackItemProps) {
 
   const style = useMemo(() => {
     const mergedStyles = { ...props.style };
-    if (isActiveTrack)
-      mergedStyles.backgroundColor = withAlpha(backgroundColor, 0.15);
+    if (isSelected || (isActiveTrack && !isMultiSelectActive))
+      mergedStyles.backgroundColor = withAlpha(backgroundColor, 0.5);
     return mergedStyles;
-  }, [props.style, backgroundColor, isActiveTrack]);
+  }, [
+    props.style,
+    backgroundColor,
+    isActiveTrack,
+    isMultiSelectActive,
+    isSelected,
+  ]);
 
   return (
     <ImageListItem
       {...props}
+      {...(isMultiSelectActive ? multiSelectActions : normalActions)}
       Leading={LeadingSlot}
-      Trailing={<TrackActions id={id} name={props.label} />}
       style={style}
     />
   );

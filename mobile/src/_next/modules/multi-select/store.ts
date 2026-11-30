@@ -1,0 +1,22 @@
+// Copyright (C) 2024 - present, MissingCore
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import { useStore } from "zustand";
+import { createStore } from "zustand/vanilla";
+
+interface MultiSelectStore {
+  active: boolean;
+  /** Stores the ids of the selected tracks. */
+  selected: Set<string>;
+}
+
+export const multiSelectStore = createStore<MultiSelectStore>()(() => ({
+  active: false,
+  selected: new Set<string>(),
+}));
+
+export function useMultiSelectStore<T>(
+  selector: (state: MultiSelectStore) => T,
+): T {
+  return useStore(multiSelectStore, selector);
+}

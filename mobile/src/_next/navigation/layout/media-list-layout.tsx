@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View, useWindowDimensions } from "react-native";
@@ -31,6 +31,8 @@ import { Ripple } from "~/_next/components/ripple";
 import type { TrackItemProps } from "~/_next/components/track-item";
 import { TrackItem } from "~/_next/components/track-item";
 import { Text, TText } from "~/_next/components/typography";
+import { MultiSelectMenu } from "~/_next/modules/multi-select";
+import { useMultiSelectStore } from "~/_next/modules/multi-select/store";
 
 //#region App Bar
 /**
@@ -41,16 +43,23 @@ import { Text, TText } from "~/_next/components/typography";
 export function AppBar({ searchEnabled = false }) {
   const { t } = useTranslation();
   const navigation = useNavigation();
+  const isFocused = useIsFocused();
+  const isMultiSelectActive = useMultiSelectStore((s) => s.active);
+
   return (
     <View className="absolute inset-x-0 z-100 pt-safe">
-      <View className="h-14 w-full flex-row items-center gap-4 px-2">
-        <BlurIconButton
-          icon={OnRTL.decide("arrow-right", "arrow-left")}
-          accessibilityLabel={t("form.back")}
-          onPress={() => navigation.goBack()}
-        />
-        {searchEnabled ? <SearchBar /> : null}
-      </View>
+      {isFocused && isMultiSelectActive ? (
+        <MultiSelectMenu />
+      ) : (
+        <View className="h-14 w-full flex-row items-center gap-4 px-2">
+          <BlurIconButton
+            icon={OnRTL.decide("arrow-right", "arrow-left")}
+            accessibilityLabel={t("form.back")}
+            onPress={() => navigation.goBack()}
+          />
+          {searchEnabled ? <SearchBar /> : null}
+        </View>
+      )}
     </View>
   );
 }
@@ -58,6 +67,7 @@ export function AppBar({ searchEnabled = false }) {
 function SearchBar() {
   const { t } = useTranslation();
   const [searchEnabled, setSearchEnabled] = useState(false);
+  const query = useSearchStore((s) => s.query);
   const setQuery = useSearchStore((s) => s.setQuery);
 
   return (
@@ -73,6 +83,7 @@ function SearchBar() {
             autoFocus
             placeholder={t("feat.search.extra.searchMedia")}
             //? Doesn't need to be controlled as it's only changed here.
+            defaultValue={query}
             onChangeText={setQuery}
             className="size-full"
             style={{ textAlignVertical: "center" }}

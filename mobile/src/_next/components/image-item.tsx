@@ -54,6 +54,7 @@ export function ImageCard(props: ImageItemProps) {
 
 //#region List Item
 export interface ImageListItemProps extends ImageItemProps {
+  onLongPress?: VoidFunction;
   Leading?: React.JSX.Element;
   Trailing?: React.JSX.Element;
 }
@@ -62,6 +63,7 @@ export function ImageListItem(props: ImageListItemProps) {
   return (
     <Ripple
       onPress={props.onPress}
+      onLongPress={props.onLongPress}
       style={props.style}
       className={cn("flex-row rounded-lg", props.className)}
     >
