@@ -7,6 +7,7 @@ import { inArray } from "drizzle-orm";
 import { db } from "~/db";
 import { hiddenTracks, tracks } from "~/db/schema";
 
+import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 import { Queue } from "~/stores/Playback/actions";
 
 import { clearAllQueries } from "~/lib/react-query";
@@ -33,7 +34,7 @@ export const Selected = {
       db.transaction((tx) => {
         tx.delete(tracks).where(inArray(tracks.id, selectedIds)).run();
         chunkArray(tracksToHide, 400).forEach((chunk) =>
-          db
+          tx
             .insert(hiddenTracks)
             .values(chunk.map((t) => ({ ...t, hiddenAt })))
             .run(),
@@ -45,6 +46,33 @@ export const Selected = {
     } catch (err) {
       console.log(err);
       toast.tError("err.flow.generic.title");
+    }
+  },
+
+  /** Adds or removes tracks from playlist. */
+  async updatePlaylist(playlistName: string, remove = false) {
+    const selectedIds = multiSelectStore.getState().selected;
+    if (selectedIds.size === 0) return "skip";
+
+    try {
+      const prevPlaylistTracks = await db.query.tracksToPlaylists.findMany({
+        columns: { trackId: true },
+        where: (fields, { eq }) => eq(fields.playlistName, playlistName),
+        orderBy: (fields, { asc }) => asc(fields.position),
+      });
+
+      //? Sets preserve insertion order.
+      let newTrackListSet = new Set(prevPlaylistTracks.map((t) => t.trackId));
+      if (remove) newTrackListSet = newTrackListSet.difference(selectedIds);
+      else newTrackListSet = new Set([...newTrackListSet, ...selectedIds]);
+
+      await LocalMediaAdapter.playlist.update(playlistName, {
+        tracks: Array.from(newTrackListSet),
+      });
+      return "success";
+    } catch (err) {
+      console.log(err);
+      return "error";
     }
   },
 };

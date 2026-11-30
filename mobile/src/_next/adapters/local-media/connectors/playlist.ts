@@ -6,6 +6,8 @@ import { and, eq, max } from "drizzle-orm";
 import { db } from "~/db";
 import { tracksToPlaylists } from "~/db/schema";
 
+import { chunkArray } from "~/_next/utils/object";
+
 export const LocalMediaPlaylistConnector = {
   /** "Toggles" track in playlist. */
   async toggleTrack(entry: { playlistName: string; trackId: string }) {
@@ -31,6 +33,34 @@ export const LocalMediaPlaylistConnector = {
       tx.insert(tracksToPlaylists)
         .values({ ...entry, position })
         .run();
+    });
+  },
+
+  /**
+   * Update playlist & related relations.
+   *
+   * ! FIXME: The implementation is very "temporary" as it only supports
+   * ! updating the tracks in the playlist.
+   */
+  async update(
+    id: string,
+    value: {
+      /** Ordered list of track ids. */
+      tracks: string[];
+    },
+  ) {
+    return db.transaction((tx) => {
+      tx.delete(tracksToPlaylists)
+        .where(eq(tracksToPlaylists.playlistName, id))
+        .run();
+      if (value.tracks.length > 0) {
+        const formattedEntries = value.tracks.map((trackId, position) => {
+          return { playlistName: id, trackId, position };
+        });
+        chunkArray(formattedEntries, 400).forEach((chunk) =>
+          tx.insert(tracksToPlaylists).values(chunk).run(),
+        );
+      }
     });
   },
 } as const;
