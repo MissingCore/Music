@@ -94,7 +94,6 @@ export async function getSortedTracks<
         : {
             ...commonTrackColumns,
             artistName: structuredTracksView.artistsName,
-            discoverTime: structuredTracksView.discoverTime,
             addedTime: structuredTracksView.addedTime,
             modificationTime: structuredTracksView.modificationTime,
           },

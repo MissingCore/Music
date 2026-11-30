@@ -18,7 +18,6 @@ type SortOption =
   | "albumName"
   | "duration"
   | "trackCount"
-  | "discoverTime"
   | "addedTime"
   | "modificationTime";
 
@@ -30,7 +29,6 @@ export const SortOptions = {
     "artistName",
     "albumName",
     "duration",
-    "discoverTime",
     "addedTime",
     "modificationTime",
   ],
@@ -41,7 +39,6 @@ export const SortOptions = {
     "artistName",
     "albumName",
     "duration",
-    "discoverTime",
     "addedTime",
     "modificationTime",
   ],
@@ -56,7 +53,6 @@ export type SortOptionTypeMap = {
   albumName: string | null;
   duration: number;
   trackCount: number;
-  discoverTime: number;
   addedTime: number;
   modificationTime: number;
 };
@@ -65,7 +61,6 @@ export const SortOptionTranslation = {
   addedTime: "feat.modalViewPreference.extra.added",
   albumName: "term.album",
   artistName: "term.artist",
-  discoverTime: "feat.modalViewPreference.extra.discover",
   duration: "feat.modalViewPreference.extra.duration",
   modificationTime: "feat.modalViewPreference.extra.modified",
   name: "feat.trackMetadata.extra.name",
