@@ -1,32 +1,41 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { atom, useAtom } from "~/_next/utils/atom";
+import { useStore } from "zustand";
+import { createStore } from "zustand/vanilla";
 
-/** Stores the ids of the selected tracks. */
-const multiSelectAtom = atom(new Set<string>());
+interface TrackMultiSelectStore {
+  enabled: boolean;
+  /** Stores the ids of the selected tracks. */
+  selected: Set<string>;
+}
+
+const trackMultiSelectStore = createStore<TrackMultiSelectStore>()(() => ({
+  enabled: false,
+  selected: new Set<string>(),
+}));
+
+export function useTrackMultiSelectStore<T>(
+  selector: (state: TrackMultiSelectStore) => T,
+): T {
+  return useStore(trackMultiSelectStore, selector);
+}
 
 //#region Actions
-export function clearSelection() {
-  multiSelectAtom.set(new Set());
-}
-
-export function toggleTrackSelection(trackId: string) {
-  multiSelectAtom.set((data) => {
-    const nextData = new Set(data);
-    if (data.has(trackId)) nextData.delete(trackId);
-    else nextData.add(trackId);
-    return nextData;
-  });
-}
-//#endregion
-
-//#region Hooks
-export function useIsMultiSelectActive() {
-  return useAtom(multiSelectAtom, (data) => data.size > 0);
-}
-
-export function useIsTrackSelected(trackId: string) {
-  return useAtom(multiSelectAtom, (data) => data.has(trackId));
-}
+export const TrackMultiSelect = {
+  enable() {
+    trackMultiSelectStore.setState({ enabled: true });
+  },
+  clear() {
+    trackMultiSelectStore.setState({ enabled: false, selected: new Set() });
+  },
+  toggleSelction(trackId: string) {
+    trackMultiSelectStore.setState((prev) => {
+      const updatedSet = new Set(prev.selected);
+      if (updatedSet.has(trackId)) updatedSet.delete(trackId);
+      else updatedSet.add(trackId);
+      return { enabled: updatedSet.size > 0, selected: updatedSet };
+    });
+  },
+};
 //#endregion
