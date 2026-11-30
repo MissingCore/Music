@@ -1,0 +1,50 @@
+// Copyright (C) 2024 - present, MissingCore
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import { toast } from "@missingcore/ui/toast";
+import { inArray } from "drizzle-orm";
+
+import { db } from "~/db";
+import { hiddenTracks, tracks } from "~/db/schema";
+
+import { Queue } from "~/stores/Playback/actions";
+
+import { clearAllQueries } from "~/lib/react-query";
+import { chunkArray } from "~/_next/utils/object";
+import { MultiSelect, multiSelectStore } from "./store";
+
+export const Selected = {
+  /** Hide all selected tracks & close multi-select menu. */
+  async hide() {
+    const selectedIds = Array.from(multiSelectStore.getState().selected);
+    // Dismiss multi-select menu while we hide the tracks in the background.
+    MultiSelect.clear();
+    if (selectedIds.length === 0) return;
+
+    const tracksToHide = await db.query.tracks.findMany({
+      columns: { id: true, name: true, uri: true },
+      where: (fields, { inArray }) => inArray(fields.id, selectedIds),
+    });
+    if (tracksToHide.length === 0) return;
+
+    try {
+      const hiddenAt = Date.now();
+
+      db.transaction((tx) => {
+        tx.delete(tracks).where(inArray(tracks.id, selectedIds)).run();
+        chunkArray(tracksToHide, 400).forEach((chunk) =>
+          db
+            .insert(hiddenTracks)
+            .values(chunk.map((t) => ({ ...t, hiddenAt })))
+            .run(),
+        );
+      });
+
+      clearAllQueries();
+      await Queue.removeIds(selectedIds);
+    } catch (err) {
+      console.log(err);
+      toast.tError("err.flow.generic.title");
+    }
+  },
+};

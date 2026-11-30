@@ -10,7 +10,7 @@ interface MultiSelectStore {
   selected: Set<string>;
 }
 
-const multiSelectStore = createStore<MultiSelectStore>()(() => ({
+export const multiSelectStore = createStore<MultiSelectStore>()(() => ({
   active: false,
   selected: new Set<string>(),
 }));
@@ -21,7 +21,6 @@ export function useMultiSelectStore<T>(
   return useStore(multiSelectStore, selector);
 }
 
-//#region Actions
 export const MultiSelect = {
   activate() {
     multiSelectStore.setState({ active: true });
@@ -38,4 +37,3 @@ export const MultiSelect = {
     });
   },
 };
-//#endregion

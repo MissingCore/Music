@@ -10,8 +10,10 @@ import { useBackHandler } from "~/hooks/useBackHandler";
 
 import { BlurContainer } from "~/_next/components/blur-container";
 import { IconButton } from "~/_next/components/button-icon";
+import { ConfirmAction } from "~/_next/components/confirm-action";
 import { Text } from "~/_next/components/typography";
 import { MultiSelect, useMultiSelectStore } from "./store";
+import { Selected } from "./actions";
 
 interface MultiSelectMenuProps {}
 
@@ -56,7 +58,23 @@ export function MultiSelectMenu(props: MultiSelectMenuProps) {
           {selectedCount}
         </Text>
       </BlurContainer>
-      <BlurContainer></BlurContainer>
+      <BlurContainer>
+        <ConfirmAction
+          prompt={[
+            t("template.entryHide", {
+              name: t("plural.track", { count: selectedCount }),
+            }),
+          ]}
+        >
+          <IconButton
+            icon="eye-2-off-filled"
+            accessibilityLabel={t("template.entryHide", {
+              name: t("term.tracks"),
+            })}
+            onPress={Selected.hide}
+          />
+        </ConfirmAction>
+      </BlurContainer>
     </View>
   );
 }
