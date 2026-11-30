@@ -24,6 +24,8 @@ import {
 import { updatePlaylist } from "~/data/playlist/api";
 import { playbackStore } from "~/stores/Playback/store";
 import { preferenceStore } from "~/stores/Preference/store";
+import type { ViewPreferenceStore } from "~/stores/ViewPreference/constants";
+import { viewPreferenceStore } from "~/stores/ViewPreference/store";
 
 import type { Tab } from "~/stores/Preference/types";
 import type { MigrationOption } from "./constants";
@@ -246,6 +248,7 @@ const MigrationFunctionMap: Record<
 
   //? v3.10.0-rc.0
   "populate-added-time": async () => {
+    //? 1. Populate `addedTime` field on tracks (should be relative fast).
     // Get all audio files discoverable by MediaStore.
     const foundAssets: Asset[] = [];
     let isComplete = false;
@@ -282,6 +285,17 @@ const MigrationFunctionMap: Record<
         .update(tracks)
         .set({ addedTime: sql.join(sqlChunks, sql.raw(" ")) })
         .where(inArray(tracks.id, ids));
+    }
+
+    //? 2. Remove use of `discoverTime` sort option.
+    const updatedEntries: Partial<ViewPreferenceStore> = {};
+    (["folderOrder", "trackOrder"] as const).forEach((key) => {
+      const prevVal = viewPreferenceStore.getState()[key] as string;
+      if (prevVal === "discoverTime") updatedEntries[key] = "addedTime";
+    });
+
+    if (Object.keys(updatedEntries).length > 0) {
+      viewPreferenceStore.setState(updatedEntries);
     }
   },
 };
