@@ -31,6 +31,8 @@ import { Ripple } from "~/_next/components/ripple";
 import type { TrackItemProps } from "~/_next/components/track-item";
 import { TrackItem } from "~/_next/components/track-item";
 import { Text, TText } from "~/_next/components/typography";
+import { MultiSelectMenu } from "~/_next/modules/multi-select";
+import { useTrackMultiSelectStore } from "~/_next/modules/multi-select/store";
 
 //#region App Bar
 /**
@@ -41,16 +43,22 @@ import { Text, TText } from "~/_next/components/typography";
 export function AppBar({ searchEnabled = false }) {
   const { t } = useTranslation();
   const navigation = useNavigation();
+  const isMutliSelectActive = useTrackMultiSelectStore((s) => s.enabled);
+
   return (
     <View className="absolute inset-x-0 z-100 pt-safe">
-      <View className="h-14 w-full flex-row items-center gap-4 px-2">
-        <BlurIconButton
-          icon={OnRTL.decide("arrow-right", "arrow-left")}
-          accessibilityLabel={t("form.back")}
-          onPress={() => navigation.goBack()}
-        />
-        {searchEnabled ? <SearchBar /> : null}
-      </View>
+      {isMutliSelectActive ? (
+        <MultiSelectMenu />
+      ) : (
+        <View className="h-14 w-full flex-row items-center gap-4 px-2">
+          <BlurIconButton
+            icon={OnRTL.decide("arrow-right", "arrow-left")}
+            accessibilityLabel={t("form.back")}
+            onPress={() => navigation.goBack()}
+          />
+          {searchEnabled ? <SearchBar /> : null}
+        </View>
+      )}
     </View>
   );
 }
