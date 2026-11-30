@@ -75,10 +75,8 @@ export function TrackItem({ id, onPress, Leading, ...props }: TrackItemProps) {
 
   const style = useMemo(() => {
     const mergedStyles = { ...props.style };
-    if (isActiveTrack && !isMultiSelectActive)
-      mergedStyles.backgroundColor = withAlpha(backgroundColor, 0.15);
-    if (isSelected)
-      mergedStyles.backgroundColor = withAlpha(backgroundColor, 0.25);
+    if (isSelected || (isActiveTrack && !isMultiSelectActive))
+      mergedStyles.backgroundColor = withAlpha(backgroundColor, 0.5);
     return mergedStyles;
   }, [
     props.style,
