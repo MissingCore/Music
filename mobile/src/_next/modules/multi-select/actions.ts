@@ -22,13 +22,13 @@ export const Selected = {
     MultiSelect.clear();
     if (selectedIds.length === 0) return;
 
-    const tracksToHide = await db.query.tracks.findMany({
-      columns: { id: true, name: true, uri: true },
-      where: (fields, { inArray }) => inArray(fields.id, selectedIds),
-    });
-    if (tracksToHide.length === 0) return;
-
     try {
+      const tracksToHide = await db.query.tracks.findMany({
+        columns: { id: true, name: true, uri: true },
+        where: (fields, { inArray }) => inArray(fields.id, selectedIds),
+      });
+      if (tracksToHide.length === 0) return;
+
       const hiddenAt = Date.now();
 
       db.transaction((tx) => {
