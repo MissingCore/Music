@@ -1,1 +1,1 @@
-ALTER TABLE `tracks` ADD `added_time` integer DEFAULT -1 NOT NULL;
+ALTER TABLE `tracks` RENAME COLUMN "discover_time" TO "added_time";

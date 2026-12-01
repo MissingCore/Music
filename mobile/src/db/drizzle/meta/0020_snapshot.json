@@ -823,14 +823,6 @@
           "notNull": true,
           "autoincrement": false
         },
-        "discover_time": {
-          "name": "discover_time",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": -1
-        },
         "artwork": {
           "name": "artwork",
           "type": "text",
@@ -1200,7 +1192,9 @@
   "_meta": {
     "schemas": {},
     "tables": {},
-    "columns": {}
+    "columns": {
+      "\"tracks\".\"discover_time\"": "\"tracks\".\"added_time\""
+    }
   },
   "internal": {
     "indexes": {}
