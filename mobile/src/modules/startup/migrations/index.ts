@@ -253,17 +253,24 @@ const MigrationFunctionMap: Record<
     const foundAssets: Asset[] = [];
     let isComplete = false;
     let lastRead: number | undefined;
-    do {
-      const { assets, endCursor, hasNextPage } = await getAudioAssets({
-        first: BATCH_PRESETS.LIGHT,
-        after: lastRead,
-      });
-      foundAssets.push(...assets);
-      // Stop if the page is empty or the cursor did not advance.
-      isComplete =
-        !hasNextPage || assets.length === 0 || endCursor === lastRead;
-      lastRead = endCursor;
-    } while (!isComplete);
+    try {
+      do {
+        const { assets, endCursor, hasNextPage } = await getAudioAssets({
+          first: BATCH_PRESETS.LIGHT,
+          after: lastRead,
+        });
+        foundAssets.push(...assets);
+        // Stop if the page is empty or the cursor did not advance.
+        isComplete =
+          !hasNextPage || assets.length === 0 || endCursor === lastRead;
+        lastRead = endCursor;
+      } while (!isComplete);
+    } catch (err) {
+      //? Seems highly unlikely that querying the content provider without
+      //? accepting `READ_MEDIA_AUDIO` permissions (ie: a new user) will
+      //? throw an error.
+      console.log(err);
+    }
 
     const trackBatches = chunkArray(foundAssets, 100);
     for (const tBatch of trackBatches) {
