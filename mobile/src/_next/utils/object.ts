@@ -39,3 +39,14 @@ export function columnMajorOrder<T, TEmpty = undefined>(
   }
   return reordered;
 }
+
+/** Return object without the specified keys. */
+export function omitKeys<T extends Record<PropertyKey, any>, K extends keyof T>(
+  obj: T,
+  keys: readonly K[],
+) {
+  const keySet = new Set(keys);
+  return Object.fromEntries(
+    Object.entries(obj).filter(([key, _val]) => !keySet.has(key as K)),
+  ) as Omit<T, K>;
+}

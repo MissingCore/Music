@@ -1,6 +1,8 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import type { albums, tracks } from "~/db/schema";
+
 export namespace MediaItem {
   interface Base {
     id: string;
@@ -63,12 +65,23 @@ export namespace Connector {
     /** Return a list of track ids (with no sort preference). */
     getTrackIds(id: string): Promise<Array<{ id: string }>>;
   }
+
+  export interface Track {
+    get(id: string): Promise<
+      typeof tracks.$inferSelect & {
+        album: typeof albums.$inferInsert | null;
+        artists: string[] | null;
+      }
+    >;
+  }
 }
 
 export interface Adapter<
   TArtistConnector extends Connector.Artist = Connector.Artist,
   TGenreConnector extends Connector.Genre = Connector.Genre,
+  TTrackConnector extends Connector.Track = Connector.Track,
 > {
   artist: TArtistConnector;
   genre: TGenreConnector;
+  track: TTrackConnector;
 }
