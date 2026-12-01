@@ -449,6 +449,7 @@
         "sort": "Ordre",
         "asc": "Ordre ascendent",
         "duration": null,
+        "added": null,
         "modified": "Darrera modificació",
         "trackCount": null
       }

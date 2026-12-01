@@ -449,6 +449,7 @@
         "sort": "Sortierreihenfolge",
         "asc": "Aufsteigende Reihenfolge",
         "duration": "Länge",
+        "added": null,
         "modified": "Zuletzt Geändert",
         "trackCount": "Track-Zähler"
       }

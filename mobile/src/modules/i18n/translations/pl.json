@@ -449,6 +449,7 @@
         "sort": "Kolejność sortowania",
         "asc": "Rosnąco",
         "duration": "Długość",
+        "added": null,
         "modified": "Data modyfikacji",
         "trackCount": "Ilość utworów"
       }

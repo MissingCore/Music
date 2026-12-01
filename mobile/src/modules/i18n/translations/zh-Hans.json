@@ -449,6 +449,7 @@
         "sort": "排序方式",
         "asc": "升序",
         "duration": "持续时间",
+        "added": null,
         "modified": "最后修改",
         "trackCount": "歌曲数量"
       }

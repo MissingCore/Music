@@ -449,6 +449,7 @@
         "sort": "Ordre de tri",
         "asc": "Ordre croissant",
         "duration": "Durée",
+        "added": null,
         "modified": "Dernière modification",
         "trackCount": "Nombre de titres"
       }

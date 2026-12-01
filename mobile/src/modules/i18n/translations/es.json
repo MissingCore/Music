@@ -449,6 +449,7 @@
         "sort": "Ordenar",
         "asc": "Ascendente",
         "duration": "Duración",
+        "added": null,
         "modified": "Fecha de modificación",
         "trackCount": "Número de canciones"
       }
