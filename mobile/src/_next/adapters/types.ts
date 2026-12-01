@@ -21,6 +21,11 @@ export namespace MediaItem {
   export interface DisplayTrack2 extends Base {
     album: string | null;
   }
+
+  export type Track = typeof tracks.$inferSelect & {
+    album: typeof albums.$inferInsert | null;
+    artists: string[] | null;
+  };
 }
 
 export namespace Connector {
@@ -67,12 +72,7 @@ export namespace Connector {
   }
 
   export interface Track {
-    get(id: string): Promise<
-      typeof tracks.$inferSelect & {
-        album: typeof albums.$inferInsert | null;
-        artists: string[] | null;
-      }
-    >;
+    get(id: string): Promise<MediaItem.Track>;
   }
 }
 

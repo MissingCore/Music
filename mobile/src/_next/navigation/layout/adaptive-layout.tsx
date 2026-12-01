@@ -11,6 +11,7 @@ import { useDimmedImageColor } from "~/_next/hooks/use-dimmed-image-color";
 import { getImageUri } from "~/lib/file-system";
 import type { HexColor } from "~/_next/constants/theme";
 import { adjustLightness } from "~/_next/utils/color";
+import { SharedInstanceUIProvider } from "./shared-instance-ui";
 
 interface AdaptiveLayoutProps {
   artwork: string | null | undefined;
@@ -33,9 +34,11 @@ export function AdaptiveLayout(props: AdaptiveLayoutProps) {
 
   return (
     <ThemeProvider scheme="dark" colors={AdaptiveTheme}>
-      <View style={{ backgroundColor }} className="grow">
-        {props.children}
-      </View>
+      <SharedInstanceUIProvider>
+        <View style={{ backgroundColor }} className="grow">
+          {props.children}
+        </View>
+      </SharedInstanceUIProvider>
     </ThemeProvider>
   );
 }

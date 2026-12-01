@@ -11,12 +11,13 @@ import { q } from "~/_next/data/key-store";
 import { usePlaybackStore } from "~/stores/Playback/store";
 import { Queue } from "~/stores/Playback/actions";
 import { usePreferenceStore } from "~/stores/Preference/store";
-import { presentTrackSheet } from "~/stores/Session/actions";
 import {
   arePlayFromSourceEqual,
   usePlayFromSource,
 } from "~/_next/context/play-from-context";
 import { useColor } from "~/_next/context/theme-context";
+
+import { useSharedInstanceUI } from "~/_next/navigation/layout/shared-instance-ui";
 
 import { mutateGuard } from "~/lib/react-query";
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
@@ -106,6 +107,7 @@ function TrackActions(props: { id: string; name: string }) {
   const { t } = useTranslation();
   const quickAddQueue = usePreferenceStore((s) => s.quickAddQueue);
   const quickFavorite = usePreferenceStore((s) => s.quickFavorite);
+  const { presentTrack } = useSharedInstanceUI();
 
   //? Outer pressable is to prevent touch propagation to parent pressable due to
   //? the icons not taking up the full height.
@@ -122,7 +124,7 @@ function TrackActions(props: { id: string; name: string }) {
       <IconButton
         icon="more-2"
         accessibilityLabel={t("template.entrySeeMore", { name: props.name })}
-        onPress={() => presentTrackSheet(props.id)}
+        onPress={() => presentTrack(props.id)}
       />
     </Pressable>
   );
