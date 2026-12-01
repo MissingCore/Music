@@ -70,37 +70,35 @@ export function Genre({
       <GoBack message={t("template.notFound", { name: t("term.genre") })} />
     );
   return (
-    <>
+    <AdaptiveLayout artwork={data.artwork}>
+      <MediaListLayout.AppBar searchEnabled />
       <EditFormSheet ref={sheetRef} name={data.name} artwork={data.artwork} />
-      <AdaptiveLayout artwork={data.artwork}>
-        <MediaListLayout.AppBar searchEnabled />
-        <ScreenContents
-          topTracks={data.topTracks}
-          Header={
-            <MediaListLayout.Header
-              title={data.name}
-              artwork={data.artwork}
-              Description={
-                <MediaListLayout.Metadata
-                  stats={t("plural.track", { count: data.numTracks })}
-                  duration={data.totalDuration}
-                />
-              }
-              Actions={
-                <MediaListLayout.ActionBar
-                  RightActions={[
-                    <MediaListLayout.EditAction
-                      key="edit"
-                      onPress={() => sheetRef.current?.present()}
-                    />,
-                  ]}
-                />
-              }
-            />
-          }
-        />
-      </AdaptiveLayout>
-    </>
+      <ScreenContents
+        topTracks={data.topTracks}
+        Header={
+          <MediaListLayout.Header
+            title={data.name}
+            artwork={data.artwork}
+            Description={
+              <MediaListLayout.Metadata
+                stats={t("plural.track", { count: data.numTracks })}
+                duration={data.totalDuration}
+              />
+            }
+            Actions={
+              <MediaListLayout.ActionBar
+                RightActions={[
+                  <MediaListLayout.EditAction
+                    key="edit"
+                    onPress={() => sheetRef.current?.present()}
+                  />,
+                ]}
+              />
+            }
+          />
+        }
+      />
+    </AdaptiveLayout>
   );
 }
 

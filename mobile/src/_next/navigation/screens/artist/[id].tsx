@@ -76,40 +76,38 @@ export function Artist({
       <GoBack message={t("template.notFound", { name: t("term.artist") })} />
     );
   return (
-    <>
+    <AdaptiveLayout artwork={data.artwork}>
+      <MediaListLayout.AppBar />
       <EditFormSheet ref={sheetRef} name={data.name} artwork={data.artwork} />
-      <AdaptiveLayout artwork={data.artwork}>
-        <MediaListLayout.AppBar />
-        <ScreenContents
-          discography={data.discography}
-          related={data.related}
-          topTracks={data.topTracks}
-          Header={
-            <MediaListLayout.Header
-              title={data.name}
-              artwork={data.artwork}
-              Description={
-                <MediaListLayout.Metadata
-                  stats={t("plural.track", { count: data.numTracks })}
-                  duration={data.totalDuration}
-                />
-              }
-              Actions={
-                <MediaListLayout.ActionBar
-                  playable={data.numTracks > 0}
-                  RightActions={[
-                    <MediaListLayout.EditAction
-                      key="edit"
-                      onPress={() => sheetRef.current?.present()}
-                    />,
-                  ]}
-                />
-              }
-            />
-          }
-        />
-      </AdaptiveLayout>
-    </>
+      <ScreenContents
+        discography={data.discography}
+        related={data.related}
+        topTracks={data.topTracks}
+        Header={
+          <MediaListLayout.Header
+            title={data.name}
+            artwork={data.artwork}
+            Description={
+              <MediaListLayout.Metadata
+                stats={t("plural.track", { count: data.numTracks })}
+                duration={data.totalDuration}
+              />
+            }
+            Actions={
+              <MediaListLayout.ActionBar
+                playable={data.numTracks > 0}
+                RightActions={[
+                  <MediaListLayout.EditAction
+                    key="edit"
+                    onPress={() => sheetRef.current?.present()}
+                  />,
+                ]}
+              />
+            }
+          />
+        }
+      />
+    </AdaptiveLayout>
   );
 }
 
