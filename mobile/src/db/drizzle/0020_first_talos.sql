@@ -1,0 +1,1 @@
+ALTER TABLE `tracks` RENAME COLUMN "discover_time" TO "added_time";

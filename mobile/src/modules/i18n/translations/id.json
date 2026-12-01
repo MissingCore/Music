@@ -448,8 +448,8 @@
         "columnCount": "Hitungan Kolom: {{count}}",
         "sort": "urutan penyortiran",
         "asc": "Urutan Naik",
-        "discover": "Jelajahi Waktu",
         "duration": "Durasi",
+        "added": null,
         "modified": "Terakhir Diubah",
         "trackCount": "Hitungan Trek"
       }

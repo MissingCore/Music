@@ -448,8 +448,8 @@
         "columnCount": "Número de columnas: {{count}}",
         "sort": "Ordenar",
         "asc": "Ascendente",
-        "discover": "Descubrir",
         "duration": "Duración",
+        "added": null,
         "modified": "Fecha de modificación",
         "trackCount": "Número de canciones"
       }

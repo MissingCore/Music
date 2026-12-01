@@ -448,8 +448,8 @@
         "columnCount": "Sütun Sayısı: {{count}}",
         "sort": "Sıralama",
         "asc": "Artan Sıralama (A-Z)",
-        "discover": "Keşif Tarihi",
         "duration": "Süre",
+        "added": null,
         "modified": "Son Değiştirilme",
         "trackCount": "Parça Sayısı"
       }

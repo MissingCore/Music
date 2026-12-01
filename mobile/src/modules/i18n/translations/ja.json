@@ -448,8 +448,8 @@
         "columnCount": null,
         "sort": "並べ替え順",
         "asc": "昇順",
-        "discover": "時間を見つける",
         "duration": "再生時間",
+        "added": null,
         "modified": "最終更新",
         "trackCount": "トラック数"
       }

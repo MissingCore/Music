@@ -22,7 +22,7 @@ export type Track = Prettify<
 export type SortedTrack = CommonTrack & {
   /** Used for home screen sorting. */
   artistName: string | null;
-  discoverTime: number;
+  addedTime: number;
   modificationTime: number;
 };
 

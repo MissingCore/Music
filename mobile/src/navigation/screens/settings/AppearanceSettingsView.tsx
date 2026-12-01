@@ -107,23 +107,30 @@ function GridColumnSizeSetting() {
         className="text-sm"
       />
       <Divider className="-my-2" />
-      <ColumnSizeSlider field="list" />
-      <ColumnSizeSlider field="grid" />
-      <ColumnSizeSlider field="compactGrid" />
+      <ColumnSizeSlider
+        field="list"
+        bound={ListColumnSizeConfig.bound}
+        useLayout={useListLayoutConfig}
+      />
+      <ColumnSizeSlider
+        field="grid"
+        bound={GridColumnSizeConfig.bound}
+        useLayout={useGridLayoutConfig}
+      />
+      <ColumnSizeSlider
+        field="compactGrid"
+        bound={GridColumnSizeConfig.bound}
+        useLayout={useCompactGridLayoutConfig}
+      />
     </SegmentedList.CustomItem>
   );
 }
 
-const ColumnConfig = {
-  list: { bound: ListColumnSizeConfig.bound, hook: useListLayoutConfig },
-  grid: { bound: GridColumnSizeConfig.bound, hook: useGridLayoutConfig },
-  compactGrid: {
-    bound: GridColumnSizeConfig.bound,
-    hook: useCompactGridLayoutConfig,
-  },
-} as const;
-
-function ColumnSizeSlider(props: { field: keyof typeof ColumnConfig }) {
+function ColumnSizeSlider(props: {
+  field: "list" | "grid" | "compactGrid";
+  bound: { min: number; max: number };
+  useLayout: typeof useGridLayoutConfig;
+}) {
   const fieldName = `${props.field}Size` as const;
 
   const { t } = useTranslation();
@@ -136,10 +143,8 @@ function ColumnSizeSlider(props: { field: keyof typeof ColumnConfig }) {
     (currVal) => scheduleOnRN(_setColumnSize, currVal),
   );
 
-  const Config = ColumnConfig[props.field];
-
   //? Column calculation is different based on the grid layout.
-  const { count } = Config.hook({ minWidth: _columnSize });
+  const { count } = props.useLayout({ minWidth: _columnSize });
 
   return (
     <View className="gap-2">
@@ -147,7 +152,7 @@ function ColumnSizeSlider(props: { field: keyof typeof ColumnConfig }) {
       <LabeledSlider
         initValue={columnSize}
         liveValue={cachedValue}
-        {...Config.bound}
+        {...props.bound}
         onComplete={ViewPreferenceSetters.setColumnSize(fieldName)}
         displayedValue={String(_columnSize)}
       />

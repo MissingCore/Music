@@ -448,8 +448,8 @@
         "columnCount": null,
         "sort": "Ordine",
         "asc": "Ordine ascendente",
-        "discover": null,
         "duration": null,
+        "added": null,
         "modified": "Ultima modifica",
         "trackCount": null
       }

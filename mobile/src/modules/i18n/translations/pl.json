@@ -448,8 +448,8 @@
         "columnCount": "Ilość kolumn: {{count}}",
         "sort": "Kolejność sortowania",
         "asc": "Rosnąco",
-        "discover": "Data wydania",
         "duration": "Długość",
+        "added": null,
         "modified": "Data modyfikacji",
         "trackCount": "Ilość utworów"
       }

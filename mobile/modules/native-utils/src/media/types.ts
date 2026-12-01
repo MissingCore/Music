@@ -12,6 +12,7 @@ export type Asset = {
   filename: string;
   uri: string;
   mimeType: string;
+  addedTime: number;
   modificationTime: number;
   duration: number;
   fileSize: number;

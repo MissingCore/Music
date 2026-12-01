@@ -488,8 +488,8 @@
 
         "sort": "Sort Order",
         "asc": "Ascending Order",
-        "discover": "Discover Time",
         "duration": "Duration",
+        "added": "Date Added",
         "modified": "Last Modified",
         "trackCount": "Track Count"
       }

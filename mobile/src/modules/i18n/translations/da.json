@@ -448,8 +448,8 @@
         "columnCount": null,
         "sort": "Sortering",
         "asc": "Stigende rækkefølge",
-        "discover": "Senest opdaget af appen",
         "duration": "Varighed",
+        "added": null,
         "modified": "Senest gemt/ændret",
         "trackCount": "Antal sange"
       }

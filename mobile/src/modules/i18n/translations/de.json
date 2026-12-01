@@ -448,8 +448,8 @@
         "columnCount": "Spaltenanzahl: {{count}}",
         "sort": "Sortierreihenfolge",
         "asc": "Aufsteigende Reihenfolge",
-        "discover": "Zuletzt Hinzugefügt",
         "duration": "Länge",
+        "added": null,
         "modified": "Zuletzt Geändert",
         "trackCount": "Track-Zähler"
       }

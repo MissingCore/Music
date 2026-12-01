@@ -1,7 +1,10 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { gt, inArray } from "drizzle-orm";
+import type { Asset } from "@missingcore/native-utils/media";
+import { getAudioAssets } from "@missingcore/native-utils/media";
+import type { SQL } from "drizzle-orm";
+import { gt, inArray, sql } from "drizzle-orm";
 import { Image } from "expo-image";
 import AsyncStorage from "expo-sqlite/kv-store";
 
@@ -21,6 +24,8 @@ import {
 import { updatePlaylist } from "~/data/playlist/api";
 import { playbackStore } from "~/stores/Playback/store";
 import { preferenceStore } from "~/stores/Preference/store";
+import type { ViewPreferenceStore } from "~/stores/ViewPreference/constants";
+import { viewPreferenceStore } from "~/stores/ViewPreference/store";
 
 import type { Tab } from "~/stores/Preference/types";
 import type { MigrationOption } from "./constants";
@@ -28,6 +33,7 @@ import { MigrationHistory } from "./constants";
 
 import { iAsc } from "~/lib/drizzle";
 import { chunkArray } from "~/utils/object";
+import { BATCH_PRESETS } from "~/utils/promise";
 import { isString } from "~/utils/validation";
 import { FavoritesPlaylistKey } from "~/modules/media/constants";
 
@@ -238,5 +244,64 @@ const MigrationFunctionMap: Record<
     await db
       .delete(tracksPlayEvents)
       .where(gt(tracksPlayEvents.playTime, 30 * 60));
+  },
+
+  //? v3.10.0-rc.0
+  "populate-added-time": async () => {
+    //? 1. Populate `addedTime` field on tracks (should be relative fast).
+    // Get all audio files discoverable by MediaStore.
+    const foundAssets: Asset[] = [];
+    let isComplete = false;
+    let lastRead: number | undefined;
+    try {
+      do {
+        const { assets, endCursor, hasNextPage } = await getAudioAssets({
+          first: BATCH_PRESETS.LIGHT,
+          after: lastRead,
+        });
+        foundAssets.push(...assets);
+        // Stop if the page is empty or the cursor did not advance.
+        isComplete =
+          !hasNextPage || assets.length === 0 || endCursor === lastRead;
+        lastRead = endCursor;
+      } while (!isComplete);
+    } catch (err) {
+      //? Seems highly unlikely that querying the content provider without
+      //? accepting `READ_MEDIA_AUDIO` permissions (ie: a new user) will
+      //? throw an error.
+      console.log(err);
+    }
+
+    const trackBatches = chunkArray(foundAssets, 100);
+    for (const tBatch of trackBatches) {
+      if (tBatch.length === 0) continue;
+
+      // Ref: https://orm.drizzle.team/docs/sqlite/guides/update-many-with-different-value
+      const sqlChunks: SQL[] = [];
+      const ids: string[] = [];
+
+      sqlChunks.push(sql`(case`);
+      for (const { id, addedTime } of tBatch) {
+        sqlChunks.push(sql`when ${tracks.id} = ${id} then ${addedTime}`);
+        ids.push(id);
+      }
+      sqlChunks.push(sql`end)`);
+
+      await db
+        .update(tracks)
+        .set({ addedTime: sql.join(sqlChunks, sql.raw(" ")) })
+        .where(inArray(tracks.id, ids));
+    }
+
+    //? 2. Remove use of `discoverTime` sort option.
+    const updatedEntries: Partial<ViewPreferenceStore> = {};
+    (["folderOrder", "trackOrder"] as const).forEach((key) => {
+      const prevVal = viewPreferenceStore.getState()[key] as string;
+      if (prevVal === "discoverTime") updatedEntries[key] = "addedTime";
+    });
+
+    if (Object.keys(updatedEntries).length > 0) {
+      viewPreferenceStore.setState(updatedEntries);
+    }
   },
 };

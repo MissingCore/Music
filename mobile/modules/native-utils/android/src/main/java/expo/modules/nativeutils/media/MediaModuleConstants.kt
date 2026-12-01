@@ -12,6 +12,7 @@ val ASSET_PROJECTION = arrayOf(
   MediaStore.Audio.Media.DISPLAY_NAME,
   MediaStore.Audio.Media.DATA,
   MediaStore.Audio.Media.MIME_TYPE,
+  MediaStore.Audio.Media.DATE_ADDED,
   MediaStore.Audio.Media.DATE_MODIFIED,
   // API docs mention that `DURATION` is only supported on API 29, but it's probably a mistake.
   MediaStore.Audio.Media.DURATION,
