@@ -265,7 +265,6 @@ const MigrationFunctionMap: Record<
       lastRead = endCursor;
     } while (!isComplete);
 
-    if (foundAssets.length === 0) return;
     const trackBatches = chunkArray(foundAssets, 100);
     for (const tBatch of trackBatches) {
       if (tBatch.length === 0) continue;
