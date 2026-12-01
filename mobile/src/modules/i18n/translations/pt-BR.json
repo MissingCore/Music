@@ -449,6 +449,7 @@
         "sort": "Ordem de classificação",
         "asc": "Ordem crescente",
         "duration": "Duração",
+        "added": null,
         "modified": "Última modificação",
         "trackCount": "Número de faixas"
       }

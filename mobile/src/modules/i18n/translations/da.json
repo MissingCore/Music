@@ -449,6 +449,7 @@
         "sort": "Sortering",
         "asc": "Stigende rækkefølge",
         "duration": "Varighed",
+        "added": null,
         "modified": "Senest gemt/ændret",
         "trackCount": "Antal sange"
       }

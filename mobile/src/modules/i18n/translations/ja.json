@@ -449,6 +449,7 @@
         "sort": "並べ替え順",
         "asc": "昇順",
         "duration": "再生時間",
+        "added": null,
         "modified": "最終更新",
         "trackCount": "トラック数"
       }

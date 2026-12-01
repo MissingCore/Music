@@ -449,6 +449,7 @@
         "sort": null,
         "asc": null,
         "duration": null,
+        "added": null,
         "modified": null,
         "trackCount": null
       }
