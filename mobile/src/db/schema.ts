@@ -105,8 +105,8 @@ export const tracks = sqliteTable("tracks", {
   sampleRate: integer(),
   size: integer().notNull(),
   uri: text().notNull(),
+  addedTime: integer().notNull().default(-1),
   modificationTime: integer().notNull(),
-  discoverTime: integer().notNull().default(-1),
   // Artwork
   artwork: text().generatedAlwaysAs(
     (): SQL => sql`coalesce(${tracks.altArtwork}, ${tracks.embeddedArtwork})`,

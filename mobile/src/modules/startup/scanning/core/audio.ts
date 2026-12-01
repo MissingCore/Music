@@ -227,7 +227,7 @@ export async function findAndSaveAudio() {
     const trackEntries = results.map(({ artistNames: _, album, ...t }) => {
       let albumId: string | null = null;
       if (album) albumId = albumIdMap[album.artistsKey]?.[album.name] || null;
-      return { ...t, albumId, discoverTime: Date.now() };
+      return { ...t, albumId };
     });
     const trackIds = trackEntries.map(({ id }) => id);
     await upsertTracks(trackEntries);
@@ -347,6 +347,7 @@ class MediaStoreQuerier {
       sampleRate: metadata.sampleRate,
       duration: asset.duration,
       uri: asset.uri,
+      addedTime: asset.addedTime,
       modificationTime: asset.modificationTime,
       fetchedArt: false,
       size: asset.fileSize,
@@ -458,6 +459,7 @@ class MetadataRetrieverQuerier {
       sampleRate,
       duration: asset.duration,
       uri: asset.uri,
+      addedTime: asset.addedTime,
       modificationTime: asset.modificationTime,
       fetchedArt: false,
       size: asset.fileSize,
