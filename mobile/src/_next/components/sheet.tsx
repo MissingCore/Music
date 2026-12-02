@@ -3,7 +3,7 @@
 
 import type { TrueSheetProps } from "@lodev09/react-native-true-sheet";
 import { TrueSheet } from "@lodev09/react-native-true-sheet";
-import { createContext, use, useRef } from "react";
+import { createContext, use, useCallback, useRef } from "react";
 import type { ViewProps } from "react-native";
 import { View } from "react-native";
 import type { AnimatedRef } from "react-native-reanimated";
@@ -20,8 +20,29 @@ const WrappedSheet = withUniwind(TrueSheet);
 
 export type SheetRef = React.RefObject<TrueSheet | null>;
 
+const SheetRefContext = createContext<SheetRef | undefined>(undefined);
+
 export function useSheetRef() {
   return useRef<TrueSheet>(null);
+}
+
+/** Get the ref of the sheet this is used in. */
+export function useParentSheetRef() {
+  return use(SheetRefContext);
+}
+
+/** Wraps a callback with a function that dismisses the sheet. */
+export function useSheetAction() {
+  const sheetRef = useParentSheetRef();
+  return useCallback(
+    (cb: () => void | Promise<void>) => {
+      return async () => {
+        sheetRef?.current?.dismiss();
+        await cb();
+      };
+    },
+    [sheetRef],
+  );
 }
 
 //#region Scroll Context
@@ -69,7 +90,7 @@ export function Sheet(props: SheetProps) {
         backgroundColor={backgroundColor}
         style={{ backgroundColor }}
       >
-        {props.children}
+        <SheetRefContext value={props.ref}>{props.children}</SheetRefContext>
       </WrappedSheet>
     </ScrollableRefContext>
   );

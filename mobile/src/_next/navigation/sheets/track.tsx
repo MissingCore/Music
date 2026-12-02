@@ -25,7 +25,7 @@ import { Marquee } from "~/_next/components/marquee";
 import { MediaImage } from "~/_next/components/media-image";
 import { Ripple } from "~/_next/components/ripple";
 import type { SheetRef } from "~/_next/components/sheet";
-import { ScrollableSheet } from "~/_next/components/sheet";
+import { ScrollableSheet, useSheetAction } from "~/_next/components/sheet";
 import { Text, TText } from "~/_next/components/typography";
 
 type TrackSheetData = MediaItem.Track | null;
@@ -63,6 +63,7 @@ function Header({
 }) {
   const { t } = useTranslation();
   const navigation = useNavigation();
+  const sheetAction = useSheetAction();
   return (
     <View className="relative overflow-hidden rounded-t-lg">
       <MediaImage src={artwork} contentFit="cover" className="h-40 w-full" />
@@ -76,9 +77,9 @@ function Header({
           </Marquee>
           <Marquee>
             <Pressable
-              onPress={() =>
-                navigation.navigate("Album", { id: album?.id ?? "" })
-              }
+              onPress={sheetAction(() =>
+                navigation.navigate("Album", { id: album?.id ?? "" }),
+              )}
               disabled={!album}
             >
               <Text color="textMuted">{album?.name || "—"}</Text>
@@ -101,6 +102,7 @@ function Header({
 function ArtistsLink({ data: { artists } }: { data: MediaItem.Track }) {
   const navigation = useNavigation();
   const { surface } = useTheme().colors;
+  const sheetAction = useSheetAction();
   if (!artists) return null;
   return (
     <>
@@ -113,12 +115,17 @@ function ArtistsLink({ data: { artists } }: { data: MediaItem.Track }) {
           {artists.map(({ name, artwork }) => (
             <Ripple
               key={name}
-              onPress={() => navigation.navigate("Artist", { id: name })}
+              onPress={sheetAction(() =>
+                navigation.navigate("Artist", { id: name }),
+              )}
               color="surface"
               className="flex-row items-center rounded-full"
               style={{ backgroundColor: surface }}
             >
-              <MediaImage src={artwork} className="size-10 rounded-full" />
+              <MediaImage
+                src={artwork}
+                className="m-0.5 mr-0 size-9 rounded-full"
+              />
               <Text size="sm" className="px-2">
                 {name}
               </Text>
@@ -135,10 +142,13 @@ function PrimaryActions({ data: { id, name } }: { data: MediaItem.Track }) {
   const { t } = useTranslation();
   const navigation = useNavigation();
   const { surfaceVariant } = useTheme().colors;
+  const sheetAction = useSheetAction();
   return (
     <View className="flex-row gap-2">
       <Ripple
-        onPress={() => console.log("Opening add to playlist sheet...")}
+        onPress={sheetAction(() =>
+          console.log("Opening add to playlist sheet..."),
+        )}
         color="surfaceVariant"
         className="h-12 shrink grow flex-row items-center justify-center gap-2 rounded-full px-2"
         style={{ backgroundColor: surfaceVariant }}
@@ -152,7 +162,7 @@ function PrimaryActions({ data: { id, name } }: { data: MediaItem.Track }) {
       <IconButton
         icon="pencil"
         accessibilityLabel={t("form.edit")}
-        onPress={() => navigation.navigate("ModifyTrack", { id })}
+        onPress={sheetAction(() => navigation.navigate("ModifyTrack", { id }))}
         color="surfaceVariant"
         size="lg"
         style={{ backgroundColor: withAlpha(surfaceVariant, 0.6) }}
@@ -160,7 +170,9 @@ function PrimaryActions({ data: { id, name } }: { data: MediaItem.Track }) {
       <IconButton
         icon="message-square-quote"
         accessibilityLabel={t("feat.lyrics.title")}
-        onPress={() => navigation.navigate("LyricForm", { trackId: id })}
+        onPress={sheetAction(() =>
+          navigation.navigate("LyricForm", { trackId: id }),
+        )}
         color="surfaceVariant"
         size="lg"
         style={{ backgroundColor: withAlpha(surfaceVariant, 0.6) }}
@@ -168,7 +180,7 @@ function PrimaryActions({ data: { id, name } }: { data: MediaItem.Track }) {
       <IconButton
         icon="delete"
         accessibilityLabel={t("template.entryHide", { name })}
-        onPress={() => console.log("Hiding track...")}
+        onPress={sheetAction(() => console.log("Hiding track..."))}
         color="surfaceVariant"
         size="lg"
         style={{ backgroundColor: withAlpha(surfaceVariant, 0.6) }}
