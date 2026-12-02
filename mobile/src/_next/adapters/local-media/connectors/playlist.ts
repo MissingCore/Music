@@ -6,9 +6,19 @@ import { and, eq, max } from "drizzle-orm";
 import { db } from "~/db";
 import { tracksToPlaylists } from "~/db/schema";
 
+import { FavoritesPlaylistKey } from "~/_next/constants/media";
 import { chunkArray } from "~/_next/utils/object";
+import type { Connector } from "../../types";
 
 export const LocalMediaPlaylistConnector = {
+  async ids() {
+    const results = await db.query.playlists.findMany({
+      columns: { name: true },
+      where: (fields, { ne }) => ne(fields.name, FavoritesPlaylistKey),
+    });
+    return results.map((p) => p.name);
+  },
+
   /** "Toggles" track in playlist. */
   async toggleTrack(entry: { playlistName: string; trackId: string }) {
     return db.transaction((tx) => {
@@ -63,4 +73,4 @@ export const LocalMediaPlaylistConnector = {
       }
     });
   },
-} as const;
+} as const satisfies Connector.Playlist & Record<PropertyKey, unknown>;

@@ -2,10 +2,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { useNavigation } from "@react-navigation/native";
+import { useQuery } from "@tanstack/react-query";
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
+import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 import type { MediaItem } from "~/_next/adapters/types";
+import { q } from "~/_next/data/key-store";
 import { Queue } from "~/stores/Playback/actions";
 import { useTheme } from "~/_next/context/theme-context";
 
@@ -25,8 +29,13 @@ import { Marquee } from "~/_next/components/marquee";
 import { MediaImage } from "~/_next/components/media-image";
 import { Ripple } from "~/_next/components/ripple";
 import type { SheetRef } from "~/_next/components/sheet";
-import { ScrollableSheet, useSheetAction } from "~/_next/components/sheet";
+import {
+  ScrollableSheet,
+  useSheetAction,
+  useSheetRef,
+} from "~/_next/components/sheet";
 import { Text, TText } from "~/_next/components/typography";
+import { PlaylistSheetBase } from "./playlist-base";
 
 type TrackSheetData = MediaItem.Track | null;
 
@@ -37,22 +46,62 @@ export function setTrackSheetData(data: TrackSheetData) {
 
 export function TrackSheet(props: { ref: SheetRef }) {
   const data = useAtom(dataAtom);
+  const playlistSheetRef = useSheetRef();
   return (
-    <ScrollableSheet
-      ref={props.ref}
-      header={<></>}
-      contentContainerClassName="p-2"
-    >
-      {data ? (
-        <>
-          <Header data={data} />
-          <ArtistsLink data={data} />
-          <PrimaryActions data={data} />
-          <Metadata data={data} />
-          <QueueActions data={data} />
-        </>
-      ) : null}
-    </ScrollableSheet>
+    <>
+      <ScrollableSheet
+        ref={props.ref}
+        header={<></>}
+        contentContainerClassName="p-2"
+      >
+        {data ? (
+          <>
+            <Header data={data} />
+            <ArtistsLink data={data} />
+            <PrimaryActions
+              data={data}
+              presentPlaylistSheet={() => playlistSheetRef.current?.present()}
+            />
+            <Metadata data={data} />
+            <QueueActions data={data} />
+          </>
+        ) : null}
+      </ScrollableSheet>
+      <TrackToPlaylistsSheet
+        key={data?.id}
+        ref={playlistSheetRef}
+        trackId={data?.id ?? ""}
+      />
+    </>
+  );
+}
+
+function TrackToPlaylistsSheet({
+  ref,
+  trackId,
+}: {
+  ref: SheetRef;
+  trackId: string;
+}) {
+  const { data: inLists } = useQuery({
+    queryKey: q.track.playlists(trackId),
+    queryFn: () => LocalMediaAdapter.track.playlists(trackId),
+    enabled: trackId !== "",
+  });
+
+  const onToggleInPlaylist = useCallback(
+    async (playlistName: string) => {
+      await LocalMediaAdapter.playlist.toggleTrack({ trackId, playlistName });
+    },
+    [trackId],
+  );
+
+  return (
+    <PlaylistSheetBase
+      ref={ref}
+      initiallyInLists={inLists}
+      onToggleInPlaylist={onToggleInPlaylist}
+    />
   );
 }
 
@@ -138,7 +187,13 @@ function ArtistsLink({ data: { artists } }: { data: MediaItem.Track }) {
   );
 }
 
-function PrimaryActions({ data: { id, name } }: { data: MediaItem.Track }) {
+function PrimaryActions({
+  data: { id, name },
+  presentPlaylistSheet,
+}: {
+  data: MediaItem.Track;
+  presentPlaylistSheet: VoidFunction;
+}) {
   const { t } = useTranslation();
   const navigation = useNavigation();
   const { surfaceVariant } = useTheme().colors;
@@ -146,9 +201,7 @@ function PrimaryActions({ data: { id, name } }: { data: MediaItem.Track }) {
   return (
     <View className="flex-row gap-2">
       <Ripple
-        onPress={sheetAction(() =>
-          console.log("Opening add to playlist sheet..."),
-        )}
+        onPress={sheetAction(presentPlaylistSheet)}
         color="surfaceVariant"
         className="h-12 shrink grow flex-row items-center justify-center gap-2 rounded-full px-2"
         style={{ backgroundColor: surfaceVariant }}

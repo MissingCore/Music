@@ -71,7 +71,13 @@ export namespace Connector {
     getTrackIds(id: string): Promise<Array<{ id: string }>>;
   }
 
+  export interface Playlist {
+    /** Get the ids of playlists already saved. */
+    ids(): Promise<string[]>;
+  }
+
   export interface Track {
+    /** Get information about this track. */
     get(id: string): Promise<MediaItem.Track>;
   }
 }
@@ -79,9 +85,11 @@ export namespace Connector {
 export interface Adapter<
   TArtistConnector extends Connector.Artist = Connector.Artist,
   TGenreConnector extends Connector.Genre = Connector.Genre,
+  TPlaylistConnector extends Connector.Playlist = Connector.Playlist,
   TTrackConnector extends Connector.Track = Connector.Track,
 > {
   artist: TArtistConnector;
   genre: TGenreConnector;
+  playlist: TPlaylistConnector;
   track: TTrackConnector;
 }

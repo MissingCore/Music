@@ -3,7 +3,13 @@
 
 import type { TrueSheetProps } from "@lodev09/react-native-true-sheet";
 import { TrueSheet } from "@lodev09/react-native-true-sheet";
-import { createContext, use, useCallback, useRef } from "react";
+import {
+  createContext,
+  use,
+  useCallback,
+  useImperativeHandle,
+  useRef,
+} from "react";
 import type { ViewProps } from "react-native";
 import { View } from "react-native";
 import type { AnimatedRef } from "react-native-reanimated";
@@ -13,8 +19,10 @@ import { withUniwind } from "uniwind";
 import { useTheme } from "~/_next/context/theme-context";
 
 import { cn } from "~/_next/utils/style";
-import type { ScrollViewProps } from "~/_next/components/primitives/scroll-view";
-import { ScrollView } from "~/_next/components/primitives/scroll-view";
+import type { LegendListProps } from "./primitives/legend-list";
+import { LegendList } from "./primitives/legend-list";
+import type { ScrollViewProps } from "./primitives/scroll-view";
+import { ScrollView } from "./primitives/scroll-view";
 
 const WrappedSheet = withUniwind(TrueSheet);
 
@@ -52,10 +60,12 @@ const ScrollableRefContext = createContext<AnimatedRef<any>>(null as never);
 //#region Sheet
 interface SheetProps extends Pick<
   TrueSheetProps,
-  "name" | "dismissible" | "children" | "header"
+  "dismissible" | "children" | "header" | "footer"
 > {
   ref?: SheetRef;
 
+  /** Called when sheet is dismissed. */
+  onCleanup?: VoidFunction;
   /** Callback to know if the sheet is presented or not. */
   setVisibility?: (visible: boolean) => void;
 }
@@ -69,19 +79,21 @@ export function Sheet(props: SheetProps) {
     <ScrollableRefContext value={scrollableRef}>
       <WrappedSheet
         ref={props.ref}
-        name={props.name}
         detents={["auto"]}
         dismissible={props.dismissible}
         scrollableRef={scrollableRef}
 
         onWillPresent={() => props.setVisibility?.(true)}
-        onDidDismiss={() => props.setVisibility?.(false)}
+        onDidDismiss={() => {
+          props.onCleanup?.();
+          props.setVisibility?.(false);
+        }}
 
         header={props.header ?? <SheetHeader />}
         headerStyle={{ backgroundColor }}
         //? We get incorrect automatic insets for `SheetLegendList` if we
         //? don't provide a footer with a height.
-        footer={<View className="h-px" />}
+        footer={props.footer ?? <View className="h-px" />}
         footerOptions={{ position: "absolute" }}
 
         maxContentHeight={MAX_SHEET_HEIGHT}
@@ -117,6 +129,17 @@ export function SheetHeader({
       {children}
     </View>
   );
+}
+//#endregion
+
+//#region Scrollables
+export function SheetLegendList<TData>({
+  ref,
+  ...props
+}: LegendListProps<TData>) {
+  const scrollableRef = use(ScrollableRefContext);
+  useImperativeHandle(ref, () => scrollableRef.current);
+  return <LegendList ref={scrollableRef} {...props} />;
 }
 //#endregion
 

@@ -10,6 +10,7 @@ import { getArtistsWithArtwork } from "~/db/queries/artist";
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
 import { throwIfNoResults } from "~/_next/utils/drizzle";
 import { omitKeys } from "~/_next/utils/object";
+import type { Connector } from "../../types";
 
 export const LocalMediaTrackConnector = {
   async get(id: string) {
@@ -38,6 +39,7 @@ export const LocalMediaTrackConnector = {
     return { ...track, artists: trackArtists };
   },
 
+  /** See if the track is in the "Favorite Tracks" playlist. */
   async isFavorite(id: string) {
     const exists = await db.query.tracksToPlaylists.findFirst({
       where: (fields, { and, eq }) =>
@@ -48,4 +50,13 @@ export const LocalMediaTrackConnector = {
     });
     return Boolean(exists);
   },
-} as const;
+
+  /** Get the list of playlists the track is in. */
+  async playlists(id: string) {
+    const results = await db.query.tracksToPlaylists.findMany({
+      columns: { playlistName: true },
+      where: (fields, { eq }) => eq(fields.trackId, id),
+    });
+    return results.map((p) => p.playlistName);
+  },
+} as const satisfies Connector.Track & Record<PropertyKey, unknown>;
