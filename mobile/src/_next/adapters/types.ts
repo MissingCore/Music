@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { albums, tracks } from "~/db/schema";
+import type { albums, artists, tracks } from "~/db/schema";
 
 export namespace MediaItem {
   interface Base {
@@ -23,8 +23,8 @@ export namespace MediaItem {
   }
 
   export type Track = typeof tracks.$inferSelect & {
-    album: typeof albums.$inferInsert | null;
-    artists: string[] | null;
+    album: typeof albums.$inferSelect | null;
+    artists: Array<typeof artists.$inferSelect> | null;
   };
 }
 

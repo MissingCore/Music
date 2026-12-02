@@ -14,6 +14,8 @@ import { abbreviateBitRate, abbreviateSize } from "~/utils/number";
 import { atom, useAtom } from "~/_next/utils/atom";
 import { withAlpha } from "~/_next/utils/color";
 import { Epoch, Seconds } from "~/_next/utils/date";
+import { Pressable } from "~/_next/components/primitives/pressable";
+import { ScrollView } from "~/_next/components/primitives/scroll-view";
 import { TrackFavoriteButton } from "~/_next/components/button-favorite";
 import { IconButton } from "~/_next/components/button-icon";
 import { Divider } from "~/_next/components/divider";
@@ -44,6 +46,7 @@ export function TrackSheet(props: { ref: SheetRef }) {
       {data ? (
         <>
           <Header data={data} />
+          <ArtistsLink data={data} />
           <PrimaryActions data={data} />
           <Metadata data={data} />
           <QueueActions data={data} />
@@ -54,14 +57,15 @@ export function TrackSheet(props: { ref: SheetRef }) {
 }
 
 function Header({
-  data: { id, name, artwork, artists, uri },
+  data: { id, name, artwork, album, uri },
 }: {
   data: MediaItem.Track;
 }) {
   const { t } = useTranslation();
+  const navigation = useNavigation();
   return (
     <View className="relative overflow-hidden rounded-t-lg">
-      <MediaImage src={artwork} contentFit="cover" className="h-36 w-full" />
+      <MediaImage src={artwork} contentFit="cover" className="h-40 w-full" />
       <TransitionGradient color="background" className="absolute inset-0" />
       <View className="absolute inset-x-0 bottom-0 flex-row items-center gap-2 p-2">
         <View className="shrink grow">
@@ -70,13 +74,16 @@ function Header({
               {name}
             </Text>
           </Marquee>
-          {artists ? (
-            <Marquee>
-              <Text color="textMuted" size="sm">
-                {artists.join(", ")}
-              </Text>
-            </Marquee>
-          ) : null}
+          <Marquee>
+            <Pressable
+              onPress={() =>
+                navigation.navigate("Album", { id: album?.id ?? "" })
+              }
+              disabled={!album}
+            >
+              <Text color="textMuted">{album?.name || "—"}</Text>
+            </Pressable>
+          </Marquee>
         </View>
         <View className="flex-row items-center">
           <TrackFavoriteButton id={id} />
@@ -88,6 +95,39 @@ function Header({
         </View>
       </View>
     </View>
+  );
+}
+
+function ArtistsLink({ data: { artists } }: { data: MediaItem.Track }) {
+  const navigation = useNavigation();
+  const { surface } = useTheme().colors;
+  if (!artists) return null;
+  return (
+    <>
+      {artists ? (
+        <ScrollView
+          horizontal
+          className="-mx-2"
+          contentContainerClassName="gap-2 px-2"
+        >
+          {artists.map(({ name, artwork }) => (
+            <Ripple
+              key={name}
+              onPress={() => navigation.navigate("Artist", { id: name })}
+              color="surface"
+              className="flex-row items-center rounded-full"
+              style={{ backgroundColor: surface }}
+            >
+              <MediaImage src={artwork} className="size-10 rounded-full" />
+              <Text size="sm" className="px-2">
+                {name}
+              </Text>
+            </Ripple>
+          ))}
+        </ScrollView>
+      ) : null}
+      <Divider />
+    </>
   );
 }
 
@@ -115,7 +155,7 @@ function PrimaryActions({ data: { id, name } }: { data: MediaItem.Track }) {
         onPress={() => navigation.navigate("ModifyTrack", { id })}
         color="surfaceVariant"
         size="lg"
-        style={{ backgroundColor: withAlpha(surfaceVariant, 0.75) }}
+        style={{ backgroundColor: withAlpha(surfaceVariant, 0.6) }}
       />
       <IconButton
         icon="message-square-quote"
@@ -123,7 +163,7 @@ function PrimaryActions({ data: { id, name } }: { data: MediaItem.Track }) {
         onPress={() => navigation.navigate("LyricForm", { trackId: id })}
         color="surfaceVariant"
         size="lg"
-        style={{ backgroundColor: withAlpha(surfaceVariant, 0.75) }}
+        style={{ backgroundColor: withAlpha(surfaceVariant, 0.6) }}
       />
       <IconButton
         icon="delete"
@@ -131,35 +171,34 @@ function PrimaryActions({ data: { id, name } }: { data: MediaItem.Track }) {
         onPress={() => console.log("Hiding track...")}
         color="surfaceVariant"
         size="lg"
-        style={{ backgroundColor: withAlpha(surfaceVariant, 0.75) }}
+        style={{ backgroundColor: withAlpha(surfaceVariant, 0.6) }}
       />
     </View>
   );
 }
 
 function QueueActions({ data: { id, name } }: { data: MediaItem.Track }) {
-  const { t } = useTranslation();
   const { surfaceVariant } = useTheme().colors;
   return (
     <View className="flex-row gap-2">
       <Ripple
         onPress={() => Queue.add({ id, name })}
         color="surfaceVariant"
-        className="h-12 shrink grow flex-row items-center justify-center gap-2 rounded-full px-2"
-        style={{ backgroundColor: surfaceVariant }}
+        className="h-12 shrink grow flex-row items-center justify-center gap-2 rounded-lg px-2"
+        style={{ backgroundColor: withAlpha(surfaceVariant, 0.6) }}
       >
         <Icon name="list-start" />
         <TText textKey="feat.queue.extra.playNext" numberOfLines={1} />
       </Ripple>
-      <IconButton
-        icon="list-end"
-        accessibilityLabel={t("feat.queue.extra.playLast")}
+      <Ripple
         onPress={() => Queue.addToEnd({ id, name })}
         color="surfaceVariant"
-        size="lg"
-        className="w-24"
-        style={{ backgroundColor: withAlpha(surfaceVariant, 0.75) }}
-      />
+        className="h-12 shrink grow flex-row items-center justify-center gap-2 rounded-full px-2"
+        style={{ backgroundColor: surfaceVariant }}
+      >
+        <Icon name="list-end" />
+        <TText textKey="feat.queue.extra.playLast" numberOfLines={1} />
+      </Ripple>
     </View>
   );
 }

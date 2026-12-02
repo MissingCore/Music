@@ -1,10 +1,11 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { eq, getTableColumns, sql } from "drizzle-orm";
+import { asc, eq, getTableColumns, sql } from "drizzle-orm";
 
 import { db } from "~/db";
-import { albums, tracks, tracksToArtists } from "~/db/schema";
+import { albums, artists, tracks, tracksToArtists } from "~/db/schema";
+import { getArtistsWithArtwork } from "~/db/queries/artist";
 
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
 import { throwIfNoResults } from "~/_next/utils/drizzle";
@@ -20,12 +21,6 @@ export const LocalMediaTrackConnector = {
             string | null
           >`coalesce(${tracks.artwork}, ${albums.artwork})`,
           album: getTableColumns(albums),
-          artists: sql`NULLIF(
-            json_group_array(${tracksToArtists.artistName} ORDER BY ${tracksToArtists.artistName}),
-            '[null]'
-          )`.mapWith((value): string[] | null =>
-            value !== null ? JSON.parse(value) : null,
-          ),
         })
         .from(tracks)
         .leftJoin(albums, eq(tracks.albumId, albums.id))
@@ -35,7 +30,12 @@ export const LocalMediaTrackConnector = {
       "err.msg.noTracks",
     );
 
-    return track;
+    const trackArtists = await getArtistsWithArtwork()
+      .leftJoin(tracksToArtists, eq(artists.name, tracksToArtists.artistName))
+      .where(eq(tracksToArtists.trackId, id))
+      .orderBy(asc(artists.name));
+
+    return { ...track, artists: trackArtists };
   },
 
   async isFavorite(id: string) {
