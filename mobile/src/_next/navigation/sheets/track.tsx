@@ -10,10 +10,13 @@ import { Queue } from "~/stores/Playback/actions";
 import { useTheme } from "~/_next/context/theme-context";
 
 import { shareFile } from "~/lib/file-system";
+import { abbreviateBitRate, abbreviateSize } from "~/utils/number";
 import { atom, useAtom } from "~/_next/utils/atom";
 import { withAlpha } from "~/_next/utils/color";
+import { Epoch, Seconds } from "~/_next/utils/date";
 import { TrackFavoriteButton } from "~/_next/components/button-favorite";
 import { IconButton } from "~/_next/components/button-icon";
+import { Divider } from "~/_next/components/divider";
 import { TransitionGradient } from "~/_next/components/gradient";
 import { Icon } from "~/_next/components/icon";
 import { Marquee } from "~/_next/components/marquee";
@@ -42,6 +45,8 @@ export function TrackSheet(props: { ref: SheetRef }) {
         <>
           <Header data={data} />
           <PrimaryActions data={data} />
+          <Metadata data={data} />
+          <QueueActions data={data} />
         </>
       ) : null}
     </ScrollableSheet>
@@ -89,63 +94,116 @@ function Header({
 function PrimaryActions({ data: { id, name } }: { data: MediaItem.Track }) {
   const { t } = useTranslation();
   const navigation = useNavigation();
-  const { surface, surfaceVariant } = useTheme().colors;
-
+  const { surfaceVariant } = useTheme().colors;
   return (
-    <>
-      <View className="flex-row gap-2">
-        <Ripple
-          onPress={() => Queue.add({ id, name })}
-          color="surfaceVariant"
-          className="h-12 shrink grow flex-row items-center justify-center gap-2 rounded-full px-2"
+    <View className="flex-row gap-2">
+      <Ripple
+        onPress={() => console.log("Opening add to playlist sheet...")}
+        color="surfaceVariant"
+        className="h-12 shrink grow flex-row items-center justify-center gap-2 rounded-full px-2"
+        style={{ backgroundColor: surfaceVariant }}
+      >
+        <Icon name="list-plus" />
+        <TText
+          textKey="feat.modalTrack.extra.addToPlaylist"
+          numberOfLines={1}
+        />
+      </Ripple>
+      <IconButton
+        icon="pencil"
+        accessibilityLabel={t("form.edit")}
+        onPress={() => navigation.navigate("ModifyTrack", { id })}
+        color="surfaceVariant"
+        size="lg"
+        style={{ backgroundColor: withAlpha(surfaceVariant, 0.75) }}
+      />
+      <IconButton
+        icon="message-square-quote"
+        accessibilityLabel={t("feat.lyrics.title")}
+        onPress={() => navigation.navigate("LyricForm", { trackId: id })}
+        color="surfaceVariant"
+        size="lg"
+        style={{ backgroundColor: withAlpha(surfaceVariant, 0.75) }}
+      />
+      <IconButton
+        icon="delete"
+        accessibilityLabel={t("template.entryHide", { name })}
+        onPress={() => console.log("Hiding track...")}
+        color="surfaceVariant"
+        size="lg"
+        style={{ backgroundColor: withAlpha(surfaceVariant, 0.75) }}
+      />
+    </View>
+  );
+}
+
+function QueueActions({ data: { id, name } }: { data: MediaItem.Track }) {
+  const { t } = useTranslation();
+  const { surfaceVariant } = useTheme().colors;
+  return (
+    <View className="flex-row gap-2">
+      <Ripple
+        onPress={() => Queue.add({ id, name })}
+        color="surfaceVariant"
+        className="h-12 shrink grow flex-row items-center justify-center gap-2 rounded-full px-2"
+        style={{ backgroundColor: surfaceVariant }}
+      >
+        <Icon name="list-start" />
+        <TText textKey="feat.queue.extra.playNext" numberOfLines={1} />
+      </Ripple>
+      <IconButton
+        icon="list-end"
+        accessibilityLabel={t("feat.queue.extra.playLast")}
+        onPress={() => Queue.addToEnd({ id, name })}
+        color="surfaceVariant"
+        size="lg"
+        className="w-24"
+        style={{ backgroundColor: withAlpha(surfaceVariant, 0.75) }}
+      />
+    </View>
+  );
+}
+
+function Metadata({
+  data: { bitrate, sampleRate, size, modificationTime, uri, format, duration },
+}: {
+  data: MediaItem.Track;
+}) {
+  const { surface, surfaceVariant } = useTheme().colors;
+  return (
+    <View style={{ backgroundColor: surface }} className="gap-3 rounded-lg p-3">
+      <Marquee contentContainerClassName="grow flex-row justify-between gap-2">
+        <Text size="xs">
+          {bitrate !== null ? abbreviateBitRate(bitrate) : "—"}
+        </Text>
+        <Text size="xs">{sampleRate !== null ? `${sampleRate} Hz` : "—"}</Text>
+        <Text size="xs">{abbreviateSize(size)}</Text>
+        <View className="flex-row items-center gap-1">
+          <Icon name="pencil" size={16} />
+          <Text size="xs">{Epoch.toDateAbbreviation(modificationTime)}</Text>
+        </View>
+      </Marquee>
+      <Divider />
+      <View className="flex-row items-center gap-2">
+        <Marquee>
+          <Text size="xs">{uri}</Text>
+        </Marquee>
+        {format ? (
+          <View
+            className="rounded-sm p-1 px-1.5"
+            style={{ backgroundColor: surfaceVariant }}
+          >
+            <Text size="xs">{format.toUpperCase()}</Text>
+          </View>
+        ) : null}
+        <View
+          className="flex-row items-center gap-1 rounded-sm p-1 px-1.5"
           style={{ backgroundColor: surfaceVariant }}
         >
-          <Icon name="list-start" />
-          <TText textKey="feat.queue.extra.playNext" numberOfLines={1} />
-        </Ripple>
-        <IconButton
-          icon="list-end"
-          accessibilityLabel={t("feat.queue.extra.playLast")}
-          onPress={() => Queue.addToEnd({ id, name })}
-          color="surfaceVariant"
-          size="lg"
-          className="w-24"
-          style={{ backgroundColor: withAlpha(surfaceVariant, 0.75) }}
-        />
+          <Icon name="time" size={16} />
+          <Text size="xs">{Seconds.toReadableTime(duration)}</Text>
+        </View>
       </View>
-      <View
-        className="flex-row items-center justify-evenly rounded-lg p-1"
-        style={{ backgroundColor: surface }}
-      >
-        <IconButton
-          icon="list-plus"
-          accessibilityLabel={t("feat.modalTrack.extra.addToPlaylist")}
-          onPress={() => console.log("Opening add to playlist sheet...")}
-          color="surface"
-          size="lg"
-        />
-        <IconButton
-          icon="pencil"
-          accessibilityLabel={t("form.edit")}
-          onPress={() => navigation.navigate("ModifyTrack", { id })}
-          color="surface"
-          size="lg"
-        />
-        <IconButton
-          icon="message-square-quote"
-          accessibilityLabel={t("feat.lyrics.title")}
-          onPress={() => navigation.navigate("LyricForm", { trackId: id })}
-          color="surface"
-          size="lg"
-        />
-        <IconButton
-          icon="delete"
-          accessibilityLabel={t("template.entryHide", { name })}
-          onPress={() => console.log("Hiding track...")}
-          color="surface"
-          size="lg"
-        />
-      </View>
-    </>
+    </View>
   );
 }

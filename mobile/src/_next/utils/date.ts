@@ -1,6 +1,16 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+export const Epoch = {
+  /** Convert epoch time to `YYYY-MM-DD` */
+  toDateAbbreviation: (ms: number) => {
+    const date = new Date(ms);
+    const month = (date.getMonth() + 1).toString().padStart(2, "0");
+    const day = date.getDate().toString().padStart(2, "0");
+    return `${date.getFullYear()}-${month}-${day}`;
+  },
+};
+
 export const Seconds = {
   /**
    * Automatically convert seconds to a readable format. If less than than
