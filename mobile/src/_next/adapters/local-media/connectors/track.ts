@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { asc, eq, getTableColumns, inArray, sql } from "drizzle-orm";
+import { eq, getTableColumns, inArray, sql } from "drizzle-orm";
 
 import { db } from "~/db";
 import {
@@ -14,7 +14,7 @@ import {
 import { getArtistsWithArtwork } from "~/db/queries/artist";
 
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
-import { throwIfNoResults } from "~/_next/utils/drizzle";
+import { iAsc, throwIfNoResults } from "~/_next/utils/drizzle";
 import { chunkArray, omitKeys } from "~/_next/utils/object";
 import type { Connector } from "../../types";
 
@@ -40,7 +40,7 @@ export const LocalMediaTrackConnector = {
     const trackArtists = await getArtistsWithArtwork()
       .leftJoin(tracksToArtists, eq(artists.name, tracksToArtists.artistName))
       .where(eq(tracksToArtists.trackId, id))
-      .orderBy(asc(artists.name));
+      .orderBy(iAsc(artists.name));
 
     return { ...track, artists: trackArtists };
   },

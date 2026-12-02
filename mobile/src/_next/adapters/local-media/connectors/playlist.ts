@@ -7,6 +7,7 @@ import { db } from "~/db";
 import { tracksToPlaylists } from "~/db/schema";
 
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
+import { iAsc } from "~/_next/utils/drizzle";
 import { chunkArray } from "~/_next/utils/object";
 import type { Connector } from "../../types";
 
@@ -15,6 +16,7 @@ export const LocalMediaPlaylistConnector = {
     const results = await db.query.playlists.findMany({
       columns: { name: true },
       where: (fields, { ne }) => ne(fields.name, FavoritesPlaylistKey),
+      orderBy: (fields) => iAsc(fields.name),
     });
     return results.map((p) => p.name);
   },

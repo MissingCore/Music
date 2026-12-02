@@ -1,17 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import {
-  and,
-  asc,
-  count,
-  desc,
-  eq,
-  inArray,
-  notExists,
-  or,
-  sql,
-} from "drizzle-orm";
+import { and, count, eq, inArray, notExists, or, sql } from "drizzle-orm";
 
 import { db } from "~/db";
 import {
@@ -26,7 +16,7 @@ import {
 } from "~/db/schema";
 import { getArtistsWithArtwork } from "~/db/queries/artist";
 
-import { throwIfNoResults } from "~/_next/utils/drizzle";
+import { iAsc, iDesc, throwIfNoResults } from "~/_next/utils/drizzle";
 import { chunkArray } from "~/_next/utils/object";
 import type { Connector, MediaItem } from "../../types";
 
@@ -70,8 +60,10 @@ export const LocalMediaArtistConnector = {
       .leftJoin(tracksPlayEvents, eq(tracks.id, tracksPlayEvents.trackId))
       .groupBy(tracksToArtists.trackId)
       .orderBy(
-        sql`coalesce(ceil(sum(${tracksPlayEvents.playTime}) / ${tracks.duration}), 0) DESC`,
-        asc(tracks.name),
+        iDesc(
+          sql`coalesce(ceil(sum(${tracksPlayEvents.playTime}) / ${tracks.duration}), 0)`,
+        ),
+        iAsc(tracks.name),
       );
 
     //? 4. Get albums, EPs, and albums containing singles.
@@ -91,11 +83,11 @@ export const LocalMediaArtistConnector = {
       .innerJoin(tracks, eq(albums.id, tracks.albumId))
       .groupBy(albums.id)
       .orderBy(
-        desc(sql<number>`coalesce(max(${tracks.year}), -1)`),
-        desc(sql<number>`coalesce(min(${tracks.year}), -1)`),
+        iDesc(sql<number>`coalesce(max(${tracks.year}), -1)`),
+        iDesc(sql<number>`coalesce(min(${tracks.year}), -1)`),
         //? It's not that common for an artist to release multiple albums in the same
         //? year. If they do, we assume they're variants and thus similarily named.
-        desc(albums.name),
+        iDesc(albums.name),
       );
 
     const { singleAlbums, ...categorizedAlbums } = artistAlbums.reduce<{
@@ -134,9 +126,9 @@ export const LocalMediaArtistConnector = {
       .innerJoin(tracks, eq(tracksToArtists.trackId, tracks.id))
       .leftJoin(albums, eq(tracks.albumId, albums.id))
       .orderBy(
-        desc(tracks.year),
-        desc(tracks.modificationTime),
-        asc(tracks.name),
+        iDesc(tracks.year),
+        iDesc(tracks.modificationTime),
+        iAsc(tracks.name),
       )
       .where(
         and(
@@ -191,9 +183,9 @@ export const LocalMediaArtistConnector = {
       )
       .groupBy(albums.id)
       .orderBy(
-        desc(sql<number>`coalesce(max(${tracks.year}), -1)`),
-        desc(sql<number>`coalesce(min(${tracks.year}), -1)`),
-        desc(albums.name),
+        iDesc(sql<number>`coalesce(max(${tracks.year}), -1)`),
+        iDesc(sql<number>`coalesce(min(${tracks.year}), -1)`),
+        iDesc(albums.name),
       )
       .then((results) =>
         results.map(({ minYear, maxYear, ...album }) => ({
@@ -213,7 +205,7 @@ export const LocalMediaArtistConnector = {
       .innerJoin(genres, eq(tracksToGenres.genreName, genres.name))
       .where(eq(tracksToArtists.artistName, id))
       .groupBy(genres.name)
-      .orderBy(asc(genres.name));
+      .orderBy(iAsc(genres.name));
 
     return {
       name: artist.name,

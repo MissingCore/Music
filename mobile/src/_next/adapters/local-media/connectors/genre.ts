@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { asc, count, eq, sql } from "drizzle-orm";
+import { count, eq, sql } from "drizzle-orm";
 
 import { db } from "~/db";
 import {
@@ -14,7 +14,7 @@ import {
 } from "~/db/schema";
 import { getGenresWithArtwork } from "~/db/queries/genre";
 
-import { throwIfNoResults } from "~/_next/utils/drizzle";
+import { iAsc, iDesc, throwIfNoResults } from "~/_next/utils/drizzle";
 import { chunkArray } from "~/_next/utils/object";
 import type { Connector } from "../../types";
 
@@ -49,7 +49,7 @@ export const LocalMediaGenreConnector = {
         //? Left-joining on `tracksToArtists` will cause the play count calculation to multiply.
         artists: sql`(
           SELECT NULLIF(
-            json_group_array(${tracksToArtists.artistName} ORDER BY ${tracksToArtists.artistName}),
+            json_group_array(${tracksToArtists.artistName} ORDER BY ${iAsc(tracksToArtists.artistName)}),
             '[]'
           )
           FROM ${tracksToArtists}
@@ -68,8 +68,10 @@ export const LocalMediaGenreConnector = {
       .leftJoin(tracksPlayEvents, eq(tracks.id, tracksPlayEvents.trackId))
       .groupBy(tracksToGenres.trackId)
       .orderBy(
-        sql`coalesce(ceil(sum(${tracksPlayEvents.playTime}) / ${tracks.duration}), 0) DESC`,
-        asc(tracks.name),
+        iDesc(
+          sql`coalesce(ceil(sum(${tracksPlayEvents.playTime}) / ${tracks.duration}), 0)`,
+        ),
+        iAsc(tracks.name),
       );
 
     return {

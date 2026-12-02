@@ -9,6 +9,7 @@ import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 import { Queue } from "~/stores/Playback/actions";
 
 import { clearAllQueries } from "~/lib/react-query";
+import { iAsc } from "~/_next/utils/drizzle";
 import { multiSelectStore } from "./store";
 
 export const Selected = {
@@ -48,7 +49,7 @@ export const Selected = {
       const prevPlaylistTracks = await db.query.tracksToPlaylists.findMany({
         columns: { trackId: true },
         where: (fields, { eq }) => eq(fields.playlistName, playlistName),
-        orderBy: (fields, { asc }) => asc(fields.position),
+        orderBy: (fields) => iAsc(fields.position),
       });
 
       //? Sets preserve insertion order.
