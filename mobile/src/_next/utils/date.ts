@@ -5,9 +5,9 @@ export const Epoch = {
   /** Convert epoch time to `YYYY-MM-DD` */
   toDateAbbreviation: (ms: number) => {
     const date = new Date(ms);
-    const month = (date.getMonth() + 1).toString().padStart(2, "0");
-    const day = date.getDate().toString().padStart(2, "0");
-    return `${date.getFullYear()}-${month}-${day}`;
+    const month = (date.getUTCMonth() + 1).toString().padStart(2, "0");
+    const day = date.getUTCDate().toString().padStart(2, "0");
+    return `${date.getUTCFullYear()}-${month}-${day}`;
   },
 };
 
