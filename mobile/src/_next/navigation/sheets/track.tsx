@@ -110,7 +110,7 @@ function PrimaryActions({ data: { id, name } }: { data: MediaItem.Track }) {
           color="surfaceVariant"
           size="lg"
           className="w-24"
-          style={{ backgroundColor: withAlpha(surfaceVariant, 0.4) }}
+          style={{ backgroundColor: withAlpha(surfaceVariant, 0.75) }}
         />
       </View>
       <View

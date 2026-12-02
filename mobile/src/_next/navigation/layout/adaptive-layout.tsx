@@ -10,7 +10,6 @@ import { useDimmedImageColor } from "~/_next/hooks/use-dimmed-image-color";
 
 import { getImageUri } from "~/lib/file-system";
 import type { HexColor } from "~/_next/constants/theme";
-import { adjustLightness } from "~/_next/utils/color";
 import { SharedInstanceUIProvider } from "./shared-instance-ui";
 
 interface AdaptiveLayoutProps {
@@ -23,10 +22,11 @@ export function AdaptiveLayout(props: AdaptiveLayoutProps) {
   const backgroundColor = useDimmedImageColor(getImageUri(props.artwork));
   const AdaptiveTheme = useMemo(() => {
     const asColord = colord(backgroundColor);
+    const shades = asColord.shades(7).map((c) => c.toHex() as HexColor);
     return {
       background: backgroundColor,
-      surface: adjustLightness(asColord).toHex() as HexColor,
-      surfaceVariant: adjustLightness(asColord, 15).toHex() as HexColor,
+      surface: shades[1],
+      surfaceVariant: shades[3],
       text: "#FFFFFF",
       placeholder: "#FFFFFF",
     } as const;

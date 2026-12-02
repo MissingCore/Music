@@ -4,6 +4,8 @@
 /* Polyfills */
 import "intl-pluralrules";
 
+import { extend } from "colord";
+import mixPlugin from "colord/plugins/mix";
 import { registerRootComponent } from "expo";
 import {
   registerWidgetConfigurationScreen,
@@ -22,3 +24,5 @@ registerRootComponent(App);
 })();
 registerWidgetTaskHandler(widgetTaskHandler);
 registerWidgetConfigurationScreen(WidgetConfigurationScreen);
+
+extend([mixPlugin]);
