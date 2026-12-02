@@ -108,12 +108,12 @@ export function PlaylistSheetBase({
               role="checkbox"
               accessibilityState={{ checked }}
               onPress={() => handleToggleInPlaylist(name, inLists.has(name))}
-              className="min-h-12 flex-row items-center gap-3 rounded-lg p-3"
+              className="min-h-12 flex-row items-center justify-between gap-3 rounded-lg p-3"
             >
-              <Icon name={checked ? "check" : "add"} />
               <Marquee>
                 <Text>{name}</Text>
               </Marquee>
+              <Icon name={checked ? "check" : "add"} />
             </Ripple>
           );
         }}
@@ -172,6 +172,7 @@ function CreateForm(props: {
           }}
           disabled={!inputForm.canSubmit || inputForm.isSubmitting}
           size="lg"
+          className="disabled:opacity-25"
           style={{ backgroundColor: accent }}
         />
       </View>
