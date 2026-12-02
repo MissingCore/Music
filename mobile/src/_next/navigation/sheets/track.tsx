@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { useNavigation } from "@react-navigation/native";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
@@ -14,6 +14,7 @@ import { Queue } from "~/stores/Playback/actions";
 import { useTheme } from "~/_next/context/theme-context";
 
 import { shareFile } from "~/lib/file-system";
+import { clearAllQueries, mutateGuard } from "~/lib/react-query";
 import { abbreviateBitRate, abbreviateSize } from "~/utils/number";
 import { atom, useAtom } from "~/_next/utils/atom";
 import { withAlpha } from "~/_next/utils/color";
@@ -22,6 +23,7 @@ import { Pressable } from "~/_next/components/primitives/pressable";
 import { ScrollView } from "~/_next/components/primitives/scroll-view";
 import { TrackFavoriteButton } from "~/_next/components/button-favorite";
 import { IconButton } from "~/_next/components/button-icon";
+import { ConfirmAction } from "~/_next/components/confirm-action";
 import { Divider } from "~/_next/components/divider";
 import { TransitionGradient } from "~/_next/components/gradient";
 import { Icon } from "~/_next/components/icon";
@@ -188,7 +190,7 @@ function ArtistsLink({ data: { artists } }: { data: MediaItem.Track }) {
 }
 
 function PrimaryActions({
-  data: { id, name },
+  data: { id, name, uri },
   presentPlaylistSheet,
 }: {
   data: MediaItem.Track;
@@ -198,6 +200,14 @@ function PrimaryActions({
   const navigation = useNavigation();
   const { surfaceVariant } = useTheme().colors;
   const sheetAction = useSheetAction();
+  const hideTrack = useMutation({
+    mutationFn: () => LocalMediaAdapter.track.hide([{ id, name, uri }]),
+    onSuccess: async () => {
+      clearAllQueries();
+      await Queue.removeIds([id]);
+    },
+  });
+
   return (
     <View className="flex-row gap-2">
       <Ripple
@@ -230,14 +240,16 @@ function PrimaryActions({
         size="lg"
         style={{ backgroundColor: withAlpha(surfaceVariant, 0.6) }}
       />
-      <IconButton
-        icon="delete"
-        accessibilityLabel={t("template.entryHide", { name })}
-        onPress={sheetAction(() => console.log("Hiding track..."))}
-        color="surfaceVariant"
-        size="lg"
-        style={{ backgroundColor: withAlpha(surfaceVariant, 0.6) }}
-      />
+      <ConfirmAction prompt={[t("template.entryHide", { name })]}>
+        <IconButton
+          icon="delete"
+          accessibilityLabel={t("template.entryHide", { name })}
+          onPress={sheetAction(() => mutateGuard(hideTrack))}
+          color="surfaceVariant"
+          size="lg"
+          style={{ backgroundColor: withAlpha(surfaceVariant, 0.6) }}
+        />
+      </ConfirmAction>
     </View>
   );
 }

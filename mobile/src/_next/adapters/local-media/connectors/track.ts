@@ -1,15 +1,21 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { asc, eq, getTableColumns, sql } from "drizzle-orm";
+import { asc, eq, getTableColumns, inArray, sql } from "drizzle-orm";
 
 import { db } from "~/db";
-import { albums, artists, tracks, tracksToArtists } from "~/db/schema";
+import {
+  albums,
+  artists,
+  hiddenTracks,
+  tracks,
+  tracksToArtists,
+} from "~/db/schema";
 import { getArtistsWithArtwork } from "~/db/queries/artist";
 
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
 import { throwIfNoResults } from "~/_next/utils/drizzle";
-import { omitKeys } from "~/_next/utils/object";
+import { chunkArray, omitKeys } from "~/_next/utils/object";
 import type { Connector } from "../../types";
 
 export const LocalMediaTrackConnector = {
@@ -58,5 +64,23 @@ export const LocalMediaTrackConnector = {
       where: (fields, { eq }) => eq(fields.trackId, id),
     });
     return results.map((p) => p.playlistName);
+  },
+
+  /** "Hide" tracks so they don't show up in the app's library. */
+  async hide(
+    values: Array<Omit<typeof hiddenTracks.$inferInsert, "hiddenAt">>,
+  ) {
+    const hiddenAt = Date.now();
+    const ids = values.map((t) => t.id);
+
+    return db.transaction((tx) => {
+      tx.delete(tracks).where(inArray(tracks.id, ids)).run();
+      chunkArray(values, 400).forEach((chunk) =>
+        tx
+          .insert(hiddenTracks)
+          .values(chunk.map((t) => ({ ...t, hiddenAt })))
+          .run(),
+      );
+    });
   },
 } as const satisfies Connector.Track & Record<PropertyKey, unknown>;

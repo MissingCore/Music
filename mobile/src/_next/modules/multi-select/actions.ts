@@ -2,16 +2,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { toast } from "@missingcore/ui/toast";
-import { inArray } from "drizzle-orm";
 
 import { db } from "~/db";
-import { hiddenTracks, tracks } from "~/db/schema";
 
 import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 import { Queue } from "~/stores/Playback/actions";
 
 import { clearAllQueries } from "~/lib/react-query";
-import { chunkArray } from "~/_next/utils/object";
 import { multiSelectStore } from "./store";
 
 export const Selected = {
@@ -33,19 +30,7 @@ export const Selected = {
         where: (fields, { inArray }) => inArray(fields.id, selectedIds),
       });
       if (tracksToHide.length === 0) return;
-
-      const hiddenAt = Date.now();
-
-      db.transaction((tx) => {
-        tx.delete(tracks).where(inArray(tracks.id, selectedIds)).run();
-        chunkArray(tracksToHide, 400).forEach((chunk) =>
-          tx
-            .insert(hiddenTracks)
-            .values(chunk.map((t) => ({ ...t, hiddenAt })))
-            .run(),
-        );
-      });
-
+      await LocalMediaAdapter.track.hide(tracksToHide);
       clearAllQueries();
       await Queue.removeIds(selectedIds);
     } catch (err) {
