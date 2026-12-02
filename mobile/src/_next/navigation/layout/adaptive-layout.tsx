@@ -22,11 +22,13 @@ export function AdaptiveLayout(props: AdaptiveLayoutProps) {
   const backgroundColor = useDimmedImageColor(getImageUri(props.artwork));
   const AdaptiveTheme = useMemo(() => {
     const asColord = colord(backgroundColor);
-    const shades = asColord.shades(7).map((c) => c.toHex() as HexColor);
+    const mixes = asColord[asColord.toHsl().l < 10 ? "tints" : "shades"](7).map(
+      (c) => c.toHex() as HexColor,
+    );
     return {
       background: backgroundColor,
-      surface: shades[1],
-      surfaceVariant: shades[3],
+      surface: mixes[1],
+      surfaceVariant: mixes[3],
       text: "#FFFFFF",
       placeholder: "#FFFFFF",
     } as const;
