@@ -1,21 +1,27 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { useNavigation } from "@react-navigation/native";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import type { MediaItem } from "~/_next/adapters/types";
+import { Queue } from "~/stores/Playback/actions";
+import { useTheme } from "~/_next/context/theme-context";
 
 import { shareFile } from "~/lib/file-system";
 import { atom, useAtom } from "~/_next/utils/atom";
+import { withAlpha } from "~/_next/utils/color";
 import { TrackFavoriteButton } from "~/_next/components/button-favorite";
 import { IconButton } from "~/_next/components/button-icon";
 import { TransitionGradient } from "~/_next/components/gradient";
+import { Icon } from "~/_next/components/icon";
 import { Marquee } from "~/_next/components/marquee";
 import { MediaImage } from "~/_next/components/media-image";
+import { Ripple } from "~/_next/components/ripple";
 import type { SheetRef } from "~/_next/components/sheet";
 import { ScrollableSheet } from "~/_next/components/sheet";
-import { Text } from "~/_next/components/typography";
+import { Text, TText } from "~/_next/components/typography";
 
 type TrackSheetData = MediaItem.Track | null;
 
@@ -26,7 +32,6 @@ export function setTrackSheetData(data: TrackSheetData) {
 
 export function TrackSheet(props: { ref: SheetRef }) {
   const data = useAtom(dataAtom);
-
   return (
     <ScrollableSheet
       ref={props.ref}
@@ -36,6 +41,7 @@ export function TrackSheet(props: { ref: SheetRef }) {
       {data ? (
         <>
           <Header data={data} />
+          <PrimaryActions data={data} />
         </>
       ) : null}
     </ScrollableSheet>
@@ -50,12 +56,9 @@ function Header({
   const { t } = useTranslation();
   return (
     <View className="relative overflow-hidden rounded-t-lg">
-      <MediaImage src={artwork} className="h-36 w-full" />
+      <MediaImage src={artwork} contentFit="cover" className="h-36 w-full" />
       <TransitionGradient color="background" className="absolute inset-0" />
-      <View
-        onLayout={(e) => console.log(e.nativeEvent.layout.height)}
-        className="absolute inset-x-0 bottom-0 flex-row items-center gap-2 p-2"
-      >
+      <View className="absolute inset-x-0 bottom-0 flex-row items-center gap-2 p-2">
         <View className="shrink grow">
           <Marquee>
             <Text bold size="lg">
@@ -80,5 +83,69 @@ function Header({
         </View>
       </View>
     </View>
+  );
+}
+
+function PrimaryActions({ data: { id, name } }: { data: MediaItem.Track }) {
+  const { t } = useTranslation();
+  const navigation = useNavigation();
+  const { surface, surfaceVariant } = useTheme().colors;
+
+  return (
+    <>
+      <View className="flex-row gap-2">
+        <Ripple
+          onPress={() => Queue.add({ id, name })}
+          color="surfaceVariant"
+          className="h-12 shrink grow flex-row items-center justify-center gap-2 rounded-full px-2"
+          style={{ backgroundColor: surfaceVariant }}
+        >
+          <Icon name="list-start" />
+          <TText textKey="feat.queue.extra.playNext" numberOfLines={1} />
+        </Ripple>
+        <IconButton
+          icon="list-end"
+          accessibilityLabel={t("feat.queue.extra.playLast")}
+          onPress={() => Queue.addToEnd({ id, name })}
+          color="surfaceVariant"
+          size="lg"
+          className="w-24"
+          style={{ backgroundColor: withAlpha(surfaceVariant, 0.4) }}
+        />
+      </View>
+      <View
+        className="flex-row items-center justify-evenly rounded-lg p-1"
+        style={{ backgroundColor: surface }}
+      >
+        <IconButton
+          icon="list-plus"
+          accessibilityLabel={t("feat.modalTrack.extra.addToPlaylist")}
+          onPress={() => console.log("Opening add to playlist sheet...")}
+          color="surface"
+          size="lg"
+        />
+        <IconButton
+          icon="pencil"
+          accessibilityLabel={t("form.edit")}
+          onPress={() => navigation.navigate("ModifyTrack", { id })}
+          color="surface"
+          size="lg"
+        />
+        <IconButton
+          icon="message-square-quote"
+          accessibilityLabel={t("feat.lyrics.title")}
+          onPress={() => navigation.navigate("LyricForm", { trackId: id })}
+          color="surface"
+          size="lg"
+        />
+        <IconButton
+          icon="delete"
+          accessibilityLabel={t("template.entryHide", { name })}
+          onPress={() => console.log("Hiding track...")}
+          color="surface"
+          size="lg"
+        />
+      </View>
+    </>
   );
 }
