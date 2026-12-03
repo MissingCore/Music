@@ -41,7 +41,7 @@ export function columnMajorOrder<T, TEmpty = undefined>(
 }
 
 /** Return object without the specified keys. */
-export function omitKeys<T extends Record<PropertyKey, any>, K extends keyof T>(
+export function omitKeys<T extends Record<string, any>, K extends keyof T>(
   obj: T,
   keys: readonly K[],
 ) {
