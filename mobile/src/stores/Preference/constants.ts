@@ -120,7 +120,7 @@ export interface PreferenceStore {
   separators: string[];
 
   /** If tracks are inserted at the end of the playlist. */
-  insertAtEndofPlaylist: boolean;
+  insertAtEndOfPlaylist: boolean;
 
   /** If we should check for updates on app launch. */
   checkForUpdates: boolean;

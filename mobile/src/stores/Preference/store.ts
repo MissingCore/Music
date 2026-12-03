@@ -127,7 +127,7 @@ export const preferenceStore = createPersistedStore<PreferenceStore>(
     minSeconds: 15,
     separators: [],
 
-    insertAtEndofPlaylist: true,
+    insertAtEndOfPlaylist: true,
 
     //? Conditionally change default value based on distribution method.
     checkForUpdates: CHECK_FOR_UPDATES,

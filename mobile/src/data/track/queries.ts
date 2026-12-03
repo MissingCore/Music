@@ -70,7 +70,7 @@ export function useHideTrack() {
 
 export function useToggleTrackInPlaylist(trackId: string) {
   const queryClient = useQueryClient();
-  const insertAtEnd = usePreferenceStore((s) => s.insertAtEndofPlaylist);
+  const insertAtEnd = usePreferenceStore((s) => s.insertAtEndOfPlaylist);
   return useMutation({
     mutationFn: (playlistName: string) =>
       toggleTrackInPlaylist({ trackId, playlistName }, insertAtEnd),

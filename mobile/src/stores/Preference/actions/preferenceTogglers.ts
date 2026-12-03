@@ -17,7 +17,7 @@ type ToggleableKey =
   | "atmosphereEffect"
   | "checkForUpdates"
   | "dragClearPlayback"
-  | "insertAtEndofPlaylist"
+  | "insertAtEndOfPlaylist"
   | "quickAddQueue"
   | "quickFavorite"
   | "mediaStoreScanner"
