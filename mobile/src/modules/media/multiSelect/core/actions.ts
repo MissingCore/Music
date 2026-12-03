@@ -9,6 +9,7 @@ import { hiddenTracks } from "~/db/schema";
 import { createPlaylist, updatePlaylist } from "~/data/playlist/api";
 import { deleteTracks } from "~/data/track/api";
 import { Queue } from "~/stores/Playback/actions";
+import { preferenceStore } from "~/stores/Preference/store";
 import { TrackMultiSelect, trackMultiSelectStore } from "./store";
 
 import { clearAllQueries } from "~/lib/react-query";
@@ -108,7 +109,14 @@ export async function updateTracksInPlaylist(config: {
     // Sets preserves insertion order.
     let newTrackListSet = new Set(prevPlaylistTrackIds);
     if (shouldRemove) newTrackListSet = newTrackListSet.difference(trackIds);
-    else newTrackListSet = new Set([...newTrackListSet, ...trackIds]);
+    else {
+      //? When `playlistTrackInsertOrder = true`, insert tracks at the end of the playlist.
+      newTrackListSet = new Set(
+        preferenceStore.getState().playlistTrackInsertOrder
+          ? [...newTrackListSet, ...trackIds]
+          : [...trackIds, ...newTrackListSet],
+      );
+    }
 
     await updatePlaylist(config.playlistName, {
       tracks: Array.from(newTrackListSet).map((id) => ({ id })),
