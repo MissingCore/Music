@@ -14,7 +14,7 @@ import {
 } from "~/db/schema";
 import { getGenresWithArtwork } from "~/db/queries/genre";
 
-import { iAsc, iDesc, throwIfNoResults } from "~/_next/utils/drizzle";
+import { iAsc, throwIfNoResults } from "~/_next/utils/drizzle";
 import { chunkArray } from "~/_next/utils/object";
 import type { Connector } from "../../types";
 
@@ -68,9 +68,7 @@ export const LocalMediaGenreConnector = {
       .leftJoin(tracksPlayEvents, eq(tracks.id, tracksPlayEvents.trackId))
       .groupBy(tracksToGenres.trackId)
       .orderBy(
-        iDesc(
-          sql`coalesce(ceil(sum(${tracksPlayEvents.playTime}) / ${tracks.duration}), 0)`,
-        ),
+        sql`coalesce(ceil(sum(${tracksPlayEvents.playTime}) / ${tracks.duration}), 0) DESC`,
         iAsc(tracks.name),
       );
 

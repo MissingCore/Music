@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { and, count, eq, inArray, notExists, or, sql } from "drizzle-orm";
+import { and, count, desc, eq, inArray, notExists, or, sql } from "drizzle-orm";
 
 import { db } from "~/db";
 import {
@@ -60,9 +60,7 @@ export const LocalMediaArtistConnector = {
       .leftJoin(tracksPlayEvents, eq(tracks.id, tracksPlayEvents.trackId))
       .groupBy(tracksToArtists.trackId)
       .orderBy(
-        iDesc(
-          sql`coalesce(ceil(sum(${tracksPlayEvents.playTime}) / ${tracks.duration}), 0)`,
-        ),
+        sql`coalesce(ceil(sum(${tracksPlayEvents.playTime}) / ${tracks.duration}), 0) DESC`,
         iAsc(tracks.name),
       );
 
@@ -83,8 +81,8 @@ export const LocalMediaArtistConnector = {
       .innerJoin(tracks, eq(albums.id, tracks.albumId))
       .groupBy(albums.id)
       .orderBy(
-        iDesc(sql<number>`coalesce(max(${tracks.year}), -1)`),
-        iDesc(sql<number>`coalesce(min(${tracks.year}), -1)`),
+        sql<number>`coalesce(max(${tracks.year}), -1) DESC`,
+        sql<number>`coalesce(min(${tracks.year}), -1) DESC`,
         //? It's not that common for an artist to release multiple albums in the same
         //? year. If they do, we assume they're variants and thus similarily named.
         iDesc(albums.name),
@@ -126,8 +124,8 @@ export const LocalMediaArtistConnector = {
       .innerJoin(tracks, eq(tracksToArtists.trackId, tracks.id))
       .leftJoin(albums, eq(tracks.albumId, albums.id))
       .orderBy(
-        iDesc(tracks.year),
-        iDesc(tracks.modificationTime),
+        desc(tracks.year),
+        desc(tracks.modificationTime),
         iAsc(tracks.name),
       )
       .where(
@@ -183,8 +181,8 @@ export const LocalMediaArtistConnector = {
       )
       .groupBy(albums.id)
       .orderBy(
-        iDesc(sql<number>`coalesce(max(${tracks.year}), -1)`),
-        iDesc(sql<number>`coalesce(min(${tracks.year}), -1)`),
+        sql<number>`coalesce(max(${tracks.year}), -1) DESC`,
+        sql<number>`coalesce(min(${tracks.year}), -1) DESC`,
         iDesc(albums.name),
       )
       .then((results) =>
