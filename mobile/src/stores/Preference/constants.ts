@@ -119,6 +119,9 @@ export interface PreferenceStore {
   /** Strings used to determine multi-value items. */
   separators: string[];
 
+  /** If tracks are inserted at the end of the playlist. */
+  playlistTrackInsertOrder: boolean;
+
   /** If we should check for updates on app launch. */
   checkForUpdates: boolean;
   /** If the user should be notified about `-rc` versions. */

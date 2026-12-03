@@ -25,6 +25,7 @@ type ToggleableKey =
   | "nowPlayingGestures"
   | "opaqueColors"
   | "optimizedImageSave"
+  | "playlistTrackInsertOrder"
   | "rcNotification"
   | "rescanOnLaunch"
   | "reshuffleOnLaunch"
