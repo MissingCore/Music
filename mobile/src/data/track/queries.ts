@@ -7,6 +7,7 @@ import { db } from "~/db";
 import { hiddenTracks } from "~/db/schema";
 
 import { Queue } from "~/stores/Playback/actions";
+import { usePreferenceStore } from "~/stores/Preference/store";
 import { useViewPreferenceStore } from "~/stores/ViewPreference/store";
 import { deleteTracks, toggleTrackInPlaylist } from "./api";
 import type { Track } from "./types";
@@ -69,9 +70,10 @@ export function useHideTrack() {
 
 export function useToggleTrackInPlaylist(trackId: string) {
   const queryClient = useQueryClient();
+  const insertAtEnd = usePreferenceStore((s) => s.insertAtEndOfPlaylist);
   return useMutation({
     mutationFn: (playlistName: string) =>
-      toggleTrackInPlaylist({ trackId, playlistName }),
+      toggleTrackInPlaylist({ trackId, playlistName }, insertAtEnd),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: q.tracks.detail(trackId).queryKey,

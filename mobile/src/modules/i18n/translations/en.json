@@ -454,7 +454,9 @@
         "m3uImport": "Import M3U Playlist",
         "m3uExport": "Export as M3U",
         "absolute": "Absolute",
-        "relative": "Relative"
+        "relative": "Relative",
+
+        "insertionOrder": "Insert Tracks At End of Playlist"
       }
     },
     "trackMetadata": {
