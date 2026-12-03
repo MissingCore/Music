@@ -13,7 +13,7 @@ export function Hint(props: { hint: string | string[] }) {
   return (
     <View
       style={{ backgroundColor: text }}
-      className="flex-row gap-3 rounded-lg p-3"
+      className="flex-row items-center gap-3 rounded-lg p-3"
     >
       <Icon name="information" size={20} color="background" />
       <Text color="background" className="shrink grow">

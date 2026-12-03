@@ -10,7 +10,7 @@ import { useDimmedImageColor } from "~/_next/hooks/use-dimmed-image-color";
 
 import { getImageUri } from "~/lib/file-system";
 import type { HexColor } from "~/_next/constants/theme";
-import { adjustLightness } from "~/_next/utils/color";
+import { SharedInstanceUIProvider } from "./shared-instance-ui";
 
 interface AdaptiveLayoutProps {
   artwork: string | null | undefined;
@@ -22,20 +22,31 @@ export function AdaptiveLayout(props: AdaptiveLayoutProps) {
   const backgroundColor = useDimmedImageColor(getImageUri(props.artwork));
   const AdaptiveTheme = useMemo(() => {
     const asColord = colord(backgroundColor);
+    const brighten = asColord.lighten(0.15);
+    const mixes = asColord[asColord.toHsl().l < 10 ? "tints" : "shades"](7).map(
+      (c) => c.toHex() as HexColor,
+    );
+    const accent = brighten
+      .harmonies("complementary")
+      .map((c) => c.toHex() as HexColor)
+      .filter((c) => c !== brighten.toHex())[0];
     return {
       background: backgroundColor,
-      surface: adjustLightness(asColord).toHex() as HexColor,
-      surfaceVariant: adjustLightness(asColord, 15).toHex() as HexColor,
+      surface: mixes[1],
+      surfaceVariant: mixes[3],
       text: "#FFFFFF",
+      ...(accent ? { accent } : {}),
       placeholder: "#FFFFFF",
     } as const;
   }, [backgroundColor]);
 
   return (
     <ThemeProvider scheme="dark" colors={AdaptiveTheme}>
-      <View style={{ backgroundColor }} className="grow">
-        {props.children}
-      </View>
+      <SharedInstanceUIProvider>
+        <View style={{ backgroundColor }} className="grow">
+          {props.children}
+        </View>
+      </SharedInstanceUIProvider>
     </ThemeProvider>
   );
 }

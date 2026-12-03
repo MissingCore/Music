@@ -3,8 +3,13 @@
 
 import type { TrueSheetProps } from "@lodev09/react-native-true-sheet";
 import { TrueSheet } from "@lodev09/react-native-true-sheet";
-import { createContext, use, useRef } from "react";
-import type { ViewProps } from "react-native";
+import {
+  createContext,
+  use,
+  useCallback,
+  useImperativeHandle,
+  useRef,
+} from "react";
 import { View } from "react-native";
 import type { AnimatedRef } from "react-native-reanimated";
 import { useAnimatedRef } from "react-native-reanimated";
@@ -13,15 +18,38 @@ import { withUniwind } from "uniwind";
 import { useTheme } from "~/_next/context/theme-context";
 
 import { cn } from "~/_next/utils/style";
-import type { ScrollViewProps } from "~/_next/components/primitives/scroll-view";
-import { ScrollView } from "~/_next/components/primitives/scroll-view";
+import type { LegendListProps } from "./primitives/legend-list";
+import { LegendList } from "./primitives/legend-list";
+import type { ScrollViewProps } from "./primitives/scroll-view";
+import { ScrollView } from "./primitives/scroll-view";
 
 const WrappedSheet = withUniwind(TrueSheet);
 
 export type SheetRef = React.RefObject<TrueSheet | null>;
 
+const SheetRefContext = createContext<SheetRef | undefined>(undefined);
+
 export function useSheetRef() {
   return useRef<TrueSheet>(null);
+}
+
+/** Get the ref of the sheet this is used in. */
+export function useParentSheetRef() {
+  return use(SheetRefContext);
+}
+
+/** Wraps a callback with a function that dismisses the sheet. */
+export function useSheetAction() {
+  const sheetRef = useParentSheetRef();
+  return useCallback(
+    (cb: () => void | Promise<void>) => {
+      return async () => {
+        sheetRef?.current?.dismiss();
+        await cb();
+      };
+    },
+    [sheetRef],
+  );
 }
 
 //#region Scroll Context
@@ -31,10 +59,12 @@ const ScrollableRefContext = createContext<AnimatedRef<any>>(null as never);
 //#region Sheet
 interface SheetProps extends Pick<
   TrueSheetProps,
-  "name" | "dismissible" | "children" | "header"
+  "dismissible" | "children" | "header" | "footer"
 > {
   ref?: SheetRef;
 
+  /** Called when sheet is dismissed. */
+  onCleanup?: VoidFunction;
   /** Callback to know if the sheet is presented or not. */
   setVisibility?: (visible: boolean) => void;
 }
@@ -48,19 +78,21 @@ export function Sheet(props: SheetProps) {
     <ScrollableRefContext value={scrollableRef}>
       <WrappedSheet
         ref={props.ref}
-        name={props.name}
         detents={["auto"]}
         dismissible={props.dismissible}
         scrollableRef={scrollableRef}
 
         onWillPresent={() => props.setVisibility?.(true)}
-        onDidDismiss={() => props.setVisibility?.(false)}
+        onDidDismiss={() => {
+          props.onCleanup?.();
+          props.setVisibility?.(false);
+        }}
 
-        header={props.header ?? <SheetHeader />}
+        header={props.header}
         headerStyle={{ backgroundColor }}
         //? We get incorrect automatic insets for `SheetLegendList` if we
         //? don't provide a footer with a height.
-        footer={<View className="h-px" />}
+        footer={props.footer ?? <View className="h-px" />}
         footerOptions={{ position: "absolute" }}
 
         maxContentHeight={MAX_SHEET_HEIGHT}
@@ -69,32 +101,27 @@ export function Sheet(props: SheetProps) {
         backgroundColor={backgroundColor}
         style={{ backgroundColor }}
       >
-        {props.children}
+        <SheetRefContext value={props.ref}>{props.children}</SheetRefContext>
       </WrappedSheet>
     </ScrollableRefContext>
   );
 }
 //#endregion
 
-//#region Decoration
-export function SheetHeader({
-  children,
-  showHandle = true,
+//#region Scrollables
+export function SheetLegendList<TData>({
+  ref,
+  contentContainerClassName,
   ...props
-}: ViewProps & { showHandle?: boolean }) {
-  const { border } = useTheme().colors;
+}: LegendListProps<TData>) {
+  const scrollableRef = use(ScrollableRefContext);
+  useImperativeHandle(ref, () => scrollableRef.current);
   return (
-    <View {...props}>
-      {showHandle ? (
-        <View
-          style={{ backgroundColor: border }}
-          className="mx-auto my-2.5 h-1 w-8 rounded-full"
-        />
-      ) : (
-        <View className="h-2.5" />
-      )}
-      {children}
-    </View>
+    <LegendList
+      ref={scrollableRef}
+      {...props}
+      contentContainerClassName={cn("gap-1.5 p-2", contentContainerClassName)}
+    />
   );
 }
 //#endregion
@@ -128,7 +155,7 @@ function SheetScrollView({
     <ScrollView
       ref={scrollableRef}
       {...props}
-      contentContainerClassName={cn("gap-4 p-4", contentContainerClassName)}
+      contentContainerClassName={cn("gap-4 p-2", contentContainerClassName)}
     />
   );
 }

@@ -1,9 +1,30 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import type { SQLWrapper } from "drizzle-orm";
+import { sql } from "drizzle-orm";
+import type { AnySQLiteColumn, SQLiteColumn } from "drizzle-orm/sqlite-core";
 import type { ParseKeys } from "i18next";
 
 import i18next from "~/modules/i18n";
+
+//#region Custom Filters
+//? Ref: https://orm.drizzle.team/docs/sql#sql-in-orderby
+
+/**
+ * Case-insensitive `asc` function. If 2 values are the "same", the
+ * uppercase one comes first.
+ */
+export const iAsc = (column: AnySQLiteColumn | SQLiteColumn | SQLWrapper) =>
+  sql`${column} COLLATE NOCASE ASC, ${column} ASC`;
+
+/**
+ * Case-insensitive `desc` function. If 2 values are the "same", the
+ * lowercase one comes first.
+ */
+export const iDesc = (column: AnySQLiteColumn | SQLiteColumn | SQLWrapper) =>
+  sql`${column} COLLATE NOCASE DESC, ${column} DESC`;
+//#endregion
 
 /** Ensures an item is defined or an array has at least 1 item. */
 type DefinedResult<TData> = TData extends null | undefined

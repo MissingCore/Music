@@ -9,13 +9,14 @@ import { View } from "react-native";
 
 import { useBackHandler } from "~/hooks/useBackHandler";
 
+import { PlaylistSheetBase } from "~/_next/navigation/sheets/playlist-base";
+
 import { BlurContainer } from "~/_next/components/blur-container";
 import { IconButton } from "~/_next/components/button-icon";
 import { ConfirmAction } from "~/_next/components/confirm-action";
 import type { SheetRef } from "~/_next/components/sheet";
 import { useSheetRef } from "~/_next/components/sheet";
 import { Text } from "~/_next/components/typography";
-import { AddToPlaylistsSheetBase } from "~/modules/media/components/AddToPlaylistsSheetBase";
 import { useMultiSelectStore } from "./store";
 import { Selected } from "./actions";
 
@@ -104,7 +105,7 @@ function AddToPlaylistSheet(props: { ref: SheetRef }) {
     [],
   );
   return (
-    <AddToPlaylistsSheetBase
+    <PlaylistSheetBase
       ref={props.ref}
       onToggleInPlaylist={toggleInPlaylist}
       onResolve={Selected.clear}

@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { chunkArray, columnMajorOrder } from "../object";
+import { chunkArray, columnMajorOrder, omitKeys } from "../object";
 
 describe("chunkArray", () => {
   test("splits into chunks and keeps the remainder", () => {
@@ -47,5 +47,19 @@ describe("columnMajorOrder", () => {
 
   test("throws if we pass more data than expected", () => {
     expect(() => columnMajorOrder([1, 2], { numCol: 1, numRow: 1 })).toThrow();
+  });
+});
+
+describe("omitKeys", () => {
+  test("returns object with specified keys excluded", () => {
+    expect(omitKeys({ a: 1, b: 2, c: 3, d: 4 }, ["b", "d"])).toEqual({
+      a: 1,
+      c: 3,
+    });
+  });
+
+  test("returns an equal object when no keys are omitted", () => {
+    const obj = { a: 1, b: 2, c: 3, d: 4 };
+    expect(omitKeys(obj, [])).toEqual(obj);
   });
 });

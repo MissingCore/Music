@@ -1,6 +1,8 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import type { albums, artists, tracks } from "~/db/schema";
+
 export namespace MediaItem {
   interface Base {
     id: string;
@@ -19,6 +21,11 @@ export namespace MediaItem {
   export interface DisplayTrack2 extends Base {
     album: string | null;
   }
+
+  export type Track = typeof tracks.$inferSelect & {
+    album: typeof albums.$inferSelect | null;
+    artists: Array<typeof artists.$inferSelect> | null;
+  };
 }
 
 export namespace Connector {
@@ -63,12 +70,26 @@ export namespace Connector {
     /** Return a list of track ids (with no sort preference). */
     getTrackIds(id: string): Promise<Array<{ id: string }>>;
   }
+
+  export interface Playlist {
+    /** Get the ids of playlists already saved. */
+    ids(): Promise<string[]>;
+  }
+
+  export interface Track {
+    /** Get information about this track. */
+    get(id: string): Promise<MediaItem.Track>;
+  }
 }
 
 export interface Adapter<
   TArtistConnector extends Connector.Artist = Connector.Artist,
   TGenreConnector extends Connector.Genre = Connector.Genre,
+  TPlaylistConnector extends Connector.Playlist = Connector.Playlist,
+  TTrackConnector extends Connector.Track = Connector.Track,
 > {
   artist: TArtistConnector;
   genre: TGenreConnector;
+  playlist: TPlaylistConnector;
+  track: TTrackConnector;
 }
