@@ -74,7 +74,7 @@ export function TrackSheet() {
 //#region AddToPlaylist Sheet
 function TrackToPlaylistsSheet({ id }: { id: string }) {
   const { data: inList } = useTrackPlaylists(id);
-  const insertAtEnd = usePreferenceStore((s) => s.playlistTrackInsertOrder);
+  const insertAtEnd = usePreferenceStore((s) => s.insertAtEndofPlaylist);
 
   const onToggleInPlaylist = useCallback(
     async (playlistName: string) => {

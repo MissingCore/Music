@@ -24,8 +24,8 @@ import { useSheetRef } from "~/components/Sheet/useSheetRef";
 export default function ScanningSettings() {
   const { t } = useTranslation();
   const rescanOnLaunch = usePreferenceStore((s) => s.rescanOnLaunch);
-  const playlistTrackInsertOrder = usePreferenceStore(
-    (s) => s.playlistTrackInsertOrder,
+  const insertAtEndofPlaylist = usePreferenceStore(
+    (s) => s.insertAtEndofPlaylist,
   );
   const rescan = useRescanForTracks();
   const sheetRefs = ScanningConfigurations.useScanningSheetRefs();
@@ -69,8 +69,8 @@ export default function ScanningSettings() {
 
         <SegmentedList.Item
           labelText="feat.playlist.extra.insertionOrder"
-          onPress={PreferenceTogglers.toggleKey("playlistTrackInsertOrder")}
-          Trailing={<Switch enabled={playlistTrackInsertOrder} />}
+          onPress={PreferenceTogglers.toggleKey("insertAtEndofPlaylist")}
+          Trailing={<Switch enabled={insertAtEndofPlaylist} />}
         />
       </ListLayout>
     </>
