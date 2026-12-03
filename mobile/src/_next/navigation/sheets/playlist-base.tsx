@@ -16,7 +16,6 @@ import { useTheme } from "~/_next/context/theme-context";
 import { clearAllQueries } from "~/lib/react-query";
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
 import { wait } from "~/_next/utils/promise";
-import { cn } from "~/_next/utils/style";
 import { IconButton } from "~/_next/components/button-icon";
 import { Icon } from "~/_next/components/icon";
 import { TextInput } from "~/_next/components/input";
@@ -86,7 +85,6 @@ export function PlaylistSheetBase({
   return (
     <Sheet
       ref={ref}
-      header={<></>}
       footer={
         <CreateForm
           listEntries={playlistNames ?? []}
@@ -117,10 +115,9 @@ export function PlaylistSheetBase({
             </Ripple>
           );
         }}
-        contentContainerClassName={cn(
-          "gap-1.5 p-2",
-          playlistNames?.length === 0 && "pb-0",
-        )}
+        contentContainerClassName={
+          playlistNames?.length === 0 ? "pb-0" : undefined
+        }
       />
     </Sheet>
   );

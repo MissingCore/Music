@@ -11,7 +11,7 @@ import { FormProvider, useBackAction, useSubmitAction } from ".";
 import { IconButton } from "~/_next/components/button-icon";
 import { Marquee } from "~/_next/components/marquee";
 import type { SheetRef } from "~/_next/components/sheet";
-import { ScrollableSheet, SheetHeader } from "~/_next/components/sheet";
+import { ScrollableSheet } from "~/_next/components/sheet";
 import { Text } from "~/_next/components/typography";
 
 export function FormSheet<TSchema extends v.ObjectSchema<any, any>>({
@@ -46,14 +46,12 @@ function FormSheetHeader({ label }: { label: string }) {
   const backAction = useBackAction();
   const submitAction = useSubmitAction();
   return (
-    <SheetHeader showHandle={false}>
-      <View className="flex-row items-center justify-between px-2">
-        <IconButton {...backAction} />
-        <Marquee center>
-          <Text bold>{label}</Text>
-        </Marquee>
-        <IconButton {...submitAction} className="disabled:opacity-25" />
-      </View>
-    </SheetHeader>
+    <View className="flex-row items-center justify-between p-2 pb-0">
+      <IconButton {...backAction} />
+      <Marquee center>
+        <Text bold>{label}</Text>
+      </Marquee>
+      <IconButton {...submitAction} className="disabled:opacity-25" />
+    </View>
   );
 }

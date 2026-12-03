@@ -51,11 +51,7 @@ export function TrackSheet(props: { ref: SheetRef }) {
   const playlistSheetRef = useSheetRef();
   return (
     <>
-      <ScrollableSheet
-        ref={props.ref}
-        header={<></>}
-        contentContainerClassName="p-2"
-      >
+      <ScrollableSheet ref={props.ref}>
         {data ? (
           <>
             <Header data={data} />

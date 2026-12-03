@@ -10,7 +10,6 @@ import {
   useImperativeHandle,
   useRef,
 } from "react";
-import type { ViewProps } from "react-native";
 import { View } from "react-native";
 import type { AnimatedRef } from "react-native-reanimated";
 import { useAnimatedRef } from "react-native-reanimated";
@@ -89,7 +88,7 @@ export function Sheet(props: SheetProps) {
           props.setVisibility?.(false);
         }}
 
-        header={props.header ?? <SheetHeader />}
+        header={props.header}
         headerStyle={{ backgroundColor }}
         //? We get incorrect automatic insets for `SheetLegendList` if we
         //? don't provide a footer with a height.
@@ -109,37 +108,21 @@ export function Sheet(props: SheetProps) {
 }
 //#endregion
 
-//#region Decoration
-export function SheetHeader({
-  children,
-  showHandle = true,
-  ...props
-}: ViewProps & { showHandle?: boolean }) {
-  const { border } = useTheme().colors;
-  return (
-    <View {...props}>
-      {showHandle ? (
-        <View
-          style={{ backgroundColor: border }}
-          className="mx-auto my-2.5 h-1 w-8 rounded-full"
-        />
-      ) : (
-        <View className="h-2.5" />
-      )}
-      {children}
-    </View>
-  );
-}
-//#endregion
-
 //#region Scrollables
 export function SheetLegendList<TData>({
   ref,
+  contentContainerClassName,
   ...props
 }: LegendListProps<TData>) {
   const scrollableRef = use(ScrollableRefContext);
   useImperativeHandle(ref, () => scrollableRef.current);
-  return <LegendList ref={scrollableRef} {...props} />;
+  return (
+    <LegendList
+      ref={scrollableRef}
+      {...props}
+      contentContainerClassName={cn("gap-1.5 p-2", contentContainerClassName)}
+    />
+  );
 }
 //#endregion
 
@@ -172,7 +155,7 @@ function SheetScrollView({
     <ScrollView
       ref={scrollableRef}
       {...props}
-      contentContainerClassName={cn("gap-4 p-4", contentContainerClassName)}
+      contentContainerClassName={cn("gap-4 p-2", contentContainerClassName)}
     />
   );
 }
