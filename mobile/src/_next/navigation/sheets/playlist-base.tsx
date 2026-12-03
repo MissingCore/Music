@@ -158,7 +158,7 @@ function CreateForm(props: {
           editable={!props.disabled && !inputForm.isSubmitting}
           value={inputForm.value}
           onChangeText={inputForm.onChange}
-          className="shrink grow px-2"
+          className="shrink grow px-3"
         />
         <IconButton
           icon="add"
