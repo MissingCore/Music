@@ -22,19 +22,25 @@ export default function Albums() {
   const showEPs = useSessionStore((s) => s.showEPs);
   const showAlbums = useSessionStore((s) => s.showAlbums);
 
-  const filteredData = useMemo(
+  const filteredAndAliasedData = useMemo(
     () =>
-      data?.filter(({ isEP, trackCount }) => {
-        let condition = trackCount >= minAlbumLength;
-        if (!showSingles) condition = condition && trackCount > 1;
-        if (!showEPs) condition = condition && !isEP;
-        if (!showAlbums) condition = condition && (trackCount === 1 || isEP);
-        return condition;
-      }),
+      data
+        ?.filter(({ isEP, trackCount }) => {
+          let condition = trackCount >= minAlbumLength;
+          if (!showSingles) condition = condition && trackCount > 1;
+          if (!showEPs) condition = condition && !isEP;
+          if (!showAlbums) condition = condition && (trackCount === 1 || isEP);
+          return condition;
+        })
+        .map((al) => {
+          if (al.trackCount !== 1) return al;
+          return { ...al, name: al.alias ?? al.name };
+        })
+        .sort((a, b) => a.name.localeCompare(b.name)),
     [data, minAlbumLength, showSingles, showEPs, showAlbums],
   );
 
-  const sortedData = useViewOrder("album", filteredData);
+  const sortedData = useViewOrder("album", filteredAndAliasedData);
   const presets = useViewLayout("album", sortedData, formatData);
 
   return (
