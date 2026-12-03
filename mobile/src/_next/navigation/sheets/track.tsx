@@ -65,11 +65,7 @@ export function TrackSheet(props: { ref: SheetRef }) {
           </>
         ) : null}
       </ScrollableSheet>
-      <TrackToPlaylistsSheet
-        key={data?.id}
-        ref={playlistSheetRef}
-        trackId={data?.id ?? ""}
-      />
+      <TrackToPlaylistsSheet ref={playlistSheetRef} trackId={data?.id ?? ""} />
     </>
   );
 }
