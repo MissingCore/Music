@@ -1,7 +1,12 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { getMetadata } from "@missingcore/react-native-metadata-retriever";
+import { eq } from "drizzle-orm";
 import { createContext, use, useMemo } from "react";
+
+import { db } from "~/db";
+import { tracks } from "~/db/schema";
 
 import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 
@@ -32,6 +37,20 @@ export function SharedInstanceUIProvider(props: SharedInstanceUIProviderProps) {
       presentTrack: async (id) => {
         try {
           const data = await LocalMediaAdapter.track.get(id);
+          //? Fetch sample rate if it's not defined, which is possible if
+          //? the user uses the MediaStore scanner.
+          if (!data.sampleRate) {
+            try {
+              const res = await getMetadata(data.uri, ["sampleRate"]);
+              data.sampleRate = res.sampleRate;
+              // Update track in background.
+              if (res.sampleRate)
+                db.update(tracks)
+                  .set({ sampleRate: res.sampleRate })
+                  .where(eq(tracks.id, id));
+            } catch {}
+          }
+
           setTrackSheetData(data);
           await wait(1);
           trackSheetRef.current?.present();
