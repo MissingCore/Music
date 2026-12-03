@@ -20,11 +20,13 @@ import { useCallback, useMemo, useRef } from "react";
 import { StyleSheet } from "react-native";
 import { PortalHost as TeleportHost } from "react-native-teleport";
 
+import { SharedInstanceUIProvider } from "~/_next/navigation/layout/shared-instance-ui";
 import {
   Artist,
   ArtistTopTracks,
 } from "~/_next/navigation/screens/artist/[id]";
 import { Genre } from "~/_next/navigation/screens/genre/[id]";
+
 import Home from "./screens/HomeView";
 import Album from "./screens/albums/CurrentView";
 import ModifyAlbum from "./screens/albums/ModifyView";
@@ -234,7 +236,7 @@ function RootScreens(_: RootScreensProps) {
 export const RootStack = createNativeStackNavigator({
   initialRouteName: "HomeScreens",
   layout: ({ children }) => (
-    <>
+    <SharedInstanceUIProvider>
       {children}
       <BottomActions />
       <TrackSheet />
@@ -243,7 +245,7 @@ export const RootStack = createNativeStackNavigator({
       <MultiSelectListeners />
       <PortalHost />
       <TeleportHost name="default" style={StyleSheet.absoluteFill} />
-    </>
+    </SharedInstanceUIProvider>
   ),
   screenLayout: ({ children }) => <DeferredRender>{children}</DeferredRender>,
   screenOptions: {
