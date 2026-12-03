@@ -110,6 +110,7 @@ export async function getAlbumsSummary<
       ...albumFields,
       maxYear: max(orderedAlbumTracks.year),
       duration: sum(orderedAlbumTracks.duration),
+      addedTime: max(orderedAlbumTracks.addedTime),
       trackCount: count(orderedAlbumTracks.id),
       alias: min(orderedAlbumTracks.name),
       //! This field is "hacked" in.
@@ -141,6 +142,7 @@ export async function getAlbumsSummary<
       ...album,
       artistName: AlbumArtistsKey.toString(album.artistsKey),
       duration: Number(album.duration) || 0,
+      addedTime: album.addedTime ?? -1,
       ...(withTracks ? { tracks: parseAlbumTracks(tracks) } : {}),
     }))
     .sort((a, b) => a.name.localeCompare(b.name)) as TWithTracks extends true

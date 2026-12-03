@@ -22,7 +22,7 @@ type SortOption =
   | "modificationTime";
 
 export const SortOptions = {
-  album: ["name", "artistName", "duration", "trackCount"],
+  album: ["name", "artistName", "duration", "addedTime", "trackCount"],
   artist: ["name", "duration", "trackCount"],
   folder: [
     "name",
