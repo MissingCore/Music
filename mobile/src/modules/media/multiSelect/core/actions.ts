@@ -110,11 +110,13 @@ export async function updateTracksInPlaylist(config: {
     let newTrackListSet = new Set(prevPlaylistTrackIds);
     if (shouldRemove) newTrackListSet = newTrackListSet.difference(trackIds);
     else {
+      //? Extract only the tracks that don't exist in the playlist already.
+      const newTrackIds = trackIds.difference(newTrackListSet);
       //? When `insertAtEndOfPlaylist = true`, insert tracks at the end of the playlist.
       newTrackListSet = new Set(
         preferenceStore.getState().insertAtEndOfPlaylist
-          ? [...newTrackListSet, ...trackIds]
-          : [...trackIds, ...newTrackListSet],
+          ? [...newTrackListSet, ...newTrackIds]
+          : [...newTrackIds, ...newTrackListSet],
       );
     }
 
