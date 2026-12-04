@@ -24,7 +24,6 @@ import { AlbumArtistsKey } from "./utils";
 import type { CommonTrack, DrizzleFilter } from "../types";
 import { commonTracksOrIds, fromJSONArrayString } from "../utils";
 import { commonTrackColumns, structuredTracksView } from "../views";
-import { Stopwatch } from "~/utils/debug";
 
 type InsertedAlbum = typeof albums.$inferInsert;
 
@@ -95,9 +94,6 @@ export async function getAlbumTracks<
 export async function getAlbumsSummary<
   TWithTracks extends boolean | undefined = false,
 >(withTracks?: TWithTracks, conditions?: DrizzleFilter) {
-  const stopwatch = new Stopwatch();
-  stopwatch.start();
-
   const orderedAlbumTracks = db
     .select()
     .from(structuredTracksView)
