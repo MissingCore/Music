@@ -167,15 +167,17 @@ export async function createPlaylist(entry: {
   tracks?: Array<{ id: string }>;
 }) {
   const name = sanitizePlaylistName(entry.name);
-  return db.transaction(async (tx) => {
-    await tx.insert(playlists).values({ name }).onConflictDoNothing();
+  return db.transaction((tx) => {
+    tx.insert(playlists).values({ name }).onConflictDoNothing().run();
     // Create playlist-track relations.
     if (entry.tracks && entry.tracks.length > 0) {
-      await tx.insert(tracksToPlaylists).values(
-        entry.tracks.map((t, position) => {
-          return { playlistName: name, trackId: t.id, position };
-        }),
-      );
+      tx.insert(tracksToPlaylists)
+        .values(
+          entry.tracks.map((t, position) => {
+            return { playlistName: name, trackId: t.id, position };
+          }),
+        )
+        .run();
     }
   });
 }
@@ -189,12 +191,12 @@ export async function updatePlaylist(
   const { name, tracks, ...rest } = values;
   const sanitizedName = name ? sanitizePlaylistName(name) : undefined;
   const targetName = sanitizedName ?? id;
-  return db.transaction(async (tx) => {
+  return db.transaction((tx) => {
     try {
-      await tx
-        .update(playlists)
+      tx.update(playlists)
         .set({ ...rest, name: sanitizedName })
-        .where(eq(playlists.name, id));
+        .where(eq(playlists.name, id))
+        .run();
     } catch (err) {
       if (!(err as Error).message.includes("No values to set")) {
         // If we tried to change the playlist name that's already in use.
@@ -206,16 +208,18 @@ export async function updatePlaylist(
     if (tracks) {
       // If we also rename the playlist, the foreign key relation will auto-update
       // to the new playlist name.
-      await tx
-        .delete(tracksToPlaylists)
-        .where(eq(tracksToPlaylists.playlistName, targetName));
+      tx.delete(tracksToPlaylists)
+        .where(eq(tracksToPlaylists.playlistName, targetName))
+        .run();
       // Re-add relations if they exist.
       if (tracks.length > 0) {
-        await tx.insert(tracksToPlaylists).values(
-          tracks.map((t, position) => {
-            return { playlistName: targetName, trackId: t.id, position };
-          }),
-        );
+        tx.insert(tracksToPlaylists)
+          .values(
+            tracks.map((t, position) => {
+              return { playlistName: targetName, trackId: t.id, position };
+            }),
+          )
+          .run();
       }
     }
   });

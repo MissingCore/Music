@@ -159,9 +159,9 @@ export async function updateAlbum(id: string, values: Partial<InsertedAlbum>) {
 
 //#region PUT Methods
 /** Create/update album entries and its relations. Returns the created albums. */
-export function upsertAlbums(entries: InsertedAlbum[]) {
-  return db.transaction(async (tx) => {
-    const results = await tx
+export async function upsertAlbums(entries: InsertedAlbum[]) {
+  return db.transaction((tx) => {
+    const results = tx
       .insert(albums)
       .values(entries)
       .onConflictDoUpdate({
@@ -170,7 +170,8 @@ export function upsertAlbums(entries: InsertedAlbum[]) {
         // a value if a conflict occurs.
         set: { name: sql`excluded.name` },
       })
-      .returning();
+      .returning()
+      .all();
 
     // Create album-artist relations along with artists if they don't exist.
     const newArtists = new Set<string>();
@@ -184,13 +185,13 @@ export function upsertAlbums(entries: InsertedAlbum[]) {
 
     if (newRels.length > 0) {
       const artistEntries = [...newArtists].map((name) => ({ name }));
-      await tx.insert(artists).values(artistEntries).onConflictDoNothing();
+      tx.insert(artists).values(artistEntries).onConflictDoNothing().run();
       // Remove old album-artist relations before inserting new ones.
       const albumIds = results.map(({ id }) => id);
-      await tx
-        .delete(albumsToArtists)
-        .where(inArray(albumsToArtists.albumId, albumIds));
-      await tx.insert(albumsToArtists).values(newRels).onConflictDoNothing();
+      tx.delete(albumsToArtists)
+        .where(inArray(albumsToArtists.albumId, albumIds))
+        .run();
+      tx.insert(albumsToArtists).values(newRels).onConflictDoNothing().run();
     }
 
     return results;
