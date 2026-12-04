@@ -420,7 +420,8 @@
         "m3uImport": null,
         "m3uExport": null,
         "absolute": null,
-        "relative": null
+        "relative": null,
+        "insertionOrder": null
       }
     },
     "trackMetadata": {
