@@ -10,6 +10,7 @@ import {
   useImperativeHandle,
   useRef,
 } from "react";
+import type { ViewProps } from "react-native";
 import { View } from "react-native";
 import type { AnimatedRef } from "react-native-reanimated";
 import { useAnimatedRef } from "react-native-reanimated";
@@ -92,8 +93,9 @@ export function Sheet(props: SheetProps) {
         headerStyle={{ backgroundColor }}
         //? We get incorrect automatic insets for `SheetLegendList` if we
         //? don't provide a footer with a height.
-        footer={props.footer ?? <View className="h-px" />}
+        footer={props.footer ?? <SheetFooter />}
         footerOptions={{ position: "absolute" }}
+        footerStyle={{ backgroundColor }}
 
         maxContentHeight={MAX_SHEET_HEIGHT}
         grabber={false}
@@ -104,6 +106,19 @@ export function Sheet(props: SheetProps) {
         <SheetRefContext value={props.ref}>{props.children}</SheetRefContext>
       </WrappedSheet>
     </ScrollableRefContext>
+  );
+}
+//#endregion
+
+//#region Decoration
+export function SheetFooter({ className, style, ...props }: ViewProps) {
+  const { background: backgroundColor } = useTheme().colors;
+  return (
+    <View
+      {...props}
+      className={cn("min-h-px", className)}
+      style={[{ backgroundColor }, style]}
+    />
   );
 }
 //#endregion

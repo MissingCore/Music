@@ -22,7 +22,7 @@ import { TextInput } from "~/_next/components/input";
 import { Marquee } from "~/_next/components/marquee";
 import { Ripple } from "~/_next/components/ripple";
 import type { SheetRef } from "~/_next/components/sheet";
-import { Sheet, SheetLegendList } from "~/_next/components/sheet";
+import { Sheet, SheetFooter, SheetLegendList } from "~/_next/components/sheet";
 import { Text } from "~/_next/components/typography";
 import { useInputForm } from "~/modules/form/useInputForm";
 
@@ -129,7 +129,7 @@ function CreateForm(props: {
   handleCreatedPlaylist: (playlistName: string) => Promise<void>;
 }) {
   const { t } = useTranslation();
-  const { background, surface, accent } = useTheme().colors;
+  const { surface, accent } = useTheme().colors;
   const inputForm = useInputForm({
     onSubmit: props.handleCreatedPlaylist,
     onError: (trimmedName) => {
@@ -149,7 +149,7 @@ function CreateForm(props: {
   });
 
   return (
-    <View className="p-2 pt-0" style={{ backgroundColor: background }}>
+    <SheetFooter className="p-2 pt-0">
       <View
         className="flex-row items-center overflow-hidden rounded-full"
         style={{ backgroundColor: surface }}
@@ -173,6 +173,6 @@ function CreateForm(props: {
           style={{ backgroundColor: accent }}
         />
       </View>
-    </View>
+    </SheetFooter>
   );
 }
