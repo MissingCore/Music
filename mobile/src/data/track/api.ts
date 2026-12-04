@@ -186,7 +186,7 @@ type ErrorInfo = { errorName: string; errorMessage: string };
 export async function deleteTracks(
   entries: Array<{ id: string; errorInfo?: ErrorInfo }>,
 ) {
-  return db.transaction(async (tx) => {
+  return db.transaction((tx) => {
     const removedIds: string[] = [];
     const erroredIds = new Set<string>();
     const errorInfoMap: Record<string, ErrorInfo> = {};
@@ -198,14 +198,15 @@ export async function deleteTracks(
       }
     }
 
-    const deletedTracks = await tx
+    const deletedTracks = tx
       .delete(tracks)
       .where(inArray(tracks.id, removedIds))
       .returning({
         id: tracks.id,
         uri: tracks.uri,
         modificationTime: tracks.modificationTime,
-      });
+      })
+      .all();
 
     // Exit early if we don't need to add entries to the `InvalidTrack` schema.
     if (erroredIds.size === 0 || deletedTracks.length === 0) return;
@@ -220,8 +221,7 @@ export async function deleteTracks(
 
     if (invalidTracksEntries.length === 0) return;
     // Insert into `InvalidTrack` schema.
-    await tx
-      .insert(invalidTracks)
+    tx.insert(invalidTracks)
       .values(invalidTracksEntries)
       .onConflictDoUpdate({
         target: invalidTracks.id,
@@ -231,7 +231,8 @@ export async function deleteTracks(
           "errorName",
           "errorMessage",
         ]),
-      });
+      })
+      .run();
   });
 }
 //#endregion

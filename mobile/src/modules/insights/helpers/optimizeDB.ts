@@ -115,9 +115,9 @@ async function optimizeDB() {
       if (updatedEvents.length > 0) {
         // Delete all entries in the current month and insert our aggregated
         // entries.
-        await db.transaction(async (tx) => {
-          await tx.delete(tracksPlayEvents).where(rangeCond);
-          await tx.insert(tracksPlayEvents).values(updatedEvents);
+        db.transaction((tx) => {
+          tx.delete(tracksPlayEvents).where(rangeCond).run();
+          tx.insert(tracksPlayEvents).values(updatedEvents).run();
         });
       }
 
