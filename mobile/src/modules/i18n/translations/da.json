@@ -420,7 +420,8 @@
         "m3uImport": "Importér M3U-playliste",
         "m3uExport": "Eksportér som M3U-fil",
         "absolute": "Absolut",
-        "relative": "Relativ"
+        "relative": "Relativ",
+        "insertionOrder": null
       }
     },
     "trackMetadata": {

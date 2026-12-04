@@ -420,7 +420,8 @@
         "m3uImport": "导入 M3U 播放列表",
         "m3uExport": "导出为 M3U 播放列表",
         "absolute": "绝对路径",
-        "relative": "相对路径"
+        "relative": "相对路径",
+        "insertionOrder": null
       }
     },
     "trackMetadata": {
