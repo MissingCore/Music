@@ -33,10 +33,10 @@ const LIGHT_THEME: Theme = {
     background: "#F2F2F2",
     secondaryBackground: "#FFFFFF",
     tertiaryBackground: "#D9D9D9",
-    tertiaryBackgroundAlpha: "#D9D9D999", // 60% opacity
+    tertiaryBackgroundAlpha: "#D9D9D9BF", // 75% Opacity
 
     label: "#000000",
-    secondaryLabel: "#1C1C1C99", // 60% opacity
+    secondaryLabel: "#1C1C1CBF", // 75% Opacity
     placeholderText: "#1C1C1C4D", // 30% opacity
 
     separator: "#1C1C1C4D", // 30% opacity
@@ -56,10 +56,10 @@ const DARK_THEME: Theme = {
     background: "#000000",
     secondaryBackground: "#1C1C1C",
     tertiaryBackground: "#292929",
-    tertiaryBackgroundAlpha: "#29292999", // 60% opacity
+    tertiaryBackgroundAlpha: "#292929BF", // 75% Opacity
 
     label: "#FFFFFF",
-    secondaryLabel: "#E3E3E399", // 60% opacity
+    secondaryLabel: "#E3E3E3BF", // 75% Opacity
     placeholderText: "#E3E3E34D", // 30% opacity
 
     separator: "#E3E3E34D", // 30% opacity

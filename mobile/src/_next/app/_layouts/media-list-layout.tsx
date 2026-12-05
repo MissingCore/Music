@@ -173,7 +173,7 @@ export function ActionBar(props: {
   const source = usePlayFromSource();
   return (
     <View className="mt-4 w-full flex-row items-center justify-center gap-2">
-      <View className="size-full max-w-24 shrink-0 flex-row items-center justify-end gap-2">
+      <View className="size-full max-w-26 shrink-0 flex-row items-center justify-end gap-2">
         {props.LeftActions}
       </View>
       <IconButton
@@ -184,9 +184,9 @@ export function ActionBar(props: {
         iconColor="background"
         color="label"
         filled
-        className="max-w-36 shrink grow disabled:opacity-50"
+        className="h-12 max-w-32 shrink grow disabled:opacity-50"
       />
-      <View className="size-full max-w-24 shrink-0 flex-row items-center justify-start gap-2">
+      <View className="size-full max-w-26 shrink-0 flex-row items-center justify-start gap-2">
         {props.RightActions}
       </View>
     </View>
@@ -210,6 +210,7 @@ export function AddToQueueAction(props: {
           accessibilityLabel={t("feat.queue.extra.add")}
           onPress={() => setVisible((prev) => !prev)}
           disabled={props.disabled}
+          className="size-12"
         />
       }
       dismissHandling
@@ -223,7 +224,7 @@ export function AddToQueueAction(props: {
           setVisible(false);
         }}
         color="label"
-        className="justify-start"
+        className="w-full justify-start rounded-none"
       />
       <TextButton
         icon="list-end"
@@ -233,7 +234,7 @@ export function AddToQueueAction(props: {
           setVisible(false);
         }}
         color="label"
-        className="justify-start"
+        className="w-full justify-start rounded-none"
       />
     </Menu>
   );
@@ -247,6 +248,7 @@ export function EditAction(props: { onPress: VoidFunction }) {
       icon="pencil"
       accessibilityLabel={t("form.edit")}
       onPress={props.onPress}
+      className="size-12"
     />
   );
 }

@@ -40,9 +40,9 @@ export function ThemeProvider({
         ...mergedColors,
         tertiaryBackgroundAlpha: withAlpha(
           mergedColors.tertiaryBackground,
-          0.6,
+          0.75,
         ),
-        secondaryLabel: withAlpha(tintedLabelColor.toHex(), 0.6),
+        secondaryLabel: withAlpha(tintedLabelColor.toHex(), 0.75),
         placeholderText: withAlpha(tintedLabelColor.toHex(), 0.3),
         separator: withAlpha(tintedLabelColor.toHex(), 0.3),
       },
