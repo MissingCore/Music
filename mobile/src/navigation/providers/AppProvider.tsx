@@ -100,7 +100,7 @@ function SystemBars() {
 //#region Root Theme Provider
 function RootThemeProvider(props: { children: React.ReactNode }) {
   const currentTheme = useTheme();
-  const TranslatedTheme = useMemo(
+  const translatedTheme = useMemo(
     () => ({
       background: currentTheme.surface,
       secondaryBackground: currentTheme.surfaceContainerLowest,
@@ -119,7 +119,7 @@ function RootThemeProvider(props: { children: React.ReactNode }) {
   return (
     <ThemeProvider
       scheme={currentTheme.scheme}
-      colors={TranslatedTheme}
+      colors={translatedTheme}
       fonts={currentFonts}
     >
       {props.children}
