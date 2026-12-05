@@ -31,6 +31,7 @@ import {
   useCurrentScheme,
   useTheme,
 } from "~/modules/customization/theme/hooks";
+import { AppStateListener } from "~/_next/shared/hooks/use-in-foreground";
 
 const SafeAreaProvider = withUniwind(RawSafeAreaProvider);
 
@@ -41,6 +42,7 @@ export function AppProvider(props: { children: React.ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <PortalProvider>
           <ListenerStateStoreProvider />
+          <AppStateListener />
           {props.children}
           <ToastProvider />
           <SystemBars />

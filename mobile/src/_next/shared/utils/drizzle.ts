@@ -5,8 +5,7 @@ import type { SQLWrapper } from "drizzle-orm";
 import { sql } from "drizzle-orm";
 import type { AnySQLiteColumn, SQLiteColumn } from "drizzle-orm/sqlite-core";
 import type { ParseKeys } from "i18next";
-
-import i18next from "~/modules/i18n";
+import { t } from "i18next";
 
 //#region Custom Filters
 //? Ref: https://orm.drizzle.team/docs/sql#sql-in-orderby
@@ -40,7 +39,7 @@ export async function throwIfNoResults<TData>(
 ) {
   const result = await query;
   if (!result || (Array.isArray(result) && result.length === 0)) {
-    throw new Error(i18next.t(errMsg));
+    throw new Error(t(errMsg));
   }
   return result as DefinedResult<TData>;
 }
