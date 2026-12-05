@@ -19,6 +19,14 @@ describe("adjustLightness", () => {
     expect(adjustLightness(color).toHsl().l).toBe(color.toHsl().l + 10);
     expect(adjustLightness(color, 25).toHsl().l).toBe(color.toHsl().l + 25);
   });
+
+  test("enforces minimum lightness for dark colors", () => {
+    const color = colord("#000");
+    const color2 = colord("#4D0011");
+
+    expect(adjustLightness(color, undefined, 25).toHsl().l).toBe(25);
+    expect(adjustLightness(color2, 5, 25).toHsl().l).toBe(25);
+  });
 });
 
 describe("clampLightness", () => {

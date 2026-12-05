@@ -7,10 +7,15 @@ import { colord } from "colord";
 //? Define type here to reduce likelihood of unintentionally adding circular dependencies.
 type HexColor = `#${string}`;
 
-/** Converts color to HSL and adjusts the lightness. */
-export function adjustLightness(color: Colord, amount = 10) {
+/**
+ * Converts color to HSL and adjusts the lightness.
+ *
+ * Enforce a minimum lightness for dark colors by populating the 3rd argument.
+ */
+export function adjustLightness(color: Colord, amount = 10, minLightness = 0) {
   const { h, s, l } = color.toHsl();
-  const nextLightness = l > 50 ? l - amount : l + amount;
+  let nextLightness = l > 50 ? l - amount : l + amount;
+  if (l <= 50 && nextLightness < minLightness) nextLightness = minLightness;
   return colord({ h, s, l: nextLightness });
 }
 

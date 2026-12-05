@@ -26,14 +26,14 @@ export type ThemeColors = Record<ColorRole | DerivedColorRole, HexColor>;
 
 //#region Fonts
 export type FontSize =
-  | "large-title"
-  | "title-1"
-  | "title-2"
+  | "largeTitle"
+  | "title1"
+  | "title2"
   | "body"
   | "callout"
   | "footnote"
-  | "caption-1"
-  | "caption-2";
+  | "caption1"
+  | "caption2";
 
 export type BundledFont = "NDot" | "NType" | "Geist" | "Geist Mono" | "System";
 export type CustomFont = { id: string; name: string; uri: string };

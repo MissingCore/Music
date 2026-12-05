@@ -4,9 +4,9 @@
 import { renderHook } from "@testing-library/react-native";
 import { colord } from "colord";
 
-import { adjustLightness, withAlpha } from "~/_next/shared/utils/color";
 import { ThemeProvider, useTheme, useColor } from "../index";
 import { THEMES } from "../tokens";
+import { adjustLightness, withAlpha } from "../../../utils/color";
 
 const BLUE = "#0000FF";
 const TINTED_BLUE = adjustLightness(colord(BLUE), 11).toHex();

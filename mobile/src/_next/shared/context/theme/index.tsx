@@ -12,11 +12,7 @@ import type {
   HexColor,
   Theme,
 } from "./types";
-import {
-  adjustLightness,
-  isHexColor,
-  withAlpha,
-} from "~/_next/shared/utils/color";
+import { adjustLightness, isHexColor, withAlpha } from "../../utils/color";
 
 const ThemeContext = createContext<Theme>(THEMES.system);
 

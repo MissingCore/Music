@@ -5,9 +5,9 @@ import type { ClassValue } from "clsx";
 import { clsx } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-import { getFileName, removeFileExtension } from "~/_next/shared/utils/string";
 import { FONT_FAMILY, FONT_SIZE } from "./tokens";
 import type { BundledFont, Font } from "./types";
+import { getFileName, removeFileExtension } from "../../utils/string";
 
 //#region Font
 export function getFont(

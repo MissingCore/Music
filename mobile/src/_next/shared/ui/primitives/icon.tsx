@@ -7,8 +7,8 @@ import { createNanoIconSet } from "react-native-nano-icons";
 
 import glyphMap from "~/_next/shared/resources/icons/icons.glyphmap.json";
 
-import { useColor } from "~/_next/shared/context/theme";
-import type { AppColor } from "~/_next/shared/context/theme/types";
+import { useColor } from "../../context/theme";
+import type { AppColor } from "../../context/theme/types";
 
 const AppIcons = createNanoIconSet(glyphMap);
 
