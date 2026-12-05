@@ -5,8 +5,8 @@ import type { ParseKeys } from "i18next";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { TextProps as BaseTextProps } from "./primitives/text";
-import { Text as BaseText } from "./primitives/text";
+import type { TextProps as BaseTextProps } from "./_primitives/text";
+import { Text as BaseText } from "./_primitives/text";
 import { useColor, useTheme } from "../context/theme";
 import type { AppColor, FontSize } from "../context/theme/types";
 import { cn, getFont } from "../context/theme/utils";

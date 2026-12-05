@@ -5,8 +5,8 @@ import { cloneElement, useMemo, useState } from "react";
 import type { GestureResponderEvent } from "react-native";
 import { View } from "react-native";
 
+import { Ripple } from "./_primitives/ripple";
 import { Dialog } from "./dialog";
-import { Ripple } from "./ripple";
 import { Text, TText } from "./typography";
 import { useColor } from "../context/theme";
 

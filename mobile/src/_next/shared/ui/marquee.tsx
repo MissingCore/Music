@@ -16,7 +16,7 @@ import Animated, {
 
 import { useInForeground } from "~/stores/ListenerState";
 
-import { ScrollView } from "./primitives/scroll-view";
+import { ScrollView } from "./_primitives/scroll-view";
 import { cn } from "../context/theme/utils";
 import { OnRTLWorklet } from "../utils/i18n";
 

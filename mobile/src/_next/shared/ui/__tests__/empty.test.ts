@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { EmptyItem } from "../primitives/empty";
+import { EmptyItem } from "../_primitives/empty";
 
 describe("EmptyItem.is", () => {
   test("created item is identified as an EmptyItemObj", () => {

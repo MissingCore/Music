@@ -4,12 +4,12 @@
 import { colord } from "colord";
 import type { ViewProps } from "react-native";
 
-import type { PressableProps } from "./primitives/pressable";
-import { Pressable } from "./primitives/pressable";
-import { useColor } from "../context/theme";
-import type { AppColor } from "../context/theme/types";
-import { cn } from "../context/theme/utils";
-import { adjustLightness } from "../utils/color";
+import type { PressableProps } from "./pressable";
+import { Pressable } from "./pressable";
+import { useColor } from "../../context/theme";
+import type { AppColor } from "../../context/theme/types";
+import { cn } from "../../context/theme/utils";
+import { adjustLightness } from "../../utils/color";
 
 export interface RippleProps extends Omit<
   PressableProps,
@@ -42,4 +42,9 @@ export function Ripple({
       className={cn("overflow-hidden", className)}
     />
   );
+}
+
+export function FilledRipple({ style, ...props }: RippleProps) {
+  const backgroundColor = useColor(props.color ?? "background");
+  return <Ripple {...props} style={[{ backgroundColor }, style]} />;
 }
