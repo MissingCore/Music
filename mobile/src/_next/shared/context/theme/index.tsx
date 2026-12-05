@@ -13,6 +13,7 @@ import type {
   Theme,
 } from "./types";
 import { adjustLightness, isHexColor, withAlpha } from "../../utils/color";
+import type { DeepRequired } from "../../utils/types";
 
 const ThemeContext = createContext<Theme>(THEMES.system);
 
@@ -53,6 +54,10 @@ export function ThemeProvider({
     };
   }, [parentTheme, scheme, colors, fonts]);
   return <ThemeContext value={mergedTheme}>{children}</ThemeContext>;
+}
+
+export function RootThemeProvider(props: DeepRequired<ThemeProviderProps>) {
+  return <ThemeProvider {...props} />;
 }
 
 //#region Hooks
