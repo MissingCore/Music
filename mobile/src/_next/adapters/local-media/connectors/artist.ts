@@ -16,8 +16,8 @@ import {
 } from "~/db/schema";
 import { getArtistsWithArtwork } from "~/db/queries/artist";
 
-import { iAsc, iDesc, throwIfNoResults } from "~/_next/utils/drizzle";
-import { chunkArray } from "~/_next/utils/object";
+import { iAsc, iDesc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
+import { chunkArray } from "~/_next/shared/utils/object";
 import type { Connector, MediaItem } from "../../types";
 
 export const LocalMediaArtistConnector = {

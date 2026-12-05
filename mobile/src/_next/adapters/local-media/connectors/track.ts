@@ -14,8 +14,8 @@ import {
 import { getArtistsWithArtwork } from "~/db/queries/artist";
 
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
-import { iAsc, throwIfNoResults } from "~/_next/utils/drizzle";
-import { chunkArray, omitKeys } from "~/_next/utils/object";
+import { iAsc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
+import { chunkArray, omitKeys } from "~/_next/shared/utils/object";
 import type { Connector } from "../../types";
 
 export const LocalMediaTrackConnector = {

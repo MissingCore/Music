@@ -7,8 +7,8 @@ import { db } from "~/db";
 import { tracksToPlaylists } from "~/db/schema";
 
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
-import { iAsc } from "~/_next/utils/drizzle";
-import { chunkArray } from "~/_next/utils/object";
+import { iAsc } from "~/_next/shared/utils/drizzle";
+import { chunkArray } from "~/_next/shared/utils/object";
 import type { Connector } from "../../types";
 
 export const LocalMediaPlaylistConnector = {
