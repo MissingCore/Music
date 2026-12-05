@@ -22,7 +22,6 @@ import { useShallow } from "zustand/react/shallow";
 import "../../global.css";
 import { ListenerStateStoreProvider } from "~/stores/ListenerState";
 import { usePreferenceStore } from "~/stores/Preference/store";
-import { ThemeProvider } from "~/_next/context/theme-context";
 
 import { queryClient } from "~/lib/react-query";
 import { GestureHandlerRootView } from "~/components/Base/GestureHandlerRootView";
@@ -32,7 +31,7 @@ import {
   useTheme,
 } from "~/modules/customization/theme/hooks";
 import { AppStateListener } from "~/_next/shared/hooks/use-in-foreground";
-import { RootThemeProvider as NextThemeProvider } from "~/_next/shared/modules/theme";
+import { RootThemeProvider as ThemeProvider } from "~/_next/shared/modules/theme";
 
 const SafeAreaProvider = withUniwind(RawSafeAreaProvider);
 
@@ -101,20 +100,7 @@ function SystemBars() {
 //#region Root Theme Provider
 function RootThemeProvider(props: { children: React.ReactNode }) {
   const currentTheme = useTheme();
-  const translatedTheme = useMemo(
-    () => ({
-      background: currentTheme.surface,
-      surface: currentTheme.surfaceContainerLowest,
-      surfaceVariant: currentTheme.surfaceContainerHigh,
-      text: currentTheme.onSurface,
-      accent: currentTheme.primary,
-      secondary: currentTheme.secondary,
-      placeholder: currentTheme.placeholder,
-    }),
-    [currentTheme],
-  );
-
-  const nextTranslatedTheme = useMemo(
+  const TranslatedTheme = useMemo(
     () => ({
       background: currentTheme.surface,
       secondaryBackground: currentTheme.surfaceContainerLowest,
@@ -133,16 +119,10 @@ function RootThemeProvider(props: { children: React.ReactNode }) {
   return (
     <ThemeProvider
       scheme={currentTheme.scheme}
-      colors={translatedTheme}
+      colors={TranslatedTheme}
       fonts={currentFonts}
     >
-      <NextThemeProvider
-        scheme={currentTheme.scheme}
-        colors={nextTranslatedTheme}
-        fonts={currentFonts}
-      >
-        {props.children}
-      </NextThemeProvider>
+      {props.children}
     </ThemeProvider>
   );
 }

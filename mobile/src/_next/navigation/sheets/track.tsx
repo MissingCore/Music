@@ -11,12 +11,12 @@ import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 import type { MediaItem } from "~/_next/adapters/types";
 import { q } from "~/_next/data/key-store";
 import { Queue } from "~/stores/Playback/actions";
-import { useTheme } from "~/_next/context/theme-context";
 
 import { shareFile } from "~/lib/file-system";
 import { clearAllQueries, mutateGuard } from "~/lib/react-query";
 import { abbreviateBitRate, abbreviateSize } from "~/utils/number";
 import { TrackFavoriteButton } from "~/_next/components/button-favorite";
+import { useTheme } from "~/_next/shared/modules/theme";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
 import { Pressable } from "~/_next/shared/ui/_primitives/pressable";
 import { ScrollView } from "~/_next/shared/ui/_primitives/scroll-view";
@@ -262,9 +262,12 @@ function Metadata({
 }: {
   data: MediaItem.Track;
 }) {
-  const { surface, surfaceVariant } = useTheme().colors;
+  const { secondaryBackground, tertiaryBackground } = useTheme().colors;
   return (
-    <View style={{ backgroundColor: surface }} className="gap-3 rounded-lg p-3">
+    <View
+      style={{ backgroundColor: secondaryBackground }}
+      className="gap-3 rounded-lg p-3"
+    >
       <Marquee contentContainerClassName="grow flex-row justify-between gap-2">
         <Text size="caption1">
           {bitrate !== null ? abbreviateBitRate(bitrate) : "—"}
@@ -288,14 +291,14 @@ function Metadata({
         {format ? (
           <View
             className="rounded-sm p-1 px-1.5"
-            style={{ backgroundColor: surfaceVariant }}
+            style={{ backgroundColor: tertiaryBackground }}
           >
             <Text size="caption1">{format.toUpperCase()}</Text>
           </View>
         ) : null}
         <View
           className="flex-row items-center gap-1 rounded-sm p-1 px-1.5"
-          style={{ backgroundColor: surfaceVariant }}
+          style={{ backgroundColor: tertiaryBackground }}
         >
           <Icon name="time" size={16} />
           <Text size="caption1">{Seconds.toReadableTime(duration)}</Text>

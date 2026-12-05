@@ -4,8 +4,8 @@
 import { View } from "react-native";
 import Animated from "react-native-reanimated";
 
-import { useInForeground } from "~/stores/ListenerState";
-import { useColor } from "~/_next/context/theme-context";
+import { useInForeground } from "~/_next/shared/hooks/use-in-foreground";
+import { useColor } from "~/_next/shared/modules/theme";
 
 export function AnimatedBars({ size = 24, padding = 16, active = false }) {
   const dimension = size + padding * 2;
@@ -34,7 +34,7 @@ function AnimatedBar(props: {
   startingPercent: number;
   active: boolean;
 }) {
-  const backgroundColor = useColor("text");
+  const backgroundColor = useColor("label");
   const inForeground = useInForeground();
   return (
     <Animated.View

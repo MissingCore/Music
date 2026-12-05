@@ -9,7 +9,7 @@ import { q } from "~/_next/data/key-store";
 
 import { mutateGuard } from "~/lib/react-query";
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
-import { IconButton } from "./button-icon";
+import { IconButton } from "~/_next/shared/ui/button/icon-button";
 
 export function TrackFavoriteButton({ id }: { id: string }) {
   const { t } = useTranslation();

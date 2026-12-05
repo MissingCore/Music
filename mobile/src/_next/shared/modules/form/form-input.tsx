@@ -5,11 +5,11 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { useTheme } from "~/_next/context/theme-context";
 import { useFormContext } from ".";
 
 import { Config } from "../../config";
 
+import { useTheme } from "../theme";
 import { cn } from "../theme/utils";
 import { Icon } from "../../ui/_primitives/icon";
 import { Ripple } from "../../ui/_primitives/ripple";
@@ -58,7 +58,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
 
   //#region Text
   function TextFormInput({ label, field }: FormInputProps<string>) {
-    const { border } = useTheme().colors;
+    const { separator: borderColor } = useTheme().colors;
     const { value, setField, isSubmitting } = useFormProperties<string>(field);
     return (
       <View className="shrink grow">
@@ -68,7 +68,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
           value={value}
           onChangeText={(text) => setField(() => text)}
           className={baseInputStyles}
-          style={{ borderColor: border, textAlignVertical: "center" }}
+          style={{ borderColor, textAlignVertical: "center" }}
         />
       </View>
     );
@@ -78,7 +78,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
   //#region Image
   function ImageInput() {
     const { t } = useTranslation();
-    const { border } = useTheme().colors;
+    const { separator: borderColor } = useTheme().colors;
     const [pending, setPending] = useState(false);
     const { data } = useFormContext<TData>();
     const { value, setField, isSubmitting } =
@@ -115,7 +115,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
       <Ripple
         onPress={changeImage}
         disabled={pending || isSubmitting}
-        style={{ borderColor: border }}
+        style={{ borderColor }}
         className="relative size-28 rounded-xl border"
       >
         <Avatar src={value} />
