@@ -10,8 +10,8 @@ import { tracks } from "~/db/schema";
 
 import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 
+import { useSheetRef } from "~/_next/shared/ui/overlay/sheet";
 import { wait } from "~/_next/shared/utils/promise";
-import { useSheetRef } from "~/_next/components/sheet";
 import { TrackSheet, setTrackSheetData } from "../sheets/track";
 
 interface SharedInstanceUI {

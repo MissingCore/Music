@@ -11,21 +11,21 @@ import {
   arePlayFromSourceEqual,
   usePlayFromSource,
 } from "~/_next/context/play-from-context";
-import { useColor } from "~/_next/context/theme-context";
 
 import { useSharedInstanceUI } from "~/_next/navigation/layout/shared-instance-ui";
 
-import { withAlpha } from "~/_next/shared/utils/color";
 import {
   multiSelectStore,
   useMultiSelectStore,
 } from "~/_next/modules/multi-select/store";
-import { Pressable } from "./primitives/pressable";
+import { useColor } from "~/_next/shared/modules/theme";
+import { Pressable } from "~/_next/shared/ui/_primitives/pressable";
+import { IconButton } from "~/_next/shared/ui/button/icon-button";
+import type { ImageListItemProps } from "~/_next/shared/ui/image-item";
+import { ImageListItem } from "~/_next/shared/ui/image-item";
+import { withAlpha } from "~/_next/shared/utils/color";
 import { AnimatedBars } from "./animated-bars";
 import { TrackFavoriteButton } from "./button-favorite";
-import { IconButton } from "./button-icon";
-import type { ImageListItemProps } from "./image-item";
-import { ImageListItem } from "./image-item";
 
 export interface TrackItemProps extends Omit<
   ImageListItemProps,
@@ -35,7 +35,7 @@ export interface TrackItemProps extends Omit<
 }
 
 export function TrackItem({ id, onPress, Leading, ...props }: TrackItemProps) {
-  const backgroundColor = useColor("surface");
+  const backgroundColor = useColor("secondaryBackground");
   const source = usePlayFromSource();
   const isActiveTrack = usePlaybackStore(
     (s) =>

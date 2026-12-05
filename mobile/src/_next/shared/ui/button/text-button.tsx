@@ -34,7 +34,7 @@ export function TextButton({
       )}
     >
       {icon ? <Icon name={icon} /> : null}
-      <Text className="shrink" color={textColor}>
+      <Text numberOfLines={1} color={textColor} className="shrink">
         {label}
       </Text>
     </WrapperComponent>

@@ -10,8 +10,6 @@ import { PlaybackControls, Queue } from "~/stores/Playback/actions";
 import { usePlayFromSource } from "~/_next/context/play-from-context";
 
 import { getImageUri } from "~/lib/file-system";
-import type { ImageItemProps } from "~/_next/components/image-item";
-import { ImageCard } from "~/_next/components/image-item";
 import type { TrackItemProps } from "~/_next/components/track-item";
 import { TrackItem } from "~/_next/components/track-item";
 import { MultiSelectMenu } from "~/_next/modules/multi-select";
@@ -29,6 +27,8 @@ import {
 } from "~/_next/shared/ui/button/icon-button";
 import { TextButton } from "~/_next/shared/ui/button/text-button";
 import { TransitionGradient } from "~/_next/shared/ui/gradient";
+import type { ImageItemProps } from "~/_next/shared/ui/image-item";
+import { ImageCard } from "~/_next/shared/ui/image-item";
 import { TextInput } from "~/_next/shared/ui/input";
 import { Marquee } from "~/_next/shared/ui/marquee";
 import { Menu } from "~/_next/shared/ui/overlay/menu";

@@ -21,7 +21,6 @@ import { useArtist } from "./_loader";
 import { EditArtistSheet } from "./modify";
 
 import type { ExtractQueryData } from "~/lib/react-query";
-import { ImageCard } from "~/_next/components/image-item";
 import { TrackItem } from "~/_next/components/track-item";
 import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
 import { EmptyItem } from "~/_next/shared/ui/_primitives/empty";
@@ -30,6 +29,7 @@ import { LegendList } from "~/_next/shared/ui/_primitives/legend-list";
 import { Ripple } from "~/_next/shared/ui/_primitives/ripple";
 import { ChipButton } from "~/_next/shared/ui/button/chip-button";
 import { Divider } from "~/_next/shared/ui/divider";
+import { ImageCard } from "~/_next/shared/ui/image-item";
 import { Marquee } from "~/_next/shared/ui/marquee";
 import { useSheetRef } from "~/_next/shared/ui/overlay/sheet";
 import { Text } from "~/_next/shared/ui/typography";

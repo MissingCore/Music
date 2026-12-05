@@ -11,20 +11,24 @@ import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 import { q } from "~/_next/data/key-store";
 import { createPlaylist } from "~/data/playlist/api";
 import { sanitizePlaylistName } from "~/data/playlist/utils";
-import { useTheme } from "~/_next/context/theme-context";
 
 import { clearAllQueries } from "~/lib/react-query";
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
-import { wait } from "~/_next/shared/utils/promise";
-import { IconButton } from "~/_next/components/button-icon";
-import { Icon } from "~/_next/components/icon";
-import { TextInput } from "~/_next/components/input";
-import { Marquee } from "~/_next/components/marquee";
-import { Ripple } from "~/_next/components/ripple";
-import type { SheetRef } from "~/_next/components/sheet";
-import { Sheet, SheetFooter, SheetLegendList } from "~/_next/components/sheet";
-import { Text } from "~/_next/components/typography";
 import { useInputForm } from "~/modules/form/useInputForm";
+import { useTheme } from "~/_next/shared/modules/theme";
+import { Icon } from "~/_next/shared/ui/_primitives/icon";
+import { Ripple } from "~/_next/shared/ui/_primitives/ripple";
+import { IconButton } from "~/_next/shared/ui/button/icon-button";
+import { TextInput } from "~/_next/shared/ui/input";
+import { Marquee } from "~/_next/shared/ui/marquee";
+import type { SheetRef } from "~/_next/shared/ui/overlay/sheet";
+import {
+  Sheet,
+  SheetFooter,
+  SheetLegendList,
+} from "~/_next/shared/ui/overlay/sheet";
+import { Text } from "~/_next/shared/ui/typography";
+import { wait } from "~/_next/shared/utils/promise";
 
 interface PlaylistSheetBaseProps {
   ref: SheetRef;
@@ -129,7 +133,7 @@ function CreateForm(props: {
   handleCreatedPlaylist: (playlistName: string) => Promise<void>;
 }) {
   const { t } = useTranslation();
-  const { surface, accent } = useTheme().colors;
+  const { secondaryBackground, accent } = useTheme().colors;
   const inputForm = useInputForm({
     onSubmit: props.handleCreatedPlaylist,
     onError: (trimmedName) => {
@@ -152,7 +156,7 @@ function CreateForm(props: {
     <SheetFooter className="p-2 pt-0">
       <View
         className="flex-row items-center overflow-hidden rounded-full"
-        style={{ backgroundColor: surface }}
+        style={{ backgroundColor: secondaryBackground }}
       >
         <TextInput
           editable={!props.disabled && !inputForm.isSubmitting}
@@ -168,8 +172,7 @@ function CreateForm(props: {
             await inputForm.onSubmit();
           }}
           disabled={!inputForm.canSubmit || inputForm.isSubmitting}
-          size="lg"
-          className="disabled:opacity-25"
+          className="size-12 disabled:opacity-25"
           style={{ backgroundColor: accent }}
         />
       </View>
