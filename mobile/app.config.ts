@@ -119,10 +119,6 @@ export default (): ExpoConfig => {
               outputDir: "./src/resources/icons",
             },
             {
-              inputDir: "./src/_next/resources/icons",
-              outputDir: "./src/_next/resources/icons",
-            },
-            {
               inputDir: "./src/_next/shared/resources/icons",
               outputDir: "./src/_next/shared/resources/icons",
             },
