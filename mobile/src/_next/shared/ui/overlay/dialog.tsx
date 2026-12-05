@@ -3,7 +3,7 @@
 
 import { Modal, View } from "react-native";
 
-import { useTheme } from "../context/theme";
+import { useTheme } from "../../context/theme";
 
 interface DialogProps {
   visible: boolean;
@@ -12,7 +12,7 @@ interface DialogProps {
 }
 
 export function Dialog(props: DialogProps) {
-  const { background } = useTheme().colors;
+  const { background: backgroundColor } = useTheme().colors;
   return (
     <Modal
       animationType="fade"
@@ -24,7 +24,7 @@ export function Dialog(props: DialogProps) {
     >
       <View className="flex-1 items-center justify-center bg-black/50 px-4">
         <View
-          style={{ backgroundColor: background }}
+          style={{ backgroundColor }}
           className="w-full max-w-xl gap-8 rounded-xl p-4 pt-6"
         >
           {props.children}

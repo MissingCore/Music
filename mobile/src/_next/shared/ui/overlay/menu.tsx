@@ -18,10 +18,10 @@ import { Portal } from "react-native-teleport";
 import { useBackHandler } from "~/hooks/useBackHandler";
 import { useSafeAreaHeight } from "~/hooks/useSafeAreaHeight";
 
-import { Pressable } from "./_primitives/pressable";
-import { BlurContainer } from "./blur-container";
-import { cn } from "../context/theme/utils";
-import { OnRTL } from "../utils/i18n";
+import { Pressable } from "../_primitives/pressable";
+import { BlurContainer } from "../blur-container";
+import { cn } from "../../context/theme/utils";
+import { OnRTL } from "../../utils/i18n";
 
 interface MenuProps extends AnimatedProps<typeof Animated.View> {
   visible: boolean;

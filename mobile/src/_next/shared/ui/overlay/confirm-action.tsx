@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { cloneElement, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { GestureResponderEvent } from "react-native";
 import { View } from "react-native";
 
-import { Ripple } from "./_primitives/ripple";
 import { Dialog } from "./dialog";
-import { Text, TText } from "./typography";
-import { useColor } from "../context/theme";
+import { TextButton } from "../button/text-button";
+import { Text } from "../typography";
 
 interface ConfirmActionProps {
   children: React.JSX.Element;
@@ -17,7 +17,7 @@ interface ConfirmActionProps {
 }
 
 export function ConfirmAction(props: ConfirmActionProps) {
-  const backgroundColor = useColor("label");
+  const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
 
   const { Anchor, onPress } = useMemo(() => {
@@ -48,23 +48,22 @@ export function ConfirmAction(props: ConfirmActionProps) {
           </Text>
         ))}
         <View className="flex-row items-center gap-2">
-          <Ripple
+          <TextButton
+            label={t("form.cancel")}
             onPress={() => setVisible(false)}
-            className="flex-1 rounded-full p-3"
-          >
-            <TText textKey="form.cancel" center />
-          </Ripple>
-          <Ripple
+            className="flex-1"
+          />
+          <TextButton
+            label={t("form.confirm")}
             onPress={(e) => {
               onPress?.(e);
               setVisible(false);
             }}
+            filled
             color="label"
-            style={{ backgroundColor }}
-            className="flex-1 rounded-full p-3"
-          >
-            <TText textKey="form.confirm" center color="background" />
-          </Ripple>
+            textColor="background"
+            className="flex-1"
+          />
         </View>
       </Dialog>
     </>

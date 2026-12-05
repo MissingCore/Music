@@ -16,12 +16,12 @@ import type { AnimatedRef } from "react-native-reanimated";
 import { useAnimatedRef } from "react-native-reanimated";
 import { withUniwind } from "uniwind";
 
-import type { LegendListProps } from "./_primitives/legend-list";
-import { LegendList } from "./_primitives/legend-list";
-import type { ScrollViewProps } from "./_primitives/scroll-view";
-import { ScrollView } from "./_primitives/scroll-view";
-import { useTheme } from "../context/theme";
-import { cn } from "../context/theme/utils";
+import type { LegendListProps } from "../_primitives/legend-list";
+import { LegendList } from "../_primitives/legend-list";
+import type { ScrollViewProps } from "../_primitives/scroll-view";
+import { ScrollView } from "../_primitives/scroll-view";
+import { useTheme } from "../../context/theme";
+import { cn } from "../../context/theme/utils";
 
 const WrappedSheet = withUniwind(TrueSheet);
 

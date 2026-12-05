@@ -6,18 +6,21 @@ import { Icon } from "../_primitives/icon";
 import type { RippleProps } from "../_primitives/ripple";
 import { Ripple, FilledRipple } from "../_primitives/ripple";
 import { Text } from "../typography";
+import type { AppColor } from "../../context/theme/types";
 import { cn } from "../../context/theme/utils";
 
 export interface TextButtonProps extends Omit<RippleProps, "children"> {
   label: string;
   filled?: boolean;
   icon?: SupportedIconName;
+  textColor?: AppColor;
 }
 
 export function TextButton({
   label,
   filled = false,
   icon,
+  textColor = "label",
   className,
   ...props
 }: TextButtonProps) {
@@ -31,7 +34,9 @@ export function TextButton({
       )}
     >
       {icon ? <Icon name={icon} /> : null}
-      <Text className="shrink">{label}</Text>
+      <Text className="shrink" color={textColor}>
+        {label}
+      </Text>
     </WrapperComponent>
   );
 }
