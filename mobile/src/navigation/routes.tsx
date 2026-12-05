@@ -23,7 +23,7 @@ import { PortalHost as TeleportHost } from "react-native-teleport";
 import { SharedInstanceUIProvider } from "~/_next/navigation/layout/shared-instance-ui";
 import Artist from "~/_next/app/artist/[id]";
 import ArtistTopTracks from "~/_next/app/artist/[id]/top-tracks";
-import { Genre } from "~/_next/navigation/screens/genre/[id]";
+import Genre from "~/_next/app/genre/[id]";
 
 import Home from "./screens/HomeView";
 import Album from "./screens/albums/CurrentView";
