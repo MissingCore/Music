@@ -43,9 +43,7 @@ export function ConfirmAction(props: ConfirmActionProps) {
       {Anchor}
       <Dialog visible={visible} onClose={() => setVisible(false)}>
         {props.prompt.map((msg) => (
-          <Text key={msg} style={{ fontSize: 18 }}>
-            {msg}
-          </Text>
+          <Text key={msg}>{msg}</Text>
         ))}
         <View className="flex-row items-center gap-2">
           <TextButton

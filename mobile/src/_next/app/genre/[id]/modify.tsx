@@ -12,8 +12,8 @@ import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 import { Resynchronize } from "~/stores/Playback/actions";
 
 import { clearAllQueries } from "~/lib/react-query";
-import { createTypedFormInputs } from "~/_next/modules/form/form-input";
-import { FormSheet } from "~/_next/modules/form/form-sheet";
+import { createTypedFormInputs } from "~/_next/shared/modules/form/form-input";
+import { FormSheet } from "~/_next/shared/modules/form/form-sheet";
 import type { SheetRef } from "~/_next/shared/ui/overlay/sheet";
 
 const GenreFormSchema = v.object({

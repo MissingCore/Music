@@ -16,14 +16,13 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import * as v from "valibot";
 
-import { useTheme } from "~/_next/context/theme-context";
 import { useBackHandler } from "~/hooks/useBackHandler";
 
-import { wait } from "~/_next/shared/utils/promise";
-import type { IconButtonProps } from "~/_next/components/button-icon";
-import { Dialog } from "~/_next/components/dialog";
-import { Ripple } from "~/_next/components/ripple";
-import { TText } from "~/_next/components/typography";
+import type { IconButtonProps } from "../../ui/button/icon-button";
+import { TextButton } from "../../ui/button/text-button";
+import { Dialog } from "../../ui/overlay/dialog";
+import { TText } from "../../ui/typography";
+import { wait } from "../../utils/promise";
 
 export type FormProviderArguments<TSchema extends v.ObjectSchema<any, any>> = {
   schema: TSchema;
@@ -276,8 +275,8 @@ export function useSubmitAction() {
 
 //#region Internal
 function UnsavedChangesPrompt() {
+  const { t } = useTranslation();
   const isFocused = useIsFocused();
-  const { text } = useTheme().colors;
   const { hasChanged, isSubmitting } = useFormContext();
   const {
     enabled: promptEnabled,
@@ -304,25 +303,24 @@ function UnsavedChangesPrompt() {
       visible={promptEnabled && showConfirmation}
       onClose={() => setShowConfirmation(false)}
     >
-      <TText textKey="form.unsaved" style={{ fontSize: 18 }} />
+      <TText textKey="form.unsaved" />
       <View className="flex-row items-center gap-2">
-        <Ripple
+        <TextButton
+          label={t("form.leave")}
           onPress={() => {
             goBack();
             setShowConfirmation(false);
           }}
-          className="flex-1 rounded-full p-3"
-        >
-          <TText textKey="form.leave" center />
-        </Ripple>
-        <Ripple
+          className="flex-1"
+        />
+        <TextButton
+          label={t("form.stay")}
           onPress={() => setShowConfirmation(false)}
-          color="text"
-          style={{ backgroundColor: text }}
-          className="flex-1 rounded-full p-3"
-        >
-          <TText textKey="form.stay" center color="background" />
-        </Ripple>
+          filled
+          color="label"
+          textColor="background"
+          className="flex-1"
+        />
       </View>
     </Dialog>
   );

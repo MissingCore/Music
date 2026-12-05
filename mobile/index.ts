@@ -19,6 +19,14 @@ import { headlessAudioBrowserSetup } from "./src/modules/startup/audioBrowser";
 import { widgetTaskHandler } from "./src/modules/widget/WidgetTaskHandler";
 import { WidgetConfigurationScreen } from "./src/modules/widget/WidgetConfigurationScreen";
 
+import { setSharedConfig } from "./src/_next/shared/config";
+import { getImageUri, pickImage } from "./src/lib/file-system";
+
+setSharedConfig({
+  getImageUri,
+  pickImage,
+});
+
 registerRootComponent(App);
 (async () => {
   await headlessAudioBrowserSetup;

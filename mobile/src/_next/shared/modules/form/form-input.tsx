@@ -8,15 +8,16 @@ import { View } from "react-native";
 import { useTheme } from "~/_next/context/theme-context";
 import { useFormContext } from ".";
 
-import { pickImage } from "~/lib/file-system";
-import type { KeysOfValue } from "~/utils/types";
-import { cn } from "~/_next/shared/modules/theme/utils";
-import { IconButton } from "~/_next/components/button-icon";
-import { Icon } from "~/_next/components/icon";
-import { TextInput } from "~/_next/components/input";
-import { MediaImage } from "~/_next/components/media-image";
-import { Ripple } from "~/_next/components/ripple";
-import { Text } from "~/_next/components/typography";
+import { Config } from "../../config";
+
+import { cn } from "../theme/utils";
+import { Icon } from "../../ui/_primitives/icon";
+import { Ripple } from "../../ui/_primitives/ripple";
+import { Avatar } from "../../ui/avatar";
+import { IconButton } from "../../ui/button/icon-button";
+import { TextInput } from "../../ui/input";
+import { Text } from "../../ui/typography";
+import type { KeysOfValue } from "../../utils/types";
 
 //#region Label
 export function InputLabel(props: { label: string; className?: string }) {
@@ -27,7 +28,7 @@ export function InputLabel(props: { label: string; className?: string }) {
         props.className,
       )}
     >
-      <Text bold size="sm">
+      <Text bold size="footnote">
         {props.label}
       </Text>
     </View>
@@ -92,7 +93,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
       }
       setPending(true);
       try {
-        const image = await pickImage();
+        const image = await Config.pickImage();
         if (image) setField(() => image);
       } catch {}
       setPending(false);
@@ -117,7 +118,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
         style={{ borderColor: border }}
         className="relative size-28 rounded-xl border"
       >
-        <MediaImage src={value} />
+        <Avatar src={value} />
         <Icon
           name="pencil"
           color="#FFF"
@@ -130,8 +131,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
             accessibilityLabel={t("form.reset")}
             onPress={resetImage}
             iconColor="#FFF"
-            size="sm"
-            className="absolute top-1 right-1 bg-black/25"
+            className="absolute top-1 right-1 size-10 bg-black/25"
           />
         ) : null}
       </Ripple>

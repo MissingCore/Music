@@ -13,8 +13,8 @@ import { playbackStore } from "~/stores/Playback/store";
 import { Resynchronize } from "~/stores/Playback/actions";
 
 import { clearAllQueries } from "~/lib/react-query";
-import { createTypedFormInputs } from "~/_next/modules/form/form-input";
-import { FormSheet } from "~/_next/modules/form/form-sheet";
+import { createTypedFormInputs } from "~/_next/shared/modules/form/form-input";
+import { FormSheet } from "~/_next/shared/modules/form/form-sheet";
 import { Hint } from "~/_next/shared/ui/hint";
 import type { SheetRef } from "~/_next/shared/ui/overlay/sheet";
 

@@ -8,11 +8,11 @@ import type * as v from "valibot";
 import type { FormProviderArguments } from ".";
 import { FormProvider, useBackAction, useSubmitAction } from ".";
 
-import { IconButton } from "~/_next/components/button-icon";
-import { Marquee } from "~/_next/components/marquee";
-import type { SheetRef } from "~/_next/components/sheet";
-import { ScrollableSheet } from "~/_next/components/sheet";
-import { Text } from "~/_next/components/typography";
+import { IconButton } from "../../ui/button/icon-button";
+import { Marquee } from "../../ui/marquee";
+import type { SheetRef } from "../../ui/overlay/sheet";
+import { ScrollableSheet } from "../../ui/overlay/sheet";
+import { Text } from "../../ui/typography";
 
 export function FormSheet<TSchema extends v.ObjectSchema<any, any>>({
   ref,
