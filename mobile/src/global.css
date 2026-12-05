@@ -36,6 +36,23 @@
   --text-xl: 1.5rem;
   --text-4xl: 2.25rem;
   --text-5xl: 3rem;
+
+  --text-largeTitle: 34px;
+  --text-largeTitle--line-height: 41px;
+  --text-title1: 24px;
+  --text-title1--line-height: 29px;
+  --text-title2: 20px;
+  --text-title2--line-height: 25px;
+  --text-body: 17px;
+  --text-body--line-height: 22px;
+  --text-callout: 15px;
+  --text-callout--line-height: 20px;
+  --text-footnote: 13px;
+  --text-footnote--line-height: 18px;
+  --text-caption1: 12px;
+  --text-caption1--line-height: 16px;
+  --text-caption2: 11px;
+  --text-caption2--line-height: 13px;
 }
 
 @layer theme {

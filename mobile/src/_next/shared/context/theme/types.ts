@@ -25,7 +25,15 @@ export type ThemeColors = Record<ColorRole | DerivedColorRole, HexColor>;
 //#endregion
 
 //#region Fonts
-export type FontSize = "xs" | "sm" | "base" | "lg" | "xl" | "4xl";
+export type FontSize =
+  | "large-title"
+  | "title-1"
+  | "title-2"
+  | "body"
+  | "callout"
+  | "footnote"
+  | "caption-1"
+  | "caption-2";
 
 export type BundledFont = "NDot" | "NType" | "Geist" | "Geist Mono" | "System";
 export type CustomFont = { id: string; name: string; uri: string };

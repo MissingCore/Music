@@ -15,12 +15,14 @@ export const FONT_FAMILY = {
 } as const;
 
 export const FONT_SIZE = {
-  xs: 12,
-  sm: 14,
-  base: 16,
-  lg: 20,
-  xl: 24,
-  "4xl": 36,
+  "large-title": 34,
+  "title-1": 24,
+  "title-2": 20,
+  body: 17,
+  callout: 15,
+  footnote: 13,
+  "caption-1": 12,
+  "caption-2": 11,
 } as const satisfies Record<FontSize, number>;
 //#endregion
 
