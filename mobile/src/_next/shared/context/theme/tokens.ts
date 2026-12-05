@@ -7,16 +7,11 @@ import type { DefaultTheme, FontSize, Theme } from "./types";
 
 //#region Fonts
 export const FONT_FAMILY = {
-  geist: "Geist-Regular",
-  geistMedium: "Geist-Medium",
-  geistMono: "GeistMono-Regular",
-  geistMonoMedium: "GeistMono-Medium",
-
-  ndot: "Ndot-77_JP_Extended",
-  ntype: "NType82-Regular",
-  ntypeHeadline: "NType82-Headline",
-
-  system: "System",
+  NDot: { regular: "Ndot-77_JP_Extended", bold: "Ndot-77_JP_Extended" },
+  NType: { regular: "NType82-Regular", bold: "NType82-Headline" },
+  Geist: { regular: "Geist-Regular", bold: "Geist-Medium" },
+  "Geist Mono": { regular: "GeistMono-Regular", bold: "GeistMono-Medium" },
+  System: { regular: "System", bold: "System" },
 } as const;
 
 export const FONT_SIZE = {
