@@ -6,8 +6,8 @@ import type { SupportedIconName } from "../_primitives/icon";
 import { Icon } from "../_primitives/icon";
 import type { RippleProps } from "../_primitives/ripple";
 import { Ripple, FilledRipple } from "../_primitives/ripple";
-import type { AppColor } from "../../context/theme/types";
-import { cn } from "../../context/theme/utils";
+import type { AppColor } from "../../modules/theme/types";
+import { cn } from "../../modules/theme/utils";
 
 export interface IconButtonProps extends Omit<RippleProps, "children"> {
   accessibilityLabel: string;

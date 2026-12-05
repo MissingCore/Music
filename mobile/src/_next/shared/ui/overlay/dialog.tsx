@@ -3,7 +3,7 @@
 
 import { Modal, View } from "react-native";
 
-import { useTheme } from "../../context/theme";
+import { useTheme } from "../../modules/theme";
 
 interface DialogProps {
   visible: boolean;

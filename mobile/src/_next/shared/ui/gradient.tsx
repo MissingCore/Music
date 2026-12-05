@@ -7,8 +7,8 @@ import { useMemo } from "react";
 import type { ViewProps } from "react-native";
 import { easeGradient } from "react-native-easing-gradient";
 
-import { useColor } from "../context/theme";
-import type { AppColor } from "../context/theme/types";
+import { useColor } from "../modules/theme";
+import type { AppColor } from "../modules/theme/types";
 import { withAlpha } from "../utils/color";
 
 interface TransitionGradientProps extends ViewProps {

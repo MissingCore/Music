@@ -3,9 +3,9 @@
 
 import { View } from "react-native";
 
-import { useColor } from "../context/theme";
-import type { AppColor } from "../context/theme/types";
-import { cn } from "../context/theme/utils";
+import { useColor } from "../modules/theme";
+import type { AppColor } from "../modules/theme/types";
+import { cn } from "../modules/theme/utils";
 
 interface DividerProps {
   color?: AppColor;

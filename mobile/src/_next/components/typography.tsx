@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import { getFont, useColor, useTheme } from "~/_next/context/theme-context";
 
 import type { AppColor, FontSize } from "~/_next/constants/theme";
-import { cn } from "~/_next/shared/context/theme/utils";
+import { cn } from "~/_next/shared/modules/theme/utils";
 import type { TextProps as BaseTextProps } from "./primitives/text";
 import { Text as BaseText } from "./primitives/text";
 

@@ -71,7 +71,7 @@ import { BottomActions } from "./components/BottomActions";
 import { DeferredRender } from "./components/DeferredRender";
 import { TopAppBar } from "./components/TopAppBar";
 
-import { SearchProvider } from "~/_next/shared/context/search";
+import { SearchProvider } from "~/_next/shared/modules/search";
 
 //#region Root Screens
 type TabState = EventArg<

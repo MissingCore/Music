@@ -5,8 +5,8 @@ import { useRef } from "react";
 import type { TextInputInstance, TextInputProps } from "react-native";
 import { TextInput as RNTextInput } from "react-native";
 
-import { useTheme } from "../context/theme";
-import { cn, getFont } from "../context/theme/utils";
+import { useTheme } from "../modules/theme";
+import { cn, getFont } from "../modules/theme/utils";
 import { OnRTL } from "../utils/i18n";
 
 export function useInputRef() {

@@ -15,8 +15,8 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { ScrollView } from "./_primitives/scroll-view";
-import { cn } from "../context/theme/utils";
 import { useInForeground } from "../hooks/use-in-foreground";
+import { cn } from "../modules/theme/utils";
 import { OnRTLWorklet } from "../utils/i18n";
 
 interface MarqueeProps {

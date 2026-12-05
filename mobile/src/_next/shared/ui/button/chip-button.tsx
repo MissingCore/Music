@@ -4,8 +4,8 @@
 import type { RippleProps } from "../_primitives/ripple";
 import { Ripple, FilledRipple } from "../_primitives/ripple";
 import { Text } from "../typography";
-import { useColor } from "../../context/theme";
-import { cn } from "../../context/theme/utils";
+import { useColor } from "../../modules/theme";
+import { cn } from "../../modules/theme/utils";
 import { withAlpha } from "../../utils/color";
 
 interface ChipButtonProps extends Omit<RippleProps, "children"> {

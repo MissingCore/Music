@@ -7,7 +7,7 @@ import { TextInput as RNTextInput } from "react-native";
 
 import { getFont, useTheme } from "~/_next/context/theme-context";
 
-import { cn } from "~/_next/shared/context/theme/utils";
+import { cn } from "~/_next/shared/modules/theme/utils";
 import { OnRTL } from "~/_next/shared/utils/i18n";
 
 export function useInputRef() {

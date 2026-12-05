@@ -5,7 +5,7 @@ import { View } from "react-native";
 
 import { Icon } from "./_primitives/icon";
 import { Text } from "./typography";
-import { useTheme } from "../context/theme";
+import { useTheme } from "../modules/theme";
 
 export function Hint(props: { hint: string | string[] }) {
   const { label: backgroundColor } = useTheme().colors;

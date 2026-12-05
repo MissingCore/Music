@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { AppColor } from "~/_next/constants/theme";
-import { cn } from "~/_next/shared/context/theme/utils";
+import { cn } from "~/_next/shared/modules/theme/utils";
 import { useBlurStyle } from "./primitives/blur";
 import type { SupportedIconName } from "./icon";
 import { Icon } from "./icon";

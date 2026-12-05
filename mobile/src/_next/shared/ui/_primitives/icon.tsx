@@ -5,8 +5,8 @@ import type { ViewStyle } from "react-native";
 import { View } from "react-native";
 import { createNanoIconSet } from "react-native-nano-icons";
 
-import { useColor } from "../../context/theme";
-import type { AppColor } from "../../context/theme/types";
+import { useColor } from "../../modules/theme";
+import type { AppColor } from "../../modules/theme/types";
 import glyphMap from "../../../resources/icons/icons.glyphmap.json";
 
 const AppIcons = createNanoIconSet(glyphMap);

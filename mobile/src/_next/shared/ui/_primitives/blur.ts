@@ -4,7 +4,7 @@
 import { useMemo } from "react";
 import type { ViewStyle } from "react-native";
 
-import { useTheme } from "../../context/theme";
+import { useTheme } from "../../modules/theme";
 import { withAlpha } from "../../utils/color";
 
 export function useBlurStyle() {

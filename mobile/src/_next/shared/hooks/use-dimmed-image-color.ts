@@ -5,8 +5,8 @@ import { colord } from "colord";
 import { useEffect, useMemo } from "react";
 import { createPalette } from "react-native-material-palette";
 
-import { useColor } from "../context/theme";
-import type { HexColor } from "../context/theme/types";
+import { useColor } from "../modules/theme";
+import type { HexColor } from "../modules/theme/types";
 import { atom, useAtom } from "../utils/atom";
 import { BoundedMap } from "../utils/bounded-map";
 import { clampLightness } from "../utils/color";

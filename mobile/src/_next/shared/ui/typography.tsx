@@ -7,9 +7,9 @@ import { useTranslation } from "react-i18next";
 
 import type { TextProps as BaseTextProps } from "./_primitives/text";
 import { Text as BaseText } from "./_primitives/text";
-import { useColor, useTheme } from "../context/theme";
-import type { AppColor, FontSize } from "../context/theme/types";
-import { cn, getFont } from "../context/theme/utils";
+import { useColor, useTheme } from "../modules/theme";
+import type { AppColor, FontSize } from "../modules/theme/types";
+import { cn, getFont } from "../modules/theme/utils";
 
 const TEXT_SIZE: Record<FontSize, `text-${FontSize}`> = {
   largeTitle: "text-largeTitle",

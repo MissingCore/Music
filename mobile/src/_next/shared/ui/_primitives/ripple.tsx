@@ -6,9 +6,9 @@ import type { ViewProps } from "react-native";
 
 import type { PressableProps } from "./pressable";
 import { Pressable } from "./pressable";
-import { useColor } from "../../context/theme";
-import type { AppColor } from "../../context/theme/types";
-import { cn } from "../../context/theme/utils";
+import { useColor } from "../../modules/theme";
+import type { AppColor } from "../../modules/theme/types";
+import { cn } from "../../modules/theme/utils";
 import { adjustLightness } from "../../utils/color";
 
 export interface RippleProps extends Omit<

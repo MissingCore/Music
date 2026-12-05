@@ -16,7 +16,7 @@ import Animated, {
 
 import { useInForeground } from "~/stores/ListenerState";
 
-import { cn } from "~/_next/shared/context/theme/utils";
+import { cn } from "~/_next/shared/modules/theme/utils";
 import { OnRTLWorklet } from "~/_next/shared/utils/i18n";
 import { ScrollView } from "./primitives/scroll-view";
 

@@ -18,7 +18,7 @@ import { Portal } from "react-native-teleport";
 import { useBackHandler } from "~/hooks/useBackHandler";
 import { useSafeAreaHeight } from "~/hooks/useSafeAreaHeight";
 
-import { cn } from "~/_next/shared/context/theme/utils";
+import { cn } from "~/_next/shared/modules/theme/utils";
 import { OnRTL } from "~/_next/shared/utils/i18n";
 import { Pressable } from "./primitives/pressable";
 import { BlurContainer } from "./blur-container";

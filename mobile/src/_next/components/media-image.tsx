@@ -5,7 +5,7 @@ import { usePreferenceStore } from "~/stores/Preference/store";
 import { useTheme } from "~/_next/context/theme-context";
 
 import { getImageUri } from "~/lib/file-system";
-import { cn } from "~/_next/shared/context/theme/utils";
+import { cn } from "~/_next/shared/modules/theme/utils";
 import type { ImageProps } from "./primitives/image";
 import { Image } from "./primitives/image";
 

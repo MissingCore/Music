@@ -32,7 +32,7 @@ import {
   useTheme,
 } from "~/modules/customization/theme/hooks";
 import { AppStateListener } from "~/_next/shared/hooks/use-in-foreground";
-import { RootThemeProvider as NextThemeProvider } from "~/_next/shared/context/theme";
+import { RootThemeProvider as NextThemeProvider } from "~/_next/shared/modules/theme";
 
 const SafeAreaProvider = withUniwind(RawSafeAreaProvider);
 

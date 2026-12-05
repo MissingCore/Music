@@ -8,9 +8,9 @@ import { View } from "react-native";
 import { SharedInstanceUIProvider } from "../../navigation/layout/shared-instance-ui";
 
 import { getImageUri } from "~/lib/file-system";
-import { ThemeProvider } from "~/_next/shared/context/theme";
-import type { HexColor } from "~/_next/shared/context/theme/types";
 import { useDimmedImageColor } from "~/_next/shared/hooks/use-dimmed-image-color";
+import { ThemeProvider } from "~/_next/shared/modules/theme";
+import type { HexColor } from "~/_next/shared/modules/theme/types";
 
 interface AdaptiveLayoutProps {
   artwork: string | null | undefined;

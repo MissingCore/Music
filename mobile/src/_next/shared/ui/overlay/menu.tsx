@@ -20,7 +20,7 @@ import { useSafeAreaHeight } from "~/hooks/useSafeAreaHeight";
 
 import { Pressable } from "../_primitives/pressable";
 import { BlurContainer } from "../blur-container";
-import { cn } from "../../context/theme/utils";
+import { cn } from "../../modules/theme/utils";
 import { OnRTL } from "../../utils/i18n";
 
 interface MenuProps extends AnimatedProps<typeof Animated.View> {

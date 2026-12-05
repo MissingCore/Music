@@ -6,7 +6,7 @@ import type { AnimatedProps } from "react-native-reanimated";
 import Animated, { LinearTransition } from "react-native-reanimated";
 
 import { useBlurStyle } from "./_primitives/blur";
-import { cn } from "../context/theme/utils";
+import { cn } from "../modules/theme/utils";
 
 export function BlurContainer({
   className,

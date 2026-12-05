@@ -20,8 +20,8 @@ import type { LegendListProps } from "../_primitives/legend-list";
 import { LegendList } from "../_primitives/legend-list";
 import type { ScrollViewProps } from "../_primitives/scroll-view";
 import { ScrollView } from "../_primitives/scroll-view";
-import { useTheme } from "../../context/theme";
-import { cn } from "../../context/theme/utils";
+import { useTheme } from "../../modules/theme";
+import { cn } from "../../modules/theme/utils";
 
 const WrappedSheet = withUniwind(TrueSheet);
 
