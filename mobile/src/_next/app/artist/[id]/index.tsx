@@ -11,7 +11,6 @@ import type { MediaItem } from "~/_next/adapters/types";
 
 import { PlaybackControls } from "~/stores/Playback/actions";
 import { usePlayFromSource } from "~/_next/context/play-from-context";
-import { useLayoutColumn } from "~/_next/hooks/use-column";
 
 import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
 import { PagePlaceholder } from "~/navigation/components/Placeholder";
@@ -24,6 +23,7 @@ import { EditArtistSheet } from "./modify";
 import type { ExtractQueryData } from "~/lib/react-query";
 import { ImageCard } from "~/_next/components/image-item";
 import { TrackItem } from "~/_next/components/track-item";
+import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
 import { EmptyItem } from "~/_next/shared/ui/_primitives/empty";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
 import { LegendList } from "~/_next/shared/ui/_primitives/legend-list";

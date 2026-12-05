@@ -8,7 +8,6 @@ import { useShallow } from "zustand/react/shallow";
 
 import { PlaybackControls } from "~/stores/Playback/actions";
 import { usePlayFromSource } from "~/_next/context/play-from-context";
-import { useLayoutColumn } from "~/_next/hooks/use-column";
 
 import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
 import { PagePlaceholder } from "~/navigation/components/Placeholder";
@@ -20,6 +19,7 @@ import { EditGenreSheet } from "./modify";
 
 import type { ExtractQueryData } from "~/lib/react-query";
 import { TrackItem } from "~/_next/components/track-item";
+import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
 import { useSearchStore } from "~/_next/shared/context/search";
 import { containSorter } from "~/_next/shared/context/search/utils";
 import { LegendList } from "~/_next/shared/ui/_primitives/legend-list";

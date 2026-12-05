@@ -4,10 +4,7 @@
 import { useMemo } from "react";
 import { useWindowDimensions } from "react-native";
 
-import { useViewPreferenceStore } from "~/stores/ViewPreference/store";
-import type { LayoutOption } from "~/stores/ViewPreference/constants";
-
-interface ColumnOptions {
+export interface ColumnOptions {
   /** Minimum number of columns to return. */
   minCols?: number;
   /** Unusable space to be deducted from the screen width. */
@@ -33,17 +30,3 @@ export function useColumn(minWidth: number, opts?: ColumnOptions) {
     return { count, width };
   }, [minWidth, minCols, gap, availableWidth]);
 }
-
-//#region useLayoutColumn
-const DEFAULT_LAYOUT_OPTS: Record<LayoutOption, ColumnOptions> = {
-  compactGrid: { minCols: 3 },
-  grid: { minCols: 2 },
-  list: { minCols: 1 },
-};
-
-/** Returns column count + width based on user preference on layout sizes. */
-export function useLayoutColumn(layout: LayoutOption) {
-  const minWidth = useViewPreferenceStore((s) => s[`${layout}Size`]);
-  return useColumn(minWidth, DEFAULT_LAYOUT_OPTS[layout]);
-}
-//#endregion
