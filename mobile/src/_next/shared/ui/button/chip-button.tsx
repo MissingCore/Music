@@ -5,18 +5,21 @@ import type { RippleProps } from "../_primitives/ripple";
 import { Ripple, FilledRipple } from "../_primitives/ripple";
 import { Text } from "../typography";
 import { useColor } from "../../modules/theme";
+import type { AppColor } from "../../modules/theme/types";
 import { cn } from "../../modules/theme/utils";
 import { withAlpha } from "../../utils/color";
 
 interface ChipButtonProps extends Omit<RippleProps, "children"> {
   label: string;
   filled?: boolean;
+  textColor?: AppColor;
   Leading?: React.JSX.Element;
 }
 
 export function ChipButton({
   label,
   color = "label",
+  textColor = "label",
   filled = false,
   Leading,
   className,
@@ -31,12 +34,13 @@ export function ChipButton({
       color={color}
       style={[{ borderColor: withAlpha(chipColor, 0.6) }, style]}
       className={cn(
-        "min-h-8 flex-row items-center justify-center rounded-full border",
+        "min-h-8 flex-row items-center justify-center rounded-full",
+        !filled && "border",
         className,
       )}
     >
       {Leading}
-      <Text bold color={color} size="footnote" className="px-2 py-1">
+      <Text bold color={textColor} size="footnote" className="px-2 py-1">
         {label}
       </Text>
     </WrapperComponent>
