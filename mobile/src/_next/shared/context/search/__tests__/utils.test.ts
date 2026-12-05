@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { containSorter, lowerHas, lowerStart, matchSort } from "../search";
+import { containSorter, lowerHas, lowerStart, matchSort } from "../utils";
 
 describe("lowerHas", () => {
   test("matches case-insensitively", () => {

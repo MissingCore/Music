@@ -1,24 +1,16 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { toast } from "@missingcore/ui/toast";
 import type { StaticScreenProps } from "@react-navigation/native";
 import { useNavigation } from "@react-navigation/native";
-import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
-import * as v from "valibot";
-import { useShallow } from "zustand/react/shallow";
 
-import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 import type { MediaItem } from "~/_next/adapters/types";
-import { q } from "~/_next/data/key-store";
 
-import { playbackStore } from "~/stores/Playback/store";
-import { PlaybackControls, Resynchronize } from "~/stores/Playback/actions";
+import { PlaybackControls } from "~/stores/Playback/actions";
 import { usePlayFromSource } from "~/_next/context/play-from-context";
-import { useSearchStore } from "~/_next/context/search-context";
 import { useLayoutColumn } from "~/_next/hooks/use-column";
 
 import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
@@ -26,41 +18,29 @@ import { PagePlaceholder } from "~/navigation/components/Placeholder";
 import { AdaptiveLayout } from "~/_next/navigation/layout/adaptive-layout";
 import * as MediaListLayout from "~/_next/navigation/layout/media-list-layout";
 import { GoBack } from "~/_next/navigation/components/go-back";
+import { useArtist } from "./_loader";
+import { EditArtistSheet } from "./modify";
 
 import type { ExtractQueryData } from "~/lib/react-query";
-import { clearAllQueries } from "~/lib/react-query";
+import { ImageCard } from "~/_next/components/image-item";
+import { TrackItem } from "~/_next/components/track-item";
+import { EmptyItem } from "~/_next/shared/ui/_primitives/empty";
+import { Icon } from "~/_next/shared/ui/_primitives/icon";
+import { LegendList } from "~/_next/shared/ui/_primitives/legend-list";
+import { Ripple } from "~/_next/shared/ui/_primitives/ripple";
+import { ChipButton } from "~/_next/shared/ui/button/chip-button";
+import { Divider } from "~/_next/shared/ui/divider";
+import { Marquee } from "~/_next/shared/ui/marquee";
+import { useSheetRef } from "~/_next/shared/ui/overlay/sheet";
+import { Text } from "~/_next/shared/ui/typography";
 import { OnRTL } from "~/_next/shared/utils/i18n";
 import { columnMajorOrder } from "~/_next/shared/utils/object";
-import { containSorter } from "~/_next/shared/utils/search";
-import { EmptyItem } from "~/_next/components/primitives/empty";
-import { LegendList } from "~/_next/components/primitives/legend-list";
-import { ChipButton } from "~/_next/components/button-chip";
-import { Divider } from "~/_next/components/divider";
-import { Hint } from "~/_next/components/hint";
-import { Icon } from "~/_next/components/icon";
-import { ImageCard } from "~/_next/components/image-item";
-import { Marquee } from "~/_next/components/marquee";
-import { Ripple } from "~/_next/components/ripple";
-import type { SheetRef } from "~/_next/components/sheet";
-import { useSheetRef } from "~/_next/components/sheet";
-import { TrackItem } from "~/_next/components/track-item";
-import { Text, TText } from "~/_next/components/typography";
-import { createTypedFormInputs } from "~/_next/modules/form/form-input";
-import { FormSheet } from "~/_next/modules/form/form-sheet";
 
 type ScreenData = ExtractQueryData<typeof useArtist>;
 
-function useArtist(id: string) {
-  return useQuery({
-    queryKey: q.artist.detail(id),
-    queryFn: () => LocalMediaAdapter.artist.get(id),
-  });
-}
-
 type Props = StaticScreenProps<{ id: string }>;
 
-//#region Artist Screen
-export function Artist({
+export default function Artist({
   route: {
     params: { id },
   },
@@ -78,7 +58,7 @@ export function Artist({
   return (
     <AdaptiveLayout artwork={data.artwork}>
       <MediaListLayout.AppBar />
-      <EditFormSheet ref={sheetRef} name={data.name} artwork={data.artwork} />
+      <EditArtistSheet ref={sheetRef} name={data.name} artwork={data.artwork} />
       <ScreenContents
         discography={data.discography}
         related={data.related}
@@ -207,7 +187,7 @@ function ScreenContents({
           className="-mx-4 flex-row items-center px-4 py-1.5"
         >
           <Marquee wrapperClassName="grow-0">
-            <Text bold size="xl">
+            <Text bold size="title1">
               {t("feat.recap.extra.top", { name: t("term.tracks") })}
             </Text>
           </Marquee>
@@ -248,132 +228,3 @@ function ScreenContents({
     </LegendList>
   );
 }
-//#endregion
-
-//#region Top Tracks Screen
-export function ArtistTopTracks({
-  route: {
-    params: { id },
-  },
-}: Props) {
-  const { t } = useTranslation();
-  const { isPending, error, data } = useArtist(id);
-
-  if (isPending)
-    return <PagePlaceholder isPending wrapperClassName="pt-safe-offset-18" />;
-  if (error)
-    return (
-      <GoBack message={t("template.notFound", { name: t("term.artist") })} />
-    );
-  return (
-    <AdaptiveLayout artwork={data.artwork}>
-      <MediaListLayout.AppBar searchEnabled />
-      <TopTracksScreenContents topTracks={data.topTracks} />
-    </AdaptiveLayout>
-  );
-}
-
-function TopTracksScreenContents({ topTracks }: Pick<ScreenData, "topTracks">) {
-  const source = usePlayFromSource();
-  const bottomOffset = useBottomActionsOffset();
-  const trackColCnt = useLayoutColumn("list").count;
-
-  const filteredTracks = useSearchStore(
-    useShallow((s) => containSorter(topTracks, s.query, ["name", "album"])),
-  );
-
-  return (
-    <LegendList
-      numColumns={trackColCnt}
-      data={filteredTracks}
-      keyExtractor={({ id }) => id}
-      renderItem={({ item }) => (
-        <TrackItem
-          id={item.id}
-          artwork={item.artwork}
-          label={item.name}
-          supporting={item.album ?? "—"}
-          onPress={() =>
-            PlaybackControls.playFromList({ source, trackId: item.id })
-          }
-        />
-      )}
-      ListEmptyComponent={
-        <View className="p-8">
-          <TText textKey="err.msg.noResults" center />
-        </View>
-      }
-      contentContainerClassName="gap-1.5 px-4 pt-safe-offset-18"
-      contentContainerStyle={{ paddingBottom: bottomOffset }}
-    />
-  );
-}
-//#endregion
-
-//#region Edit Form
-const ArtistFormSchema = v.object({
-  // Context
-  initArtwork: v.nullable(v.string()),
-  // Actual Fields
-  name: v.pipe(v.string(), v.trim(), v.minLength(1)),
-  artwork: v.nullable(v.string()),
-});
-
-const FormInput =
-  createTypedFormInputs<v.InferOutput<typeof ArtistFormSchema>>();
-
-function EditFormSheet(props: {
-  ref: SheetRef;
-  name: string;
-  artwork: string | null;
-}) {
-  const { t } = useTranslation();
-  const navigation = useNavigation("Artist");
-  return (
-    <FormSheet
-      ref={props.ref}
-      label={t("form.edit")}
-      schema={ArtistFormSchema}
-      initData={{
-        initArtwork: props.artwork,
-        name: props.name,
-        artwork: props.artwork,
-      }}
-      onSubmit={async (_, changes) => {
-        try {
-          await LocalMediaAdapter.artist.update(props.name, changes);
-
-          clearAllQueries();
-          props.ref.current?.dismiss();
-          if (changes.name) {
-            await Resynchronize.onRename({
-              oldSource: { type: "artist", id: props.name },
-              newSource: { type: "artist", id: changes.name },
-            });
-            const { activeTrack } = playbackStore.getState();
-            if (activeTrack)
-              await Resynchronize.onActiveTrack({
-                type: "track",
-                id: activeTrack.id,
-              });
-
-            navigation.setParams({ id: changes.name });
-          }
-        } catch (err) {
-          toast.tError("err.flow.generic.title");
-          throw err;
-        }
-      }}
-    >
-      <View className="flex-row items-center gap-4">
-        <FormInput.Image />
-        <FormInput.Text
-          label={t("feat.trackMetadata.extra.name")}
-          field="name"
-        />
-      </View>
-      <Hint hint={t("feat.trackMetadata.extra.onlyTracks")} />
-    </FormSheet>
-  );
-}
-//#endregion

@@ -21,10 +21,8 @@ import { StyleSheet } from "react-native";
 import { PortalHost as TeleportHost } from "react-native-teleport";
 
 import { SharedInstanceUIProvider } from "~/_next/navigation/layout/shared-instance-ui";
-import {
-  Artist,
-  ArtistTopTracks,
-} from "~/_next/navigation/screens/artist/[id]";
+import Artist from "~/_next/app/artist/[id]";
+import ArtistTopTracks from "~/_next/app/artist/[id]/top-tracks";
 import { Genre } from "~/_next/navigation/screens/genre/[id]";
 
 import Home from "./screens/HomeView";
@@ -60,7 +58,6 @@ import LyricScreenGroup from "~/modules/lyric/screens";
 import Search from "~/modules/search/screens/View";
 
 import { PlayFromProvider } from "~/_next/context/play-from-context";
-import { SearchProvider } from "~/_next/context/search-context";
 import { preferenceStore, usePreferenceStore } from "~/stores/Preference/store";
 import { useTabsByVisibility } from "~/stores/Preference/hooks";
 import { useBackHandler } from "~/hooks/useBackHandler";
@@ -73,6 +70,8 @@ import { TrackMultiSelectListeners } from "~/modules/media/multiSelect/TrackMult
 import { BottomActions } from "./components/BottomActions";
 import { DeferredRender } from "./components/DeferredRender";
 import { TopAppBar } from "./components/TopAppBar";
+
+import { SearchProvider } from "~/_next/shared/context/search";
 
 //#region Root Screens
 type TabState = EventArg<
