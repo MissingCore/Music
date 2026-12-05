@@ -5,12 +5,12 @@ import { colord } from "colord";
 import { useMemo } from "react";
 import { View } from "react-native";
 
-import { ThemeProvider } from "~/_next/context/theme-context";
-import { useDimmedImageColor } from "~/_next/hooks/use-dimmed-image-color";
+import { SharedInstanceUIProvider } from "../../navigation/layout/shared-instance-ui";
 
 import { getImageUri } from "~/lib/file-system";
-import type { HexColor } from "~/_next/constants/theme";
-import { SharedInstanceUIProvider } from "./shared-instance-ui";
+import { ThemeProvider } from "~/_next/shared/context/theme";
+import type { HexColor } from "~/_next/shared/context/theme/types";
+import { useDimmedImageColor } from "~/_next/shared/hooks/use-dimmed-image-color";
 
 interface AdaptiveLayoutProps {
   artwork: string | null | undefined;
@@ -32,11 +32,10 @@ export function AdaptiveLayout(props: AdaptiveLayoutProps) {
       .filter((c) => c !== brighten.toHex())[0];
     return {
       background: backgroundColor,
-      surface: mixes[1],
-      surfaceVariant: mixes[3],
-      text: "#FFFFFF",
+      secondaryBackground: mixes[1],
+      tertiaryBackground: mixes[3],
+      label: "#FFFFFF",
       ...(accent ? { accent } : {}),
-      placeholder: "#FFFFFF",
     } as const;
   }, [backgroundColor]);
 

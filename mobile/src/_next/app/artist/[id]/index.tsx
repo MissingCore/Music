@@ -15,9 +15,9 @@ import { useLayoutColumn } from "~/_next/hooks/use-column";
 
 import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
 import { PagePlaceholder } from "~/navigation/components/Placeholder";
-import { AdaptiveLayout } from "~/_next/navigation/layout/adaptive-layout";
-import * as MediaListLayout from "~/_next/navigation/layout/media-list-layout";
 import { GoBack } from "~/_next/navigation/components/go-back";
+import { AdaptiveLayout } from "~/_next/app/_layouts/adaptive-layout";
+import * as MediaListLayout from "~/_next/app/_layouts/media-list-layout";
 import { useArtist } from "./_loader";
 import { EditArtistSheet } from "./modify";
 

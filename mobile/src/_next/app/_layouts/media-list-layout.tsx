@@ -8,31 +8,33 @@ import { View, useWindowDimensions } from "react-native";
 
 import { PlaybackControls, Queue } from "~/stores/Playback/actions";
 import { usePlayFromSource } from "~/_next/context/play-from-context";
-import { useSearchStore } from "~/_next/context/search-context";
-import { useTheme } from "~/_next/context/theme-context";
 
 import { getImageUri } from "~/lib/file-system";
-import { Seconds } from "~/_next/shared/utils/date";
-import { OnRTL } from "~/_next/shared/utils/i18n";
-import { cn } from "~/_next/shared/context/theme/utils";
-import type { EmptyItemObj } from "~/_next/components/primitives/empty";
-import { EmptyItem } from "~/_next/components/primitives/empty";
-import { Image } from "~/_next/components/primitives/image";
-import { BlurContainer } from "~/_next/components/blur-container";
-import { BlurIconButton, IconButton } from "~/_next/components/button-icon";
-import { TransitionGradient } from "~/_next/components/gradient";
-import { Icon } from "~/_next/components/icon";
 import type { ImageItemProps } from "~/_next/components/image-item";
 import { ImageCard } from "~/_next/components/image-item";
-import { TextInput } from "~/_next/components/input";
-import { Marquee } from "~/_next/components/marquee";
-import { Menu } from "~/_next/components/menu";
-import { Ripple } from "~/_next/components/ripple";
 import type { TrackItemProps } from "~/_next/components/track-item";
 import { TrackItem } from "~/_next/components/track-item";
-import { Text, TText } from "~/_next/components/typography";
 import { MultiSelectMenu } from "~/_next/modules/multi-select";
 import { useMultiSelectStore } from "~/_next/modules/multi-select/store";
+import { useSearchStore } from "~/_next/shared/context/search";
+import { cn } from "~/_next/shared/context/theme/utils";
+import type { EmptyItemObj } from "~/_next/shared/ui/_primitives/empty";
+import { EmptyItem } from "~/_next/shared/ui/_primitives/empty";
+import { Icon } from "~/_next/shared/ui/_primitives/icon";
+import { Image } from "~/_next/shared/ui/_primitives/image";
+import { BlurContainer } from "~/_next/shared/ui/blur-container";
+import {
+  BlurIconButton,
+  IconButton,
+} from "~/_next/shared/ui/button/icon-button";
+import { TextButton } from "~/_next/shared/ui/button/text-button";
+import { TransitionGradient } from "~/_next/shared/ui/gradient";
+import { TextInput } from "~/_next/shared/ui/input";
+import { Marquee } from "~/_next/shared/ui/marquee";
+import { Menu } from "~/_next/shared/ui/overlay/menu";
+import { Text } from "~/_next/shared/ui/typography";
+import { Seconds } from "~/_next/shared/utils/date";
+import { OnRTL } from "~/_next/shared/utils/i18n";
 
 //#region App Bar
 /**
@@ -71,11 +73,11 @@ function SearchBar() {
   const setQuery = useSearchStore((s) => s.setQuery);
 
   return (
-    <View className="relative min-w-10 flex-1 items-end">
+    <View className="relative min-w-11 flex-1 items-end">
       <BlurContainer
         className={cn(
-          "h-10 max-w-[min(512px,100%)] min-w-10",
-          searchEnabled && "w-full pr-10 pl-2",
+          "h-11 max-w-[min(512px,100%)] min-w-11",
+          searchEnabled && "w-full pr-11 pl-2",
         )}
       >
         {searchEnabled ? (
@@ -99,7 +101,7 @@ function SearchBar() {
           setSearchEnabled((prev) => !prev);
           if (searchEnabled) setQuery("");
         }}
-        color="text"
+        color="label"
         //? Absolute-positioned as layout animation would have it slide-in
         //? with the text input.
         className="absolute top-0 right-0"
@@ -134,7 +136,7 @@ export function Header(props: {
       />
       <View className="w-full p-4">
         <Marquee center>
-          <Text bold size="4xl">
+          <Text bold size="largeTitle">
             {props.title}
           </Text>
         </Marquee>
@@ -149,11 +151,11 @@ export function Header(props: {
 export function Metadata(props: { stats: string; duration: number }) {
   return (
     <Marquee center contentContainerClassName="flex-row items-center">
-      <Text color="textMuted">{props.stats}</Text>
+      <Text color="secondaryLabel">{props.stats}</Text>
       {/* Work around for RTL languages. */}
-      <Text color="textMuted">{" • "}</Text>
-      <Icon name="time" color="textMuted" size={20} />
-      <Text color="textMuted">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
+      <Text color="secondaryLabel">{" • "}</Text>
+      <Icon name="time" color="secondaryLabel" size={20} />
+      <Text color="secondaryLabel">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
     </Marquee>
   );
 }
@@ -168,12 +170,10 @@ export function ActionBar(props: {
   RightActions?: ActionSlot;
 }) {
   const { t } = useTranslation();
-  const { text } = useTheme().colors;
   const source = usePlayFromSource();
-
   return (
     <View className="mt-4 w-full flex-row items-center justify-center gap-2">
-      <View className="size-full max-w-26 shrink-0 flex-row items-center justify-end gap-2">
+      <View className="size-full max-w-24 shrink-0 flex-row items-center justify-end gap-2">
         {props.LeftActions}
       </View>
       <IconButton
@@ -182,11 +182,11 @@ export function ActionBar(props: {
         onPress={() => PlaybackControls.playFromList({ source })}
         disabled={!(props.playable ?? true)}
         iconColor="background"
-        color="text"
-        className="h-14 max-w-36 shrink grow disabled:opacity-50"
-        style={{ backgroundColor: text }}
+        color="label"
+        filled
+        className="max-w-36 shrink grow disabled:opacity-50"
       />
-      <View className="size-full max-w-26 shrink-0 flex-row items-center justify-start gap-2">
+      <View className="size-full max-w-24 shrink-0 flex-row items-center justify-start gap-2">
         {props.RightActions}
       </View>
     </View>
@@ -201,7 +201,6 @@ export function AddToQueueAction(props: {
 }) {
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
-
   return (
     <Menu
       visible={visible}
@@ -211,34 +210,31 @@ export function AddToQueueAction(props: {
           accessibilityLabel={t("feat.queue.extra.add")}
           onPress={() => setVisible((prev) => !prev)}
           disabled={props.disabled}
-          size="lg"
         />
       }
       dismissHandling
       onDismiss={() => setVisible(false)}
     >
-      <Ripple
+      <TextButton
+        icon="list-start"
+        label={t("feat.queue.extra.playNext")}
         onPress={() => {
           Queue.add({ id: props.trackIds, name: props.name });
           setVisible(false);
         }}
-        color="text"
-        className="w-full flex-row items-center gap-3 px-3 py-2"
-      >
-        <Icon name="list-start" size={20} />
-        <TText textKey="feat.queue.extra.playNext" />
-      </Ripple>
-      <Ripple
+        color="label"
+        className="justify-start"
+      />
+      <TextButton
+        icon="list-end"
+        label={t("feat.queue.extra.playLast")}
         onPress={() => {
           Queue.addToEnd({ id: props.trackIds, name: props.name });
           setVisible(false);
         }}
-        color="text"
-        className="w-full flex-row items-center gap-3 px-3 py-2"
-      >
-        <Icon name="list-end" size={20} />
-        <TText textKey="feat.queue.extra.playLast" />
-      </Ripple>
+        color="label"
+        className="justify-start"
+      />
     </Menu>
   );
 }
@@ -251,7 +247,6 @@ export function EditAction(props: { onPress: VoidFunction }) {
       icon="pencil"
       accessibilityLabel={t("form.edit")}
       onPress={props.onPress}
-      size="lg"
     />
   );
 }
@@ -262,7 +257,7 @@ export function EditAction(props: { onPress: VoidFunction }) {
 export function Label({ label }: { label: string }) {
   return (
     <Marquee wrapperClassName="py-1.5">
-      <Text bold size="xl">
+      <Text bold size="title1">
         {label}
       </Text>
     </Marquee>
