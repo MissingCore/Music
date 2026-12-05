@@ -8,9 +8,9 @@ import { createPalette } from "react-native-material-palette";
 import { useColor } from "~/_next/context/theme-context";
 
 import type { HexColor } from "~/_next/constants/theme";
-import { atom, useAtom } from "~/_next/utils/atom";
-import { BoundedMap } from "~/_next/utils/bounded-map";
-import { clampLightness } from "~/_next/utils/color";
+import { atom, useAtom } from "~/_next/shared/utils/atom";
+import { BoundedMap } from "~/_next/shared/utils/bounded-map";
+import { clampLightness } from "~/_next/shared/utils/color";
 
 const colorCacheAtom = atom(new BoundedMap<string, HexColor>(100));
 function cacheColor(src: string, color: HexColor) {

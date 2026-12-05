@@ -14,8 +14,8 @@ import {
 } from "~/db/schema";
 import { getGenresWithArtwork } from "~/db/queries/genre";
 
-import { iAsc, throwIfNoResults } from "~/_next/utils/drizzle";
-import { chunkArray } from "~/_next/utils/object";
+import { iAsc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
+import { chunkArray } from "~/_next/shared/utils/object";
 import type { Connector } from "../../types";
 
 export const LocalMediaGenreConnector = {

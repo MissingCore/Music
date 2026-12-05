@@ -6,7 +6,7 @@ import type { ViewStyle } from "react-native";
 
 import { useTheme } from "~/_next/context/theme-context";
 
-import { withAlpha } from "~/_next/utils/color";
+import { withAlpha } from "~/_next/shared/utils/color";
 
 export function useBlurStyle() {
   const {

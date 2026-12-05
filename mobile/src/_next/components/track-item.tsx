@@ -15,7 +15,7 @@ import { useColor } from "~/_next/context/theme-context";
 
 import { useSharedInstanceUI } from "~/_next/navigation/layout/shared-instance-ui";
 
-import { withAlpha } from "~/_next/utils/color";
+import { withAlpha } from "~/_next/shared/utils/color";
 import {
   multiSelectStore,
   useMultiSelectStore,

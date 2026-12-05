@@ -10,7 +10,7 @@ import { easeGradient } from "react-native-easing-gradient";
 import { useColor } from "~/_next/context/theme-context";
 
 import type { AppColor } from "~/_next/constants/theme";
-import { withAlpha } from "~/_next/utils/color";
+import { withAlpha } from "~/_next/shared/utils/color";
 
 interface TransitionGradientProps extends ViewProps {
   color?: AppColor;

@@ -19,7 +19,7 @@ import * as v from "valibot";
 import { useTheme } from "~/_next/context/theme-context";
 import { useBackHandler } from "~/hooks/useBackHandler";
 
-import { wait } from "~/_next/utils/promise";
+import { wait } from "~/_next/shared/utils/promise";
 import type { IconButtonProps } from "~/_next/components/button-icon";
 import { Dialog } from "~/_next/components/dialog";
 import { Ripple } from "~/_next/components/ripple";

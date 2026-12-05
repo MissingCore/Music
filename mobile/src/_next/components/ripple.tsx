@@ -7,8 +7,8 @@ import type { ViewProps } from "react-native";
 import { useColor } from "~/_next/context/theme-context";
 
 import type { AppColor } from "~/_next/constants/theme";
-import { adjustLightness } from "~/_next/utils/color";
-import { cn } from "~/_next/utils/style";
+import { adjustLightness } from "~/_next/shared/utils/color";
+import { cn } from "~/_next/shared/context/theme/utils";
 import type { PressableProps } from "./primitives/pressable";
 import { Pressable } from "./primitives/pressable";
 

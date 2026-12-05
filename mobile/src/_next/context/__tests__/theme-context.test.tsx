@@ -4,7 +4,7 @@
 import { renderHook } from "@testing-library/react-native";
 
 import { THEMES } from "~/_next/constants/theme";
-import { withAlpha } from "~/_next/utils/color";
+import { withAlpha } from "~/_next/shared/utils/color";
 import { ThemeProvider, useTheme, useColor } from "../theme-context";
 
 const BLUE = "#0000FF";

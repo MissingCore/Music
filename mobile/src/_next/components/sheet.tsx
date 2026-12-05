@@ -18,7 +18,7 @@ import { withUniwind } from "uniwind";
 
 import { useTheme } from "~/_next/context/theme-context";
 
-import { cn } from "~/_next/utils/style";
+import { cn } from "~/_next/shared/context/theme/utils";
 import type { LegendListProps } from "./primitives/legend-list";
 import { LegendList } from "./primitives/legend-list";
 import type { ScrollViewProps } from "./primitives/scroll-view";

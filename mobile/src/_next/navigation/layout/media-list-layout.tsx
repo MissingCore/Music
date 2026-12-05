@@ -12,9 +12,9 @@ import { useSearchStore } from "~/_next/context/search-context";
 import { useTheme } from "~/_next/context/theme-context";
 
 import { getImageUri } from "~/lib/file-system";
-import { Seconds } from "~/_next/utils/date";
-import { OnRTL } from "~/_next/utils/i18n";
-import { cn } from "~/_next/utils/style";
+import { Seconds } from "~/_next/shared/utils/date";
+import { OnRTL } from "~/_next/shared/utils/i18n";
+import { cn } from "~/_next/shared/context/theme/utils";
 import type { EmptyItemObj } from "~/_next/components/primitives/empty";
 import { EmptyItem } from "~/_next/components/primitives/empty";
 import { Image } from "~/_next/components/primitives/image";

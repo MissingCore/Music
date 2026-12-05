@@ -3,8 +3,8 @@
 
 import { useColor } from "~/_next/context/theme-context";
 
-import { withAlpha } from "~/_next/utils/color";
-import { cn } from "~/_next/utils/style";
+import { withAlpha } from "~/_next/shared/utils/color";
+import { cn } from "~/_next/shared/context/theme/utils";
 import type { RippleProps } from "./ripple";
 import { Ripple } from "./ripple";
 import { Text } from "./typography";

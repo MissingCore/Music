@@ -15,7 +15,7 @@ import { useTheme } from "~/_next/context/theme-context";
 
 import { clearAllQueries } from "~/lib/react-query";
 import { FavoritesPlaylistKey } from "~/_next/constants/media";
-import { wait } from "~/_next/utils/promise";
+import { wait } from "~/_next/shared/utils/promise";
 import { IconButton } from "~/_next/components/button-icon";
 import { Icon } from "~/_next/components/icon";
 import { TextInput } from "~/_next/components/input";

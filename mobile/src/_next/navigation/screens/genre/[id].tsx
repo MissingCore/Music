@@ -26,7 +26,7 @@ import { GoBack } from "~/_next/navigation/components/go-back";
 
 import type { ExtractQueryData } from "~/lib/react-query";
 import { clearAllQueries } from "~/lib/react-query";
-import { containSorter } from "~/_next/utils/search";
+import { containSorter } from "~/_next/shared/utils/search";
 import { LegendList } from "~/_next/components/primitives/legend-list";
 import type { SheetRef } from "~/_next/components/sheet";
 import { useSheetRef } from "~/_next/components/sheet";

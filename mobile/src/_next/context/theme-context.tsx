@@ -13,12 +13,12 @@ import type {
   Theme,
 } from "~/_next/constants/theme";
 import { FONT_FAMILY, THEMES } from "~/_next/constants/theme";
-import { isHexColor, withAlpha } from "~/_next/utils/color";
+import { isHexColor, withAlpha } from "~/_next/shared/utils/color";
 import {
   getFileName,
   removeFileExtension,
   toLowerCase,
-} from "~/_next/utils/string";
+} from "~/_next/shared/utils/string";
 
 const ThemeContext = createContext<Theme>(THEMES.system);
 
