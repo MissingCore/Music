@@ -32,6 +32,7 @@ import {
   useTheme,
 } from "~/modules/customization/theme/hooks";
 import { AppStateListener } from "~/_next/shared/hooks/use-in-foreground";
+import { ThemeProvider as NextThemeProvider } from "~/_next/shared/context/theme";
 
 const SafeAreaProvider = withUniwind(RawSafeAreaProvider);
 
@@ -113,6 +114,18 @@ function RootThemeProvider(props: { children: React.ReactNode }) {
     [currentTheme],
   );
 
+  const nextTranslatedTheme = useMemo(
+    () => ({
+      background: currentTheme.surface,
+      secondaryBackground: currentTheme.surfaceContainerLowest,
+      tertiaryBackground: currentTheme.surfaceContainerHigh,
+      label: currentTheme.onSurface,
+      accent: currentTheme.primary,
+      secondaryAccent: currentTheme.secondary,
+    }),
+    [currentTheme],
+  );
+
   const currentFonts = usePreferenceStore(
     useShallow((s) => ({ accent: s.accentFont, primary: s.primaryFont })),
   );
@@ -123,7 +136,13 @@ function RootThemeProvider(props: { children: React.ReactNode }) {
       colors={translatedTheme}
       fonts={currentFonts}
     >
-      {props.children}
+      <NextThemeProvider
+        scheme={currentTheme.scheme}
+        colors={nextTranslatedTheme}
+        fonts={currentFonts}
+      >
+        {props.children}
+      </NextThemeProvider>
     </ThemeProvider>
   );
 }
