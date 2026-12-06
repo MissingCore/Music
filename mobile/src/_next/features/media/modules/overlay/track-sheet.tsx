@@ -34,20 +34,13 @@ import {
   useSheetRef,
 } from "~/_next/shared/ui/overlay/sheet";
 import { Text } from "~/_next/shared/ui/typography";
-import { atom, useAtom } from "~/_next/shared/utils/atom";
 import { Epoch, Seconds } from "~/_next/shared/utils/date";
 import { PlaylistSheetBase } from "./playlist-sheet-base";
+import { useMediaOverlayStore } from "./store";
 import { TrackFavoriteButton } from "../../components/button-favorite";
 
-type TrackSheetData = MediaItem.Track | null;
-
-const dataAtom = atom<TrackSheetData>(null);
-export function setTrackSheetData(data: TrackSheetData) {
-  dataAtom.set(data);
-}
-
 export function TrackSheet(props: { ref: SheetRef }) {
-  const data = useAtom(dataAtom);
+  const data = useMediaOverlayStore((s) => s.trackData);
   const playlistSheetRef = useSheetRef();
   return (
     <>
@@ -65,7 +58,9 @@ export function TrackSheet(props: { ref: SheetRef }) {
           </>
         ) : null}
       </ScrollableSheet>
-      <TrackToPlaylistsSheet ref={playlistSheetRef} trackId={data?.id ?? ""} />
+      {data ? (
+        <TrackToPlaylistsSheet ref={playlistSheetRef} trackId={data.id} />
+      ) : null}
     </>
   );
 }

@@ -20,7 +20,7 @@ import { ImageListItem } from "~/_next/shared/ui/image-item";
 import { withAlpha } from "~/_next/shared/utils/color";
 import { AnimatedBars } from "./animated-bars";
 import { TrackFavoriteButton } from "./button-favorite";
-import { useMediaOverlay } from "../modules/overlay";
+import { useMediaOverlayStore } from "../modules/overlay/store";
 import { usePlayFromSource } from "../modules/play-from";
 import { arePlayFromSourceEqual } from "../modules/play-from/utils";
 
@@ -99,7 +99,7 @@ function TrackActions(props: { id: string; name: string }) {
   const { t } = useTranslation();
   const quickAddQueue = usePreferenceStore((s) => s.quickAddQueue);
   const quickFavorite = usePreferenceStore((s) => s.quickFavorite);
-  const { presentTrack } = useMediaOverlay();
+  const presentTrack = useMediaOverlayStore((s) => s.presentTrack);
 
   //? Outer pressable is to prevent touch propagation to parent pressable due to
   //? the icons not taking up the full height.

@@ -3,7 +3,9 @@
 
 import { getMetadata } from "@missingcore/react-native-metadata-retriever";
 import { eq } from "drizzle-orm";
-import { createContext, use, useMemo } from "react";
+import { useRef } from "react";
+import type { StoreApi } from "zustand";
+import { createStore } from "zustand";
 
 import { db } from "~/db";
 import { tracks } from "~/db/schema";
@@ -11,18 +13,9 @@ import { tracks } from "~/db/schema";
 import { LocalMediaAdapter } from "~/_next/data/local-media";
 import { useSheetRef } from "~/_next/shared/ui/overlay/sheet";
 import { wait } from "~/_next/shared/utils/promise";
-import { TrackSheet, setTrackSheetData } from "./track-sheet";
-
-interface MediaOverlayStore {
-  presentTrack: (id: string) => Promise<void>;
-}
-
-const MediaOverlayContext = createContext<MediaOverlayStore>({
-  presentTrack: async () =>
-    console.warn(
-      "`presentTrack()` was used outside of a `<MediaOverlayProvider />`.",
-    ),
-});
+import type { MediaOverlayStore } from "./store";
+import { MediaOverlayContext } from "./store";
+import { TrackSheet } from "./track-sheet";
 
 interface MediaOverlayProviderProps {
   children: React.ReactNode;
@@ -31,8 +24,10 @@ interface MediaOverlayProviderProps {
 export function MediaOverlayProvider(props: MediaOverlayProviderProps) {
   const trackSheetRef = useSheetRef();
 
-  const value: MediaOverlayStore = useMemo(
-    () => ({
+  const storeRef = useRef<StoreApi<MediaOverlayStore>>(null);
+  if (!storeRef.current) {
+    storeRef.current = createStore<MediaOverlayStore>()((set) => ({
+      trackData: null,
       presentTrack: async (id) => {
         try {
           const data = await LocalMediaAdapter.track.get(id);
@@ -51,25 +46,20 @@ export function MediaOverlayProvider(props: MediaOverlayProviderProps) {
             } catch {}
           }
 
-          setTrackSheetData(data);
+          set({ trackData: data });
           await wait(1);
           trackSheetRef.current?.present();
         } catch {
-          setTrackSheetData(null);
+          set({ trackData: null });
         }
       },
-    }),
-    [trackSheetRef],
-  );
+    }));
+  }
 
   return (
-    <MediaOverlayContext value={value}>
+    <MediaOverlayContext value={storeRef.current}>
       <TrackSheet ref={trackSheetRef} />
       {props.children}
     </MediaOverlayContext>
   );
-}
-
-export function useMediaOverlay() {
-  return use(MediaOverlayContext);
 }
