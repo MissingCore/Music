@@ -65,7 +65,7 @@ import { useBackHandler } from "~/hooks/useBackHandler";
 import type { MediaList } from "~/_next/constants/media";
 import { capitalize } from "~/utils/string";
 import type { Tab } from "~/stores/Preference/types";
-import { MultiSelectListeners } from "~/_next/modules/multi-select";
+import { MultiSelectListeners } from "~/_next/features/multi-select";
 import { TrackMultiSelectListeners } from "~/modules/media/multiSelect/TrackMultiSelectListeners";
 import { BottomActions } from "./components/BottomActions";
 import { DeferredRender } from "./components/DeferredRender";

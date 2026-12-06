@@ -17,7 +17,7 @@ import { useSharedInstanceUI } from "~/_next/navigation/layout/shared-instance-u
 import {
   multiSelectStore,
   useMultiSelectStore,
-} from "~/_next/modules/multi-select/store";
+} from "~/_next/features/multi-select/store";
 import { useColor } from "~/_next/shared/modules/theme";
 import { Pressable } from "~/_next/shared/ui/_primitives/pressable";
 import { IconButton } from "~/_next/shared/ui/button/icon-button";
