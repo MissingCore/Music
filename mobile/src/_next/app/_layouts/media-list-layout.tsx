@@ -123,7 +123,9 @@ export function Header(props: {
   return (
     <View
       style={{ height: Math.min(400, dimensions.height, dimensions.width) }}
-      className="relative -mx-5.5 items-center justify-end overflow-hidden"
+      //? Extra `0.75` of negative margin needed due to how gap works with
+      //? LegendList (it adds `gap/2` padding on each side when `numColumns > 1`).
+      className="relative -mx-4.75 items-center justify-end overflow-hidden"
     >
       <Image
         source={getImageUri(props.artwork)}
