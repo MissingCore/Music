@@ -46,7 +46,8 @@ export function MediaOverlayProvider(props: MediaOverlayProviderProps) {
               if (res.sampleRate)
                 db.update(tracks)
                   .set({ sampleRate: res.sampleRate })
-                  .where(eq(tracks.id, id));
+                  .where(eq(tracks.id, id))
+                  .execute();
             } catch {}
           }
 
