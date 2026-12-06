@@ -1,8 +1,8 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { PlayFromSource } from "~/_next/constants/media";
-import { arePlayFromSourceEqual } from "../play-from-context";
+import { arePlayFromSourceEqual } from "../utils";
+import type { PlayFromSource } from "../../../types";
 
 describe("arePlayFromSourceEqual", () => {
   test("identify PlayFromSource as the same", () => {

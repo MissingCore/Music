@@ -13,7 +13,7 @@ import {
 } from "~/db/schema";
 import { getArtistsWithArtwork } from "~/db/queries/artist";
 
-import { FavoritesPlaylistKey } from "~/_next/constants/media";
+import { FavoritesPlaylistKey } from "~/_next/features/media/tokens";
 import { iAsc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
 import { chunkArray, omitKeys } from "~/_next/shared/utils/object";
 import type { Connector } from "../../types";

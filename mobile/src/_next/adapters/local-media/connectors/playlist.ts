@@ -6,7 +6,7 @@ import { and, eq, max } from "drizzle-orm";
 import { db } from "~/db";
 import { tracksToPlaylists } from "~/db/schema";
 
-import { FavoritesPlaylistKey } from "~/_next/constants/media";
+import { FavoritesPlaylistKey } from "~/_next/features/media/tokens";
 import { iAsc } from "~/_next/shared/utils/drizzle";
 import { chunkArray } from "~/_next/shared/utils/object";
 import type { Connector } from "../../types";

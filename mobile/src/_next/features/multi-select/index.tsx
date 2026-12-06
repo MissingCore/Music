@@ -9,8 +9,7 @@ import { View } from "react-native";
 
 import { useBackHandler } from "~/hooks/useBackHandler";
 
-import { PlaylistSheetBase } from "~/_next/navigation/sheets/playlist-base";
-
+import { PlaylistSheetBase } from "~/_next/features/media/modules/overlay/playlist-sheet-base";
 import { BlurContainer } from "~/_next/shared/ui/blur-container";
 import { IconButton } from "~/_next/shared/ui/button/icon-button";
 import { ConfirmAction } from "~/_next/shared/ui/overlay/confirm-action";

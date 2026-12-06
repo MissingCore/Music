@@ -7,7 +7,6 @@ import { View } from "react-native";
 import { useShallow } from "zustand/react/shallow";
 
 import { PlaybackControls } from "~/stores/Playback/actions";
-import { usePlayFromSource } from "~/_next/context/play-from-context";
 
 import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
 import { PagePlaceholder } from "~/navigation/components/Placeholder";
@@ -18,7 +17,8 @@ import { useGenre } from "./_loader";
 import { EditGenreSheet } from "./modify";
 
 import type { ExtractQueryData } from "~/lib/react-query";
-import { TrackItem } from "~/_next/components/track-item";
+import { TrackItem } from "~/_next/features/media/components/track-item";
+import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
 import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
 import { useSearchStore } from "~/_next/shared/modules/search";
 import { containSorter } from "~/_next/shared/modules/search/utils";

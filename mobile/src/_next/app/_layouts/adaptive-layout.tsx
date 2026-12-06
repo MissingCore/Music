@@ -5,9 +5,8 @@ import { colord } from "colord";
 import { useMemo } from "react";
 import { View } from "react-native";
 
-import { SharedInstanceUIProvider } from "../../navigation/layout/shared-instance-ui";
-
 import { getImageUri } from "~/lib/file-system";
+import { MediaOverlayProvider } from "~/_next/features/media/modules/overlay";
 import { useDimmedImageColor } from "~/_next/shared/hooks/use-dimmed-image-color";
 import { ThemeProvider } from "~/_next/shared/modules/theme";
 import type { HexColor } from "~/_next/shared/modules/theme/types";
@@ -41,11 +40,11 @@ export function AdaptiveLayout(props: AdaptiveLayoutProps) {
 
   return (
     <ThemeProvider scheme="dark" colors={AdaptiveTheme}>
-      <SharedInstanceUIProvider>
+      <MediaOverlayProvider>
         <View style={{ backgroundColor }} className="grow">
           {props.children}
         </View>
-      </SharedInstanceUIProvider>
+      </MediaOverlayProvider>
     </ThemeProvider>
   );
 }

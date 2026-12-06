@@ -8,8 +8,8 @@ import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 import { q } from "~/_next/data/key-store";
 
 import { mutateGuard } from "~/lib/react-query";
-import { FavoritesPlaylistKey } from "~/_next/constants/media";
 import { IconButton } from "~/_next/shared/ui/button/icon-button";
+import { FavoritesPlaylistKey } from "../tokens";
 
 export function TrackFavoriteButton({ id }: { id: string }) {
   const { t } = useTranslation();

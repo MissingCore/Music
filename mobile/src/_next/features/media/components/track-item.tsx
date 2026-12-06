@@ -7,12 +7,6 @@ import { useTranslation } from "react-i18next";
 import { usePlaybackStore } from "~/stores/Playback/store";
 import { Queue } from "~/stores/Playback/actions";
 import { usePreferenceStore } from "~/stores/Preference/store";
-import {
-  arePlayFromSourceEqual,
-  usePlayFromSource,
-} from "~/_next/context/play-from-context";
-
-import { useSharedInstanceUI } from "~/_next/navigation/layout/shared-instance-ui";
 
 import {
   multiSelectStore,
@@ -26,6 +20,9 @@ import { ImageListItem } from "~/_next/shared/ui/image-item";
 import { withAlpha } from "~/_next/shared/utils/color";
 import { AnimatedBars } from "./animated-bars";
 import { TrackFavoriteButton } from "./button-favorite";
+import { useMediaOverlay } from "../modules/overlay";
+import { usePlayFromSource } from "../modules/play-from";
+import { arePlayFromSourceEqual } from "../modules/play-from/utils";
 
 export interface TrackItemProps extends Omit<
   ImageListItemProps,
@@ -102,7 +99,7 @@ function TrackActions(props: { id: string; name: string }) {
   const { t } = useTranslation();
   const quickAddQueue = usePreferenceStore((s) => s.quickAddQueue);
   const quickFavorite = usePreferenceStore((s) => s.quickFavorite);
-  const { presentTrack } = useSharedInstanceUI();
+  const { presentTrack } = useMediaOverlay();
 
   //? Outer pressable is to prevent touch propagation to parent pressable due to
   //? the icons not taking up the full height.

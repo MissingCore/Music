@@ -12,27 +12,27 @@ import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 
 import { useSheetRef } from "~/_next/shared/ui/overlay/sheet";
 import { wait } from "~/_next/shared/utils/promise";
-import { TrackSheet, setTrackSheetData } from "../sheets/track";
+import { TrackSheet, setTrackSheetData } from "./track-sheet";
 
-interface SharedInstanceUI {
+interface MediaOverlayStore {
   presentTrack: (id: string) => Promise<void>;
 }
 
-const SharedInstanceUIContext = createContext<SharedInstanceUI>({
+const MediaOverlayContext = createContext<MediaOverlayStore>({
   presentTrack: async () =>
     console.warn(
-      "`presentTrack()` was used outside of a `<SharedInstanceUIProvider />`.",
+      "`presentTrack()` was used outside of a `<MediaOverlayProvider />`.",
     ),
 });
 
-interface SharedInstanceUIProviderProps {
+interface MediaOverlayProviderProps {
   children: React.ReactNode;
 }
 
-export function SharedInstanceUIProvider(props: SharedInstanceUIProviderProps) {
+export function MediaOverlayProvider(props: MediaOverlayProviderProps) {
   const trackSheetRef = useSheetRef();
 
-  const value: SharedInstanceUI = useMemo(
+  const value: MediaOverlayStore = useMemo(
     () => ({
       presentTrack: async (id) => {
         try {
@@ -63,13 +63,13 @@ export function SharedInstanceUIProvider(props: SharedInstanceUIProviderProps) {
   );
 
   return (
-    <SharedInstanceUIContext value={value}>
+    <MediaOverlayContext value={value}>
       <TrackSheet ref={trackSheetRef} />
       {props.children}
-    </SharedInstanceUIContext>
+    </MediaOverlayContext>
   );
 }
 
-export function useSharedInstanceUI() {
-  return use(SharedInstanceUIContext);
+export function useMediaOverlay() {
+  return use(MediaOverlayContext);
 }

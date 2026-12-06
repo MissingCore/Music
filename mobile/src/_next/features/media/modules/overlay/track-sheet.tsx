@@ -15,7 +15,6 @@ import { Queue } from "~/stores/Playback/actions";
 import { shareFile } from "~/lib/file-system";
 import { clearAllQueries, mutateGuard } from "~/lib/react-query";
 import { abbreviateBitRate, abbreviateSize } from "~/utils/number";
-import { TrackFavoriteButton } from "~/_next/components/button-favorite";
 import { useTheme } from "~/_next/shared/modules/theme";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
 import { Pressable } from "~/_next/shared/ui/_primitives/pressable";
@@ -37,7 +36,8 @@ import {
 import { Text } from "~/_next/shared/ui/typography";
 import { atom, useAtom } from "~/_next/shared/utils/atom";
 import { Epoch, Seconds } from "~/_next/shared/utils/date";
-import { PlaylistSheetBase } from "./playlist-base";
+import { PlaylistSheetBase } from "./playlist-sheet-base";
+import { TrackFavoriteButton } from "../../components/button-favorite";
 
 type TrackSheetData = MediaItem.Track | null;
 

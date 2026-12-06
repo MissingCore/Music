@@ -7,11 +7,11 @@ import { useTranslation } from "react-i18next";
 import { View, useWindowDimensions } from "react-native";
 
 import { PlaybackControls, Queue } from "~/stores/Playback/actions";
-import { usePlayFromSource } from "~/_next/context/play-from-context";
 
 import { getImageUri } from "~/lib/file-system";
-import type { TrackItemProps } from "~/_next/components/track-item";
-import { TrackItem } from "~/_next/components/track-item";
+import type { TrackItemProps } from "~/_next/features/media/components/track-item";
+import { TrackItem } from "~/_next/features/media/components/track-item";
+import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
 import { MultiSelectMenu } from "~/_next/features/multi-select";
 import { useMultiSelectStore } from "~/_next/features/multi-select/store";
 import { useSearchStore } from "~/_next/shared/modules/search";

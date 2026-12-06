@@ -13,7 +13,6 @@ import { createPlaylist } from "~/data/playlist/api";
 import { sanitizePlaylistName } from "~/data/playlist/utils";
 
 import { clearAllQueries } from "~/lib/react-query";
-import { FavoritesPlaylistKey } from "~/_next/constants/media";
 import { useInputForm } from "~/modules/form/useInputForm";
 import { useTheme } from "~/_next/shared/modules/theme";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
@@ -29,6 +28,7 @@ import {
 } from "~/_next/shared/ui/overlay/sheet";
 import { Text } from "~/_next/shared/ui/typography";
 import { wait } from "~/_next/shared/utils/promise";
+import { FavoritesPlaylistKey } from "../../tokens";
 
 interface PlaylistSheetBaseProps {
   ref: SheetRef;

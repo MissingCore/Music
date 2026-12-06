@@ -20,7 +20,7 @@ import { useCallback, useMemo, useRef } from "react";
 import { StyleSheet } from "react-native";
 import { PortalHost as TeleportHost } from "react-native-teleport";
 
-import { SharedInstanceUIProvider } from "~/_next/navigation/layout/shared-instance-ui";
+import { MediaOverlayProvider } from "~/_next/features/media/modules/overlay";
 import Artist from "~/_next/app/artist/[id]";
 import ArtistTopTracks from "~/_next/app/artist/[id]/top-tracks";
 import Genre from "~/_next/app/genre/[id]";
@@ -57,12 +57,12 @@ import InsightsScreenGroup from "~/modules/insights/screens";
 import LyricScreenGroup from "~/modules/lyric/screens";
 import Search from "~/modules/search/screens/View";
 
-import { PlayFromProvider } from "~/_next/context/play-from-context";
+import { PlayFromProvider } from "~/_next/features/media/modules/play-from";
 import { preferenceStore, usePreferenceStore } from "~/stores/Preference/store";
 import { useTabsByVisibility } from "~/stores/Preference/hooks";
 import { useBackHandler } from "~/hooks/useBackHandler";
 
-import type { MediaList } from "~/_next/constants/media";
+import type { MediaList } from "~/_next/features/media/types";
 import { capitalize } from "~/utils/string";
 import type { Tab } from "~/stores/Preference/types";
 import { MultiSelectListeners } from "~/_next/features/multi-select";
@@ -235,7 +235,7 @@ function RootScreens(_: RootScreensProps) {
 export const RootStack = createNativeStackNavigator({
   initialRouteName: "HomeScreens",
   layout: ({ children }) => (
-    <SharedInstanceUIProvider>
+    <MediaOverlayProvider>
       {children}
       <BottomActions />
       <TrackSheet />
@@ -244,7 +244,7 @@ export const RootStack = createNativeStackNavigator({
       <MultiSelectListeners />
       <PortalHost />
       <TeleportHost name="default" style={StyleSheet.absoluteFill} />
-    </SharedInstanceUIProvider>
+    </MediaOverlayProvider>
   ),
   screenLayout: ({ children }) => <DeferredRender>{children}</DeferredRender>,
   screenOptions: {
