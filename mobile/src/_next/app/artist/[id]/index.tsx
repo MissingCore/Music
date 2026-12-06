@@ -13,7 +13,7 @@ import { PlaybackControls } from "~/stores/Playback/actions";
 
 import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
 import { PagePlaceholder } from "~/navigation/components/Placeholder";
-import { GoBack } from "~/_next/navigation/components/go-back";
+import { GoBack } from "~/_next/app/_components/go-back";
 import { AdaptiveLayout } from "~/_next/app/_layouts/adaptive-layout";
 import * as MediaListLayout from "~/_next/app/_layouts/media-list-layout";
 import { useArtist } from "./_loader";
