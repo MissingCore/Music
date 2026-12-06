@@ -38,6 +38,7 @@ import { FontDirectory } from "~/modules/customization/font/core/data";
 import { PlayedListsTracker } from "~/modules/insights/core/PlayedListsTracker";
 import { RECENT_RANGE_MS } from "~/modules/insights/core/constants";
 import { revalidateWidgets } from "~/modules/widget/utils";
+import { setSharedConfig } from "~/_next/shared/config";
 import { headlessAudioBrowserSetup } from "./audioBrowser";
 import { checkForMigrations } from "./migrations";
 
@@ -149,8 +150,14 @@ async function startupFlow() {
     restoreVolume,
     volume,
   } = playbackStore.getState();
-  const { restoreLastPosition, continuePlaybackOnDismiss, reshuffleOnLaunch } =
-    preferenceStore.getState();
+  const {
+    squareArtwork,
+    restoreLastPosition,
+    continuePlaybackOnDismiss,
+    reshuffleOnLaunch,
+  } = preferenceStore.getState();
+
+  setSharedConfig({ containImage: !squareArtwork });
 
   // Ensure correct playback states.
   if (restoreLastPosition) {

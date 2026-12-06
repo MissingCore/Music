@@ -30,7 +30,9 @@ export function Avatar(props: AvatarProps) {
         props.placeholder ??
         (props.fallback ? Placeholders[props.fallback] : undefined)
       }
-      contentFit={props.contentFit}
+      contentFit={
+        props.contentFit ?? (Config.containImage ? "contain" : "cover")
+      }
       placeholderContentFit={props.placeholderContentFit ?? "cover"}
       className={cn("size-full", props.className)}
       style={[
