@@ -5,10 +5,10 @@ import { toast } from "@missingcore/ui/toast";
 
 import { db } from "~/db";
 
-import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 import { Queue } from "~/stores/Playback/actions";
 
 import { clearAllQueries } from "~/lib/react-query";
+import { LocalMediaAdapter } from "~/_next/data/local-media";
 import { multiSelectStore } from "./store";
 
 export const Selected = {

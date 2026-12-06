@@ -8,8 +8,7 @@ import { createContext, use, useMemo } from "react";
 import { db } from "~/db";
 import { tracks } from "~/db/schema";
 
-import { LocalMediaAdapter } from "~/_next/adapters/local-media";
-
+import { LocalMediaAdapter } from "~/_next/data/local-media";
 import { useSheetRef } from "~/_next/shared/ui/overlay/sheet";
 import { wait } from "~/_next/shared/utils/promise";
 import { TrackSheet, setTrackSheetData } from "./track-sheet";

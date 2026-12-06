@@ -4,10 +4,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
-import { LocalMediaAdapter } from "~/_next/adapters/local-media";
-import { q } from "~/_next/data/key-store";
-
 import { mutateGuard } from "~/lib/react-query";
+import { q } from "~/_next/data/key-store";
+import { LocalMediaAdapter } from "~/_next/data/local-media";
 import { IconButton } from "~/_next/shared/ui/button/icon-button";
 import { FavoritesPlaylistKey } from "../tokens";
 

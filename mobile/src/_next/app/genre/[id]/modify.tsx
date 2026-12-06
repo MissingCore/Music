@@ -7,11 +7,10 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import * as v from "valibot";
 
-import { LocalMediaAdapter } from "~/_next/adapters/local-media";
-
 import { Resynchronize } from "~/stores/Playback/actions";
 
 import { clearAllQueries } from "~/lib/react-query";
+import { LocalMediaAdapter } from "~/_next/data/local-media";
 import { createTypedFormInputs } from "~/_next/shared/modules/form/form-input";
 import { FormSheet } from "~/_next/shared/modules/form/form-sheet";
 import type { SheetRef } from "~/_next/shared/ui/overlay/sheet";

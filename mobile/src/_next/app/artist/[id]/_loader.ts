@@ -3,8 +3,8 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import { LocalMediaAdapter } from "~/_next/adapters/local-media";
 import { q } from "~/_next/data/key-store";
+import { LocalMediaAdapter } from "~/_next/data/local-media";
 
 export function useArtist(id: string) {
   return useQuery({

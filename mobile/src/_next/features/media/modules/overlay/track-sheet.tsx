@@ -7,14 +7,14 @@ import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { LocalMediaAdapter } from "~/_next/adapters/local-media";
-import type { MediaItem } from "~/_next/adapters/types";
-import { q } from "~/_next/data/key-store";
 import { Queue } from "~/stores/Playback/actions";
 
 import { shareFile } from "~/lib/file-system";
 import { clearAllQueries, mutateGuard } from "~/lib/react-query";
 import { abbreviateBitRate, abbreviateSize } from "~/utils/number";
+import { q } from "~/_next/data/key-store";
+import { LocalMediaAdapter } from "~/_next/data/local-media";
+import type { MediaItem } from "~/_next/data/types";
 import { useTheme } from "~/_next/shared/modules/theme";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
 import { Pressable } from "~/_next/shared/ui/_primitives/pressable";

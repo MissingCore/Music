@@ -7,8 +7,6 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import type { MediaItem } from "~/_next/adapters/types";
-
 import { PlaybackControls } from "~/stores/Playback/actions";
 
 import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
@@ -20,6 +18,7 @@ import { useArtist } from "./_loader";
 import { EditArtistSheet } from "./modify";
 
 import type { ExtractQueryData } from "~/lib/react-query";
+import type { MediaItem } from "~/_next/data/types";
 import { TrackItem } from "~/_next/features/media/components/track-item";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
 import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
