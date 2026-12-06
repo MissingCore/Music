@@ -65,7 +65,7 @@ export function ImageListItem(props: ImageListItemProps) {
       onPress={props.onPress}
       onLongPress={props.onLongPress}
       style={props.style}
-      className={cn("flex-row rounded-lg", props.className)}
+      className={cn("h-14 flex-row items-center rounded-lg", props.className)}
     >
       {props.Leading ? (
         props.Leading
