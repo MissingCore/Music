@@ -35,6 +35,7 @@ export function AdaptiveLayout(props: AdaptiveLayoutProps) {
       tertiaryBackground: mixes[3],
       label: "#FFFFFF",
       ...(accent ? { accent } : {}),
+      placeholder: "#FFFFFF",
     } as const;
   }, [backgroundColor]);
 
