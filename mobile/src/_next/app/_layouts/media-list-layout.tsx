@@ -77,7 +77,7 @@ function SearchBar() {
       <BlurContainer
         className={cn(
           "h-11 max-w-lg min-w-11",
-          searchEnabled && "w-full pr-11 pl-2",
+          searchEnabled && "w-full pr-11",
         )}
       >
         {searchEnabled ? (

@@ -54,7 +54,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
     };
   }
 
-  const baseInputStyles = "h-12 w-full rounded-lg border p-2";
+  const baseInputStyles = "h-12 w-full rounded-lg border";
 
   //#region Text
   function TextFormInput({ label, field }: FormInputProps<string>) {

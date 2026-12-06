@@ -110,7 +110,7 @@ export function PlaylistSheetBase({
               role="checkbox"
               accessibilityState={{ checked }}
               onPress={() => handleToggleInPlaylist(name, inLists.has(name))}
-              className="min-h-12 flex-row items-center justify-between gap-3 rounded-lg p-3"
+              className="min-h-12 flex-row items-center justify-between gap-2 rounded-lg p-3"
             >
               <Marquee>
                 <Text>{name}</Text>
@@ -162,7 +162,7 @@ function CreateForm(props: {
           editable={!props.disabled && !inputForm.isSubmitting}
           value={inputForm.value}
           onChangeText={inputForm.onChange}
-          className="shrink grow px-3"
+          className="h-12 shrink grow"
         />
         <IconButton
           icon="add"

@@ -12,9 +12,9 @@ export function Hint(props: { hint: string | string[] }) {
   return (
     <View
       style={{ backgroundColor }}
-      className="flex-row items-center gap-3 rounded-lg p-3"
+      className="flex-row items-center gap-2 rounded-lg p-3"
     >
-      <Icon name="information" size={20} color="background" />
+      <Icon name="information" color="background" />
       <Text color="background" className="shrink grow">
         {Array.isArray(props.hint) ? props.hint.join("\n\n") : props.hint}
       </Text>

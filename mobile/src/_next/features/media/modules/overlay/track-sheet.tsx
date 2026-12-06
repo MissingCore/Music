@@ -266,7 +266,7 @@ function Metadata({
   return (
     <View
       style={{ backgroundColor: secondaryBackground }}
-      className="gap-3 rounded-lg p-3"
+      className="gap-2 rounded-lg p-3"
     >
       <Marquee contentContainerClassName="grow flex-row justify-between gap-2">
         <Text size="caption1">
@@ -290,14 +290,14 @@ function Metadata({
         </Marquee>
         {format ? (
           <View
-            className="rounded-sm p-1 px-1.5"
+            className="rounded-sm px-1.5 py-1"
             style={{ backgroundColor: tertiaryBackground }}
           >
             <Text size="caption1">{format.toUpperCase()}</Text>
           </View>
         ) : null}
         <View
-          className="flex-row items-center gap-1 rounded-sm p-1 px-1.5"
+          className="flex-row items-center gap-1 rounded-sm px-1.5 py-1"
           style={{ backgroundColor: tertiaryBackground }}
         >
           <Icon name="time" size={16} />

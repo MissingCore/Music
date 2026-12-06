@@ -48,8 +48,8 @@ export function MultiSelectMenu() {
   return (
     <>
       <AddToPlaylistSheet ref={addToPlaylistsSheetRef} />
-      <View className="h-14 w-full flex-row items-center justify-between gap-1 px-1">
-        <BlurContainer className="gap-2 pr-3">
+      <View className="h-14 w-full flex-row items-center justify-between gap-2 px-1">
+        <BlurContainer>
           <IconButton
             icon="close"
             accessibilityLabel={t("form.close")}
@@ -58,6 +58,7 @@ export function MultiSelectMenu() {
           />
           <Text
             aria-label={t("template.countSelected", { count: selectedCount })}
+            className="pr-3 pl-2"
             style={{ fontVariant: ["tabular-nums"] }}
           >
             {selectedCount}

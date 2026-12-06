@@ -40,7 +40,11 @@ export function ChipButton({
       )}
     >
       {Leading}
-      <Text color={textColor} size="callout" className="px-2 py-1">
+      <Text
+        color={textColor}
+        size="callout"
+        className={cn("px-3 py-1.5", Boolean(Leading) && "pl-2")}
+      >
         {label}
       </Text>
     </WrapperComponent>
