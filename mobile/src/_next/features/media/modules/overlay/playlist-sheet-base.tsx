@@ -133,7 +133,7 @@ function CreateForm(props: {
   handleCreatedPlaylist: (playlistName: string) => Promise<void>;
 }) {
   const { t } = useTranslation();
-  const { secondaryBackground, accent } = useTheme().colors;
+  const { secondaryBackground } = useTheme().colors;
   const inputForm = useInputForm({
     onSubmit: props.handleCreatedPlaylist,
     onError: (trimmedName) => {
@@ -172,9 +172,10 @@ function CreateForm(props: {
             await inputForm.onSubmit();
           }}
           disabled={!inputForm.canSubmit || inputForm.isSubmitting}
+          filled
+          color="accent"
           size="lg"
           className="disabled:opacity-25"
-          style={{ backgroundColor: accent }}
         />
       </View>
     </SheetFooter>
