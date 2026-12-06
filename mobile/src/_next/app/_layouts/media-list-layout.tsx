@@ -53,7 +53,7 @@ export function AppBar({ searchEnabled = false }) {
       {isFocused && isMultiSelectActive ? (
         <MultiSelectMenu />
       ) : (
-        <View className="h-14 w-full flex-row items-center gap-4 px-2">
+        <View className="h-14 w-full flex-row items-center gap-2 px-1">
           <BlurIconButton
             icon={OnRTL.decide("arrow-right", "arrow-left")}
             accessibilityLabel={t("form.back")}
@@ -76,7 +76,7 @@ function SearchBar() {
     <View className="relative min-w-11 flex-1 items-end">
       <BlurContainer
         className={cn(
-          "h-11 max-w-[min(512px,100%)] min-w-11",
+          "h-11 max-w-lg min-w-11",
           searchEnabled && "w-full pr-11 pl-2",
         )}
       >
@@ -210,7 +210,7 @@ export function AddToQueueAction(props: {
           accessibilityLabel={t("feat.queue.extra.add")}
           onPress={() => setVisible((prev) => !prev)}
           disabled={props.disabled}
-          className="size-12"
+          size="lg"
         />
       }
       dismissHandling
@@ -248,7 +248,7 @@ export function EditAction(props: { onPress: VoidFunction }) {
       icon="pencil"
       accessibilityLabel={t("form.edit")}
       onPress={props.onPress}
-      className="size-12"
+      size="lg"
     />
   );
 }

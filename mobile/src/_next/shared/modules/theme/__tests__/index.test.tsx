@@ -81,7 +81,7 @@ describe("useTheme", () => {
       colors: {
         ...THEMES.system.colors,
         label: BLUE,
-        secondaryLabel: withAlpha(TINTED_BLUE, 0.75),
+        secondaryLabel: withAlpha(BLUE, 0.75),
         placeholderText: withAlpha(TINTED_BLUE, 0.3),
         separator: withAlpha(TINTED_BLUE, 0.3),
       },

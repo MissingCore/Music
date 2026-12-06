@@ -13,7 +13,8 @@ export type ColorRole =
   | "tertiaryBackground"
   | "label"
   | "accent"
-  | "secondaryAccent";
+  | "secondaryAccent"
+  | "placeholder";
 export type DerivedColorRole =
   | "tertiaryBackgroundAlpha"
   | "secondaryLabel"

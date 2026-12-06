@@ -49,13 +49,13 @@ export function MultiSelectMenu() {
   return (
     <>
       <AddToPlaylistSheet ref={addToPlaylistsSheetRef} />
-      <View className="h-14 w-full flex-row items-center justify-between gap-4 px-2">
+      <View className="h-14 w-full flex-row items-center justify-between gap-1 px-1">
         <BlurContainer className="gap-2 pr-3">
           <IconButton
             icon="close"
             accessibilityLabel={t("form.close")}
             onPress={Selected.clear}
-            className="size-9.5"
+            className="size-10.5"
           />
           <Text
             aria-label={t("template.countSelected", { count: selectedCount })}
@@ -69,7 +69,7 @@ export function MultiSelectMenu() {
             icon="list-plus"
             accessibilityLabel={t("feat.modalTrack.extra.addToPlaylist")}
             onPress={() => addToPlaylistsSheetRef.current?.present()}
-            className="size-9.5"
+            className="size-10.5"
           />
           <ConfirmAction
             prompt={[
@@ -84,7 +84,7 @@ export function MultiSelectMenu() {
                 name: t("term.tracks"),
               })}
               onPress={Selected.hide}
-              className="size-9.5"
+              className="size-10.5"
             />
           </ConfirmAction>
         </BlurContainer>

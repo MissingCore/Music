@@ -9,17 +9,24 @@ import { Ripple, FilledRipple } from "../_primitives/ripple";
 import type { AppColor } from "../../modules/theme/types";
 import { cn } from "../../modules/theme/utils";
 
+const SIZES_CONFIG = {
+  base: { className: "size-11" },
+  lg: { className: "size-12" },
+} as const;
+
 export interface IconButtonProps extends Omit<RippleProps, "children"> {
   accessibilityLabel: string;
   icon: SupportedIconName;
   filled?: boolean;
   iconColor?: AppColor;
+  size?: keyof typeof SIZES_CONFIG;
 }
 
 export function IconButton({
   icon,
   filled = false,
   iconColor = "label",
+  size = "base",
   className,
   ...props
 }: IconButtonProps) {
@@ -28,7 +35,8 @@ export function IconButton({
     <WrapperComponent
       {...props}
       className={cn(
-        "size-11 items-center justify-center rounded-full",
+        "items-center justify-center rounded-full",
+        SIZES_CONFIG[size].className,
         className,
       )}
     >

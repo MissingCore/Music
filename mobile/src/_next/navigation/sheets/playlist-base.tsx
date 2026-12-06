@@ -172,7 +172,8 @@ function CreateForm(props: {
             await inputForm.onSubmit();
           }}
           disabled={!inputForm.canSubmit || inputForm.isSubmitting}
-          className="size-12 disabled:opacity-25"
+          size="lg"
+          className="disabled:opacity-25"
           style={{ backgroundColor: accent }}
         />
       </View>

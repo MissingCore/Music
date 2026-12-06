@@ -43,7 +43,7 @@ export function ThemeProvider({
           mergedColors.tertiaryBackground,
           0.75,
         ),
-        secondaryLabel: withAlpha(tintedLabelColor.toHex(), 0.75),
+        secondaryLabel: withAlpha(mergedColors.label, 0.75),
         placeholderText: withAlpha(tintedLabelColor.toHex(), 0.3),
         separator: withAlpha(tintedLabelColor.toHex(), 0.3),
       },

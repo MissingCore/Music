@@ -311,7 +311,6 @@ function UnsavedChangesPrompt() {
             goBack();
             setShowConfirmation(false);
           }}
-          className="flex-1"
         />
         <TextButton
           label={t("form.stay")}
@@ -319,7 +318,6 @@ function UnsavedChangesPrompt() {
           filled
           color="label"
           textColor="background"
-          className="flex-1"
         />
       </View>
     </Dialog>

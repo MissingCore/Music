@@ -36,13 +36,15 @@ const LIGHT_THEME: Theme = {
     tertiaryBackgroundAlpha: "#D9D9D9BF", // 75% Opacity
 
     label: "#000000",
-    secondaryLabel: "#1C1C1CBF", // 75% Opacity
+    secondaryLabel: "#000000BF", // 75% Opacity
     placeholderText: "#1C1C1C4D", // 30% opacity
 
     separator: "#1C1C1C4D", // 30% opacity
 
     accent: "#D71921",
     secondaryAccent: "#FFC700",
+
+    placeholder: "#FFFFFF",
   },
   fonts: {
     accent: "NType",
@@ -59,13 +61,15 @@ const DARK_THEME: Theme = {
     tertiaryBackgroundAlpha: "#292929BF", // 75% Opacity
 
     label: "#FFFFFF",
-    secondaryLabel: "#E3E3E3BF", // 75% Opacity
+    secondaryLabel: "#FFFFFFBF", // 75% Opacity
     placeholderText: "#E3E3E34D", // 30% opacity
 
     separator: "#E3E3E34D", // 30% opacity
 
     accent: "#D71921",
     secondaryAccent: "#FFC700",
+
+    placeholder: "#FFFFFF",
   },
   fonts: {
     accent: "NType",

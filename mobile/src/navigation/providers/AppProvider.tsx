@@ -108,6 +108,7 @@ function RootThemeProvider(props: { children: React.ReactNode }) {
       label: currentTheme.onSurface,
       accent: currentTheme.primary,
       secondaryAccent: currentTheme.secondary,
+      placeholder: currentTheme.placeholder,
     }),
     [currentTheme],
   );

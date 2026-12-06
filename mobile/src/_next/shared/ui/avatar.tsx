@@ -21,7 +21,7 @@ export interface AvatarProps extends Omit<ImageProps, "source"> {
 }
 
 export function Avatar(props: AvatarProps) {
-  const { tertiaryBackground, placeholderText } = useTheme().colors;
+  const { tertiaryBackground, placeholder } = useTheme().colors;
   return (
     <Image
       {...props}
@@ -36,7 +36,7 @@ export function Avatar(props: AvatarProps) {
       style={[
         {
           backgroundColor: tertiaryBackground,
-          tintColor: props.src === null ? placeholderText : undefined,
+          tintColor: props.src === null ? placeholder : undefined,
         },
         props.style,
       ]}

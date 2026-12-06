@@ -111,7 +111,7 @@ function Header({
     <View className="relative overflow-hidden rounded-t-lg">
       <Avatar src={artwork} contentFit="cover" className="h-40 w-full" />
       <TransitionGradient color="background" className="absolute inset-0" />
-      <View className="absolute inset-x-0 bottom-0 flex-row items-center gap-2 p-2">
+      <View className="absolute inset-x-0 bottom-0 flex-row items-center p-2">
         <View className="shrink grow">
           <Marquee>
             <Text bold size="title2">
@@ -203,7 +203,7 @@ function PrimaryActions({
         label={t("feat.modalTrack.extra.addToPlaylist")}
         onPress={sheetAction(presentPlaylistSheet)}
         filled
-        color="secondaryBackground"
+        color="tertiaryBackground"
       />
       <IconButton
         icon="pencil"
@@ -243,7 +243,7 @@ function QueueActions({ data: { id, name } }: { data: MediaItem.Track }) {
         label={t("feat.queue.extra.playNext")}
         onPress={() => Queue.add({ id, name })}
         filled
-        color="secondaryBackground"
+        color="tertiaryBackgroundAlpha"
         className="rounded-lg"
       />
       <TextButton
@@ -251,7 +251,7 @@ function QueueActions({ data: { id, name } }: { data: MediaItem.Track }) {
         label={t("feat.queue.extra.playLast")}
         onPress={() => Queue.addToEnd({ id, name })}
         filled
-        color="secondaryBackground"
+        color="tertiaryBackground"
       />
     </View>
   );

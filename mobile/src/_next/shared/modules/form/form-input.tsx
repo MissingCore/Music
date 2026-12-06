@@ -28,7 +28,7 @@ export function InputLabel(props: { label: string; className?: string }) {
         props.className,
       )}
     >
-      <Text bold size="footnote">
+      <Text bold size="callout">
         {props.label}
       </Text>
     </View>

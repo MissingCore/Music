@@ -49,7 +49,6 @@ export function ConfirmAction(props: ConfirmActionProps) {
           <TextButton
             label={t("form.cancel")}
             onPress={() => setVisible(false)}
-            className="flex-1"
           />
           <TextButton
             label={t("form.confirm")}
@@ -60,7 +59,6 @@ export function ConfirmAction(props: ConfirmActionProps) {
             filled
             color="label"
             textColor="background"
-            className="flex-1"
           />
         </View>
       </Dialog>

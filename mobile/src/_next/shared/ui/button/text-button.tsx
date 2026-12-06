@@ -29,12 +29,17 @@ export function TextButton({
     <WrapperComponent
       {...props}
       className={cn(
-        "h-11 shrink grow flex-row items-center justify-center gap-2 rounded-full px-2",
+        "h-11 flex-1 shrink flex-row items-center justify-center gap-2 rounded-full px-3",
         className,
       )}
     >
       {icon ? <Icon name={icon} /> : null}
-      <Text numberOfLines={1} color={textColor} className="shrink">
+      <Text
+        numberOfLines={1}
+        color={textColor}
+        size="callout"
+        className="shrink"
+      >
         {label}
       </Text>
     </WrapperComponent>

@@ -32,7 +32,7 @@ export function ChipButton({
     <WrapperComponent
       {...props}
       color={color}
-      style={[{ borderColor: withAlpha(chipColor, 0.6) }, style]}
+      style={[{ borderColor: withAlpha(chipColor, 0.5) }, style]}
       className={cn(
         "min-h-8 flex-row items-center justify-center rounded-full",
         !filled && "border",
@@ -40,7 +40,7 @@ export function ChipButton({
       )}
     >
       {Leading}
-      <Text bold color={textColor} size="footnote" className="px-2 py-1">
+      <Text color={textColor} size="callout" className="px-2 py-1">
         {label}
       </Text>
     </WrapperComponent>
