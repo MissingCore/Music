@@ -1,6 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { colord } from "colord";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -17,7 +18,7 @@ import { Pressable } from "~/_next/shared/ui/_primitives/pressable";
 import { IconButton } from "~/_next/shared/ui/button/icon-button";
 import type { ImageListItemProps } from "~/_next/shared/ui/image-item";
 import { ImageListItem } from "~/_next/shared/ui/image-item";
-import { withAlpha } from "~/_next/shared/utils/color";
+import { adjustLightness } from "~/_next/shared/utils/color";
 import { AnimatedBars } from "./animated-bars";
 import { TrackFavoriteButton } from "./button-favorite";
 import { useMediaOverlayStore } from "../modules/overlay/store";
@@ -32,7 +33,7 @@ export interface TrackItemProps extends Omit<
 }
 
 export function TrackItem({ id, onPress, Leading, ...props }: TrackItemProps) {
-  const backgroundColor = useColor("secondaryBackground");
+  const backgroundColor = useColor("background");
   const source = usePlayFromSource();
   const isActiveTrack = usePlaybackStore(
     (s) =>
@@ -74,8 +75,15 @@ export function TrackItem({ id, onPress, Leading, ...props }: TrackItemProps) {
 
   const style = useMemo(() => {
     const mergedStyles = { ...props.style };
-    if (isSelected || (isActiveTrack && !isMultiSelectActive))
-      mergedStyles.backgroundColor = withAlpha(backgroundColor, 0.5);
+    if (isSelected || (isActiveTrack && !isMultiSelectActive)) {
+      mergedStyles.backgroundColor = adjustLightness(
+        colord(backgroundColor),
+        undefined,
+        25,
+      )
+        .alpha(0.4)
+        .toHex();
+    }
     return mergedStyles;
   }, [
     props.style,
