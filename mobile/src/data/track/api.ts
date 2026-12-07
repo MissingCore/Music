@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 
 import { db } from "~/db";
 import type { InvalidTrack } from "~/db/schema";
@@ -130,24 +130,42 @@ export async function updateTrack(
 //#endregion
 
 //#region PUT Methods
-export function toggleTrackInPlaylist(entry: InsertedTrackPlaylistRelation) {
-  return db.transaction(async (tx) => {
+export async function toggleTrackInPlaylist(
+  entry: InsertedTrackPlaylistRelation,
+  insertAtEnd = true,
+) {
+  return db.transaction((tx) => {
     const condition = and(
       eq(tracksToPlaylists.playlistName, entry.playlistName),
       eq(tracksToPlaylists.trackId, entry.trackId),
     );
 
-    if (await tx.query.tracksToPlaylists.findFirst({ where: condition })) {
-      await tx.delete(tracksToPlaylists).where(condition);
+    if (tx.select().from(tracksToPlaylists).where(condition).get()) {
+      tx.delete(tracksToPlaylists).where(condition).run();
     } else {
-      // Figure out last position in playlist.
-      const lastTrack = await tx.query.tracksToPlaylists.findFirst({
-        where: eq(tracksToPlaylists.playlistName, entry.playlistName),
-        orderBy: iDesc(tracksToPlaylists.position),
-      });
-      const position = (lastTrack?.position ?? -1) + 1;
+      let newPosition = 0;
+
+      if (insertAtEnd) {
+        // Figure out last position in playlist.
+        const lastTrack = tx
+          .select()
+          .from(tracksToPlaylists)
+          .where(eq(tracksToPlaylists.playlistName, entry.playlistName))
+          .orderBy(iDesc(tracksToPlaylists.position))
+          .get();
+        newPosition = (lastTrack?.position ?? -1) + 1;
+      } else {
+        // Increment position of all tracks in playlist.
+        tx.update(tracksToPlaylists)
+          .set({ position: sql`${tracksToPlaylists.position} + 1` })
+          .where(eq(tracksToPlaylists.playlistName, entry.playlistName))
+          .run();
+      }
+
       // No conflict check as the track shouldn't exist in the playlist.
-      await tx.insert(tracksToPlaylists).values({ ...entry, position });
+      tx.insert(tracksToPlaylists)
+        .values({ ...entry, position: newPosition })
+        .run();
     }
   });
 }
@@ -168,7 +186,7 @@ type ErrorInfo = { errorName: string; errorMessage: string };
 export async function deleteTracks(
   entries: Array<{ id: string; errorInfo?: ErrorInfo }>,
 ) {
-  return db.transaction(async (tx) => {
+  return db.transaction((tx) => {
     const removedIds: string[] = [];
     const erroredIds = new Set<string>();
     const errorInfoMap: Record<string, ErrorInfo> = {};
@@ -180,14 +198,15 @@ export async function deleteTracks(
       }
     }
 
-    const deletedTracks = await tx
+    const deletedTracks = tx
       .delete(tracks)
       .where(inArray(tracks.id, removedIds))
       .returning({
         id: tracks.id,
         uri: tracks.uri,
         modificationTime: tracks.modificationTime,
-      });
+      })
+      .all();
 
     // Exit early if we don't need to add entries to the `InvalidTrack` schema.
     if (erroredIds.size === 0 || deletedTracks.length === 0) return;
@@ -202,8 +221,7 @@ export async function deleteTracks(
 
     if (invalidTracksEntries.length === 0) return;
     // Insert into `InvalidTrack` schema.
-    await tx
-      .insert(invalidTracks)
+    tx.insert(invalidTracks)
       .values(invalidTracksEntries)
       .onConflictDoUpdate({
         target: invalidTracks.id,
@@ -213,7 +231,8 @@ export async function deleteTracks(
           "errorName",
           "errorMessage",
         ]),
-      });
+      })
+      .run();
   });
 }
 //#endregion

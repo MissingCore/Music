@@ -18,6 +18,10 @@ export type AlbumSummary = {
   artistName: string;
   artwork: string | null;
   duration: number;
+  /** Date of most recently added track in album. */
+  addedTime: number;
   trackCount: number;
   isEP: boolean;
+  /** Name of track in album. For singles, we'll display this instead. */
+  alias: string | null;
 };

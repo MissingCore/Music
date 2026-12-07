@@ -162,17 +162,17 @@ async function onEditAlbum(data: AlbumMetadata) {
 
     if (genres.length > 0) {
       await createGenres(genres.map((name) => ({ name })));
-      await db.transaction(async (tx) => {
-        await tx
-          .delete(tracksToGenres)
-          .where(inArray(tracksToGenres.trackId, trackIds));
-        await tx
-          .insert(tracksToGenres)
+      db.transaction((tx) => {
+        tx.delete(tracksToGenres)
+          .where(inArray(tracksToGenres.trackId, trackIds))
+          .run();
+        tx.insert(tracksToGenres)
           .values(
             genres.flatMap((genreName) =>
               trackIds.map((trackId) => ({ trackId, genreName })),
             ),
-          );
+          )
+          .run();
       });
     }
 
@@ -191,16 +191,18 @@ async function onEditAlbum(data: AlbumMetadata) {
         //? If we're updating `artistsKey`, we need to re-create those relations.
         if (albumContent.artistsKey) {
           await createArtists(albumBase.artists.map((name) => ({ name })));
-          await db.transaction(async (tx) => {
-            await tx
-              .delete(albumsToArtists)
-              .where(eq(albumsToArtists.albumId, albumId));
-            await tx.insert(albumsToArtists).values(
-              albumBase.artists.map((artistName) => ({
-                albumId,
-                artistName,
-              })),
-            );
+          db.transaction((tx) => {
+            tx.delete(albumsToArtists)
+              .where(eq(albumsToArtists.albumId, albumId))
+              .run();
+            tx.insert(albumsToArtists)
+              .values(
+                albumBase.artists.map((artistName) => ({
+                  albumId,
+                  artistName,
+                })),
+              )
+              .run();
           });
         }
       } catch (err) {

@@ -420,7 +420,8 @@
         "m3uImport": "Importer une playlist M3U",
         "m3uExport": "Exporter au format M3U",
         "absolute": "Absolu",
-        "relative": "Relatif"
+        "relative": "Relatif",
+        "insertionOrder": "Insérer des morceaux à la fin de la playlist"
       }
     },
     "trackMetadata": {
@@ -449,7 +450,7 @@
         "sort": "Ordre de tri",
         "asc": "Ordre croissant",
         "duration": "Durée",
-        "added": null,
+        "added": "Date d'ajout",
         "modified": "Dernière modification",
         "trackCount": "Nombre de titres"
       }

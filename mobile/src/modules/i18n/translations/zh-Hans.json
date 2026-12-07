@@ -353,7 +353,7 @@
       "title": "回放增益",
       "extra": {
         "preAmp": "回放增益前置放大",
-        "preAmpDescription": "启用回放增益时调整响度。某些歌曲可能会出现峰值。更改将在下一曲目生效。",
+        "preAmpDescription": "启用回放增益时调整响度。某些歌曲可能会出现峰值。更改将在下一歌曲生效。",
         "adjustWithTags": "使用标签调整",
         "adjustWithoutTags": "不使用标签调整"
       }
@@ -420,7 +420,8 @@
         "m3uImport": "导入 M3U 播放列表",
         "m3uExport": "导出为 M3U 播放列表",
         "absolute": "绝对路径",
-        "relative": "相对路径"
+        "relative": "相对路径",
+        "insertionOrder": "在播放列表末尾插入歌曲"
       }
     },
     "trackMetadata": {
@@ -449,7 +450,7 @@
         "sort": "排序方式",
         "asc": "升序",
         "duration": "持续时间",
-        "added": null,
+        "added": "添加日期",
         "modified": "最后修改",
         "trackCount": "歌曲数量"
       }

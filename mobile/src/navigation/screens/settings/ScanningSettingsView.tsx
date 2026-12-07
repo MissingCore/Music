@@ -24,6 +24,9 @@ import { useSheetRef } from "~/components/Sheet/useSheetRef";
 export default function ScanningSettings() {
   const { t } = useTranslation();
   const rescanOnLaunch = usePreferenceStore((s) => s.rescanOnLaunch);
+  const insertAtEndOfPlaylist = usePreferenceStore(
+    (s) => s.insertAtEndOfPlaylist,
+  );
   const rescan = useRescanForTracks();
   const sheetRefs = ScanningConfigurations.useScanningSheetRefs();
 
@@ -63,6 +66,12 @@ export default function ScanningSettings() {
         <MediaStoreScannerSetting />
 
         <ScanningConfigurations.Settings {...sheetRefs} />
+
+        <SegmentedList.Item
+          labelText="feat.playlist.extra.insertionOrder"
+          onPress={PreferenceTogglers.toggleKey("insertAtEndOfPlaylist")}
+          Trailing={<Switch enabled={insertAtEndOfPlaylist} />}
+        />
       </ListLayout>
     </>
   );

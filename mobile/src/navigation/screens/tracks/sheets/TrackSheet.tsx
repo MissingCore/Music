@@ -18,6 +18,7 @@ import {
 } from "~/data/track/queries";
 import type { Track } from "~/data/track/types";
 import { Queue } from "~/stores/Playback/actions";
+import { usePreferenceStore } from "~/stores/Preference/store";
 import { useSessionStore } from "~/stores/Session/store";
 
 import { TrackArtworkSheet } from "~/navigation/sheets/ArtworkSheet";
@@ -73,12 +74,13 @@ export function TrackSheet() {
 //#region AddToPlaylist Sheet
 function TrackToPlaylistsSheet({ id }: { id: string }) {
   const { data: inList } = useTrackPlaylists(id);
+  const insertAtEnd = usePreferenceStore((s) => s.insertAtEndOfPlaylist);
 
   const onToggleInPlaylist = useCallback(
     async (playlistName: string) => {
-      await toggleTrackInPlaylist({ trackId: id, playlistName });
+      await toggleTrackInPlaylist({ trackId: id, playlistName }, insertAtEnd);
     },
-    [id],
+    [id, insertAtEnd],
   );
 
   return (
