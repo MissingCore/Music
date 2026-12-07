@@ -226,6 +226,7 @@ export const LocalMediaArtistConnector = {
       .orderBy(iAsc(genres.name));
 
     return {
+      id,
       name: artist.name,
       artwork: artist.artwork,
       ...agg,

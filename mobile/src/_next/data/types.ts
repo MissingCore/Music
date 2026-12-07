@@ -15,6 +15,12 @@ export namespace MediaItem {
     artwork: string | null;
   }
 
+  /** Representation of data used to display a list. */
+  export interface MediaListBase extends SchemaBase {
+    numTracks: number;
+    totalDuration: number;
+  }
+
   //#region List Data Representation
   //? Representation of data when rendered in a list (ie: details are "sparse").
 
@@ -40,26 +46,23 @@ export namespace MediaItem {
 export namespace Connector {
   export interface Artist {
     /** Get information about this artist (including discography). */
-    get(id: string): Promise<{
-      name: string;
-      artwork: string | null;
-      numTracks: number;
-      totalDuration: number;
+    get(id: string): Promise<
+      MediaItem.MediaListBase & {
+        topTracks: MediaItem.DisplayTrack[];
 
-      topTracks: MediaItem.DisplayTrack[];
+        discography: {
+          albums: MediaItem.DisplayAlbum[];
+          eps: MediaItem.DisplayAlbum[];
+          /** Includes tracks by this artist that appear in albums not by this artist. */
+          singles: MediaItem.DisplayTrack[];
+        };
 
-      discography: {
-        albums: MediaItem.DisplayAlbum[];
-        eps: MediaItem.DisplayAlbum[];
-        /** Includes tracks by this artist that appear in albums not by this artist. */
-        singles: MediaItem.DisplayTrack[];
-      };
-
-      related: {
-        albums: MediaItem.DisplayAlbum[];
-        genres: string[];
-      };
-    }>;
+        related: {
+          albums: MediaItem.DisplayAlbum[];
+          genres: string[];
+        };
+      }
+    >;
 
     /** Return a list of track ids (with no sort preference). */
     getTrackIds(id: string): Promise<Array<{ id: string }>>;
@@ -67,14 +70,11 @@ export namespace Connector {
 
   export interface Genre {
     /** Get information about this genre. */
-    get(id: string): Promise<{
-      name: string;
-      artwork: string | null;
-      numTracks: number;
-      totalDuration: number;
-
-      topTracks: MediaItem.DisplayTrack[];
-    }>;
+    get(id: string): Promise<
+      MediaItem.MediaListBase & {
+        topTracks: MediaItem.DisplayTrack[];
+      }
+    >;
 
     /** Return a list of track ids (with no sort preference). */
     getTrackIds(id: string): Promise<Array<{ id: string }>>;

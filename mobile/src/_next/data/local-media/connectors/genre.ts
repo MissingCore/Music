@@ -74,6 +74,7 @@ export const LocalMediaGenreConnector = {
       );
 
     return {
+      id,
       name: genre.name,
       artwork: genre.artwork,
       ...agg,
