@@ -42,7 +42,10 @@ export const LocalMediaTrackConnector = {
       .where(eq(tracksToArtists.trackId, id))
       .orderBy(iAsc(artists.name));
 
-    return { ...track, artists: trackArtists };
+    return {
+      ...track,
+      artists: trackArtists.map((a) => ({ id: a.name, ...a })),
+    };
   },
 
   /** See if the track is in the "Favorite Tracks" playlist. */

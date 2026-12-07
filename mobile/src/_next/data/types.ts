@@ -1,8 +1,6 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { albums, artists, tracks } from "~/db/schema";
-
 export namespace MediaItem {
   /** Minimum shared fields for all returned data. */
   interface SchemaBase {
@@ -37,10 +35,23 @@ export namespace MediaItem {
   }
   //#endregion
 
-  export type Track = typeof tracks.$inferSelect & {
-    album: typeof albums.$inferSelect | null;
-    artists: Array<typeof artists.$inferSelect> | null;
-  };
+  //#region Primary Representation
+  //? More broadly used representation of data.
+
+  export interface Track extends SchemaBase {
+    album: SchemaBase | null;
+    artists: SchemaBase[] | null;
+
+    duration: number;
+    uri: string;
+    modificationTime: number;
+
+    bitrate: number | null;
+    sampleRate: number | null;
+    format: string | null;
+    size: number;
+  }
+  //#endregion
 }
 
 export namespace Connector {
