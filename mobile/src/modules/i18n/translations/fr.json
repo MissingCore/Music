@@ -421,7 +421,7 @@
         "m3uExport": "Exporter au format M3U",
         "absolute": "Absolu",
         "relative": "Relatif",
-        "insertionOrder": null
+        "insertionOrder": "Insérer des morceaux à la fin de la playlist"
       }
     },
     "trackMetadata": {

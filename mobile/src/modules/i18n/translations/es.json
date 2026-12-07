@@ -421,7 +421,7 @@
         "m3uExport": "Exportar como M3U",
         "absolute": "Absoluto",
         "relative": "Relativo",
-        "insertionOrder": null
+        "insertionOrder": "Insertar canciones al final de la lista"
       }
     },
     "trackMetadata": {
@@ -450,7 +450,7 @@
         "sort": "Ordenar",
         "asc": "Ascendente",
         "duration": "Duración",
-        "added": null,
+        "added": "Fecha agregada",
         "modified": "Fecha de modificación",
         "trackCount": "Número de canciones"
       }
