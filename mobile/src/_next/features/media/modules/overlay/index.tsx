@@ -33,10 +33,10 @@ export function MediaOverlayProvider(props: MediaOverlayProviderProps) {
           const data = await LocalMediaAdapter.track.get(id);
           //? Fetch sample rate if it's not defined, which is possible if
           //? the user uses the MediaStore scanner.
-          if (!data.sampleRate) {
+          if (data.metadata.sampleRate === null) {
             try {
               const res = await getMetadata(data.uri, ["sampleRate"]);
-              data.sampleRate = res.sampleRate;
+              data.metadata.sampleRate = res.sampleRate;
               // Update track in background.
               if (res.sampleRate)
                 db.update(tracks)

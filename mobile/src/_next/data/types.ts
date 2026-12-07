@@ -46,10 +46,12 @@ export namespace MediaItem {
     uri: string;
     modificationTime: number;
 
-    bitrate: number | null;
-    sampleRate: number | null;
-    format: string | null;
-    size: number;
+    metadata?: {
+      bitrate: number | null;
+      sampleRate: number | null;
+      format: string | null;
+      size: number | null;
+    };
   }
   //#endregion
 }
