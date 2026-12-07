@@ -20,6 +20,7 @@ import {
 export function getArtistsWithArtwork() {
   return db
     .select({
+      id: artists.name,
       name: artists.name,
       artwork: sql<string | null>`
         coalesce(

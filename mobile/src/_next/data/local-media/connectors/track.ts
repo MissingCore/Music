@@ -54,10 +54,7 @@ export const LocalMediaTrackConnector = {
 
     return {
       ...track,
-      artists:
-        trackArtists.length > 0
-          ? trackArtists.map((a) => ({ id: a.name, ...a }))
-          : null,
+      artists: trackArtists.length > 0 ? trackArtists : null,
     };
   },
 
