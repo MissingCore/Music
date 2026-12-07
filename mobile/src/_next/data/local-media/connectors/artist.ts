@@ -49,6 +49,16 @@ export const LocalMediaArtistConnector = {
         id: tracks.id,
         name: tracks.name,
         album: albums.name,
+        artists: sql`(
+          SELECT NULLIF(
+            json_group_array(${tracksToArtists.artistName} ORDER BY ${iAsc(tracksToArtists.artistName)}),
+            '[]'
+          )
+          FROM ${tracksToArtists}
+          WHERE ${tracksToArtists.trackId} = ${tracks.id}
+        )`.mapWith((val): string[] | null =>
+          val !== null ? JSON.parse(val) : null,
+        ),
         artwork: sql<
           string | null
         >`coalesce(${tracks.artwork}, ${albums.artwork})`,
@@ -116,6 +126,16 @@ export const LocalMediaArtistConnector = {
         id: tracks.id,
         name: tracks.name,
         album: albums.name,
+        artists: sql`(
+          SELECT NULLIF(
+            json_group_array(${tracksToArtists.artistName} ORDER BY ${iAsc(tracksToArtists.artistName)}),
+            '[]'
+          )
+          FROM ${tracksToArtists}
+          WHERE ${tracksToArtists.trackId} = ${tracks.id}
+        )`.mapWith((val): string[] | null =>
+          val !== null ? JSON.parse(val) : null,
+        ),
         artwork: sql<
           string | null
         >`coalesce(${tracks.artwork}, ${albums.artwork})`,

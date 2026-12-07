@@ -46,6 +46,7 @@ export const LocalMediaGenreConnector = {
       .select({
         id: tracks.id,
         name: tracks.name,
+        album: albums.name,
         //? Left-joining on `tracksToArtists` will cause the play count calculation to multiply.
         artists: sql`(
           SELECT NULLIF(

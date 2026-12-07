@@ -4,23 +4,32 @@
 import type { albums, artists, tracks } from "~/db/schema";
 
 export namespace MediaItem {
-  interface Base {
+  /** Minimum shared fields for all returned data. */
+  interface SchemaBase {
+    /**
+     * Not all schemas have a dedicated `id` field, so alias it to the "id"
+     * used by the schema.
+     */
     id: string;
     name: string;
     artwork: string | null;
   }
 
-  export interface DisplayAlbum extends Base {
+  //#region List Data Representation
+  //? Representation of data when rendered in a list (ie: details are "sparse").
+
+  export interface DisplayAlbum extends SchemaBase {
+    /** String indicating the release year/range. */
     year: string;
   }
 
-  export interface DisplayTrack extends Base {
+  export interface DisplayTrack extends SchemaBase {
+    /** Name of album. */
+    album: string | null;
+    /** List of artist names (sorted). */
     artists: string[] | null;
   }
-
-  export interface DisplayTrack2 extends Base {
-    album: string | null;
-  }
+  //#endregion
 
   export type Track = typeof tracks.$inferSelect & {
     album: typeof albums.$inferSelect | null;
@@ -37,13 +46,13 @@ export namespace Connector {
       numTracks: number;
       totalDuration: number;
 
-      topTracks: MediaItem.DisplayTrack2[];
+      topTracks: MediaItem.DisplayTrack[];
 
       discography: {
         albums: MediaItem.DisplayAlbum[];
         eps: MediaItem.DisplayAlbum[];
         /** Includes tracks by this artist that appear in albums not by this artist. */
-        singles: MediaItem.DisplayTrack2[];
+        singles: MediaItem.DisplayTrack[];
       };
 
       related: {
