@@ -22,7 +22,6 @@ import { useShallow } from "zustand/react/shallow";
 import "../../global.css";
 import { ListenerStateStoreProvider } from "~/stores/ListenerState";
 import { usePreferenceStore } from "~/stores/Preference/store";
-import { ThemeProvider } from "~/_next/context/theme-context";
 
 import { queryClient } from "~/lib/react-query";
 import { GestureHandlerRootView } from "~/components/Base/GestureHandlerRootView";
@@ -31,6 +30,8 @@ import {
   useCurrentScheme,
   useTheme,
 } from "~/modules/customization/theme/hooks";
+import { AppStateListener } from "~/_next/shared/hooks/use-in-foreground";
+import { RootThemeProvider as ThemeProvider } from "~/_next/shared/modules/theme";
 
 const SafeAreaProvider = withUniwind(RawSafeAreaProvider);
 
@@ -41,6 +42,7 @@ export function AppProvider(props: { children: React.ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <PortalProvider>
           <ListenerStateStoreProvider />
+          <AppStateListener />
           {props.children}
           <ToastProvider />
           <SystemBars />
@@ -101,11 +103,11 @@ function RootThemeProvider(props: { children: React.ReactNode }) {
   const translatedTheme = useMemo(
     () => ({
       background: currentTheme.surface,
-      surface: currentTheme.surfaceContainerLowest,
-      surfaceVariant: currentTheme.surfaceContainerHigh,
-      text: currentTheme.onSurface,
+      secondaryBackground: currentTheme.surfaceContainerLowest,
+      tertiaryBackground: currentTheme.surfaceContainerHigh,
+      label: currentTheme.onSurface,
       accent: currentTheme.primary,
-      secondary: currentTheme.secondary,
+      secondaryAccent: currentTheme.secondary,
       placeholder: currentTheme.placeholder,
     }),
     [currentTheme],

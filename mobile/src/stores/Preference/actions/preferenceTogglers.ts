@@ -11,6 +11,7 @@ import { preferenceStore } from "../store";
 import { playbackStore } from "../../Playback/store";
 
 import { getAudioBrowserOptions } from "~/lib/react-native-audio-browser";
+import { setSharedConfig } from "~/_next/shared/config";
 
 type ToggleableKey =
   | "alternativeInfoLayout"
@@ -68,4 +69,10 @@ export function toggleQueueAwareNext() {
     queueAwareNext: !prev.queueAwareNext,
   }));
   playbackStore.setState({ numQueuedNext: 0 });
+}
+
+export function toggleSquareArtwork() {
+  const nextState = !preferenceStore.getState().squareArtwork;
+  preferenceStore.setState({ squareArtwork: nextState });
+  setSharedConfig({ containImage: !nextState });
 }
