@@ -36,7 +36,7 @@ export const Columns = {
   /**
    * Columns representing `MediaItem.DisplayTrack`.
    *
-   * Required Schemas: `albums`, `tracks`, `tracksToArtists`
+   * Required Schemas: `albums`, `tracks`
    */
   DisplayTrack: {
     id: tracks.id,
