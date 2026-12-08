@@ -39,13 +39,12 @@ export const LocalMediaPlaylistConnector = {
         .run();
       // Create playlist-track relations.
       if (entry.tracks && entry.tracks.length > 0) {
-        tx.insert(tracksToPlaylists)
-          .values(
-            entry.tracks.map((tId, position) => {
-              return { playlistName: name, trackId: tId, position };
-            }),
-          )
-          .run();
+        chunkArray(
+          entry.tracks.map((tId, position) => {
+            return { playlistName: name, trackId: tId, position };
+          }),
+          400,
+        ).forEach((chunk) => tx.insert(tracksToPlaylists).values(chunk).run());
       }
     });
   },
