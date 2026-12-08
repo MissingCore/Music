@@ -41,9 +41,7 @@ export const LocalMediaTrackConnector = {
         })
         .from(tracks)
         .leftJoin(albums, eq(tracks.albumId, albums.id))
-        .leftJoin(tracksToArtists, eq(tracks.id, tracksToArtists.trackId))
-        .where(eq(tracks.id, id))
-        .groupBy(tracks.id),
+        .where(eq(tracks.id, id)),
       "err.msg.noTracks",
     );
 
@@ -92,6 +90,7 @@ export const LocalMediaTrackConnector = {
         tx
           .insert(hiddenTracks)
           .values(chunk.map((t) => ({ ...t, hiddenAt })))
+          .onConflictDoNothing()
           .run(),
       );
     });

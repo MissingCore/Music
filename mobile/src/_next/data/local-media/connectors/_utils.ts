@@ -1,11 +1,20 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
-import { albums, tracks, tracksToArtists } from "~/db/schema";
+import { db } from "~/db";
+import {
+  albums,
+  artists,
+  genres,
+  tracks,
+  tracksToArtists,
+  tracksToGenres,
+} from "~/db/schema";
 
 import { iAsc } from "~/_next/shared/utils/drizzle";
+import { chunkArray } from "~/_next/shared/utils/object";
 import type { MediaItem } from "../../types";
 
 //#region SELECT Options
@@ -40,10 +49,85 @@ export const DisplayTrackColumns = {
 
 //#region Formatters
 /** Formats object into `MediaItem.DisplayAlbum`. */
-export function formatDisplayAlbum<
-  TData extends MediaItem.SchemaBase & Record<"minYear" | "maxYear", number>,
->({ id, name, artwork, minYear, maxYear }: TData): MediaItem.DisplayAlbum {
+export function formatDisplayAlbum({
+  id,
+  name,
+  artwork,
+  minYear,
+  maxYear,
+}: MediaItem.SchemaBase &
+  Record<"minYear" | "maxYear", number>): MediaItem.DisplayAlbum {
   return { id, name, artwork, year: formatYearRange(minYear, maxYear) };
+}
+//#endregion
+
+//#region Reusable Implementations
+/**
+ * Helper to update artist & genre entries as they share similar code.
+ * This supports updating the following:
+ *  - Artist/Genre `name` & `artwork
+ *  - Artist-Tracks & Genre-Tracks relations
+ */
+export function updateCategory(
+  id: string,
+  values: Partial<{ name: string; artwork: string | null }>,
+  category: "artist" | "genre",
+) {
+  //? Skip if nothing gets updated.
+  if (values.name === undefined && values.artwork === undefined) return;
+  //? Throw an error if `id = values.name` (since this shouldn't be possible).
+  if (id === values.name)
+    throw new Error(`\`values.name\` should not equal ${id}.`);
+
+  const categorySchema = category === "artist" ? artists : genres;
+  const trackRelSchema =
+    category === "artist" ? tracksToArtists : tracksToGenres;
+  const trackRelKeyField =
+    category === "artist"
+      ? tracksToArtists.artistName
+      : tracksToGenres.genreName;
+
+  return db.transaction((tx) => {
+    //? Simple artwork update.
+    if (values.name === undefined) {
+      tx.update(categorySchema)
+        .set(values)
+        .where(eq(categorySchema.name, id))
+        .run();
+      return;
+    }
+
+    const priorValues = tx
+      .select()
+      .from(categorySchema)
+      .where(eq(categorySchema.name, id))
+      .get();
+    if (!priorValues) return;
+    const newEntry = { ...priorValues, ...values };
+
+    //? Insert entry (to preserve referential integrity).
+    tx.insert(categorySchema).values(newEntry).onConflictDoNothing().run();
+
+    //? Update track relations.
+    const trackIds = tx
+      .select({ trackId: trackRelSchema.trackId })
+      .from(trackRelSchema)
+      .where(eq(trackRelKeyField, id))
+      .all();
+    if (trackIds.length > 0) {
+      tx.delete(trackRelSchema).where(eq(trackRelKeyField, id)).run();
+      chunkArray(trackIds, 400).forEach((trackIdChunk) => {
+        tx.insert(trackRelSchema)
+          .values(
+            trackIdChunk.map(({ trackId }) => {
+              return { trackId, [`${category}Name`]: newEntry.name };
+            }),
+          )
+          .onConflictDoNothing()
+          .run();
+      });
+    }
+  });
 }
 //#endregion
 
