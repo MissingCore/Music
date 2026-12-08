@@ -96,6 +96,9 @@ export namespace Connector {
   export interface Playlist {
     /** Get the ids of playlists already saved. */
     ids(): Promise<string[]>;
+
+    /** Return a list of track ids (sorted by position). */
+    getTrackIds(id: string): Promise<string[]>;
   }
 
   export interface Track {

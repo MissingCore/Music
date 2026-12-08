@@ -24,6 +24,17 @@ export const LocalMediaPlaylistConnector = {
   },
   //#endregion
 
+  //#region One
+  async getTrackIds(id) {
+    const results = await db
+      .select({ id: tracksToPlaylists.trackId })
+      .from(tracksToPlaylists)
+      .where(eq(tracksToPlaylists.playlistName, id))
+      .orderBy(iAsc(tracksToPlaylists.position));
+    return results.map((t) => t.id);
+  },
+  //#endregion
+
   //#region Mutations
   /** Create a new playlist entry. */
   async create(entry: {

@@ -3,8 +3,6 @@
 
 import { toast } from "@missingcore/ui/toast";
 
-import { db } from "~/db";
-
 import { Queue } from "~/stores/Playback/actions";
 import { preferenceStore } from "~/stores/Preference/store";
 
@@ -41,14 +39,11 @@ export const Selected = {
     if (selectedIds.size === 0) return "skip";
 
     try {
-      const prevPlaylistTracks = await db.query.tracksToPlaylists.findMany({
-        columns: { trackId: true },
-        where: (fields, { eq }) => eq(fields.playlistName, playlistName),
-        orderBy: (fields, { asc }) => asc(fields.position),
-      });
+      const prevPlaylistTracks =
+        await LocalMediaAdapter.playlist.getTrackIds(playlistName);
 
       //? Sets preserve insertion order.
-      let newTrackListSet = new Set(prevPlaylistTracks.map((t) => t.trackId));
+      let newTrackListSet = new Set(prevPlaylistTracks);
       if (remove) newTrackListSet = newTrackListSet.difference(selectedIds);
       else {
         //? Extract only the tracks that don't exist in the playlist already.
