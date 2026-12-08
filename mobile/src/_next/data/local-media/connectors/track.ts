@@ -25,9 +25,6 @@ export const LocalMediaTrackConnector = {
         .select({
           id: tracks.id,
           name: tracks.name,
-          duration: tracks.duration,
-          uri: tracks.uri,
-          modificationTime: tracks.modificationTime,
           artwork: sql<
             string | null
           >`coalesce(${tracks.artwork}, ${albums.artwork})`,
@@ -38,6 +35,9 @@ export const LocalMediaTrackConnector = {
             format: tracks.format,
             size: tracks.size,
           },
+          duration: tracks.duration,
+          uri: tracks.uri,
+          modificationTime: tracks.modificationTime,
         })
         .from(tracks)
         .leftJoin(albums, eq(tracks.albumId, albums.id))

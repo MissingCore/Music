@@ -18,6 +18,11 @@ import { getArtistsWithArtwork } from "~/db/queries/artist";
 
 import { iAsc, iDesc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
 import { chunkArray } from "~/_next/shared/utils/object";
+import {
+  DisplayAlbumColumns,
+  DisplayTrackColumns,
+  formatDisplayAlbum,
+} from "./_utils";
 import type { Connector, MediaItem } from "../../types";
 
 export const LocalMediaArtistConnector = {
@@ -45,24 +50,7 @@ export const LocalMediaArtistConnector = {
 
     //? 3. Get tracks, sorted by how many times we played them.
     const artistTopTracks = await db
-      .select({
-        id: tracks.id,
-        name: tracks.name,
-        album: albums.name,
-        artists: sql`(
-          SELECT NULLIF(
-            json_group_array(${tracksToArtists.artistName} ORDER BY ${iAsc(tracksToArtists.artistName)}),
-            '[]'
-          )
-          FROM ${tracksToArtists}
-          WHERE ${tracksToArtists.trackId} = ${tracks.id}
-        )`.mapWith((val): string[] | null =>
-          val !== null ? JSON.parse(val) : null,
-        ),
-        artwork: sql<
-          string | null
-        >`coalesce(${tracks.artwork}, ${albums.artwork})`,
-      })
+      .select(DisplayTrackColumns)
       .from(tracksToArtists)
       .where(eq(tracksToArtists.artistName, id))
       .innerJoin(tracks, eq(tracksToArtists.trackId, tracks.id))
@@ -77,12 +65,8 @@ export const LocalMediaArtistConnector = {
     //? 4. Get albums, EPs, and albums containing singles.
     const artistAlbums = await db
       .select({
-        id: albums.id,
-        name: albums.name,
-        artwork: albums.artwork,
+        ...DisplayAlbumColumns,
         isEP: albums.isEP,
-        minYear: sql<number>`coalesce(min(${tracks.year}), -1)`,
-        maxYear: sql<number>`coalesce(max(${tracks.year}), -1)`,
         numTracks: sql<number>`coalesce(count(${tracks.id}), 0)`,
       })
       .from(albumsToArtists)
@@ -98,21 +82,14 @@ export const LocalMediaArtistConnector = {
         iDesc(albums.name),
       );
 
-    const { singleAlbums, ...categorizedAlbums } = artistAlbums.reduce<{
-      albums: MediaItem.DisplayAlbum[];
-      eps: MediaItem.DisplayAlbum[];
-      singleAlbums: MediaItem.DisplayAlbum[];
-    }>(
-      (prev, { isEP, minYear, maxYear, numTracks, ...album }) => {
-        const formattedEntry = {
-          ...album,
-          year: formatYearRange(minYear, maxYear),
-        };
-
+    const { singleAlbums, ...categorizedAlbums } = artistAlbums.reduce<
+      Record<"albums" | "eps" | "singleAlbums", MediaItem.DisplayAlbum[]>
+    >(
+      (prev, { isEP, numTracks, ...album }) => {
+        const formattedEntry = formatDisplayAlbum(album);
         if (isEP) prev.eps.push(formattedEntry);
         else if (numTracks > 1) prev.albums.push(formattedEntry);
         else prev.singleAlbums.push(formattedEntry);
-
         return prev;
       },
       { albums: [], eps: [], singleAlbums: [] },
@@ -122,24 +99,7 @@ export const LocalMediaArtistConnector = {
 
     //? 5. Get tracks with no albums, tracks in albums with a single track, and tracks in albums not by this artist.
     const artistSingles = await db
-      .select({
-        id: tracks.id,
-        name: tracks.name,
-        album: albums.name,
-        artists: sql`(
-          SELECT NULLIF(
-            json_group_array(${tracksToArtists.artistName} ORDER BY ${iAsc(tracksToArtists.artistName)}),
-            '[]'
-          )
-          FROM ${tracksToArtists}
-          WHERE ${tracksToArtists.trackId} = ${tracks.id}
-        )`.mapWith((val): string[] | null =>
-          val !== null ? JSON.parse(val) : null,
-        ),
-        artwork: sql<
-          string | null
-        >`coalesce(${tracks.artwork}, ${albums.artwork})`,
-      })
+      .select(DisplayTrackColumns)
       .from(tracksToArtists)
       .innerJoin(tracks, eq(tracksToArtists.trackId, tracks.id))
       .leftJoin(albums, eq(tracks.albumId, albums.id))
@@ -173,13 +133,7 @@ export const LocalMediaArtistConnector = {
 
     //? 6. Get albums that the artist has also appeared on.
     const albumAppearances = await db
-      .select({
-        id: albums.id,
-        name: albums.name,
-        artwork: albums.artwork,
-        minYear: sql<number>`coalesce(min(${tracks.year}), -1)`,
-        maxYear: sql<number>`coalesce(max(${tracks.year}), -1)`,
-      })
+      .select(DisplayAlbumColumns)
       .from(tracksToArtists)
       .innerJoin(tracks, eq(tracksToArtists.trackId, tracks.id))
       .innerJoin(albums, eq(tracks.albumId, albums.id))
@@ -205,12 +159,7 @@ export const LocalMediaArtistConnector = {
         sql<number>`coalesce(min(${tracks.year}), -1) DESC`,
         iDesc(albums.name),
       )
-      .then((results) =>
-        results.map(({ minYear, maxYear, ...album }) => ({
-          ...album,
-          year: formatYearRange(minYear, maxYear),
-        })),
-      );
+      .then((results) => results.map(formatDisplayAlbum));
 
     //? 7. Get the genres the artist has released music for.
     const artistGenres = await db
@@ -226,9 +175,7 @@ export const LocalMediaArtistConnector = {
       .orderBy(iAsc(genres.name));
 
     return {
-      id,
-      name: artist.name,
-      artwork: artist.artwork,
+      ...artist,
       ...agg,
       topTracks: artistTopTracks,
       discography: {
@@ -308,11 +255,3 @@ export const LocalMediaArtistConnector = {
     });
   },
 } as const satisfies Connector.Artist & Record<PropertyKey, unknown>;
-
-//#region Internal Utils
-function formatYearRange(minYear: number, maxYear: number) {
-  if (minYear === -1) return "————";
-  if (minYear === maxYear) return `${maxYear}`;
-  return `${minYear} - ${maxYear}`;
-}
-//#endregion

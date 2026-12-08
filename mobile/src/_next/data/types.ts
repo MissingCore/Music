@@ -3,7 +3,7 @@
 
 export namespace MediaItem {
   /** Minimum shared fields for all returned data. */
-  interface SchemaBase {
+  export interface SchemaBase {
     /**
      * Not all schemas have a dedicated `id` field, so alias it to the "id"
      * used by the schema.

@@ -9,13 +9,13 @@ import {
   genres,
   tracks,
   tracksPlayEvents,
-  tracksToArtists,
   tracksToGenres,
 } from "~/db/schema";
 import { getGenresWithArtwork } from "~/db/queries/genre";
 
 import { iAsc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
 import { chunkArray } from "~/_next/shared/utils/object";
+import { DisplayTrackColumns } from "./_utils";
 import type { Connector } from "../../types";
 
 export const LocalMediaGenreConnector = {
@@ -43,25 +43,7 @@ export const LocalMediaGenreConnector = {
 
     //? 3. Get tracks, sorted by how many times we played them.
     const genreTopTracks = await db
-      .select({
-        id: tracks.id,
-        name: tracks.name,
-        album: albums.name,
-        //? Left-joining on `tracksToArtists` will cause the play count calculation to multiply.
-        artists: sql`(
-          SELECT NULLIF(
-            json_group_array(${tracksToArtists.artistName} ORDER BY ${iAsc(tracksToArtists.artistName)}),
-            '[]'
-          )
-          FROM ${tracksToArtists}
-          WHERE ${tracksToArtists.trackId} = ${tracks.id}
-        )`.mapWith((val): string[] | null =>
-          val !== null ? JSON.parse(val) : null,
-        ),
-        artwork: sql<
-          string | null
-        >`coalesce(${tracks.artwork}, ${albums.artwork})`,
-      })
+      .select(DisplayTrackColumns)
       .from(tracksToGenres)
       .where(eq(tracksToGenres.genreName, id))
       .innerJoin(tracks, eq(tracksToGenres.trackId, tracks.id))
@@ -74,9 +56,7 @@ export const LocalMediaGenreConnector = {
       );
 
     return {
-      id,
-      name: genre.name,
-      artwork: genre.artwork,
+      ...genre,
       ...agg,
       topTracks: genreTopTracks,
     };
