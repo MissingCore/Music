@@ -13,6 +13,7 @@ import { chunkArray } from "~/_next/shared/utils/object";
 import type { Connector } from "../../types";
 
 export const LocalMediaPlaylistConnector = {
+  //#region All
   async ids() {
     const results = await db.query.playlists.findMany({
       columns: { name: true },
@@ -21,7 +22,9 @@ export const LocalMediaPlaylistConnector = {
     });
     return results.map((p) => p.name);
   },
+  //#endregion
 
+  //#region Mutations
   /** Create a new playlist entry. */
   async create(entry: {
     name: string;
@@ -101,4 +104,5 @@ export const LocalMediaPlaylistConnector = {
       }
     });
   },
+  //#endregion
 } as const satisfies Connector.Playlist & Record<PropertyKey, unknown>;

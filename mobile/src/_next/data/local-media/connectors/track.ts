@@ -20,6 +20,7 @@ import { Columns } from "./_utils";
 import type { Connector } from "../../types";
 
 export const LocalMediaTrackConnector = {
+  //#region One
   async get(id: string) {
     const [track] = await throwIfNoResults(
       db
@@ -75,25 +76,19 @@ export const LocalMediaTrackConnector = {
     });
     return results.map((p) => p.playlistName);
   },
+  //#endregion
 
-  /** Update the track entry itself (relations should be handled elsewhere). */
-  async update(
-    id: string,
-    values: Partial<Omit<typeof tracks.$inferSelect, "id">>,
-  ) {
-    return db.update(tracks).set(values).where(eq(tracks.id, id));
-  },
-
+  //#region Mutations
   /** "Hide" tracks so they don't show up in the app's library. */
   async hide(
-    values: Array<Omit<typeof hiddenTracks.$inferInsert, "hiddenAt">>,
+    entries: Array<Omit<typeof hiddenTracks.$inferInsert, "hiddenAt">>,
   ) {
     const hiddenAt = Date.now();
-    const ids = values.map((t) => t.id);
+    const ids = entries.map((t) => t.id);
 
     return db.transaction((tx) => {
       tx.delete(tracks).where(inArray(tracks.id, ids)).run();
-      chunkArray(values, 400).forEach((chunk) =>
+      chunkArray(entries, 400).forEach((chunk) =>
         tx
           .insert(hiddenTracks)
           .values(chunk.map((t) => ({ ...t, hiddenAt })))
@@ -102,4 +97,13 @@ export const LocalMediaTrackConnector = {
       );
     });
   },
+
+  /** Update the track entry itself (relations should be handled elsewhere). */
+  async update(
+    id: string,
+    values: Partial<Omit<typeof tracks.$inferSelect, "id">>,
+  ) {
+    return db.update(tracks).set(values).where(eq(tracks.id, id));
+  },
+  //#endregion
 } as const satisfies Connector.Track & Record<PropertyKey, unknown>;

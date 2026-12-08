@@ -78,7 +78,7 @@ export namespace Connector {
     >;
 
     /** Return a list of track ids (with no sort preference). */
-    getTrackIds(id: string): Promise<Array<{ id: string }>>;
+    getTrackIds(id: string): Promise<string[]>;
   }
 
   export interface Genre {
@@ -90,7 +90,7 @@ export namespace Connector {
     >;
 
     /** Return a list of track ids (with no sort preference). */
-    getTrackIds(id: string): Promise<Array<{ id: string }>>;
+    getTrackIds(id: string): Promise<string[]>;
   }
 
   export interface Playlist {

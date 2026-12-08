@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { count, eq, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 import { db } from "~/db";
 import {
@@ -18,6 +18,7 @@ import { Columns, updateCategory } from "./_utils";
 import type { Connector } from "../../types";
 
 export const LocalMediaGenreConnector = {
+  //#region One
   async get(id) {
     //? 1. Get basic stored genre details. Throws an error if the genre doesn't exist.
     const [genre] = await throwIfNoResults(
@@ -29,12 +30,7 @@ export const LocalMediaGenreConnector = {
     //? deriving `totalDuration` from reducing `genreTopTracks`.
     const [agg] = await throwIfNoResults(
       db
-        .select({
-          numTracks: count(tracks.id),
-          totalDuration: sql`coalesce(sum(${tracks.duration}), 0)`.mapWith(
-            Number,
-          ),
-        })
+        .select(Columns.ListAggregation)
         .from(tracksToGenres)
         .where(eq(tracksToGenres.genreName, id))
         .innerJoin(tracks, eq(tracksToGenres.trackId, tracks.id)),
@@ -62,14 +58,18 @@ export const LocalMediaGenreConnector = {
   },
 
   async getTrackIds(id) {
-    return db
+    const results = await db
       .select({ id: tracksToGenres.trackId })
       .from(tracksToGenres)
       .where(eq(tracksToGenres.genreName, id));
+    return results.map((t) => t.id);
   },
+  //#endregion
 
+  //#region Mutations
   /** Update genres & related relations. */
   async update(id: string, values: Partial<typeof genres.$inferSelect>) {
     return updateCategory(id, values, "genre");
   },
+  //#endregion
 } as const satisfies Connector.Genre & Record<PropertyKey, unknown>;

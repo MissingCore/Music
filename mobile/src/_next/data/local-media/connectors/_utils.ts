@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { eq, sql } from "drizzle-orm";
+import { count, eq, sql } from "drizzle-orm";
 
 import { db } from "~/db";
 import {
@@ -55,6 +55,16 @@ export const Columns = {
     )`.mapWith((val): string[] | null =>
       val !== null ? JSON.parse(val) : null,
     ),
+  },
+
+  /**
+   * Columns representing aggregated fields in `MediaItem.MediaListBase`.
+   *
+   * Required Schemas: `tracks`
+   */
+  ListAggregation: {
+    numTracks: count(tracks.id),
+    totalDuration: sql`coalesce(sum(${tracks.duration}), 0)`.mapWith(Number),
   },
 
   /**

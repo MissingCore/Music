@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { and, count, desc, eq, inArray, notExists, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, notExists, or, sql } from "drizzle-orm";
 
 import { db } from "~/db";
 import {
@@ -21,6 +21,7 @@ import { Columns, formatDisplayAlbum, updateCategory } from "./_utils";
 import type { Connector, MediaItem } from "../../types";
 
 export const LocalMediaArtistConnector = {
+  //#region One
   async get(id) {
     //? 1. Get basic stored artist details. Throws an error if the artist doesn't exist.
     const [artist] = await throwIfNoResults(
@@ -32,12 +33,7 @@ export const LocalMediaArtistConnector = {
     //? deriving `totalDuration` from reducing `artistTopTracks`.
     const [agg] = await throwIfNoResults(
       db
-        .select({
-          numTracks: count(tracks.id),
-          totalDuration: sql`coalesce(sum(${tracks.duration}), 0)`.mapWith(
-            Number,
-          ),
-        })
+        .select(Columns.ListAggregation)
         .from(tracksToArtists)
         .where(eq(tracksToArtists.artistName, id))
         .innerJoin(tracks, eq(tracksToArtists.trackId, tracks.id)),
@@ -185,12 +181,15 @@ export const LocalMediaArtistConnector = {
   },
 
   async getTrackIds(id) {
-    return db
+    const results = await db
       .select({ id: tracksToArtists.trackId })
       .from(tracksToArtists)
       .where(eq(tracksToArtists.artistName, id));
+    return results.map((t) => t.id);
   },
+  //#endregion
 
+  //#region Mutations
   /**
    * Update artists & related relations.
    *
@@ -199,4 +198,5 @@ export const LocalMediaArtistConnector = {
   async update(id: string, values: Partial<typeof artists.$inferSelect>) {
     return updateCategory(id, values, "artist");
   },
+  //#endregion
 } as const satisfies Connector.Artist & Record<PropertyKey, unknown>;
