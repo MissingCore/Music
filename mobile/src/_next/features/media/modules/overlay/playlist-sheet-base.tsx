@@ -71,9 +71,17 @@ export function PlaylistSheetBase({
 
   const handleCreatedPlaylist = useCallback(
     async (playlistName: string) => {
-      await LocalMediaAdapter.playlist.create({ name: playlistName });
-      await handleToggleInPlaylist(playlistName, false, true);
-      clearAllQueries();
+      try {
+        await LocalMediaAdapter.playlist.create({ name: playlistName });
+        await handleToggleInPlaylist(playlistName, false, true);
+        clearAllQueries();
+      } catch (err) {
+        //? We still want to clear all queries in case creating a playlist succeeds
+        //? but `handleToggleInPlaylist` fails (so that we can't re-create the
+        //? playlist and fail due to the playlist already existing).
+        clearAllQueries();
+        throw err;
+      }
     },
     [handleToggleInPlaylist],
   );
