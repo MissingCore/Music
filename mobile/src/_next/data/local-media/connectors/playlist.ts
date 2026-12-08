@@ -33,19 +33,13 @@ export const LocalMediaPlaylistConnector = {
   }) {
     const name = sanitizePlaylistName(entry.name);
     return db.transaction((tx) => {
-      tx.insert(playlists)
-        .values({ name, artwork: entry.artwork })
-        .onConflictDoNothing()
-        .run();
-      // Create playlist-track relations.
-      if (entry.tracks && entry.tracks.length > 0) {
-        chunkArray(
-          entry.tracks.map((tId, position) => {
-            return { playlistName: name, trackId: tId, position };
-          }),
-          400,
-        ).forEach((chunk) => tx.insert(tracksToPlaylists).values(chunk).run());
-      }
+      tx.insert(playlists).values({ name, artwork: entry.artwork }).run();
+      chunkArray(
+        (entry.tracks ?? []).map((trackId, position) => {
+          return { playlistName: name, trackId, position };
+        }),
+        400,
+      ).forEach((chunk) => tx.insert(tracksToPlaylists).values(chunk).run());
     });
   },
 
@@ -55,39 +49,40 @@ export const LocalMediaPlaylistConnector = {
     insertAtEnd = false,
   ) {
     return db.transaction((tx) => {
-      const condition = and(
-        eq(tracksToPlaylists.playlistName, entry.playlistName),
-        eq(tracksToPlaylists.trackId, entry.trackId),
-      );
+      //? Remove track from playlist if it already existed.
+      const wasRemoved = tx
+        .delete(tracksToPlaylists)
+        .where(
+          and(
+            eq(tracksToPlaylists.playlistName, entry.playlistName),
+            eq(tracksToPlaylists.trackId, entry.trackId),
+          ),
+        )
+        .returning()
+        .get();
+      if (wasRemoved) return;
 
-      //? Remove track if it already exists.
-      if (tx.select().from(tracksToPlaylists).where(condition).get()) {
-        tx.delete(tracksToPlaylists).where(condition).run();
-        return;
+      let newPosition = 0;
+      if (insertAtEnd) {
+        //? Get position of last track in playlist.
+        const lastTrack = tx
+          .select({ position: max(tracksToPlaylists.position) })
+          .from(tracksToPlaylists)
+          .where(eq(tracksToPlaylists.playlistName, entry.playlistName))
+          .get();
+        newPosition = (lastTrack?.position ?? -1) + 1;
       } else {
-        let newPosition = 0;
-
-        if (insertAtEnd) {
-          //? Get position of track in playlist.
-          const lastTrack = tx
-            .select({ position: max(tracksToPlaylists.position) })
-            .from(tracksToPlaylists)
-            .where(eq(tracksToPlaylists.playlistName, entry.playlistName))
-            .get();
-          newPosition = (lastTrack?.position ?? -1) + 1;
-        } else {
-          // Increment position of all tracks in playlist.
-          tx.update(tracksToPlaylists)
-            .set({ position: sql`${tracksToPlaylists.position} + 1` })
-            .where(eq(tracksToPlaylists.playlistName, entry.playlistName))
-            .run();
-        }
-
-        // No conflict check as the track shouldn't exist in the playlist.
-        tx.insert(tracksToPlaylists)
-          .values({ ...entry, position: newPosition })
+        //? Increment position of all tracks in playlist.
+        tx.update(tracksToPlaylists)
+          .set({ position: sql`${tracksToPlaylists.position} + 1` })
+          .where(eq(tracksToPlaylists.playlistName, entry.playlistName))
           .run();
       }
+
+      // No conflict check as the track shouldn't exist in the playlist.
+      tx.insert(tracksToPlaylists)
+        .values({ ...entry, position: newPosition })
+        .run();
     });
   },
 
@@ -108,14 +103,12 @@ export const LocalMediaPlaylistConnector = {
       tx.delete(tracksToPlaylists)
         .where(eq(tracksToPlaylists.playlistName, id))
         .run();
-      if (value.tracks.length > 0) {
-        const formattedEntries = value.tracks.map((trackId, position) => {
+      chunkArray(
+        value.tracks.map((trackId, position) => {
           return { playlistName: id, trackId, position };
-        });
-        chunkArray(formattedEntries, 400).forEach((chunk) =>
-          tx.insert(tracksToPlaylists).values(chunk).run(),
-        );
-      }
+        }),
+        400,
+      ).forEach((chunk) => tx.insert(tracksToPlaylists).values(chunk).run());
     });
   },
   //#endregion
