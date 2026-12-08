@@ -2,13 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { getMetadata } from "@missingcore/react-native-metadata-retriever";
-import { eq } from "drizzle-orm";
 import { useRef } from "react";
 import type { StoreApi } from "zustand";
 import { createStore } from "zustand";
-
-import { db } from "~/db";
-import { tracks } from "~/db/schema";
 
 import { LocalMediaAdapter } from "~/_next/data/local-media";
 import { useSheetRef } from "~/_next/shared/ui/overlay/sheet";
@@ -38,11 +34,7 @@ export function MediaOverlayProvider(props: MediaOverlayProviderProps) {
               const res = await getMetadata(data.uri, ["sampleRate"]);
               data.metadata.sampleRate = res.sampleRate;
               // Update track in background.
-              if (res.sampleRate)
-                db.update(tracks)
-                  .set({ sampleRate: res.sampleRate })
-                  .where(eq(tracks.id, id))
-                  .execute();
+              if (res.sampleRate) await LocalMediaAdapter.track.update(id, res);
             } catch {}
           }
 

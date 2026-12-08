@@ -77,6 +77,14 @@ export const LocalMediaTrackConnector = {
     return results.map((p) => p.playlistName);
   },
 
+  /** Update the track entry itself (relations should be handled elsewhere). */
+  async update(
+    id: string,
+    values: Partial<Omit<typeof tracks.$inferSelect, "id">>,
+  ) {
+    return db.update(tracks).set(values).where(eq(tracks.id, id));
+  },
+
   /** "Hide" tracks so they don't show up in the app's library. */
   async hide(
     values: Array<Omit<typeof hiddenTracks.$inferInsert, "hiddenAt">>,

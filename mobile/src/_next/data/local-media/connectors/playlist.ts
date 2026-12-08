@@ -4,9 +4,10 @@
 import { and, eq, max } from "drizzle-orm";
 
 import { db } from "~/db";
-import { tracksToPlaylists } from "~/db/schema";
+import { playlists, tracksToPlaylists } from "~/db/schema";
 
 import { FavoritesPlaylistKey } from "~/_next/features/media/tokens";
+import { sanitizePlaylistName } from "~/_next/features/media/utils";
 import { iAsc } from "~/_next/shared/utils/drizzle";
 import { chunkArray } from "~/_next/shared/utils/object";
 import type { Connector } from "../../types";
@@ -19,6 +20,31 @@ export const LocalMediaPlaylistConnector = {
       orderBy: (fields) => iAsc(fields.name),
     });
     return results.map((p) => p.name);
+  },
+
+  /** Create a new playlist entry. */
+  async create(entry: {
+    name: string;
+    artwork?: string | null;
+    tracks?: string[];
+  }) {
+    const name = sanitizePlaylistName(entry.name);
+    return db.transaction((tx) => {
+      tx.insert(playlists)
+        .values({ name, artwork: entry.artwork })
+        .onConflictDoNothing()
+        .run();
+      // Create playlist-track relations.
+      if (entry.tracks && entry.tracks.length > 0) {
+        tx.insert(tracksToPlaylists)
+          .values(
+            entry.tracks.map((tId, position) => {
+              return { playlistName: name, trackId: tId, position };
+            }),
+          )
+          .run();
+      }
+    });
   },
 
   /** "Toggles" track in playlist. */
