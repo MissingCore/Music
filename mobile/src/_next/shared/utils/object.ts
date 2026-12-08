@@ -50,3 +50,14 @@ export function omitKeys<T extends Record<string, any>, K extends keyof T>(
     Object.entries(obj).filter(([key, _val]) => !keySet.has(key as K)),
   ) as Omit<T, K>;
 }
+
+/** Return object with only the specified keys. */
+export function pickKeys<T extends Record<string, any>, K extends keyof T>(
+  obj: T,
+  keys: readonly K[],
+) {
+  const keySet = new Set(keys);
+  return Object.fromEntries(
+    Object.entries(obj).filter(([key, _val]) => keySet.has(key as K)),
+  ) as Pick<T, K>;
+}

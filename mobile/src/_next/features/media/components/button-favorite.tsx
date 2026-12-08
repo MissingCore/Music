@@ -4,6 +4,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
+import { usePreferenceStore } from "~/stores/Preference/store";
+
 import { mutateGuard } from "~/lib/react-query";
 import { q } from "~/_next/data/key-store";
 import { LocalMediaAdapter } from "~/_next/data/local-media";
@@ -17,12 +19,13 @@ export function TrackFavoriteButton({ id }: { id: string }) {
     queryKey: q.track.isFavorite(id),
     queryFn: () => LocalMediaAdapter.track.isFavorite(id),
   });
+  const insertAtEnd = usePreferenceStore((s) => s.insertAtEndOfPlaylist);
   const toggleFavoriteStatus = useMutation({
     mutationFn: () =>
-      LocalMediaAdapter.playlist.toggleTrack({
-        playlistName: FavoritesPlaylistKey,
-        trackId: id,
-      }),
+      LocalMediaAdapter.playlist.toggleTrack(
+        { playlistName: FavoritesPlaylistKey, trackId: id },
+        insertAtEnd,
+      ),
     onSuccess: () => {
       //! FIXME: Query invalidation is currently "incomplete".
       queryClient.invalidateQueries({ queryKey: q.track.detail(id) });

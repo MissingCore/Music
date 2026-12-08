@@ -10,6 +10,7 @@ import { albums, genres, tracks, tracksToGenres } from "../schema";
 export function getGenresWithArtwork() {
   return db
     .select({
+      id: genres.name,
       name: genres.name,
       artwork: sql<
         string | null

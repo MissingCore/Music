@@ -7,9 +7,6 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, View } from "react-native";
 
-import { createPlaylist } from "~/data/playlist/api";
-import { sanitizePlaylistName } from "~/data/playlist/utils";
-
 import { clearAllQueries } from "~/lib/react-query";
 import { useInputForm } from "~/modules/form/useInputForm";
 import { q } from "~/_next/data/key-store";
@@ -29,6 +26,7 @@ import {
 import { Text } from "~/_next/shared/ui/typography";
 import { wait } from "~/_next/shared/utils/promise";
 import { FavoritesPlaylistKey } from "../../tokens";
+import { sanitizePlaylistName } from "../../utils";
 
 interface PlaylistSheetBaseProps {
   ref: SheetRef;
@@ -73,9 +71,17 @@ export function PlaylistSheetBase({
 
   const handleCreatedPlaylist = useCallback(
     async (playlistName: string) => {
-      await createPlaylist({ name: playlistName });
-      await handleToggleInPlaylist(playlistName, false, true);
-      clearAllQueries();
+      try {
+        await LocalMediaAdapter.playlist.create({ name: playlistName });
+        await handleToggleInPlaylist(playlistName, false, true);
+        clearAllQueries();
+      } catch (err) {
+        //? We still want to clear all queries in case creating a playlist succeeds
+        //? but `handleToggleInPlaylist` fails (so that we can't re-create the
+        //? playlist and fail due to the playlist already existing).
+        clearAllQueries();
+        throw err;
+      }
     },
     [handleToggleInPlaylist],
   );

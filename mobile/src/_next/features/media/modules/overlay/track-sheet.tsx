@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { Queue } from "~/stores/Playback/actions";
+import { usePreferenceStore } from "~/stores/Preference/store";
 
 import { shareFile } from "~/lib/file-system";
 import { clearAllQueries, mutateGuard } from "~/lib/react-query";
@@ -35,6 +36,7 @@ import {
 } from "~/_next/shared/ui/overlay/sheet";
 import { Text } from "~/_next/shared/ui/typography";
 import { Epoch, Seconds } from "~/_next/shared/utils/date";
+import { isNumber, isString } from "~/_next/shared/utils/validation";
 import { PlaylistSheetBase } from "./playlist-sheet-base";
 import { useMediaOverlayStore } from "./store";
 import { TrackFavoriteButton } from "../../components/button-favorite";
@@ -77,12 +79,16 @@ function TrackToPlaylistsSheet({
     queryFn: () => LocalMediaAdapter.track.playlists(trackId),
     enabled: trackId !== "",
   });
+  const insertAtEnd = usePreferenceStore((s) => s.insertAtEndOfPlaylist);
 
   const onToggleInPlaylist = useCallback(
     async (playlistName: string) => {
-      await LocalMediaAdapter.playlist.toggleTrack({ trackId, playlistName });
+      await LocalMediaAdapter.playlist.toggleTrack(
+        { trackId, playlistName },
+        insertAtEnd,
+      );
     },
-    [trackId],
+    [trackId, insertAtEnd],
   );
 
   return (
@@ -174,7 +180,7 @@ function ArtistsLink({ data: { artists } }: { data: MediaItem.Track }) {
 }
 
 function PrimaryActions({
-  data: { id, name, uri },
+  data: { id, name },
   presentPlaylistSheet,
 }: {
   data: MediaItem.Track;
@@ -184,7 +190,7 @@ function PrimaryActions({
   const navigation = useNavigation();
   const sheetAction = useSheetAction();
   const hideTrack = useMutation({
-    mutationFn: () => LocalMediaAdapter.track.hide([{ id, name, uri }]),
+    mutationFn: () => LocalMediaAdapter.track.hide([id]),
     onSuccess: async () => {
       clearAllQueries();
       await Queue.removeIds([id]);
@@ -253,7 +259,7 @@ function QueueActions({ data: { id, name } }: { data: MediaItem.Track }) {
 }
 
 function Metadata({
-  data: { bitrate, sampleRate, size, modificationTime, uri, format, duration },
+  data: { metadata, modificationTime, uri, duration },
 }: {
   data: MediaItem.Track;
 }) {
@@ -265,12 +271,16 @@ function Metadata({
     >
       <Marquee contentContainerClassName="grow flex-row justify-between gap-2">
         <Text size="caption1">
-          {bitrate !== null ? abbreviateBitRate(bitrate) : "—"}
+          {isNumber(metadata?.bitrate)
+            ? abbreviateBitRate(metadata.bitrate)
+            : "—"}
         </Text>
         <Text size="caption1">
-          {sampleRate !== null ? `${sampleRate} Hz` : "—"}
+          {isNumber(metadata?.sampleRate) ? `${metadata.sampleRate} Hz` : "—"}
         </Text>
-        <Text size="caption1">{abbreviateSize(size)}</Text>
+        <Text size="caption1">
+          {isNumber(metadata?.size) ? abbreviateSize(metadata.size) : "—"}
+        </Text>
         <View className="flex-row items-center gap-1">
           <Icon name="pencil" size={16} />
           <Text size="caption1">
@@ -283,12 +293,12 @@ function Metadata({
         <Marquee>
           <Text size="caption1">{uri}</Text>
         </Marquee>
-        {format ? (
+        {isString(metadata?.format) ? (
           <View
             className="rounded-sm px-1.5 py-1"
             style={{ backgroundColor: tertiaryBackground }}
           >
-            <Text size="caption1">{format.toUpperCase()}</Text>
+            <Text size="caption1">{metadata.format.toUpperCase()}</Text>
           </View>
         ) : null}
         <View

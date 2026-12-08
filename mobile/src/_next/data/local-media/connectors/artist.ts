@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { and, count, desc, eq, inArray, notExists, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, notExists, or, sql } from "drizzle-orm";
 
 import { db } from "~/db";
 import {
@@ -17,10 +17,11 @@ import {
 import { getArtistsWithArtwork } from "~/db/queries/artist";
 
 import { iAsc, iDesc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
-import { chunkArray } from "~/_next/shared/utils/object";
+import { Columns, formatDisplayAlbum, updateCategory } from "./_utils";
 import type { Connector, MediaItem } from "../../types";
 
 export const LocalMediaArtistConnector = {
+  //#region One
   async get(id) {
     //? 1. Get basic stored artist details. Throws an error if the artist doesn't exist.
     const [artist] = await throwIfNoResults(
@@ -32,12 +33,7 @@ export const LocalMediaArtistConnector = {
     //? deriving `totalDuration` from reducing `artistTopTracks`.
     const [agg] = await throwIfNoResults(
       db
-        .select({
-          numTracks: count(tracks.id),
-          totalDuration: sql`coalesce(sum(${tracks.duration}), 0)`.mapWith(
-            Number,
-          ),
-        })
+        .select(Columns.ListAggregation)
         .from(tracksToArtists)
         .where(eq(tracksToArtists.artistName, id))
         .innerJoin(tracks, eq(tracksToArtists.trackId, tracks.id)),
@@ -45,14 +41,7 @@ export const LocalMediaArtistConnector = {
 
     //? 3. Get tracks, sorted by how many times we played them.
     const artistTopTracks = await db
-      .select({
-        id: tracks.id,
-        name: tracks.name,
-        album: albums.name,
-        artwork: sql<
-          string | null
-        >`coalesce(${tracks.artwork}, ${albums.artwork})`,
-      })
+      .select(Columns.DisplayTrack)
       .from(tracksToArtists)
       .where(eq(tracksToArtists.artistName, id))
       .innerJoin(tracks, eq(tracksToArtists.trackId, tracks.id))
@@ -67,12 +56,8 @@ export const LocalMediaArtistConnector = {
     //? 4. Get albums, EPs, and albums containing singles.
     const artistAlbums = await db
       .select({
-        id: albums.id,
-        name: albums.name,
-        artwork: albums.artwork,
+        ...Columns.DisplayAlbum,
         isEP: albums.isEP,
-        minYear: sql<number>`coalesce(min(${tracks.year}), -1)`,
-        maxYear: sql<number>`coalesce(max(${tracks.year}), -1)`,
         numTracks: sql<number>`coalesce(count(${tracks.id}), 0)`,
       })
       .from(albumsToArtists)
@@ -88,21 +73,14 @@ export const LocalMediaArtistConnector = {
         iDesc(albums.name),
       );
 
-    const { singleAlbums, ...categorizedAlbums } = artistAlbums.reduce<{
-      albums: MediaItem.DisplayAlbum[];
-      eps: MediaItem.DisplayAlbum[];
-      singleAlbums: MediaItem.DisplayAlbum[];
-    }>(
-      (prev, { isEP, minYear, maxYear, numTracks, ...album }) => {
-        const formattedEntry = {
-          ...album,
-          year: formatYearRange(minYear, maxYear),
-        };
-
+    const { singleAlbums, ...categorizedAlbums } = artistAlbums.reduce<
+      Record<"albums" | "eps" | "singleAlbums", MediaItem.DisplayAlbum[]>
+    >(
+      (prev, { isEP, numTracks, ...album }) => {
+        const formattedEntry = formatDisplayAlbum(album);
         if (isEP) prev.eps.push(formattedEntry);
         else if (numTracks > 1) prev.albums.push(formattedEntry);
         else prev.singleAlbums.push(formattedEntry);
-
         return prev;
       },
       { albums: [], eps: [], singleAlbums: [] },
@@ -112,14 +90,7 @@ export const LocalMediaArtistConnector = {
 
     //? 5. Get tracks with no albums, tracks in albums with a single track, and tracks in albums not by this artist.
     const artistSingles = await db
-      .select({
-        id: tracks.id,
-        name: tracks.name,
-        album: albums.name,
-        artwork: sql<
-          string | null
-        >`coalesce(${tracks.artwork}, ${albums.artwork})`,
-      })
+      .select(Columns.DisplayTrack)
       .from(tracksToArtists)
       .innerJoin(tracks, eq(tracksToArtists.trackId, tracks.id))
       .leftJoin(albums, eq(tracks.albumId, albums.id))
@@ -153,13 +124,7 @@ export const LocalMediaArtistConnector = {
 
     //? 6. Get albums that the artist has also appeared on.
     const albumAppearances = await db
-      .select({
-        id: albums.id,
-        name: albums.name,
-        artwork: albums.artwork,
-        minYear: sql<number>`coalesce(min(${tracks.year}), -1)`,
-        maxYear: sql<number>`coalesce(max(${tracks.year}), -1)`,
-      })
+      .select(Columns.DisplayAlbum)
       .from(tracksToArtists)
       .innerJoin(tracks, eq(tracksToArtists.trackId, tracks.id))
       .innerJoin(albums, eq(tracks.albumId, albums.id))
@@ -185,12 +150,7 @@ export const LocalMediaArtistConnector = {
         sql<number>`coalesce(min(${tracks.year}), -1) DESC`,
         iDesc(albums.name),
       )
-      .then((results) =>
-        results.map(({ minYear, maxYear, ...album }) => ({
-          ...album,
-          year: formatYearRange(minYear, maxYear),
-        })),
-      );
+      .then((results) => results.map(formatDisplayAlbum));
 
     //? 7. Get the genres the artist has released music for.
     const artistGenres = await db
@@ -206,8 +166,7 @@ export const LocalMediaArtistConnector = {
       .orderBy(iAsc(genres.name));
 
     return {
-      name: artist.name,
-      artwork: artist.artwork,
+      ...artist,
       ...agg,
       topTracks: artistTopTracks,
       discography: {
@@ -222,76 +181,22 @@ export const LocalMediaArtistConnector = {
   },
 
   async getTrackIds(id) {
-    return db
+    const results = await db
       .select({ id: tracksToArtists.trackId })
       .from(tracksToArtists)
       .where(eq(tracksToArtists.artistName, id));
+    return results.map((t) => t.id);
   },
+  //#endregion
 
+  //#region Mutations
   /**
    * Update artists & related relations.
    *
    * **Does not update album relations if `name` is changes due to the complexity.**
    */
   async update(id: string, values: Partial<typeof artists.$inferSelect>) {
-    //? Skip if nothing gets updated.
-    if (values.name === undefined && values.artwork === undefined) return;
-    //? Throw an error if `id = values.name` (since this shouldn't be possible).
-    if (id === values.name)
-      throw new Error(`\`values.name\` should not equal ${id}.`);
-
-    return db.transaction((tx) => {
-      //? Simple artwork update.
-      if (values.name === undefined) {
-        tx.update(artists).set(values).where(eq(artists.name, id)).run();
-        return;
-      }
-
-      const priorValues = tx
-        .select()
-        .from(artists)
-        .where(eq(artists.name, id))
-        .get();
-      if (!priorValues) return;
-      const newArtist = { ...priorValues, ...values };
-
-      //? Insert artist entry (to preserve referential integrity).
-      tx.insert(artists).values(newArtist).onConflictDoNothing().run();
-      if (values.artwork !== undefined)
-        tx.update(artists)
-          .set({ artwork: values.artwork })
-          .where(eq(artists.name, newArtist.name))
-          .run();
-
-      //? Update track relations.
-      const trackIds = tx
-        .select({ trackId: tracksToArtists.trackId })
-        .from(tracksToArtists)
-        .where(eq(tracksToArtists.artistName, id))
-        .all();
-      if (trackIds.length > 0) {
-        tx.delete(tracksToArtists)
-          .where(eq(tracksToArtists.artistName, id))
-          .run();
-        chunkArray(trackIds, 400).forEach((trackIdChunk) => {
-          tx.insert(tracksToArtists)
-            .values(
-              trackIdChunk.map(({ trackId }) => {
-                return { trackId, artistName: newArtist.name };
-              }),
-            )
-            .onConflictDoNothing()
-            .run();
-        });
-      }
-    });
+    return updateCategory(id, values, "artist");
   },
+  //#endregion
 } as const satisfies Connector.Artist & Record<PropertyKey, unknown>;
-
-//#region Internal Utils
-function formatYearRange(minYear: number, maxYear: number) {
-  if (minYear === -1) return "————";
-  if (minYear === maxYear) return `${maxYear}`;
-  return `${minYear} - ${maxYear}`;
-}
-//#endregion

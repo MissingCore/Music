@@ -10,6 +10,7 @@ import type { HexColor } from "../modules/theme/types";
 import { atom, useAtom } from "../utils/atom";
 import { BoundedMap } from "../utils/bounded-map";
 import { clampLightness } from "../utils/color";
+import { isString } from "../utils/validation";
 
 const colorCacheAtom = atom(new BoundedMap<string, HexColor>(100));
 function cacheColor(src: string, color: HexColor) {
@@ -28,11 +29,11 @@ export function useDimmedImageColor(src: unknown) {
     [background],
   );
   const cachedColor = useAtom(colorCacheAtom, (data) =>
-    typeof src === "string" ? data.get(src) : undefined,
+    isString(src) ? data.get(src) : undefined,
   );
 
   useEffect(() => {
-    if (typeof src !== "string" || colorCacheAtom.get().has(src)) return;
+    if (!isString(src) || colorCacheAtom.get().has(src)) return;
 
     createPalette({ uri: src })
       .then(({ dominant }) => {
@@ -43,7 +44,5 @@ export function useDimmedImageColor(src: unknown) {
       .catch(() => {});
   }, [src]);
 
-  return typeof src !== "string"
-    ? fallbackColor
-    : (cachedColor ?? fallbackColor);
+  return !isString(src) ? fallbackColor : (cachedColor ?? fallbackColor);
 }

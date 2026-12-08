@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { chunkArray, columnMajorOrder, omitKeys } from "../object";
+import { chunkArray, columnMajorOrder, omitKeys, pickKeys } from "../object";
 
 describe("chunkArray", () => {
   test("splits into chunks and keeps the remainder", () => {
@@ -11,6 +11,9 @@ describe("chunkArray", () => {
   test("returns one chunk when the size exceeds the array length", () => {
     const arr = [0, 1, 2, 3, 4, 5];
     expect(chunkArray(arr, 10)).toEqual([arr]);
+  });
+
+  test("returns no chunks for an empty array", () => {
     expect(chunkArray([], 10)).toEqual([]);
   });
 
@@ -61,5 +64,19 @@ describe("omitKeys", () => {
   test("returns an equal object when no keys are omitted", () => {
     const obj = { a: 1, b: 2, c: 3, d: 4 };
     expect(omitKeys(obj, [])).toEqual(obj);
+  });
+});
+
+describe("pickKeys", () => {
+  test("returns object with specified keys included", () => {
+    expect(pickKeys({ a: 1, b: 2, c: 3, d: 4 }, ["b", "d"])).toEqual({
+      b: 2,
+      d: 4,
+    });
+  });
+
+  test("returns an empy object when no keys are picked", () => {
+    const obj = { a: 1, b: 2, c: 3, d: 4 };
+    expect(pickKeys(obj, [])).toEqual({});
   });
 });

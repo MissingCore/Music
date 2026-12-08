@@ -3,12 +3,12 @@
 
 import { createContext, use, useMemo } from "react";
 
-import { ReservedNames } from "../../tokens";
+import { ReservedName } from "../../tokens";
 import type { PlayFromSource } from "../../types";
 
 const PlayFromContext = createContext<PlayFromSource>({
   type: "playlist",
-  id: ReservedNames.tracks,
+  id: ReservedName.tracks,
 });
 
 interface PlayFromProviderProps extends PlayFromSource {

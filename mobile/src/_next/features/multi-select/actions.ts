@@ -3,9 +3,8 @@
 
 import { toast } from "@missingcore/ui/toast";
 
-import { db } from "~/db";
-
 import { Queue } from "~/stores/Playback/actions";
+import { preferenceStore } from "~/stores/Preference/store";
 
 import { clearAllQueries } from "~/lib/react-query";
 import { LocalMediaAdapter } from "~/_next/data/local-media";
@@ -25,12 +24,7 @@ export const Selected = {
     if (selectedIds.length === 0) return;
 
     try {
-      const tracksToHide = await db.query.tracks.findMany({
-        columns: { id: true, name: true, uri: true },
-        where: (fields, { inArray }) => inArray(fields.id, selectedIds),
-      });
-      if (tracksToHide.length === 0) return;
-      await LocalMediaAdapter.track.hide(tracksToHide);
+      await LocalMediaAdapter.track.hide(selectedIds);
       clearAllQueries();
       await Queue.removeIds(selectedIds);
     } catch (err) {
@@ -45,16 +39,22 @@ export const Selected = {
     if (selectedIds.size === 0) return "skip";
 
     try {
-      const prevPlaylistTracks = await db.query.tracksToPlaylists.findMany({
-        columns: { trackId: true },
-        where: (fields, { eq }) => eq(fields.playlistName, playlistName),
-        orderBy: (fields, { asc }) => asc(fields.position),
-      });
+      const prevPlaylistTracks =
+        await LocalMediaAdapter.playlist.getTrackIds(playlistName);
 
       //? Sets preserve insertion order.
-      let newTrackListSet = new Set(prevPlaylistTracks.map((t) => t.trackId));
+      let newTrackListSet = new Set(prevPlaylistTracks);
       if (remove) newTrackListSet = newTrackListSet.difference(selectedIds);
-      else newTrackListSet = new Set([...newTrackListSet, ...selectedIds]);
+      else {
+        //? Extract only the tracks that don't exist in the playlist already.
+        const newTrackIds = selectedIds.difference(newTrackListSet);
+        //? When `insertAtEndOfPlaylist = true`, insert tracks at the end of the playlist.
+        newTrackListSet = new Set(
+          preferenceStore.getState().insertAtEndOfPlaylist
+            ? [...newTrackListSet, ...newTrackIds]
+            : [...newTrackIds, ...newTrackListSet],
+        );
+      }
 
       await LocalMediaAdapter.playlist.update(playlistName, {
         tracks: Array.from(newTrackListSet),

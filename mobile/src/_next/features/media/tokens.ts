@@ -4,9 +4,12 @@
 export const FavoritesPlaylistKey = "favorites";
 
 /** Names of playlists a user can't create. */
-export const ReservedNames = {
+export const ReservedName = {
   tracks: "Tracks",
   // Special utility route names.
   create: "create",
   modify: "modify",
 } as const;
+
+/** A set of strings that we shouldn't allow to be used. */
+export const ReservedNames = new Set<string>(Object.values(ReservedName));

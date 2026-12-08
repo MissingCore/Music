@@ -1,79 +1,104 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { albums, artists, tracks } from "~/db/schema";
-
 export namespace MediaItem {
-  interface Base {
+  /** Minimum shared fields for all returned data. */
+  export interface SchemaBase {
+    /**
+     * Not all schemas have a dedicated `id` field, so alias it to the "id"
+     * used by the schema.
+     */
     id: string;
     name: string;
     artwork: string | null;
   }
 
-  export interface DisplayAlbum extends Base {
+  /** Representation of data used to display a list. */
+  export interface MediaListBase extends SchemaBase {
+    numTracks: number;
+    totalDuration: number;
+  }
+
+  //#region List Data Representation
+  //? Representation of data when rendered in a list (ie: details are "sparse").
+
+  export interface DisplayAlbum extends SchemaBase {
+    /** String indicating the release year/range. */
     year: string;
   }
 
-  export interface DisplayTrack extends Base {
+  export interface DisplayTrack extends SchemaBase {
+    /** Name of album. */
+    album: string | null;
+    /** List of artist names (sorted). */
     artists: string[] | null;
   }
+  //#endregion
 
-  export interface DisplayTrack2 extends Base {
-    album: string | null;
+  //#region Primary Representation
+  //? More broadly used representation of data.
+
+  export interface Track extends SchemaBase {
+    album: SchemaBase | null;
+    artists: SchemaBase[] | null;
+
+    duration: number;
+    uri: string;
+    modificationTime: number;
+
+    metadata?: {
+      bitrate: number | null;
+      sampleRate: number | null;
+      format: string | null;
+      size: number | null;
+    };
   }
-
-  export type Track = typeof tracks.$inferSelect & {
-    album: typeof albums.$inferSelect | null;
-    artists: Array<typeof artists.$inferSelect> | null;
-  };
+  //#endregion
 }
 
 export namespace Connector {
   export interface Artist {
     /** Get information about this artist (including discography). */
-    get(id: string): Promise<{
-      name: string;
-      artwork: string | null;
-      numTracks: number;
-      totalDuration: number;
+    get(id: string): Promise<
+      MediaItem.MediaListBase & {
+        topTracks: MediaItem.DisplayTrack[];
 
-      topTracks: MediaItem.DisplayTrack2[];
+        discography: {
+          albums: MediaItem.DisplayAlbum[];
+          eps: MediaItem.DisplayAlbum[];
+          /** Includes tracks by this artist that appear in albums not by this artist. */
+          singles: MediaItem.DisplayTrack[];
+        };
 
-      discography: {
-        albums: MediaItem.DisplayAlbum[];
-        eps: MediaItem.DisplayAlbum[];
-        /** Includes tracks by this artist that appear in albums not by this artist. */
-        singles: MediaItem.DisplayTrack2[];
-      };
-
-      related: {
-        albums: MediaItem.DisplayAlbum[];
-        genres: string[];
-      };
-    }>;
+        related: {
+          albums: MediaItem.DisplayAlbum[];
+          genres: string[];
+        };
+      }
+    >;
 
     /** Return a list of track ids (with no sort preference). */
-    getTrackIds(id: string): Promise<Array<{ id: string }>>;
+    getTrackIds(id: string): Promise<string[]>;
   }
 
   export interface Genre {
     /** Get information about this genre. */
-    get(id: string): Promise<{
-      name: string;
-      artwork: string | null;
-      numTracks: number;
-      totalDuration: number;
-
-      topTracks: MediaItem.DisplayTrack[];
-    }>;
+    get(id: string): Promise<
+      MediaItem.MediaListBase & {
+        topTracks: MediaItem.DisplayTrack[];
+      }
+    >;
 
     /** Return a list of track ids (with no sort preference). */
-    getTrackIds(id: string): Promise<Array<{ id: string }>>;
+    getTrackIds(id: string): Promise<string[]>;
   }
 
   export interface Playlist {
     /** Get the ids of playlists already saved. */
     ids(): Promise<string[]>;
+
+    /** Return a list of track ids (sorted by position). */
+    getTrackIds(id: string): Promise<string[]>;
   }
 
   export interface Track {

@@ -123,7 +123,7 @@ function ScreenContents({
   );
   const renderTrack = useMemo(
     () =>
-      MediaListLayout.renderItemFactory<MediaItem.DisplayTrack2>({
+      MediaListLayout.renderItemFactory<MediaItem.DisplayTrack>({
         getKey: ({ id }) => `track-${id}`,
         getProps: ({ id: trackId, name, artwork, album }) => ({
           id: trackId,
