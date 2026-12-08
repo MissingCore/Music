@@ -11,6 +11,9 @@ describe("chunkArray", () => {
   test("returns one chunk when the size exceeds the array length", () => {
     const arr = [0, 1, 2, 3, 4, 5];
     expect(chunkArray(arr, 10)).toEqual([arr]);
+  });
+
+  test("returns no chunks for an empty array", () => {
     expect(chunkArray([], 10)).toEqual([]);
   });
 
