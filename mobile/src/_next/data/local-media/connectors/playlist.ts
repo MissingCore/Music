@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { and, eq, max } from "drizzle-orm";
+import { and, eq, max, sql } from "drizzle-orm";
 
 import { db } from "~/db";
 import { playlists, tracksToPlaylists } from "~/db/schema";
@@ -50,7 +50,10 @@ export const LocalMediaPlaylistConnector = {
   },
 
   /** "Toggles" track in playlist. */
-  async toggleTrack(entry: { playlistName: string; trackId: string }) {
+  async toggleTrack(
+    entry: { playlistName: string; trackId: string },
+    insertAtEnd = false,
+  ) {
     return db.transaction((tx) => {
       const condition = and(
         eq(tracksToPlaylists.playlistName, entry.playlistName),
@@ -61,18 +64,30 @@ export const LocalMediaPlaylistConnector = {
       if (tx.select().from(tracksToPlaylists).where(condition).get()) {
         tx.delete(tracksToPlaylists).where(condition).run();
         return;
-      }
+      } else {
+        let newPosition = 0;
 
-      //? Get position of track in playlist.
-      const lastTrack = tx
-        .select({ position: max(tracksToPlaylists.position) })
-        .from(tracksToPlaylists)
-        .where(eq(tracksToPlaylists.playlistName, entry.playlistName))
-        .get();
-      const position = (lastTrack?.position ?? -1) + 1;
-      tx.insert(tracksToPlaylists)
-        .values({ ...entry, position })
-        .run();
+        if (insertAtEnd) {
+          //? Get position of track in playlist.
+          const lastTrack = tx
+            .select({ position: max(tracksToPlaylists.position) })
+            .from(tracksToPlaylists)
+            .where(eq(tracksToPlaylists.playlistName, entry.playlistName))
+            .get();
+          newPosition = (lastTrack?.position ?? -1) + 1;
+        } else {
+          // Increment position of all tracks in playlist.
+          tx.update(tracksToPlaylists)
+            .set({ position: sql`${tracksToPlaylists.position} + 1` })
+            .where(eq(tracksToPlaylists.playlistName, entry.playlistName))
+            .run();
+        }
+
+        // No conflict check as the track shouldn't exist in the playlist.
+        tx.insert(tracksToPlaylists)
+          .values({ ...entry, position: newPosition })
+          .run();
+      }
     });
   },
 

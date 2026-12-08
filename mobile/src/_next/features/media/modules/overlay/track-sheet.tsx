@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { Queue } from "~/stores/Playback/actions";
+import { usePreferenceStore } from "~/stores/Preference/store";
 
 import { shareFile } from "~/lib/file-system";
 import { clearAllQueries, mutateGuard } from "~/lib/react-query";
@@ -78,12 +79,16 @@ function TrackToPlaylistsSheet({
     queryFn: () => LocalMediaAdapter.track.playlists(trackId),
     enabled: trackId !== "",
   });
+  const insertAtEnd = usePreferenceStore((s) => s.insertAtEndOfPlaylist);
 
   const onToggleInPlaylist = useCallback(
     async (playlistName: string) => {
-      await LocalMediaAdapter.playlist.toggleTrack({ trackId, playlistName });
+      await LocalMediaAdapter.playlist.toggleTrack(
+        { trackId, playlistName },
+        insertAtEnd,
+      );
     },
-    [trackId],
+    [trackId, insertAtEnd],
   );
 
   return (
