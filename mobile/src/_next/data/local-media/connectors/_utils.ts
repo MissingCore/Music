@@ -141,23 +141,18 @@ export function updateCategory(
 
     //? Update track relations.
     const trackIds = tx
-      .select({ trackId: trackRelSchema.trackId })
-      .from(trackRelSchema)
+      .delete(trackRelSchema)
       .where(eq(trackRelKeyField, id))
+      .returning({ trackId: trackRelSchema.trackId })
       .all();
-    if (trackIds.length > 0) {
-      tx.delete(trackRelSchema).where(eq(trackRelKeyField, id)).run();
-      chunkArray(trackIds, 400).forEach((trackIdChunk) => {
-        tx.insert(trackRelSchema)
-          .values(
-            trackIdChunk.map(({ trackId }) => {
-              return { trackId, [`${category}Name`]: newEntry.name };
-            }),
-          )
-          .onConflictDoNothing()
-          .run();
-      });
-    }
+    chunkArray(
+      trackIds.map(({ trackId }) => {
+        return { trackId, [`${category}Name`]: newEntry.name };
+      }),
+      400,
+    ).forEach((chunk) =>
+      tx.insert(trackRelSchema).values(chunk).onConflictDoNothing().run(),
+    );
   });
 }
 //#endregion
