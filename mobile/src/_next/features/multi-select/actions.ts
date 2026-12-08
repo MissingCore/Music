@@ -26,12 +26,7 @@ export const Selected = {
     if (selectedIds.length === 0) return;
 
     try {
-      const tracksToHide = await db.query.tracks.findMany({
-        columns: { id: true, name: true, uri: true },
-        where: (fields, { inArray }) => inArray(fields.id, selectedIds),
-      });
-      if (tracksToHide.length === 0) return;
-      await LocalMediaAdapter.track.hide(tracksToHide);
+      await LocalMediaAdapter.track.hide(selectedIds);
       clearAllQueries();
       await Queue.removeIds(selectedIds);
     } catch (err) {

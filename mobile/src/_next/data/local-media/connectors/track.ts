@@ -80,14 +80,19 @@ export const LocalMediaTrackConnector = {
 
   //#region Mutations
   /** "Hide" tracks so they don't show up in the app's library. */
-  async hide(
-    entries: Array<Omit<typeof hiddenTracks.$inferInsert, "hiddenAt">>,
-  ) {
+  async hide(entries: string[]) {
     const hiddenAt = Date.now();
-    const ids = entries.map((t) => t.id);
+    const ids = Array.from(new Set(entries));
+    if (ids.length === 0) throw new Error("No tracks to hide.");
 
     return db.transaction((tx) => {
-      tx.delete(tracks).where(inArray(tracks.id, ids)).run();
+      const entries = tx
+        .delete(tracks)
+        .where(inArray(tracks.id, ids))
+        .returning(
+          pickKeys(getTableColumns(tracks), ["id", "name", "uri"] as const),
+        )
+        .all();
       chunkArray(entries, 400).forEach((chunk) =>
         tx
           .insert(hiddenTracks)

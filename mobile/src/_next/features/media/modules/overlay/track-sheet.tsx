@@ -180,7 +180,7 @@ function ArtistsLink({ data: { artists } }: { data: MediaItem.Track }) {
 }
 
 function PrimaryActions({
-  data: { id, name, uri },
+  data: { id, name },
   presentPlaylistSheet,
 }: {
   data: MediaItem.Track;
@@ -190,7 +190,7 @@ function PrimaryActions({
   const navigation = useNavigation();
   const sheetAction = useSheetAction();
   const hideTrack = useMutation({
-    mutationFn: () => LocalMediaAdapter.track.hide([{ id, name, uri }]),
+    mutationFn: () => LocalMediaAdapter.track.hide([id]),
     onSuccess: async () => {
       clearAllQueries();
       await Queue.removeIds([id]);
