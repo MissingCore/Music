@@ -18,32 +18,53 @@ import { chunkArray } from "~/_next/shared/utils/object";
 import type { MediaItem } from "../../types";
 
 //#region SELECT Options
-/** `SELECT` options for returning `MediaItem.DisplayAlbum`. */
-export const DisplayAlbumColumns = {
-  id: albums.id,
-  name: albums.name,
-  artwork: albums.artwork,
-  //? `minYear` & `maxYear` used to help derive the `year` string.
-  minYear: sql<number>`coalesce(min(${tracks.year}), -1)`,
-  maxYear: sql<number>`coalesce(max(${tracks.year}), -1)`,
-};
+export const Columns = {
+  /**
+   * Columns representing `MediaItem.DisplayAlbum`.
+   *
+   * Required Schemas: `albums`, `tracks`
+   */
+  DisplayAlbum: {
+    id: albums.id,
+    name: albums.name,
+    artwork: albums.artwork,
+    //? `minYear` & `maxYear` used to help derive the `year` string.
+    minYear: sql<number>`coalesce(min(${tracks.year}), -1)`,
+    maxYear: sql<number>`coalesce(max(${tracks.year}), -1)`,
+  },
 
-/** `SELECT` options for returning `MediaItem.DisplayTrack`. */
-export const DisplayTrackColumns = {
-  id: tracks.id,
-  name: tracks.name,
-  artwork: sql<string | null>`coalesce(${tracks.artwork}, ${albums.artwork})`,
-  album: albums.name,
-  //? Left-joining on `tracksToArtists` will mess up some calculations (ie:
-  //? when calculating play-count for tracks).
-  artists: sql`(
-    SELECT NULLIF(
-      json_group_array(${tracksToArtists.artistName} ORDER BY ${iAsc(tracksToArtists.artistName)}),
-      '[]'
-    )
-    FROM ${tracksToArtists}
-    WHERE ${tracksToArtists.trackId} = ${tracks.id}
-  )`.mapWith((val): string[] | null => (val !== null ? JSON.parse(val) : null)),
+  /**
+   * Columns representing `MediaItem.DisplayTrack`.
+   *
+   * Required Schemas: `albums`, `tracks`, `tracksToArtists`
+   */
+  DisplayTrack: {
+    id: tracks.id,
+    name: tracks.name,
+    artwork: sql<string | null>`coalesce(${tracks.artwork}, ${albums.artwork})`,
+    album: albums.name,
+    //? Left-joining on `tracksToArtists` will mess up some calculations (ie:
+    //? when calculating play-count for tracks).
+    artists: sql`(
+      SELECT NULLIF(
+        json_group_array(${tracksToArtists.artistName} ORDER BY ${iAsc(tracksToArtists.artistName)}),
+        '[]'
+      )
+      FROM ${tracksToArtists}
+      WHERE ${tracksToArtists.trackId} = ${tracks.id}
+    )`.mapWith((val): string[] | null =>
+      val !== null ? JSON.parse(val) : null,
+    ),
+  },
+
+  /**
+   * Shorthand for deriving track artwork.
+   *
+   * Required Schemas: `albums`, `tracks`
+   */
+  TrackArtwork: sql<
+    string | null
+  >`coalesce(${tracks.artwork}, ${albums.artwork})`,
 };
 //#endregion
 

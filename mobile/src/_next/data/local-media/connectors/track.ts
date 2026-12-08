@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { eq, getTableColumns, inArray, sql } from "drizzle-orm";
+import { eq, getTableColumns, inArray } from "drizzle-orm";
 
 import { db } from "~/db";
 import {
@@ -16,6 +16,7 @@ import { getArtistsWithArtwork } from "~/db/queries/artist";
 import { FavoritesPlaylistKey } from "~/_next/features/media/tokens";
 import { iAsc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
 import { chunkArray, pickKeys } from "~/_next/shared/utils/object";
+import { Columns } from "./_utils";
 import type { Connector } from "../../types";
 
 export const LocalMediaTrackConnector = {
@@ -25,9 +26,7 @@ export const LocalMediaTrackConnector = {
         .select({
           id: tracks.id,
           name: tracks.name,
-          artwork: sql<
-            string | null
-          >`coalesce(${tracks.artwork}, ${albums.artwork})`,
+          artwork: Columns.TrackArtwork,
           album: pickKeys(getTableColumns(albums), ["id", "name", "artwork"]),
           metadata: {
             bitrate: tracks.bitrate,

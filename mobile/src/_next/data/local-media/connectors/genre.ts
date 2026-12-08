@@ -14,7 +14,7 @@ import {
 import { getGenresWithArtwork } from "~/db/queries/genre";
 
 import { iAsc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
-import { DisplayTrackColumns, updateCategory } from "./_utils";
+import { Columns, updateCategory } from "./_utils";
 import type { Connector } from "../../types";
 
 export const LocalMediaGenreConnector = {
@@ -42,7 +42,7 @@ export const LocalMediaGenreConnector = {
 
     //? 3. Get tracks, sorted by how many times we played them.
     const genreTopTracks = await db
-      .select(DisplayTrackColumns)
+      .select(Columns.DisplayTrack)
       .from(tracksToGenres)
       .where(eq(tracksToGenres.genreName, id))
       .innerJoin(tracks, eq(tracksToGenres.trackId, tracks.id))

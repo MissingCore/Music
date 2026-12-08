@@ -17,12 +17,7 @@ import {
 import { getArtistsWithArtwork } from "~/db/queries/artist";
 
 import { iAsc, iDesc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
-import {
-  DisplayAlbumColumns,
-  DisplayTrackColumns,
-  formatDisplayAlbum,
-  updateCategory,
-} from "./_utils";
+import { Columns, formatDisplayAlbum, updateCategory } from "./_utils";
 import type { Connector, MediaItem } from "../../types";
 
 export const LocalMediaArtistConnector = {
@@ -50,7 +45,7 @@ export const LocalMediaArtistConnector = {
 
     //? 3. Get tracks, sorted by how many times we played them.
     const artistTopTracks = await db
-      .select(DisplayTrackColumns)
+      .select(Columns.DisplayTrack)
       .from(tracksToArtists)
       .where(eq(tracksToArtists.artistName, id))
       .innerJoin(tracks, eq(tracksToArtists.trackId, tracks.id))
@@ -65,7 +60,7 @@ export const LocalMediaArtistConnector = {
     //? 4. Get albums, EPs, and albums containing singles.
     const artistAlbums = await db
       .select({
-        ...DisplayAlbumColumns,
+        ...Columns.DisplayAlbum,
         isEP: albums.isEP,
         numTracks: sql<number>`coalesce(count(${tracks.id}), 0)`,
       })
@@ -99,7 +94,7 @@ export const LocalMediaArtistConnector = {
 
     //? 5. Get tracks with no albums, tracks in albums with a single track, and tracks in albums not by this artist.
     const artistSingles = await db
-      .select(DisplayTrackColumns)
+      .select(Columns.DisplayTrack)
       .from(tracksToArtists)
       .innerJoin(tracks, eq(tracksToArtists.trackId, tracks.id))
       .leftJoin(albums, eq(tracks.albumId, albums.id))
@@ -133,7 +128,7 @@ export const LocalMediaArtistConnector = {
 
     //? 6. Get albums that the artist has also appeared on.
     const albumAppearances = await db
-      .select(DisplayAlbumColumns)
+      .select(Columns.DisplayAlbum)
       .from(tracksToArtists)
       .innerJoin(tracks, eq(tracksToArtists.trackId, tracks.id))
       .innerJoin(albums, eq(tracks.albumId, albums.id))
