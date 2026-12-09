@@ -34,6 +34,7 @@ import { useSheetRef } from "~/_next/shared/ui/overlay/sheet";
 import { Text } from "~/_next/shared/ui/typography";
 import { OnRTL } from "~/_next/shared/utils/i18n";
 import { columnMajorOrder } from "~/_next/shared/utils/object";
+import { isString } from "~/_next/shared/utils/validation";
 
 type ScreenData = ExtractQueryData<typeof useArtist>;
 
@@ -90,6 +91,16 @@ export default function Artist({
   );
 }
 
+type LinkLabel = { label: string; onPress: VoidFunction; enabled: boolean };
+
+type LazyListData =
+  | { type: "label"; key: string; data: string | LinkLabel }
+  | { type: "divider"; key?: never; data?: never }
+  | { type: "empty"; key: string; data?: never }
+  | { type: "album"; key: string; data: MediaItem.DisplayAlbum }
+  | { type: "track"; key: string; data: MediaItem.DisplayTrack }
+  | { type: "genre"; key?: never; data: string[] };
+
 function ScreenContents({
   Header,
   topTracks,
@@ -107,34 +118,6 @@ function ScreenContents({
   const albumColCnt = useLayoutColumn("grid").count;
   const trackColCnt = useLayoutColumn("list").count;
   const totalColumns = trackColCnt * albumColCnt;
-
-  const renderAlbum = useMemo(
-    () =>
-      MediaListLayout.renderCardFactory<MediaItem.DisplayAlbum>({
-        getKey: ({ id }) => `album-${id}`,
-        getProps: ({ id, name, artwork, year }) => ({
-          artwork,
-          label: name,
-          supporting: year,
-          onPress: () => navigation.navigate("Album", { id }),
-        }),
-      }),
-    [navigation],
-  );
-  const renderTrack = useMemo(
-    () =>
-      MediaListLayout.renderItemFactory<MediaItem.DisplayTrack>({
-        getKey: ({ id }) => `track-${id}`,
-        getProps: ({ id: trackId, name, artwork, album }) => ({
-          id: trackId,
-          artwork,
-          label: name,
-          supporting: album ?? "—",
-          onPress: () => PlaybackControls.playFromList({ source, trackId }),
-        }),
-      }),
-    [source],
-  );
 
   const renderedTopTracksCnt = trackColCnt * 5;
   const canLinkToTopTracks = topTracks.length > renderedTopTracksCnt;
@@ -155,75 +138,149 @@ function ScreenContents({
     });
   }, [topTracks, renderedTopTracksCnt]);
 
+  const combinedData = useMemo(() => {
+    const results: LazyListData[] = [];
+
+    if (limitedTopTracks.length > 0) {
+      results.push({
+        type: "label",
+        key: "top-track",
+        data: {
+          label: t("feat.recap.extra.top", { name: t("term.tracks") }),
+          onPress: () =>
+            navigation.navigate("ArtistTopTracks", { id: source.id }),
+          enabled: canLinkToTopTracks,
+        },
+      });
+      for (const data of limitedTopTracks) {
+        if (EmptyItem.is(data)) {
+          results.push({ type: "empty", key: `empty-${data.id}` });
+        } else {
+          results.push({ type: "track", key: `top-${data.id}`, data });
+        }
+      }
+    }
+
+    [
+      [discography.albums, "albums"] as const,
+      [discography.eps, "eps"] as const,
+    ].forEach(([items, i18nKey]) => {
+      if (items.length === 0) return;
+      results.push({ type: "label", key: i18nKey, data: t(`term.${i18nKey}`) });
+      for (const data of items) {
+        results.push({ type: "album", key: data.id, data });
+      }
+    });
+
+    if (discography.singles.length > 0) {
+      results.push({ type: "label", key: "singles", data: t("term.singles") });
+      for (const data of discography.singles) {
+        results.push({ type: "track", key: data.id, data: data });
+      }
+    }
+
+    if (related.albums.length > 0 || related.genres.length > 0) {
+      results.push({ type: "divider" });
+    }
+
+    if (related.albums.length > 0) {
+      results.push({ type: "label", key: "appear", data: t("term.appearsIn") });
+      for (const data of related.albums) {
+        results.push({ type: "album", key: data.id, data });
+      }
+    }
+
+    if (related.genres.length > 0) {
+      results.push({ type: "genre", data: related.genres });
+    }
+
+    return results;
+  }, [
+    t,
+    navigation,
+    source.id,
+    canLinkToTopTracks,
+    limitedTopTracks,
+    discography,
+    related,
+  ]);
+
   return (
     <LegendList
       numColumns={totalColumns}
-      getItemType={(item: React.JSX.Element) => {
-        if (item?.type === MediaListLayout.Label) return "label";
-        if (item?.type === ImageCard) return "album-item";
-        else if (item?.type === TrackItem) return "track-item";
-        else if (item?.type === EmptyItem.Component) return "empty-item";
+      data={combinedData}
+      keyExtractor={(item) => `${item.type}-${item.key}`}
+      renderItem={({ item: { type, data } }) => {
+        if (type === "label") {
+          if (isString(data)) return <MediaListLayout.Label label={data} />;
+          return (
+            <Ripple
+              onPress={data.onPress}
+              disabled={!data.enabled}
+              className="-mx-4 flex-row items-center px-4 py-1.5"
+            >
+              <Marquee wrapperClassName="grow-0">
+                <Text bold size="title1">
+                  {data.label}
+                </Text>
+              </Marquee>
+              {data.enabled ? (
+                <Icon name={OnRTL.decide("left", "right")} size={32} />
+              ) : null}
+            </Ripple>
+          );
+        } else if (type === "divider") {
+          return <Divider className="mt-4" />;
+        } else if (type === "empty") {
+          return <EmptyItem.Component />;
+        } else if (type === "album") {
+          return (
+            <ImageCard
+              label={data.name}
+              supporting={data.year}
+              artwork={data.artwork}
+              onPress={() => navigation.navigate("Album", { id: data.id })}
+            />
+          );
+        } else if (type === "track") {
+          return (
+            <TrackItem
+              id={data.id}
+              label={data.name}
+              supporting={data.album ?? "—"}
+              artwork={data.artwork}
+              onPress={() =>
+                PlaybackControls.playFromList({ source, trackId: data.id })
+              }
+            />
+          );
+        } else if (type === "genre") {
+          return (
+            <View className="mt-4 flex-row flex-wrap gap-1.5">
+              {data.map((genre) => (
+                <ChipButton
+                  key={genre}
+                  label={genre}
+                  onPress={() => navigation.navigate("Genre", { id: genre })}
+                />
+              ))}
+            </View>
+          );
+        }
+        throw new Error(`Received invalid data type: "${type}"`);
       }}
-      overrideItemLayout={(layout, item: React.JSX.Element) => {
-        if (item?.type === ImageCard) layout.span = trackColCnt;
-        else if (
-          item?.type === TrackItem ||
-          item?.type === EmptyItem.Component
-        ) {
+      getItemType={(item) =>
+        item.type === "label" && !isString(item.data) ? "label-link" : item.type
+      }
+      overrideItemLayout={(layout, { type }) => {
+        if (type === "album") layout.span = trackColCnt;
+        else if (type === "track" || type === "empty") {
           layout.span = albumColCnt;
-        } else if (item) layout.span = totalColumns;
+        } else layout.span = totalColumns;
       }}
       ListHeaderComponent={Header}
       contentContainerClassName="gap-1.5 px-4"
       contentContainerStyle={{ paddingBottom: bottomOffset }}
-    >
-      {limitedTopTracks.length > 0 ? (
-        <Ripple
-          onPress={() =>
-            navigation.navigate("ArtistTopTracks", { id: source.id })
-          }
-          disabled={!canLinkToTopTracks}
-          className="-mx-4 flex-row items-center px-4 py-1.5"
-        >
-          <Marquee wrapperClassName="grow-0">
-            <Text bold size="title1">
-              {t("feat.recap.extra.top", { name: t("term.tracks") })}
-            </Text>
-          </Marquee>
-          {canLinkToTopTracks ? (
-            <Icon name={OnRTL.decide("left", "right")} size={32} />
-          ) : null}
-        </Ripple>
-      ) : null}
-      {limitedTopTracks.map(renderTrack)}
-
-      {MediaListLayout.renderLabel(t("term.albums"), discography.albums)}
-      {discography.albums.map(renderAlbum)}
-
-      {MediaListLayout.renderLabel(t("term.eps"), discography.eps)}
-      {discography.eps.map(renderAlbum)}
-
-      {MediaListLayout.renderLabel(t("term.singles"), discography.singles)}
-      {discography.singles.map(renderTrack)}
-
-      {related.albums.length > 0 || related.genres.length > 0 ? (
-        <Divider className="mt-4" />
-      ) : null}
-
-      {MediaListLayout.renderLabel(t("term.appearsIn"), related.albums)}
-      {related.albums.map(renderAlbum)}
-
-      {related.genres.length > 0 ? (
-        <View className="mt-4 flex-row flex-wrap gap-1.5">
-          {related.genres.map((genre) => (
-            <ChipButton
-              key={genre}
-              label={genre}
-              onPress={() => navigation.navigate("Genre", { id: genre })}
-            />
-          ))}
-        </View>
-      ) : null}
-    </LegendList>
+    />
   );
 }
