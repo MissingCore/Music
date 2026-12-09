@@ -113,6 +113,9 @@ export function FormProvider<TSchema extends v.ObjectSchema<any, any>>(
       return;
     initData.current = props.initData;
     setData(props.initData);
+    //? Reset confirmation state when data changes (the prompt shouldn't be
+    //? visible when this happens).
+    setShowConfirmation(false);
   }, [props.handleGoBack, props.initData, props.onSubmit]);
 
   const setFields: Dispatch<

@@ -9,15 +9,11 @@ import { View, useWindowDimensions } from "react-native";
 import { PlaybackControls, Queue } from "~/stores/Playback/actions";
 
 import { getImageUri } from "~/lib/file-system";
-import type { TrackItemProps } from "~/_next/features/media/components/track-item";
-import { TrackItem } from "~/_next/features/media/components/track-item";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
 import { MultiSelectMenu } from "~/_next/features/multi-select";
 import { useMultiSelectStore } from "~/_next/features/multi-select/store";
 import { useSearchStore } from "~/_next/shared/modules/search";
 import { cn } from "~/_next/shared/modules/theme/utils";
-import type { EmptyItemObj } from "~/_next/shared/ui/_primitives/empty";
-import { EmptyItem } from "~/_next/shared/ui/_primitives/empty";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
 import { Image } from "~/_next/shared/ui/_primitives/image";
 import { BlurContainer } from "~/_next/shared/ui/blur-container";
@@ -27,8 +23,6 @@ import {
 } from "~/_next/shared/ui/button/icon-button";
 import { TextButton } from "~/_next/shared/ui/button/text-button";
 import { TransitionGradient } from "~/_next/shared/ui/gradient";
-import type { ImageItemProps } from "~/_next/shared/ui/image-item";
-import { ImageCard } from "~/_next/shared/ui/image-item";
 import { TextInput } from "~/_next/shared/ui/input";
 import { Marquee } from "~/_next/shared/ui/marquee";
 import { Menu } from "~/_next/shared/ui/overlay/menu";
@@ -257,7 +251,7 @@ export function EditAction(props: { onPress: VoidFunction }) {
 //#endregion
 //#endregion
 
-//#region Lazy Renderer
+//#region Rendered Content
 export function Label({ label }: { label: string }) {
   return (
     <Marquee wrapperClassName="py-1.5">
@@ -266,34 +260,5 @@ export function Label({ label }: { label: string }) {
       </Text>
     </Marquee>
   );
-}
-
-export function renderLabel(label: string, data: readonly unknown[]) {
-  return data.length > 0 ? <Label label={label} /> : null;
-}
-
-/** Helper to map data into render `<ImageCard />` in a lazy LegendList. */
-export function renderCardFactory<TData extends Record<string, any>>(args: {
-  getKey: (item: TData) => string;
-  getProps: (item: TData) => ImageItemProps;
-}) {
-  return function RenderCard(item: TData) {
-    return <ImageCard key={args.getKey(item)} {...args.getProps(item)} />;
-  };
-}
-
-/**
- * Helper to map data into render `<ImageListItem />` in a lazy LegendList.
- *
- * Supports column-major order if `EmptyItemObj` is part of the rendered data.
- */
-export function renderItemFactory<TData extends Record<string, any>>(args: {
-  getKey: (item: TData) => string;
-  getProps: (item: TData) => TrackItemProps;
-}) {
-  return function RenderItem(item: TData | EmptyItemObj) {
-    if (EmptyItem.is(item)) return <EmptyItem.Component key={item.id} />;
-    return <TrackItem key={args.getKey(item)} {...args.getProps(item)} />;
-  };
 }
 //#endregion
