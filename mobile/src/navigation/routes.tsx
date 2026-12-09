@@ -296,18 +296,20 @@ export const RootStack = createNativeStackNavigator({
   groups: {
     AudioEffect: AudioEffectScreenGroup,
     Current: {
-      screenLayout: ({ route, children }) => {
+      screenLayout: ({ route: { name, params }, children }) => {
+        const id = (params as { id: string }).id;
         return (
           <Suspense
+            //? Reset Suspense boundary on navigation.
+            //?   - https://react.dev/reference/react/Suspense#resetting-suspense-boundaries-on-navigation
+            key={`${name}-${id}`}
             fallback={
               <PagePlaceholder isPending wrapperClassName="pt-safe-offset-18" />
             }
           >
             <PlayFromProvider
-              type={
-                route.name.replace("TopTracks", "").toLowerCase() as MediaList
-              }
-              id={(route.params as { id: string }).id}
+              type={name.replace("TopTracks", "").toLowerCase() as MediaList}
+              id={id}
             >
               <SearchProvider>{children}</SearchProvider>
             </PlayFromProvider>
