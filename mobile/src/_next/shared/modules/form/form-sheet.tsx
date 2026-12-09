@@ -47,7 +47,7 @@ function FormSheetHeader({ label }: { label: string }) {
   const submitAction = useSubmitAction();
   return (
     <View className="flex-row items-center justify-between p-2 pb-0">
-      <IconButton {...backAction} />
+      <IconButton {...backAction} className="disabled:opacity-25" />
       <Marquee center>
         <Text bold>{label}</Text>
       </Marquee>
