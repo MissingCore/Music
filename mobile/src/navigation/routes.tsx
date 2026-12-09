@@ -14,14 +14,18 @@ import {
   useIsFocused,
   useNavigation,
 } from "@react-navigation/native";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import {
+  createNativeStackNavigator,
+  createNativeStackScreen,
+} from "@react-navigation/native-stack";
 import { PortalHost } from "@rn-primitives/portal";
-import { useCallback, useMemo, useRef } from "react";
+import { Suspense, useCallback, useMemo, useRef } from "react";
 import { StyleSheet } from "react-native";
 import { PortalHost as TeleportHost } from "react-native-teleport";
 
 import { MediaOverlayProvider } from "~/_next/features/media/modules/overlay";
 import Artist from "~/_next/app/artist/[id]";
+import { artistQuery } from "~/_next/app/artist/[id]/_loader";
 import ArtistTopTracks from "~/_next/app/artist/[id]/top-tracks";
 import Genre from "~/_next/app/genre/[id]";
 
@@ -63,12 +67,14 @@ import { useTabsByVisibility } from "~/stores/Preference/hooks";
 import { useBackHandler } from "~/hooks/useBackHandler";
 
 import type { MediaList } from "~/_next/features/media/types";
+import { queryClient } from "~/lib/react-query";
 import { capitalize } from "~/utils/string";
 import type { Tab } from "~/stores/Preference/types";
 import { MultiSelectListeners } from "~/_next/features/multi-select";
 import { TrackMultiSelectListeners } from "~/modules/media/multiSelect/TrackMultiSelectListeners";
 import { BottomActions } from "./components/BottomActions";
 import { DeferredRender } from "./components/DeferredRender";
+import { PagePlaceholder } from "./components/Placeholder";
 import { TopAppBar } from "./components/TopAppBar";
 
 import { SearchProvider } from "~/_next/shared/modules/search";
@@ -290,23 +296,47 @@ export const RootStack = createNativeStackNavigator({
   groups: {
     AudioEffect: AudioEffectScreenGroup,
     Current: {
-      screenLayout: ({ route, children }) => (
-        <PlayFromProvider
-          type={route.name.replace("TopTracks", "").toLowerCase() as MediaList}
-          id={(route.params as { id: string }).id}
-        >
-          <SearchProvider>{children}</SearchProvider>
-        </PlayFromProvider>
-      ),
+      screenLayout: ({ route, children }) => {
+        return (
+          <Suspense
+            fallback={
+              <PagePlaceholder isPending wrapperClassName="pt-safe-offset-18" />
+            }
+          >
+            <PlayFromProvider
+              type={
+                route.name.replace("TopTracks", "").toLowerCase() as MediaList
+              }
+              id={(route.params as { id: string }).id}
+            >
+              <SearchProvider>{children}</SearchProvider>
+            </PlayFromProvider>
+          </Suspense>
+        );
+      },
       screenOptions: { headerShown: false },
       screens: {
         Playlist,
         Album,
-        Artist,
-        ArtistTopTracks: {
+        Artist: createNativeStackScreen({
+          screen: Artist,
+          UNSTABLE_loader: async ({ params }) => {
+            await queryClient.query({
+              ...artistQuery(params.id),
+              staleTime: "static",
+            });
+          },
+        }),
+        ArtistTopTracks: createNativeStackScreen({
           screen: ArtistTopTracks,
+          UNSTABLE_loader: async ({ params }) => {
+            await queryClient.query({
+              ...artistQuery(params.id),
+              staleTime: "static",
+            });
+          },
           options: { animation: "fade" },
-        },
+        }),
         Genre,
       },
     },

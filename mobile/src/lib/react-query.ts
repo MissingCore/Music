@@ -5,6 +5,7 @@ import type {
   DefaultOptions,
   UseMutationResult,
   UseQueryResult,
+  UseSuspenseQueryResult,
 } from "@tanstack/react-query";
 import { QueryClient } from "@tanstack/react-query";
 
@@ -51,5 +52,7 @@ export function clearAllQueries(client: QueryClient = queryClient) {
 
 /** Extracts the type of the `data` returned from `useQuery`. */
 export type ExtractQueryData<
-  T extends (...args: any[]) => UseQueryResult<any>,
+  T extends (
+    ...args: any[]
+  ) => UseQueryResult<any> | UseSuspenseQueryResult<any>,
 > = NonNullable<ReturnType<T>["data"]>;
