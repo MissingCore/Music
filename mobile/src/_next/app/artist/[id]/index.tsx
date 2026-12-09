@@ -153,11 +153,8 @@ function ScreenContents({
         },
       });
       for (const data of limitedTopTracks) {
-        if (EmptyItem.is(data)) {
-          results.push({ type: "empty", key: `empty-${data.id}` });
-        } else {
-          results.push({ type: "track", key: `top-${data.id}`, data });
-        }
+        if (EmptyItem.is(data)) results.push({ type: "empty", key: data.id });
+        else results.push({ type: "track", key: `top-${data.id}`, data });
       }
     }
 
