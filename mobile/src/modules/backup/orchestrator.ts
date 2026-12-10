@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { toast } from "@missingcore/ui/toast";
+import { useMutation } from "@tanstack/react-query";
 import type { Directory } from "expo-file-system";
 
 import { pickDirectory, pickFiles } from "~/lib/file-system";
+import { clearAllQueries } from "~/lib/react-query";
 import { isRecord } from "~/utils/validation";
 import {
   exportRecapBackup,
@@ -33,13 +35,17 @@ async function exportBackups(options: BackupVariant[]) {
   // User selects location to save this backup file.
   const dir = await pickDirectory();
 
+  let failures = 0;
   for (const option of options) {
     try {
       await ExportOption[option](dir);
     } catch {
+      failures++;
       toast.error(`Failed to export backup: "${option}"`);
     }
   }
+
+  if (failures === 0) toast.t("feat.backup.extra.exportSuccess");
 }
 //#endregion
 
@@ -52,6 +58,7 @@ async function importBackups() {
   ]);
   if (backupFiles.length === 0) throw new Error("No backup files selected.");
 
+  let failures = 0;
   for (const file of backupFiles) {
     let jsonContent: any;
     try {
@@ -75,8 +82,28 @@ async function importBackups() {
         else await importBackup(jsonContent);
       }
     } catch {
+      failures++;
       toast.error(`Failed to import file: "${file.name}"`);
     }
   }
+
+  if (failures < backupFiles.length) clearAllQueries();
+  if (failures === 0) toast.t("feat.backup.extra.importSuccess");
+}
+//#endregion
+
+//#region Mutations
+export function useUnifiedBackupExport() {
+  return useMutation({
+    mutationFn: exportBackups,
+    onError: (err) => toast.error(err.message),
+  });
+}
+
+export function useUnifiedBackupImport() {
+  return useMutation({
+    mutationFn: importBackups,
+    onError: (err) => toast.error(err.message),
+  });
 }
 //#endregion
