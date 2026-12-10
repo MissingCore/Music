@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { toast } from "@missingcore/ui/toast";
+import { createId } from "@paralleldrive/cuid2";
 import { useMutation } from "@tanstack/react-query";
 import * as v from "valibot";
 
 import i18next from "~/modules/i18n";
 import { lyricStore } from "../core/store";
-import { createLyricProvider } from "../core/actions";
 import { LyricProviderEntrySchema } from "../core/data";
 
 import { pickDirectory, pickFile } from "~/lib/file-system";
@@ -60,7 +60,14 @@ async function importLyricProviderBackup() {
   }
   const backupContents = _backupContents.backup;
 
-  backupContents.forEach(createLyricProvider);
+  lyricStore.setState((prev) => ({
+    providers: [
+      ...prev.providers,
+      ...backupContents.map((newProvider) => {
+        return { id: createId(), ...newProvider };
+      }),
+    ],
+  }));
 }
 //#endregion
 
