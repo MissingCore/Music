@@ -343,7 +343,13 @@ export const RootStack = createNativeStackNavigator({
               staleTime: "static",
             });
           },
-          options: { animation: "fade" },
+          options: {
+            animation: "fade",
+            //? When using the "fade" animation & "adaptive" themes, we see a "flash"
+            //? of the globally defined background color, which might disorienting.
+            //? We solve this by having the screen not have a background color.
+            presentation: "transparentModal",
+          },
         }),
         Genre: createNativeStackScreen({
           screen: Genre,
