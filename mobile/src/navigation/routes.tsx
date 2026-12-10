@@ -14,16 +14,21 @@ import {
   useIsFocused,
   useNavigation,
 } from "@react-navigation/native";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import {
+  createNativeStackNavigator,
+  createNativeStackScreen,
+} from "@react-navigation/native-stack";
 import { PortalHost } from "@rn-primitives/portal";
-import { useCallback, useMemo, useRef } from "react";
+import { Suspense, useCallback, useMemo, useRef } from "react";
 import { StyleSheet } from "react-native";
 import { PortalHost as TeleportHost } from "react-native-teleport";
 
 import { MediaOverlayProvider } from "~/_next/features/media/modules/overlay";
 import Artist from "~/_next/app/artist/[id]";
+import { artistQuery } from "~/_next/app/artist/[id]/_loader";
 import ArtistTopTracks from "~/_next/app/artist/[id]/top-tracks";
 import Genre from "~/_next/app/genre/[id]";
+import { genreQuery } from "~/_next/app/genre/[id]/_loader";
 
 import Home from "./screens/HomeView";
 import Album from "./screens/albums/CurrentView";
@@ -63,12 +68,14 @@ import { useTabsByVisibility } from "~/stores/Preference/hooks";
 import { useBackHandler } from "~/hooks/useBackHandler";
 
 import type { MediaList } from "~/_next/features/media/types";
+import { ensureQueryData } from "~/lib/react-query";
 import { capitalize } from "~/utils/string";
 import type { Tab } from "~/stores/Preference/types";
 import { MultiSelectListeners } from "~/_next/features/multi-select";
 import { TrackMultiSelectListeners } from "~/modules/media/multiSelect/TrackMultiSelectListeners";
 import { BottomActions } from "./components/BottomActions";
 import { DeferredRender } from "./components/DeferredRender";
+import { PagePlaceholder } from "./components/Placeholder";
 import { TopAppBar } from "./components/TopAppBar";
 
 import { SearchProvider } from "~/_next/shared/modules/search";
@@ -290,24 +297,60 @@ export const RootStack = createNativeStackNavigator({
   groups: {
     AudioEffect: AudioEffectScreenGroup,
     Current: {
-      screenLayout: ({ route, children }) => (
-        <PlayFromProvider
-          type={route.name.replace("TopTracks", "").toLowerCase() as MediaList}
-          id={(route.params as { id: string }).id}
-        >
-          <SearchProvider>{children}</SearchProvider>
-        </PlayFromProvider>
-      ),
+      screenLayout: ({ route: { name, params }, children }) => {
+        const id = (params as { id: string }).id;
+        return (
+          <PlayFromProvider
+            type={name.replace("TopTracks", "").toLowerCase() as MediaList}
+            id={id}
+          >
+            <SearchProvider>
+              <Suspense
+                //? Reset Suspense boundary on navigation.
+                //?   - https://react.dev/reference/react/Suspense#resetting-suspense-boundaries-on-navigation
+                key={`${name}-${id}`}
+                fallback={
+                  <PagePlaceholder
+                    isPending
+                    wrapperClassName="pt-safe-offset-18"
+                  />
+                }
+              >
+                {children}
+              </Suspense>
+            </SearchProvider>
+          </PlayFromProvider>
+        );
+      },
       screenOptions: { headerShown: false },
       screens: {
         Playlist,
         Album,
-        Artist,
-        ArtistTopTracks: {
+        Artist: createNativeStackScreen({
+          screen: Artist,
+          UNSTABLE_loader: async ({ params }) => {
+            await ensureQueryData(artistQuery(params.id));
+          },
+        }),
+        ArtistTopTracks: createNativeStackScreen({
           screen: ArtistTopTracks,
-          options: { animation: "fade" },
-        },
-        Genre,
+          UNSTABLE_loader: async ({ params }) => {
+            await ensureQueryData(artistQuery(params.id));
+          },
+          options: {
+            animation: "fade",
+            //? When using the "fade" animation & "adaptive" themes, we see a "flash"
+            //? of the globally defined background color, which might disorienting.
+            //? We solve this by having the screen not have a background color.
+            presentation: "transparentModal",
+          },
+        }),
+        Genre: createNativeStackScreen({
+          screen: Genre,
+          UNSTABLE_loader: async ({ params }) => {
+            await ensureQueryData(genreQuery(params.id));
+          },
+        }),
       },
     },
     Font: FontScreenGroup,

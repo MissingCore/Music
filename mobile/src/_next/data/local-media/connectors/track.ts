@@ -42,7 +42,7 @@ export const LocalMediaTrackConnector = {
         .from(tracks)
         .leftJoin(albums, eq(tracks.albumId, albums.id))
         .where(eq(tracks.id, id)),
-      "err.msg.noTracks",
+      `Failed to get data for track with id "${id}".`,
     );
 
     const trackArtists = await getArtistsWithArtwork()
