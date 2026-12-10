@@ -214,7 +214,6 @@
       "title": "Podsumowanie",
       "brief": "Twoje ulubione utwory, artyści oraz historia odtwarzania.",
       "extra": {
-        "backup": "Transferuj dane podsumowania z tej aplikacji.",
         "recapTemplate": "$t(feat.recap.title) {{- name}}",
         "playCount": "{{count}} razy",
         "mostPlayed": "Najczęściej odtwarzany {{- name}}",

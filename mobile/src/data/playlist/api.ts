@@ -120,7 +120,7 @@ export async function getPlaylistsSummary<
       collageArtwork: sql<
         string | null
       >`NULLIF(json_group_array(${orderedPlaylistTracks.artwork}), '[null]')`,
-      //! This field is "hacked" in, with the main use for the "JSON Backup" feature.
+      //! This field is "hacked" in, with the main use for the "Library Backup" feature.
       ...(withTracks
         ? {
             tracks: sql<string>`
