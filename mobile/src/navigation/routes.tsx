@@ -68,7 +68,7 @@ import { useTabsByVisibility } from "~/stores/Preference/hooks";
 import { useBackHandler } from "~/hooks/useBackHandler";
 
 import type { MediaList } from "~/_next/features/media/types";
-import { queryClient } from "~/lib/react-query";
+import { ensureQueryData } from "~/lib/react-query";
 import { capitalize } from "~/utils/string";
 import type { Tab } from "~/stores/Preference/types";
 import { MultiSelectListeners } from "~/_next/features/multi-select";
@@ -329,19 +329,13 @@ export const RootStack = createNativeStackNavigator({
         Artist: createNativeStackScreen({
           screen: Artist,
           UNSTABLE_loader: async ({ params }) => {
-            await queryClient.query({
-              ...artistQuery(params.id),
-              staleTime: "static",
-            });
+            await ensureQueryData(artistQuery(params.id));
           },
         }),
         ArtistTopTracks: createNativeStackScreen({
           screen: ArtistTopTracks,
           UNSTABLE_loader: async ({ params }) => {
-            await queryClient.query({
-              ...artistQuery(params.id),
-              staleTime: "static",
-            });
+            await ensureQueryData(artistQuery(params.id));
           },
           options: {
             animation: "fade",
@@ -354,10 +348,7 @@ export const RootStack = createNativeStackNavigator({
         Genre: createNativeStackScreen({
           screen: Genre,
           UNSTABLE_loader: async ({ params }) => {
-            await queryClient.query({
-              ...genreQuery(params.id),
-              staleTime: "static",
-            });
+            await ensureQueryData(genreQuery(params.id));
           },
         }),
       },

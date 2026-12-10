@@ -3,6 +3,7 @@
 
 import type {
   DefaultOptions,
+  QueryExecuteOptions,
   UseMutationResult,
   UseQueryResult,
   UseSuspenseQueryResult,
@@ -56,3 +57,13 @@ export type ExtractQueryData<
     ...args: any[]
   ) => UseQueryResult<any> | UseSuspenseQueryResult<any>,
 > = NonNullable<ReturnType<T>["data"]>;
+
+/**
+ * Re-creation of `queryClient.ensureQueryData` as `ensureQueryData` is
+ * deprecated.
+ */
+export function ensureQueryData(
+  options: QueryExecuteOptions<any, any, any, any, any>,
+) {
+  return queryClient.query({ ...options, staleTime: "static" });
+}
