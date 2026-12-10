@@ -131,7 +131,10 @@ export async function exportLibraryBackupV2(dir: Directory) {
     ]);
 
   // Create a new file in specified directory & write contents.
-  const backupFile = dir.createFile("music_backup_v2", "application/json");
+  const backupFile = dir.createFile(
+    "music_library_backup_v2",
+    "application/json",
+  );
   backupFile.write(
     JSON.stringify({
       version: 2,

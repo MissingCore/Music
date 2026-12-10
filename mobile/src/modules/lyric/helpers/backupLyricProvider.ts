@@ -24,7 +24,7 @@ export async function exportLyricProviderBackup(dir: Directory) {
 
   // Create a new file in specified directory & write contents.
   const backupFile = dir.createFile(
-    "music_lyric_provider_backup",
+    "music_lyric-provider_backup",
     "application/json",
   );
   await backupFile.write(
