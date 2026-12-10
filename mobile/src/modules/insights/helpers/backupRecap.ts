@@ -14,7 +14,6 @@ import i18next from "~/modules/i18n";
 import { preferenceStore } from "~/stores/Preference/store";
 import { sessionStore } from "~/stores/Session/store";
 
-import { pickFile } from "~/lib/file-system";
 import { clearAllQueries } from "~/lib/react-query";
 import { Epoch, Months } from "~/utils/date";
 import { chunkArray } from "~/utils/object";
@@ -62,17 +61,12 @@ export async function exportRecapBackup(dir: Directory) {
 //#endregion
 
 //#region Import
-async function importRecapBackup() {
-  const backupFile = await pickFile([
-    "application/json",
-    "application/octet-stream",
-  ]);
-
+export async function importRecapBackup(jsonContent: Record<string, any>) {
   // Read, parse, and validate file contents.
   let _backupContents;
   try {
     // Validate the data structure.
-    _backupContents = v.parse(BackupSchema, await backupFile.json());
+    _backupContents = v.parse(BackupSchema, jsonContent);
   } catch {
     throw new Error(i18next.t("err.msg.invalidStructure"));
   }

@@ -165,7 +165,7 @@ export async function exportLibraryBackupV2(dir: Directory) {
 //#endregion
 
 //#region Import
-export async function importBackupV2(jsonContent: Record<string, any>) {
+export async function importLibraryBackupV2(jsonContent: Record<string, any>) {
   // Read, parse, and validate file contents.
   let _backupContents;
   try {

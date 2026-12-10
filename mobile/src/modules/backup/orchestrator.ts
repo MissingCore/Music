@@ -4,13 +4,22 @@
 import { toast } from "@missingcore/ui/toast";
 import type { Directory } from "expo-file-system";
 
-import { pickDirectory } from "~/lib/file-system";
-import { exportRecapBackup } from "~/modules/insights/helpers/backupRecap";
-import { exportLyricProviderBackup } from "~/modules/lyric/helpers/backupLyricProvider";
-import { exportLibraryBackupV2 } from "./JSON/v2";
+import { pickDirectory, pickFiles } from "~/lib/file-system";
+import { isRecord } from "~/utils/validation";
+import {
+  exportRecapBackup,
+  importRecapBackup,
+} from "~/modules/insights/helpers/backupRecap";
+import {
+  exportLyricProviderBackup,
+  importLyricProviderBackup,
+} from "~/modules/lyric/helpers/backupLyricProvider";
+import { importBackup } from "./JSON/v1";
+import { exportLibraryBackupV2, importLibraryBackupV2 } from "./JSON/v2";
 
 type BackupVariant = "library" | "lyric-provider" | "recap";
 
+//#region Export
 const ExportOption: Record<BackupVariant, (dir: Directory) => Promise<void>> = {
   library: exportLibraryBackupV2,
   "lyric-provider": exportLyricProviderBackup,
@@ -32,3 +41,42 @@ async function exportBackups(options: BackupVariant[]) {
     }
   }
 }
+//#endregion
+
+//#region Import
+/** Handles importing backups based on the read file. */
+async function importBackups() {
+  const backupFiles = await pickFiles([
+    "application/json",
+    "application/octet-stream",
+  ]);
+  if (backupFiles.length === 0) throw new Error("No backup files selected.");
+
+  for (const file of backupFiles) {
+    let jsonContent: any;
+    try {
+      // Ensure a JSON object is returned.
+      jsonContent = await file.json();
+      if (!isRecord(jsonContent)) throw new Error();
+
+      if (Array.isArray(jsonContent.backup)) {
+        if (jsonContent.backup.length === 0) continue;
+
+        //? "Recap" & "Lyric Provider" backups both return arrays, with
+        //? "Recap" having a `trackUri` field in its items.
+        if (jsonContent.backup[0].trackUri) {
+          await importRecapBackup(jsonContent);
+        } else {
+          await importLyricProviderBackup(jsonContent);
+        }
+      } else {
+        //? Otherwise, we assume a "Library" backup.
+        if (jsonContent.version === 2) await importLibraryBackupV2(jsonContent);
+        else await importBackup(jsonContent);
+      }
+    } catch {
+      toast.error(`Failed to import file: "${file.name}"`);
+    }
+  }
+}
+//#endregion

@@ -69,6 +69,18 @@ export async function pickFile(mimeTypes: string | string[]) {
   return file;
 }
 
+/** Returns selected files if they exists. Throws error if nothing was selected. */
+export async function pickFiles(mimeTypes: string | string[]) {
+  const { canceled, result: files } = await File.pickFileAsync({
+    mimeTypes,
+    multipleFiles: true,
+  });
+  if (canceled) throw new Error(i18next.t("err.msg.actionCancel"));
+  if (files.some((file) => !file.exists))
+    throw new Error(i18next.t("err.msg.noSelect"));
+  return files;
+}
+
 /**
  * Helper to open the image picker, allowing the user to pick 1 image,
  * then saves that image to our file system, returning the file uri.

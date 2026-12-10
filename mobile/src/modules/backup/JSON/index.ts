@@ -10,7 +10,7 @@ import { pickFile } from "~/lib/file-system";
 import { clearAllQueries } from "~/lib/react-query";
 import { isRecord } from "~/utils/validation";
 import { importBackup } from "./v1";
-import { exportLibraryBackupV2, importBackupV2 } from "./v2";
+import { exportLibraryBackupV2, importLibraryBackupV2 } from "./v2";
 
 export const useExportBackup = () => {
   return useMutation({
@@ -54,7 +54,7 @@ async function decideImportVersion() {
     throw new Error(i18next.t("err.msg.invalidStructure"));
   }
 
-  if (jsonContent.version === 2) return importBackupV2(jsonContent);
+  if (jsonContent.version === 2) return importLibraryBackupV2(jsonContent);
   return importBackup(jsonContent);
 }
 //#endregion

@@ -11,7 +11,6 @@ import i18next from "~/modules/i18n";
 import { lyricStore } from "../core/store";
 import { LyricProviderEntrySchema } from "../core/data";
 
-import { pickFile } from "~/lib/file-system";
 import { FormSchema } from "~/modules/form/utils";
 
 const BackupSchema = v.object({
@@ -42,17 +41,14 @@ export async function exportLyricProviderBackup(dir: Directory) {
 //#endregion
 
 //#region Import
-export async function importLyricProviderBackup() {
-  const backupFile = await pickFile([
-    "application/json",
-    "application/octet-stream",
-  ]);
-
+export async function importLyricProviderBackup(
+  jsonContent: Record<string, any>,
+) {
   // Read, parse, and validate file contents.
   let _backupContents;
   try {
     // Validate the data structure.
-    _backupContents = v.parse(BackupSchema, await backupFile.json());
+    _backupContents = v.parse(BackupSchema, jsonContent);
   } catch {
     throw new Error(i18next.t("err.msg.invalidStructure"));
   }
