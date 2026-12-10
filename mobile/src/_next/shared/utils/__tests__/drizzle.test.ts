@@ -19,4 +19,11 @@ describe("throwIfNoResults", () => {
     ).rejects.toThrow();
     await expect(throwIfNoResults(Promise.resolve([]))).rejects.toThrow();
   });
+
+  test("throws with custom error message", async () => {
+    const errMsg = "Custom error message.";
+    await expect(
+      throwIfNoResults(Promise.resolve(undefined), errMsg),
+    ).rejects.toThrow(errMsg);
+  });
 });

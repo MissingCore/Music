@@ -4,8 +4,6 @@
 import type { SQLWrapper } from "drizzle-orm";
 import { sql } from "drizzle-orm";
 import type { AnySQLiteColumn, SQLiteColumn } from "drizzle-orm/sqlite-core";
-import type { ParseKeys } from "i18next";
-import { t } from "i18next";
 
 //#region Custom Filters
 //? Ref: https://orm.drizzle.team/docs/sql#sql-in-orderby
@@ -35,11 +33,11 @@ type DefinedResult<TData> = TData extends null | undefined
 /** Throws specifed error if the query returns no results. */
 export async function throwIfNoResults<TData>(
   query: Promise<TData>,
-  errMsg: ParseKeys = "err.msg.noResults",
+  errMsg = "No results found.",
 ) {
   const result = await query;
   if (!result || (Array.isArray(result) && result.length === 0)) {
-    throw new Error(t(errMsg));
+    throw new Error(errMsg);
   }
   return result as DefinedResult<TData>;
 }

@@ -26,7 +26,7 @@ export const LocalMediaArtistConnector = {
     //? 1. Get basic stored artist details. Throws an error if the artist doesn't exist.
     const [artist] = await throwIfNoResults(
       getArtistsWithArtwork().where(eq(artists.name, id)).limit(1),
-      "err.msg.noArtists",
+      `Failed to get data for artist "${id}".`,
     );
 
     //? 2. Get aggregated data related to its tracks. It's faster to do this rather than

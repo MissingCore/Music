@@ -23,7 +23,7 @@ export const LocalMediaGenreConnector = {
     //? 1. Get basic stored genre details. Throws an error if the genre doesn't exist.
     const [genre] = await throwIfNoResults(
       getGenresWithArtwork().where(eq(genres.name, id)).limit(1),
-      "err.msg.noGenres",
+      `Failed to get data for genre "${id}".`,
     );
 
     //? 2. Get aggregated data related to its tracks. It's faster to do this rather than
