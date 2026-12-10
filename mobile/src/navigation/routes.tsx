@@ -28,6 +28,7 @@ import Artist from "~/_next/app/artist/[id]";
 import { artistQuery } from "~/_next/app/artist/[id]/_loader";
 import ArtistTopTracks from "~/_next/app/artist/[id]/top-tracks";
 import Genre from "~/_next/app/genre/[id]";
+import { genreQuery } from "~/_next/app/genre/[id]/_loader";
 
 import Home from "./screens/HomeView";
 import Album from "./screens/albums/CurrentView";
@@ -344,7 +345,15 @@ export const RootStack = createNativeStackNavigator({
           },
           options: { animation: "fade" },
         }),
-        Genre,
+        Genre: createNativeStackScreen({
+          screen: Genre,
+          UNSTABLE_loader: async ({ params }) => {
+            await queryClient.query({
+              ...genreQuery(params.id),
+              staleTime: "static",
+            });
+          },
+        }),
       },
     },
     Font: FontScreenGroup,

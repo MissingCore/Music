@@ -9,7 +9,6 @@ import { useShallow } from "zustand/react/shallow";
 import { PlaybackControls } from "~/stores/Playback/actions";
 
 import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
-import { PagePlaceholder } from "~/navigation/components/Placeholder";
 import { GoBack } from "~/_next/app/_components/go-back";
 import { AdaptiveLayout } from "~/_next/app/_layouts/adaptive-layout";
 import * as MediaListLayout from "~/_next/app/_layouts/media-list-layout";
@@ -36,11 +35,9 @@ export default function Genre({
   },
 }: Props) {
   const { t } = useTranslation();
-  const { isPending, error, data } = useGenre(id);
+  const { error, data } = useGenre(id);
   const sheetRef = useSheetRef();
 
-  if (isPending)
-    return <PagePlaceholder isPending wrapperClassName="pt-safe-offset-18" />;
   if (error)
     return (
       <GoBack message={t("template.notFound", { name: t("term.genre") })} />

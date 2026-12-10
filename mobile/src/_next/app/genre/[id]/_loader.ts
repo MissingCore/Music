@@ -1,13 +1,13 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 
 import { q } from "~/_next/data/key-store";
 import { LocalMediaAdapter } from "~/_next/data/local-media";
 
-export function useGenre(id: string) {
-  return useQuery({
+export function genreQuery(id: string) {
+  return queryOptions({
     queryKey: q.genre.detail(id),
     queryFn: () => LocalMediaAdapter.genre.get(id),
     select: ({ topTracks, ...rest }) => ({
@@ -18,4 +18,8 @@ export function useGenre(id: string) {
       })),
     }),
   });
+}
+
+export function useGenre(id: string) {
+  return useSuspenseQuery(genreQuery(id));
 }
