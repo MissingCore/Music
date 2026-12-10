@@ -5,7 +5,7 @@ import type { StaticScreenProps } from "@react-navigation/native";
 import { useNavigation } from "@react-navigation/native";
 import { useCallback, useMemo, useState } from "react";
 import { View } from "react-native";
-import * as v from "valibot";
+import type * as v from "valibot";
 import { useShallow } from "zustand/react/shallow";
 
 import { useLyricStore } from "../core/store";
@@ -15,6 +15,7 @@ import {
   updateLyricProvider,
 } from "../core/actions";
 import { LyricProviderEndpointPlaceholders } from "../core/constants";
+import { LyricProviderEntrySchema } from "../core/data";
 
 import { useFloatingContent } from "~/navigation/hooks/useFloatingContent";
 import { ScreenOptions } from "~/navigation/components/ScreenOptions";
@@ -35,7 +36,8 @@ import {
   FormInputImpl,
   TextareaImpl,
 } from "~/modules/form/FormState/FormInput";
-import { FormSchema } from "~/modules/form/utils";
+
+type LyricProviderEntry = v.InferOutput<typeof LyricProviderEntrySchema>;
 
 type Props = StaticScreenProps<{ providerId?: string }>;
 
@@ -185,26 +187,6 @@ function FormContents({ bottomOffset }: { bottomOffset: number }) {
     </KeyboardAwareScrollView>
   );
 }
-//#endregion
-
-//#region Schema
-const LyricProviderEntrySchema = v.object({
-  name: FormSchema.NonEmptyString,
-  endpoint: v.pipe(
-    v.string(),
-    v.trim(),
-    v.url(),
-    v.check(
-      (endpoint) => /^https?:\/\//i.test(endpoint),
-      "Expected an HTTP or HTTPS URL.",
-    ),
-  ),
-  isJSONResponse: v.boolean(),
-  headers: v.string(),
-  traversedFields: v.array(FormSchema.NonEmptyString),
-});
-
-type LyricProviderEntry = v.InferOutput<typeof LyricProviderEntrySchema>;
 //#endregion
 
 function useFormState() {
