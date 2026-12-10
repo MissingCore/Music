@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { eq, inArray, isNotNull, sql } from "drizzle-orm";
+import type { Directory } from "expo-file-system";
 import * as v from "valibot";
 
 import { db } from "~/db";
@@ -29,7 +30,6 @@ import { fromJSONArrayString } from "~/data/utils";
 import { structuredTracksView } from "~/data/views";
 
 import { getSubqueryFields } from "~/lib/drizzle";
-import { pickDirectory } from "~/lib/file-system";
 import { pickKeys } from "~/utils/object";
 import { FormSchema } from "~/modules/form/utils";
 import { getArtworkHash } from "~/modules/startup/scanning/core/artwork";
@@ -84,7 +84,7 @@ const BackupSchema = v.object({
 //#endregion
 
 //#region Export
-export async function exportBackupV2() {
+export async function exportLibraryBackupV2(dir: Directory) {
   const [favAlbums, favPlaylists, allPlaylists, editedTracks] =
     await Promise.all([
       // Get favorited values.
@@ -129,9 +129,6 @@ export async function exportBackupV2() {
         }));
       })(),
     ]);
-
-  // User selects location to save this backup file.
-  const dir = await pickDirectory();
 
   // Create a new file in specified directory & write contents.
   const backupFile = dir.createFile("music_backup_v2", "application/json");

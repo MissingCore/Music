@@ -10,11 +10,11 @@ import { pickFile } from "~/lib/file-system";
 import { clearAllQueries } from "~/lib/react-query";
 import { isRecord } from "~/utils/validation";
 import { importBackup } from "./v1";
-import { exportBackupV2, importBackupV2 } from "./v2";
+import { exportLibraryBackupV2, importBackupV2 } from "./v2";
 
 export const useExportBackup = () => {
   return useMutation({
-    mutationFn: exportBackupV2,
+    mutationFn: exportLibraryBackupV2,
     onSuccess: () => {
       toast.t("feat.backup.extra.exportSuccess");
     },

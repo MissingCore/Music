@@ -4,13 +4,14 @@
 import { toast } from "@missingcore/ui/toast";
 import { createId } from "@paralleldrive/cuid2";
 import { useMutation } from "@tanstack/react-query";
+import type { Directory } from "expo-file-system";
 import * as v from "valibot";
 
 import i18next from "~/modules/i18n";
 import { lyricStore } from "../core/store";
 import { LyricProviderEntrySchema } from "../core/data";
 
-import { pickDirectory, pickFile } from "~/lib/file-system";
+import { pickFile } from "~/lib/file-system";
 import { FormSchema } from "~/modules/form/utils";
 
 const BackupSchema = v.object({
@@ -21,11 +22,8 @@ const BackupSchema = v.object({
 });
 
 //#region Export
-async function exportLyricProviderBackup() {
+export async function exportLyricProviderBackup(dir: Directory) {
   const providers = lyricStore.getState().providers;
-
-  // User selects location to save this backup file.
-  const dir = await pickDirectory();
 
   // Create a new file in specified directory & write contents.
   const backupFile = dir.createFile(
@@ -44,7 +42,7 @@ async function exportLyricProviderBackup() {
 //#endregion
 
 //#region Import
-async function importLyricProviderBackup() {
+export async function importLyricProviderBackup() {
   const backupFile = await pickFile([
     "application/json",
     "application/octet-stream",

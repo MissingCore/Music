@@ -4,6 +4,7 @@
 import { toast } from "@missingcore/ui/toast";
 import { useMutation } from "@tanstack/react-query";
 import { eq } from "drizzle-orm";
+import type { Directory } from "expo-file-system";
 import * as v from "valibot";
 
 import { db } from "~/db";
@@ -13,7 +14,7 @@ import i18next from "~/modules/i18n";
 import { preferenceStore } from "~/stores/Preference/store";
 import { sessionStore } from "~/stores/Session/store";
 
-import { pickDirectory, pickFile } from "~/lib/file-system";
+import { pickFile } from "~/lib/file-system";
 import { clearAllQueries } from "~/lib/react-query";
 import { Epoch, Months } from "~/utils/date";
 import { chunkArray } from "~/utils/object";
@@ -36,7 +37,7 @@ const BackupSchema = v.object({
 });
 
 //#region Export
-async function exportRecapBackup() {
+export async function exportRecapBackup(dir: Directory) {
   const recapEntries = await db
     .select({
       id: tracksPlayEvents.id,
@@ -46,9 +47,6 @@ async function exportRecapBackup() {
     })
     .from(tracksPlayEvents)
     .innerJoin(tracks, eq(tracksPlayEvents.trackId, tracks.id));
-
-  // User selects location to save this backup file.
-  const dir = await pickDirectory();
 
   // Create a new file in specified directory & write contents.
   const backupFile = dir.createFile("music_recap_backup", "application/json");
