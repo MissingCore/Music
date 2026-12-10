@@ -1,8 +1,6 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { toast } from "@missingcore/ui/toast";
-import { useMutation } from "@tanstack/react-query";
 import { eq } from "drizzle-orm";
 import type { Directory } from "expo-file-system";
 import * as v from "valibot";
@@ -14,7 +12,6 @@ import i18next from "~/modules/i18n";
 import { preferenceStore } from "~/stores/Preference/store";
 import { sessionStore } from "~/stores/Session/store";
 
-import { clearAllQueries } from "~/lib/react-query";
 import { Epoch, Months } from "~/utils/date";
 import { chunkArray } from "~/utils/object";
 import { FormSchema } from "~/modules/form/utils";
@@ -85,70 +82,41 @@ export async function importRecapBackup(jsonContent: Record<string, any>) {
     return trackId ? [{ ...entry, trackId }] : [];
   });
 
-  if (validEntries.length === 0) return false;
+  if (validEntries.length === 0) return;
   const recapBatches = chunkArray(validEntries, 200);
   for (const chunk of recapBatches) {
     await db.insert(tracksPlayEvents).values(chunk).onConflictDoNothing();
   }
-  return true;
+
+  //? Refresh cached recap ranges.
+  const firstPlayEvent = await db.query.tracksPlayEvents.findFirst({
+    orderBy: (fields, { asc }) => asc(fields.playedAt),
+  });
+
+  const todayDate = new Date();
+  const month = todayDate.getMonth();
+  const year = todayDate.getFullYear();
+  const endMonth = month === 11 ? 0 : month + 1;
+  const endYear = month === 11 ? year + 1 : year;
+
+  const startRecapFrom = firstPlayEvent?.playedAt ?? Date.now();
+
+  sessionStore.setState({
+    recapStartEpoch: firstPlayEvent?.playedAt ?? Date.now(),
+    lastDaysStartEpoch: Date.now() - RECENT_RANGE_MS,
+    defaultRecapRange: {
+      rangeLabel: `${Months[month]} ${year}`,
+      startEpoch: Epoch.from({ month, year }),
+      endEpoch: Epoch.from({ month: endMonth, year: endYear }),
+    },
+  });
+
+  const optimizeInsightsFromDate = new Date(startRecapFrom);
+  preferenceStore.setState({
+    optimizeInsightsFrom: Epoch.from({
+      month: optimizeInsightsFromDate.getMonth(),
+      year: optimizeInsightsFromDate.getFullYear(),
+    }),
+  });
 }
 //#endregion
-
-export const useExportRecapBackup = () => {
-  return useMutation({
-    mutationFn: exportRecapBackup,
-    onSuccess: () => {
-      toast.t("feat.backup.extra.exportSuccess");
-    },
-    onError: (err) => {
-      toast.error(err.message);
-    },
-  });
-};
-
-export const useImportRecapBackup = () => {
-  return useMutation({
-    mutationFn: importRecapBackup,
-    onSuccess: async (hasImportedData) => {
-      if (hasImportedData) {
-        //? Refresh cached recap ranges.
-        const firstPlayEvent = await db.query.tracksPlayEvents.findFirst({
-          orderBy: (fields, { asc }) => asc(fields.playedAt),
-        });
-
-        const todayDate = new Date();
-        const month = todayDate.getMonth();
-        const year = todayDate.getFullYear();
-        const endMonth = month === 11 ? 0 : month + 1;
-        const endYear = month === 11 ? year + 1 : year;
-
-        const startRecapFrom = firstPlayEvent?.playedAt ?? Date.now();
-
-        sessionStore.setState({
-          recapStartEpoch: firstPlayEvent?.playedAt ?? Date.now(),
-          lastDaysStartEpoch: Date.now() - RECENT_RANGE_MS,
-          defaultRecapRange: {
-            rangeLabel: `${Months[month]} ${year}`,
-            startEpoch: Epoch.from({ month, year }),
-            endEpoch: Epoch.from({ month: endMonth, year: endYear }),
-          },
-        });
-
-        const optimizeInsightsFromDate = new Date(startRecapFrom);
-        preferenceStore.setState({
-          optimizeInsightsFrom: Epoch.from({
-            month: optimizeInsightsFromDate.getMonth(),
-            year: optimizeInsightsFromDate.getFullYear(),
-          }),
-        });
-      }
-
-      //? Then do the typical reset + success toast.
-      clearAllQueries();
-      toast.t("feat.backup.extra.importSuccess");
-    },
-    onError: (err) => {
-      toast.error(err.message);
-    },
-  });
-};

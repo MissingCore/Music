@@ -16,8 +16,8 @@ import {
   exportLyricProviderBackup,
   importLyricProviderBackup,
 } from "~/modules/lyric/helpers/backupLyricProvider";
-import { importBackup } from "./JSON/v1";
-import { exportLibraryBackupV2, importLibraryBackupV2 } from "./JSON/v2";
+import { exportLibraryBackupV2 } from "./JSON/v2";
+import { decideLibraryBackupImportVersion } from "./JSON";
 
 export type BackupVariant = "library" | "lyric-provider" | "recap";
 
@@ -78,8 +78,7 @@ async function importBackups() {
         }
       } else {
         //? Otherwise, we assume a "Library" backup.
-        if (jsonContent.version === 2) await importLibraryBackupV2(jsonContent);
-        else await importBackup(jsonContent);
+        await decideLibraryBackupImportVersion(jsonContent);
       }
     } catch {
       failures++;

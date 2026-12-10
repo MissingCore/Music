@@ -1,9 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { toast } from "@missingcore/ui/toast";
 import { createId } from "@paralleldrive/cuid2";
-import { useMutation } from "@tanstack/react-query";
 import type { Directory } from "expo-file-system";
 import * as v from "valibot";
 
@@ -64,27 +62,3 @@ export async function importLyricProviderBackup(
   }));
 }
 //#endregion
-
-export const useExportLyricProviderBackup = () => {
-  return useMutation({
-    mutationFn: exportLyricProviderBackup,
-    onSuccess: () => {
-      toast.t("feat.backup.extra.exportSuccess");
-    },
-    onError: (err) => {
-      toast.error(err.message);
-    },
-  });
-};
-
-export const useImportLyricProviderBackup = () => {
-  return useMutation({
-    mutationFn: importLyricProviderBackup,
-    onSuccess: async () => {
-      toast.t("feat.backup.extra.importSuccess");
-    },
-    onError: (err) => {
-      toast.error(err.message);
-    },
-  });
-};
