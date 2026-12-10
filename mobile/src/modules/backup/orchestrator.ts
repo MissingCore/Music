@@ -19,7 +19,7 @@ import {
 import { importBackup } from "./JSON/v1";
 import { exportLibraryBackupV2, importLibraryBackupV2 } from "./JSON/v2";
 
-type BackupVariant = "library" | "lyric-provider" | "recap";
+export type BackupVariant = "library" | "lyric-provider" | "recap";
 
 //#region Export
 const ExportOption: Record<BackupVariant, (dir: Directory) => Promise<void>> = {
