@@ -36,6 +36,8 @@ export function UnifiedBackupSheet(props: { ref: TrueSheetRef }) {
 
   return (
     <DetachedSheet ref={props.ref} titleKey="feat.backup.title">
+      <TStyledText textKey="feat.backup.description" dim className="text-sm" />
+
       <FlatList
         data={BackupVariantOptions}
         extraData={backupOptions}
@@ -56,7 +58,7 @@ export function UnifiedBackupSheet(props: { ref: TrueSheetRef }) {
           </CheckboxField>
         )}
         className="overflow-hidden rounded-lg bg-surfaceContainerLowest"
-        contentContainerClassName="gap-1.5 p-1"
+        contentContainerClassName="gap-1 p-1"
       />
 
       <SheetButtonGroup

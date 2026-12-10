@@ -211,7 +211,7 @@
     },
     "backup": {
       "title": "Backup",
-      "description": "Transfer data from this app across devices through a `music_backup.json` file.",
+      "description": "Transfer selected data from this app across devices through multiple JSON files.",
       "extra": {
         "export": "Export",
         "exportSuccess": "Export completed successfully.",
