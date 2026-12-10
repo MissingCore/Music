@@ -299,21 +299,26 @@ export const RootStack = createNativeStackNavigator({
       screenLayout: ({ route: { name, params }, children }) => {
         const id = (params as { id: string }).id;
         return (
-          <Suspense
-            //? Reset Suspense boundary on navigation.
-            //?   - https://react.dev/reference/react/Suspense#resetting-suspense-boundaries-on-navigation
-            key={`${name}-${id}`}
-            fallback={
-              <PagePlaceholder isPending wrapperClassName="pt-safe-offset-18" />
-            }
+          <PlayFromProvider
+            type={name.replace("TopTracks", "").toLowerCase() as MediaList}
+            id={id}
           >
-            <PlayFromProvider
-              type={name.replace("TopTracks", "").toLowerCase() as MediaList}
-              id={id}
-            >
-              <SearchProvider>{children}</SearchProvider>
-            </PlayFromProvider>
-          </Suspense>
+            <SearchProvider>
+              <Suspense
+                //? Reset Suspense boundary on navigation.
+                //?   - https://react.dev/reference/react/Suspense#resetting-suspense-boundaries-on-navigation
+                key={`${name}-${id}`}
+                fallback={
+                  <PagePlaceholder
+                    isPending
+                    wrapperClassName="pt-safe-offset-18"
+                  />
+                }
+              >
+                {children}
+              </Suspense>
+            </SearchProvider>
+          </PlayFromProvider>
         );
       },
       screenOptions: { headerShown: false },
