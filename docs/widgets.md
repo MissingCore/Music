@@ -72,3 +72,5 @@ If you don't customize the widgets, then they will automatically switch between 
 - Some interactions/animations may become slower/laggier when using the "Now Playing" widget (or in general multiple widgets).
   - This can be seen when pressing the play/pause button and seeing the "pressed" state lasting a bit longer.
   - This is probably due to the JS thread becoming blocked/busy as we're notifying each widget to update.
+- First tap on widget may not trigger anything on creation or resize.
+- App may crash if you create a widget while the "Now Playing" screen is open (due to that screen using a sheet).
