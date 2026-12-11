@@ -4,6 +4,7 @@
 import type { WidgetInfo } from "react-native-android-widget";
 
 import { Action, withAction } from "../constants/Action";
+import { DEFAULT_WIDGET_CONFIG } from "../constants/Config";
 import type {
   PlayerWidgetData,
   WidgetConfig,
@@ -13,6 +14,12 @@ import type {
 
 export function getWidgetConfigKey(args: WidgetInfo) {
   return `WIDGET_${args.widgetName}_${args.widgetId}`;
+}
+
+export function isUsingDefaultConfig(config: WidgetConfig) {
+  return (Object.keys(config) as Array<keyof WidgetConfig>).every(
+    (key) => config[key] === DEFAULT_WIDGET_CONFIG[key],
+  );
 }
 
 export function isWidgetConfigSupported(widgetConfigKey: string) {
