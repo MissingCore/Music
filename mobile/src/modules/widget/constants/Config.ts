@@ -7,7 +7,7 @@ export const WIDGET_THEME: Record<"light" | "dark", WidgetConfig> = {
   light: {
     transparent: false,
 
-    bgColor: "##F1F0F7",
+    bgColor: "#F1F0F7",
     textColor: "#1A1B21",
     mutedTextColor: "#606060",
 
