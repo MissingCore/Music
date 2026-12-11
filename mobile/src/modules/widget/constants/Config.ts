@@ -12,9 +12,9 @@ export const WIDGET_THEME: Record<"light" | "dark", WidgetConfig> = {
     mutedTextColor: "#606060",
 
     activeColor: "#D71921",
-    onActiveColor: "#1A1B21",
+    onActiveColor: "#FEFBFF",
     inactiveColor: "#323232",
-    onInactiveColor: "#1A1B21",
+    onInactiveColor: "#FEFBFF",
   },
   dark: {
     transparent: false,
