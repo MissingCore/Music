@@ -5,9 +5,8 @@ import { requestWidgetUpdate } from "react-native-android-widget";
 
 import { applyConfigToWidget, getWidgetConfigKey } from "./customize";
 import { getWidgetConfig } from "./customize.core";
-import type { WidgetName } from "../impl";
 import { nameToWidget } from "../impl";
-import type { PlayerWidgetData } from "../types";
+import type { PlayerWidgetData, WidgetName } from "../types";
 
 /** Have widget render "not found" state which opens the app on click. */
 export async function resetWidgets() {

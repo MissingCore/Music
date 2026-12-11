@@ -14,10 +14,14 @@ import { ModalActions } from "~/components/Modal";
 import { SheetLabelAction } from "~/components/Sheet/SheetLabelAction";
 import { AccentText } from "~/components/Typography/AccentText";
 import { ColorPickerInput } from "~/modules/customization/theme/components/ColorPickerInput";
-import { DEFAULT_WIDGET_CONFIG } from "./constants/Config";
-import type { WidgetName } from "./impl";
+import { DEFAULT_WIDGET_CONFIG, CUSTOMIZABLE_COLORS } from "./constants/Config";
 import { nameToWidget } from "./impl";
-import type { WidgetConfig } from "./types";
+import type {
+  CustomizableWidgetName,
+  WidgetConfig,
+  WidgetConfigColors,
+  WidgetName,
+} from "./types";
 import { getWidgetData } from "./utils";
 import { applyConfigToWidget, getWidgetConfigKey } from "./utils/customize";
 import { getWidgetConfig, updateWidgetConfig } from "./utils/customize.core";
@@ -38,6 +42,10 @@ function WidgetConfigurationScreenPropsImpl({
   renderWidget,
 }: WidgetConfigurationScreenProps) {
   const widgetKey = getWidgetConfigKey(widgetInfo);
+  const customizableColors =
+    widgetInfo.widgetName === "ArtworkPlayer"
+      ? []
+      : CUSTOMIZABLE_COLORS[widgetInfo.widgetName as CustomizableWidgetName];
 
   const onSubmit = useCallback(
     async (newConfig: WidgetConfig) => {
@@ -72,6 +80,7 @@ function WidgetConfigurationScreenPropsImpl({
 
       <WidgetConfigForm
         widgetKey={widgetKey}
+        colorRoles={customizableColors}
         onSubmit={onSubmit}
         onCancel={onCancel}
       />
@@ -79,18 +88,9 @@ function WidgetConfigurationScreenPropsImpl({
   );
 }
 
-const SUPPORTED_COLORS = [
-  "bgColor",
-  "textColor",
-  "mutedTextColor",
-  "activeColor",
-  "onActiveColor",
-  "inactiveColor",
-  "onInactiveColor",
-] as const;
-
 function WidgetConfigForm(props: {
   widgetKey: string;
+  colorRoles: WidgetConfigColors[];
   onSubmit: (config: WidgetConfig) => void;
   onCancel: () => void;
 }) {
@@ -123,7 +123,7 @@ function WidgetConfigForm(props: {
       />
 
       <View className="gap-2">
-        {SUPPORTED_COLORS.map((role) => (
+        {props.colorRoles.map((role) => (
           <ColorPickerInput
             key={role}
             label={role}
