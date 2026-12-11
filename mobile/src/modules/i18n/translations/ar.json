@@ -30,6 +30,7 @@
     "settings": "الإعدادات",
     "upcoming": "القادم",
     "playingFrom": "يتم التشغيل من",
+    "library": null,
     "instructions": null,
     "disc": "قرص {{count}}",
     "eps": null,

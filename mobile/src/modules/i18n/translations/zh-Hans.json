@@ -30,6 +30,7 @@
     "settings": "设置",
     "upcoming": "即将播放",
     "playingFrom": "正在播放来自",
+    "library": null,
     "instructions": "说明",
     "disc": "碟片 {{count}}",
     "eps": "EP",

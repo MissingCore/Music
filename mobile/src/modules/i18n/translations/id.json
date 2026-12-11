@@ -30,6 +30,7 @@
     "settings": "Pengaturan",
     "upcoming": "Yang akan Datang",
     "playingFrom": "Memutar Dari",
+    "library": null,
     "instructions": "Instruksi",
     "disc": "Disk {{count}}",
     "eps": "EP",

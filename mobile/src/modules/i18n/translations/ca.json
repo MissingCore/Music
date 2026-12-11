@@ -30,6 +30,7 @@
     "settings": "Ajusts",
     "upcoming": "Pròxima",
     "playingFrom": "Reproduint des de",
+    "library": null,
     "instructions": "Instruccions",
     "disc": "Disc {{count}}",
     "eps": null,
