@@ -56,6 +56,13 @@ We support customizing the colors used by our widgets. **These are applied per-w
 - `[2×2] Now Playing`
 - `[4×2] Now Playing`
 
+### Light/Dark Theme
+
+If you don't customize the widgets, then they will automatically switch between light/dark themes.
+
+> [!NOTE]
+> For pre-existing widgets without changes (created before `v3.10.0`), you may need to re-create the widget for it to have this behavior apply.
+
 ## Known Issues
 
 - The widget when placed might be initially invisible (launching the app at least once should fix it).
