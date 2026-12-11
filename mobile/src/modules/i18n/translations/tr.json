@@ -30,6 +30,7 @@
     "settings": "Ayarlar",
     "upcoming": "Sırada",
     "playingFrom": "Şuradan Çalınıyor",
+    "library": null,
     "instructions": "Yönergeler",
     "disc": "Disk {{count}}",
     "eps": "EP'ler",

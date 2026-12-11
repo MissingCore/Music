@@ -30,6 +30,7 @@
     "settings": "تنظیمات",
     "upcoming": "بعدی",
     "playingFrom": "در حال پخش از",
+    "library": null,
     "instructions": "دستورالعمل ها",
     "disc": "دیسک {{count}}",
     "eps": "مینی‌آلبوم‌ها",

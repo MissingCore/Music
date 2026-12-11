@@ -30,6 +30,7 @@
     "settings": "Ρυθμίσεις",
     "upcoming": "Επόμενα",
     "playingFrom": "Αναπαραγωγή Από",
+    "library": null,
     "instructions": "Οδηγίες",
     "disc": "Δίσκος {{count}}",
     "eps": "EPs",

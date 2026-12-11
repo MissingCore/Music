@@ -30,6 +30,7 @@
     "settings": "設定",
     "upcoming": "次に再生",
     "playingFrom": "再生元",
+    "library": null,
     "instructions": null,
     "disc": "ディスク {{count}}",
     "eps": null,

@@ -30,6 +30,7 @@
     "settings": "Indstillinger",
     "upcoming": "Næste sange",
     "playingFrom": "Afspiller fra",
+    "library": null,
     "instructions": null,
     "disc": "Plade {{count}}",
     "eps": null,

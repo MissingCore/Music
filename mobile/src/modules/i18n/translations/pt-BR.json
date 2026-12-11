@@ -30,6 +30,7 @@
     "settings": "Configurações",
     "upcoming": "A seguir",
     "playingFrom": "Reproduzindo de",
+    "library": null,
     "instructions": "Instruções",
     "disc": "Disco {{count}}",
     "eps": "EPs",

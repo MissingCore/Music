@@ -30,6 +30,7 @@
     "settings": "Paramètres",
     "upcoming": "À venir",
     "playingFrom": "Joue depuis",
+    "library": null,
     "instructions": "Instructions",
     "disc": "Disque {{count}}",
     "eps": "EPs",

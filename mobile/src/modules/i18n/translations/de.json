@@ -30,6 +30,7 @@
     "settings": "Einstellungen",
     "upcoming": "Bevorstehend",
     "playingFrom": "Wiedergabe von",
+    "library": null,
     "instructions": "Anweisungen",
     "disc": "CD {{count}}",
     "eps": null,

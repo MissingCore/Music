@@ -30,6 +30,7 @@
     "settings": "Настройки",
     "upcoming": "Предстоящее",
     "playingFrom": "Играет с",
+    "library": null,
     "instructions": "Инструкция",
     "disc": "Диск {{count}}",
     "eps": null,
