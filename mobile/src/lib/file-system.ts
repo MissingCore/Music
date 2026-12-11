@@ -61,24 +61,21 @@ export async function pickDirectory() {
   }
 }
 
-/** Returns selected file if it exists. Throws error if nothing was selected. */
-export async function pickFile(mimeTypes: string | string[]) {
-  const { canceled, result: file } = await File.pickFileAsync({ mimeTypes });
-  if (canceled) throw new Error(i18next.t("err.msg.actionCancel"));
-  if (!file.exists) throw new Error(i18next.t("err.msg.noSelect"));
-  return file;
-}
-
-/** Returns selected files if they exists. Throws error if nothing was selected. */
-export async function pickFiles(mimeTypes: string | string[]) {
+/** Returns selected file(s) if it exists. Throws error if nothing was selected. */
+export async function pickFile<TMultiple extends boolean | undefined = false>(
+  mimeTypes: string | string[],
+  multiple?: TMultiple,
+): Promise<TMultiple extends true ? File[] : File> {
   const { canceled, result: files } = await File.pickFileAsync({
     mimeTypes,
-    multipleFiles: true,
+    multipleFiles: (multiple ?? false) as true,
   });
   if (canceled) throw new Error(i18next.t("err.msg.actionCancel"));
-  if (files.some((file) => !file.exists))
-    throw new Error(i18next.t("err.msg.noSelect"));
-  return files;
+  const doesNotExist = Array.isArray(files)
+    ? files.some((file) => !file.exists)
+    : !(files as File).exists;
+  if (doesNotExist) throw new Error(i18next.t("err.msg.noSelect"));
+  return files as TMultiple extends true ? File[] : File;
 }
 
 /**

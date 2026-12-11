@@ -5,7 +5,7 @@ import { toast } from "@missingcore/ui/toast";
 import { useMutation } from "@tanstack/react-query";
 import type { Directory } from "expo-file-system";
 
-import { pickDirectory, pickFiles } from "~/lib/file-system";
+import { pickDirectory, pickFile } from "~/lib/file-system";
 import { clearAllQueries } from "~/lib/react-query";
 import { isRecord } from "~/utils/validation";
 import {
@@ -52,10 +52,10 @@ async function exportBackups(options: BackupVariant[]) {
 //#region Import
 /** Handles importing backups based on the read file. */
 async function importBackups() {
-  const backupFiles = await pickFiles([
-    "application/json",
-    "application/octet-stream",
-  ]);
+  const backupFiles = await pickFile(
+    ["application/json", "application/octet-stream"],
+    true,
+  );
   if (backupFiles.length === 0) throw new Error("No backup files selected.");
 
   let failures = 0;
