@@ -10,6 +10,7 @@
 ## [日本語] Japanese
 
 - [@reindex-ot](https://www.github.com/reindex-ot)
+- [ライタコ (Raitako)](https://crowdin.com/profile/raitako)
 
 ## [Deutsch] German
 
