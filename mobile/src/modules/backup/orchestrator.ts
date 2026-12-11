@@ -67,6 +67,7 @@ async function importBackups() {
       if (!isRecord(jsonContent)) throw new Error();
 
       if (Array.isArray(jsonContent.backup)) {
+        //? Skip if there's nothing to import.
         if (jsonContent.backup.length === 0) continue;
 
         //? "Recap" & "Lyric Provider" backups both return arrays, with
