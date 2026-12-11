@@ -4,6 +4,7 @@
 import type { WidgetInfo } from "react-native-android-widget";
 
 import { Action, withAction } from "../constants/Action";
+import { DEFAULT_WIDGET_CONFIG, WIDGET_THEME } from "../constants/Config";
 import type {
   PlayerWidgetData,
   WidgetConfig,
@@ -15,8 +16,25 @@ export function getWidgetConfigKey(args: WidgetInfo) {
   return `WIDGET_${args.widgetName}_${args.widgetId}`;
 }
 
+export function isUsingDefaultConfig(config: WidgetConfig) {
+  return (Object.keys(config) as Array<keyof WidgetConfig>).every(
+    (key) => config[key] === DEFAULT_WIDGET_CONFIG[key],
+  );
+}
+
 export function isWidgetConfigSupported(widgetConfigKey: string) {
   return !widgetConfigKey.startsWith("WIDGET_ArtworkPlayer");
+}
+
+export function applyConfigToWidget(
+  config: WidgetConfig,
+  renderWidget: (config: WidgetConfig) => React.JSX.Element,
+) {
+  if (!isUsingDefaultConfig(config)) return renderWidget(config);
+  return {
+    light: renderWidget(WIDGET_THEME.light),
+    dark: renderWidget(WIDGET_THEME.dark),
+  };
 }
 
 export function applyColor(

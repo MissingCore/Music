@@ -19,7 +19,7 @@ import type { WidgetName } from "./impl";
 import { nameToWidget } from "./impl";
 import type { WidgetConfig } from "./types";
 import { getWidgetData } from "./utils";
-import { getWidgetConfigKey } from "./utils/customize";
+import { applyConfigToWidget, getWidgetConfigKey } from "./utils/customize";
 import { getWidgetConfig, updateWidgetConfig } from "./utils/customize.core";
 
 export function WidgetConfigurationScreen(
@@ -40,9 +40,9 @@ function WidgetConfigurationScreenPropsImpl({
   const widgetKey = getWidgetConfigKey(widgetInfo);
 
   const onSubmit = useCallback(
-    async (config: WidgetConfig) => {
+    async (newConfig: WidgetConfig) => {
       try {
-        await updateWidgetConfig(widgetKey, config);
+        await updateWidgetConfig(widgetKey, newConfig);
 
         // Ensure customizations are applied to newly created widget.
         const widgetData = { ...widgetInfo, ...getWidgetData() };
@@ -50,7 +50,9 @@ function WidgetConfigurationScreenPropsImpl({
 
         const Widget = nameToWidget[widgetInfo.widgetName as WidgetName];
         renderWidget(
-          <Widget {...widgetData} config={config} openApp={shouldOpen} />,
+          applyConfigToWidget(newConfig, (config) => (
+            <Widget {...widgetData} config={config} openApp={shouldOpen} />
+          )),
         );
       } catch (err) {
         console.log(err);

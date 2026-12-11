@@ -3,7 +3,7 @@
 
 import { requestWidgetUpdate } from "react-native-android-widget";
 
-import { getWidgetConfigKey } from "./customize";
+import { applyConfigToWidget, getWidgetConfigKey } from "./customize";
 import { getWidgetConfig } from "./customize.core";
 import type { WidgetName } from "../impl";
 import { nameToWidget } from "../impl";
@@ -32,7 +32,9 @@ export async function updateWidgets({
           const configStyle = await getWidgetConfig(
             getWidgetConfigKey(widgetInfo),
           );
-          return <Widget {...widgetInfo} config={configStyle} {...args} />;
+          return applyConfigToWidget(configStyle, (config) => (
+            <Widget {...widgetInfo} config={config} {...args} />
+          ));
         },
       }),
     ),
