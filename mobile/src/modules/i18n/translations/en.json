@@ -211,7 +211,7 @@
     },
     "backup": {
       "title": "Backup",
-      "description": "Transfer selected data from this app across devices through multiple JSON files.",
+      "description": "Transfer selected data from this app across devices through multiple JSON files. Importing multiple files require long-press during file selection.",
       "extra": {
         "export": "Export",
         "exportSuccess": "Export completed successfully.",
