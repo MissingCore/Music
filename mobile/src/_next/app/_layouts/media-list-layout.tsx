@@ -172,11 +172,7 @@ export function Header(props: {
       //? LegendList (it adds `gap/2` padding on each side when `numColumns > 1`).
       className="relative -mx-4.75 items-center justify-end overflow-hidden"
     >
-      <Image
-        source={getImageUri(props.artwork)}
-        contentPosition="top"
-        className="absolute inset-0"
-      />
+      <Image source={getImageUri(props.artwork)} className="absolute inset-0" />
       <TransitionGradient
         easing
         className="absolute inset-x-0 bottom-0 h-3/5"

@@ -2,10 +2,11 @@ package expo.modules.nativeutils
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.res.Configuration
 import android.net.Uri
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
+import expo.modules.nativeutils.color.getDominantColor
+import expo.modules.nativeutils.color.isSystemDarkMode
 import expo.modules.nativeutils.font.getFontName
 import expo.modules.nativeutils.media.AssetsOptions
 import expo.modules.nativeutils.media.assets.getAssets
@@ -30,14 +31,8 @@ class NativeUtilsModule : Module() {
     // The module will be accessible from `requireNativeModule('NativeUtils')` in JavaScript.
     Name("NativeUtils")
 
-    // Based on:
-    //  - https://github.com/zoontek/react-native-bootsplash/blob/7.1.0/android/src/main/java/com/zoontek/rnbootsplash/RNBootSplashModuleImpl.kt#L226
     Constant("isSystemDarkMode") {
-      val currentContext = context
-      if (currentContext == null) return@Constant false
-      val uiMode =
-        currentContext.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-      return@Constant uiMode == Configuration.UI_MODE_NIGHT_YES
+      isSystemDarkMode(context)
     }
 
     // Based on:
@@ -78,6 +73,10 @@ class NativeUtilsModule : Module() {
       val currentContext = context
       if (currentContext == null) throw IllegalStateException("React Context is currently undefined.")
       return@AsyncFunction getFontName(currentContext, Uri.parse(fontUri))
+    }
+
+    AsyncFunction("getDominantColor") { imageUri: String ->
+      return@AsyncFunction getDominantColor(imageUri)
     }
   }
 

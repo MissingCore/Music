@@ -1,22 +1,27 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { getDominantColor } from "@missingcore/native-utils/color";
 import { renderHook } from "@testing-library/react-native";
-import { createPalette } from "react-native-material-palette";
 
 import { useDimmedImageColor } from "../use-dimmed-image-color";
 
 const BLACK = "#000000";
 const BLUE = "#0000FF";
 
-const setPaletteResult = (result: Record<string, any>) => {
-  (createPalette as jest.Mock).mockResolvedValue(Promise.resolve(result));
+/** If `undefined` is passed, it'll throw an error. */
+const setPaletteResult = (result: string | undefined) => {
+  if (result === undefined) {
+    (getDominantColor as jest.Mock).mockRejectedValue(new Error());
+  } else {
+    (getDominantColor as jest.Mock).mockResolvedValue(result);
+  }
 };
 
 describe("useDimmedImageColor", () => {
   beforeEach(() => {
     jest.resetAllMocks();
-    setPaletteResult({ dominant: { color: BLUE } });
+    setPaletteResult(BLUE);
   });
 
   test("get image dominant color", async () => {
@@ -28,7 +33,7 @@ describe("useDimmedImageColor", () => {
   });
 
   test("get fallback color if dominant color doesn't exist", async () => {
-    setPaletteResult({});
+    setPaletteResult(undefined);
 
     const { result } = await renderHook(() =>
       useDimmedImageColor("image-without-dominant-color"),

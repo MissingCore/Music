@@ -1,9 +1,9 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { getDominantColor } from "@missingcore/native-utils/color";
 import { colord } from "colord";
 import { useEffect, useMemo } from "react";
-import { createPalette } from "react-native-material-palette";
 
 import { useColor } from "../modules/theme";
 import type { HexColor } from "../modules/theme/types";
@@ -34,14 +34,12 @@ export function useDimmedImageColor(src: unknown) {
 
   useEffect(() => {
     if (!isString(src) || colorCacheAtom.get().has(src)) return;
-
-    createPalette({ uri: src })
-      .then(({ dominant }) => {
-        if (!dominant?.color) throw new Error("No dominant color found.");
-        const dimmedColor = clampLightness(colord(dominant.color)).toHex();
+    getDominantColor(src)
+      .then((color) => {
+        const dimmedColor = clampLightness(colord(color)).toHex();
         cacheColor(src, dimmedColor as HexColor);
       })
-      .catch(() => {});
+      .catch((e: Error) => console.warn("[useDimmedImageColor]", e.message));
   }, [src]);
 
   return !isString(src) ? fallbackColor : (cachedColor ?? fallbackColor);

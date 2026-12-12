@@ -1,8 +1,9 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-jest.mock("@missingcore/native-utils", () => ({
+jest.mock("@missingcore/native-utils/color", () => ({
   isSystemDarkMode: true,
+  getDominantColor: jest.fn(),
 }));
 
 //? https://www.i18next.com/react/misc/testing
@@ -13,8 +14,4 @@ jest.mock("react-i18next", () => ({
   }),
   // so the i18n.js file of your app can still call .use(initReactI18next)
   initReactI18next: { type: "3rdParty", init: () => {} },
-}));
-
-jest.mock("react-native-material-palette", () => ({
-  createPalette: jest.fn(),
 }));

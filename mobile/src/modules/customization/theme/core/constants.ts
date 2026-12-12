@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { isSystemDarkMode } from "@missingcore/native-utils";
+import { isSystemDarkMode } from "@missingcore/native-utils/color";
 
 import { Colors } from "~/constants/Styles";
 
