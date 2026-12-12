@@ -3,6 +3,13 @@
 
 import type { HexColor } from "react-native-android-widget";
 
+export type WidgetAction = "OPEN" | "PLAY_PAUSE" | "PREV" | "NEXT";
+
+export type WidgetName =
+  "ArtworkPlayer" | "NowPlaying" | "ResizableNowPlaying" | "SkinnyNowPlaying";
+
+export type CustomizableWidgetName = Exclude<WidgetName, "ArtworkPlayer">;
+
 type WidgetTrackData = {
   title: string;
   artist: string | null;

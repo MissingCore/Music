@@ -78,7 +78,7 @@ export function ResizableNowPlayingWidget({ config, ...props }: WidgetProps) {
         <WidgetArtwork
           size={widgetHeight}
           artwork={props.track?.artwork}
-          placeholderColor={config.textColor}
+          placeholderColor={config.onInactiveColor}
         />
       </WidgetCell>
       <FlexWidget

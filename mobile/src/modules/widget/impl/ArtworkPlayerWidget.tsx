@@ -36,7 +36,7 @@ export function ArtworkPlayerWidget(props: WidgetProps) {
           )}
           size={size}
           artwork={props.track?.artwork}
-          placeholderColor="#FFFFFF"
+          placeholderColor={props.config.textColor}
         />
         {overlayShown ? (
           <SVGOverlay

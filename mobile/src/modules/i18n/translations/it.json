@@ -30,6 +30,7 @@
     "settings": "Impostazioni",
     "upcoming": "Prossimamente",
     "playingFrom": "Riproducendo da",
+    "library": null,
     "instructions": null,
     "disc": "Disco {{count}}",
     "eps": null,
@@ -214,7 +215,6 @@
       "title": null,
       "brief": null,
       "extra": {
-        "backup": null,
         "recapTemplate": null,
         "playCount": null,
         "mostPlayed": null,

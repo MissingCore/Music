@@ -1,12 +1,33 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import * as v from "valibot";
+
 import { getArtistsString } from "~/data/artist/utils";
 import type { Track } from "~/data/track/types";
 
 import { APP_VERSION } from "~/constants/Config";
 import { Links } from "~/lib/web-browser";
+import { FormSchema } from "~/modules/form/utils";
 import type { LyricProvider } from "./constants";
+
+//#region Schema
+export const LyricProviderEntrySchema = v.object({
+  name: FormSchema.NonEmptyString,
+  endpoint: v.pipe(
+    v.string(),
+    v.trim(),
+    v.url(),
+    v.check(
+      (endpoint) => /^https?:\/\//i.test(endpoint),
+      "Expected an HTTP or HTTPS URL.",
+    ),
+  ),
+  isJSONResponse: v.boolean(),
+  headers: v.string(),
+  traversedFields: v.array(FormSchema.NonEmptyString),
+});
+//#endregion
 
 export async function fetchLyricFromProvider(
   track: Track,

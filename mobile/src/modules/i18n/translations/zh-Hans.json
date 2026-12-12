@@ -30,6 +30,7 @@
     "settings": "设置",
     "upcoming": "即将播放",
     "playingFrom": "正在播放来自",
+    "library": null,
     "instructions": "说明",
     "disc": "碟片 {{count}}",
     "eps": "EP",
@@ -214,7 +215,6 @@
       "title": "回顾",
       "brief": "你收听最多的歌曲、艺人以及播放历史。",
       "extra": {
-        "backup": "回顾数据导入导出。",
         "recapTemplate": "{{- name}} $t(feat.recap.title)",
         "playCount": "播放 {{count}} 次",
         "mostPlayed": "最常播放的 {{- name}}",

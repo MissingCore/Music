@@ -30,11 +30,12 @@
     "settings": "設定",
     "upcoming": "次に再生",
     "playingFrom": "再生元",
+    "library": null,
     "instructions": null,
     "disc": "ディスク {{count}}",
     "eps": null,
     "singles": null,
-    "share": null,
+    "share": "共有する",
     "expand": null,
     "minimize": null
   },
@@ -150,14 +151,14 @@
       }
     },
     "minAlbumLength": {
-      "title": "アルバムの再生時間でフィルター"
+      "title": null
     },
     "nowPlayingDesign": {
       "extra": {
         "plain": "プレーン",
         "vinyl": "ヴァイナル",
         "vinylOld": "ヴァイナル (従来)",
-        "none": null,
+        "none": "なし",
         "immersive": null,
         "alternativeInfoLayout": null,
         "standardVinylSpeed": null
@@ -214,7 +215,6 @@
       "title": null,
       "brief": null,
       "extra": {
-        "backup": null,
         "recapTemplate": null,
         "playCount": "{{count}} 回再生",
         "mostPlayed": null,
@@ -317,8 +317,8 @@
       "description": "許可リスト内のエントリよりも優先されます。"
     },
     "minTrackDuration": {
-      "title": "再生時間が短い音楽を無視する",
-      "description": "保存をしない音楽の再生時間 (秒数)。"
+      "title": null,
+      "description": null
     },
     "separators": {
       "title": "複数値で分離する",

@@ -30,6 +30,7 @@
     "settings": "Ayarlar",
     "upcoming": "Sırada",
     "playingFrom": "Şuradan Çalınıyor",
+    "library": null,
     "instructions": "Yönergeler",
     "disc": "Disk {{count}}",
     "eps": "EP'ler",
@@ -214,7 +215,6 @@
       "title": "Özet",
       "brief": "En çok dinlediğiniz parçalar, sanatçılar ve dinleme geçmişiniz.",
       "extra": {
-        "backup": null,
         "recapTemplate": "{{- name}} $t(feat.recap.title)",
         "playCount": "{{count}} dinleme",
         "mostPlayed": "En Çok Dinlenen {{- name}}",

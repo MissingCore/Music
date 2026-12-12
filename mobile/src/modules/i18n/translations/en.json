@@ -34,6 +34,7 @@
     "settings": "Settings",
     "upcoming": "Upcoming",
     "playingFrom": "Playing From",
+    "library": "Library",
 
     "instructions": "Instructions",
 
@@ -211,7 +212,7 @@
     },
     "backup": {
       "title": "Backup",
-      "description": "Transfer data from this app across devices through a `music_backup.json` file.",
+      "description": "Transfer selected data from this app across devices through multiple JSON files.\n\nImporting multiple files requires long-pressing during file selection.",
       "extra": {
         "export": "Export",
         "exportSuccess": "Export completed successfully.",
@@ -242,8 +243,6 @@
       "title": "Recap",
       "brief": "Your top tracks, artists, and playback history.",
       "extra": {
-        "backup": "Transfer recap data from this app instance.",
-
         "recapTemplate": "{{- name}} $t(feat.recap.title)",
         "playCount": "{{count}} plays",
 

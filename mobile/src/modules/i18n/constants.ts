@@ -123,6 +123,10 @@ export const LANGUAGES = [
         display: "Re*Index. (ot_inc)",
         link: "https://www.github.com/reindex-ot",
       },
+      {
+        display: "ライタコ (Raitako)",
+        link: "https://crowdin.com/profile/raitako",
+      },
     ],
   },
   {

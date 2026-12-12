@@ -30,6 +30,7 @@
     "settings": "Configuración",
     "upcoming": "A continuación",
     "playingFrom": "Reproduciendo desde",
+    "library": null,
     "instructions": "Instrucciones",
     "disc": "Disco {{count}}",
     "eps": "EPs",
@@ -214,7 +215,6 @@
       "title": "Recap",
       "brief": "Tus canciones y artistas más escuchados e historial de reproducción.",
       "extra": {
-        "backup": "Transferir datos de recap de esta instancia de la aplicación.",
         "recapTemplate": "{{- name}} $t(feat.recap.title)",
         "playCount": "{{count}} reproducciones",
         "mostPlayed": "Más reproducidas {{- name}}",

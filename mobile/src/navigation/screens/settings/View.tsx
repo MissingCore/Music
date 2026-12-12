@@ -10,7 +10,6 @@ import { PreferenceTogglers } from "~/stores/Preference/actions";
 
 import { useHasNewUpdate } from "~/navigation/hooks/useHasNewUpdate";
 import { ListLayout } from "~/navigation/layouts/ListLayout";
-import { BackupSheet } from "./sheets/BackupSheet";
 import { LanguageSheet } from "./sheets/LanguageSheet";
 
 import { APP_VERSION } from "~/constants/Config";
@@ -19,6 +18,7 @@ import { Divider } from "~/components/Divider";
 import { Switch } from "~/components/Form/Switch";
 import { SegmentedList } from "~/components/List/Segmented";
 import { useSheetRef } from "~/components/Sheet/useSheetRef";
+import { UnifiedBackupSheet } from "~/modules/backup/sheet";
 
 export default function Settings() {
   const { t } = useTranslation();
@@ -32,7 +32,7 @@ export default function Settings() {
   return (
     <>
       <LanguageSheet ref={languageSheetRef} />
-      <BackupSheet ref={backupSheetRef} />
+      <UnifiedBackupSheet ref={backupSheetRef} />
 
       <ListLayout>
         {hasNewUpdate && (

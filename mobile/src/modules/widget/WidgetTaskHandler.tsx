@@ -10,10 +10,10 @@ import { isAudioBrowserSetUp } from "~/lib/react-native-audio-browser";
 import { bgWait } from "~/utils/promise";
 import { Action } from "./constants/Action";
 import { DEFAULT_WIDGET_CONFIG } from "./constants/Config";
-import type { WidgetName } from "./impl";
 import { nameToWidget } from "./impl";
+import type { WidgetName } from "./types";
 import { getWidgetData } from "./utils";
-import { getWidgetConfigKey } from "./utils/customize";
+import { applyConfigToWidget, getWidgetConfigKey } from "./utils/customize";
 import { deleteWidgetConfig, getWidgetConfig } from "./utils/customize.core";
 import { updateWidgets } from "./utils/update";
 
@@ -39,7 +39,9 @@ export async function widgetTaskHandler({
       const shouldOpen = !(await isAudioBrowserSetUp());
       const styleConfig = await getWidgetConfig(widgetKey);
       renderWidget(
-        <Widget {...widgetData} config={styleConfig} openApp={shouldOpen} />,
+        applyConfigToWidget(styleConfig, (config) => (
+          <Widget {...widgetData} config={config} openApp={shouldOpen} />
+        )),
       );
       break;
 
@@ -71,16 +73,16 @@ export async function widgetTaskHandler({
           // Briefly indicate that we switched "states" in the widget.
           for (let i = 0; i < 2; i++) {
             renderWidget(
-              <Widget
-                {...widgetData}
-                config={DEFAULT_WIDGET_CONFIG}
-                overlayState={i}
-              />,
+              applyConfigToWidget(DEFAULT_WIDGET_CONFIG, (config) => (
+                <Widget {...widgetData} config={config} overlayState={i} />
+              )),
             );
             await bgWait(i === 0 ? 500 : 50);
           }
           renderWidget(
-            <Widget {...widgetData} config={DEFAULT_WIDGET_CONFIG} />,
+            applyConfigToWidget(DEFAULT_WIDGET_CONFIG, (config) => (
+              <Widget {...widgetData} config={config} />
+            )),
           );
         }
       } else {

@@ -30,6 +30,7 @@
     "settings": "Ustawienia",
     "upcoming": "Następne",
     "playingFrom": "Odtwarzanie z",
+    "library": null,
     "instructions": "Instrukcje",
     "disc": "CD {{count}}",
     "eps": "EPki",
@@ -214,7 +215,6 @@
       "title": "Podsumowanie",
       "brief": "Twoje ulubione utwory, artyści oraz historia odtwarzania.",
       "extra": {
-        "backup": "Transferuj dane podsumowania z tej aplikacji.",
         "recapTemplate": "$t(feat.recap.title) {{- name}}",
         "playCount": "{{count}} razy",
         "mostPlayed": "Najczęściej odtwarzany {{- name}}",
