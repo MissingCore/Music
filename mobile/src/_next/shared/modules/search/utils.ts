@@ -10,41 +10,31 @@ export function containSorter<TData extends Record<string, any>>(
   query: string,
   keys: Array<keyof TData>,
 ) {
-  const _query = query.toLocaleLowerCase();
-  return matchSort(
-    sortedList.filter((i) => keys.some((key) => lowerHas(i[key], _query))),
-    (i) => keys.some((key) => lowerStart(i[key], _query)),
-  );
-}
+  const _query = query.toLocaleLowerCase().trim();
+  if (_query === "") return sortedList;
 
-/** Further sort a sorted list based on an additional constraint. */
-export function matchSort<TData extends Record<string, any>>(
-  sortedList: TData[],
-  matcher: (item: TData) => boolean,
-) {
-  const goodMatch: TData[] = [];
-  const partialMatch: TData[] = [];
-  sortedList.forEach((item) => {
-    if (matcher(item)) goodMatch.push(item);
-    else partialMatch.push(item);
-  });
-  return goodMatch.concat(partialMatch);
-}
+  const prefixMatches: TData[] = [];
+  const otherMatches: TData[] = [];
 
-/**
- * Returns if the lowercased string contains another string.
- * - `containStr` is assumed to be lower-cased.
- */
-export function lowerHas(str: unknown, containStr: string) {
-  if (typeof str !== "string") return false;
-  return str.toLocaleLowerCase().includes(containStr);
-}
+  for (const item of sortedList) {
+    let containsQuery = false;
+    let startsWithQuery = false;
 
-/**
- * Returns if the lowercased string starts with another string.
- * - `startStr` is assumed to be lower-cased.
- */
-export function lowerStart(str: unknown, startStr: string) {
-  if (typeof str !== "string") return false;
-  return str.toLocaleLowerCase().startsWith(startStr);
+    for (const key of keys) {
+      const value = item[key];
+      if (typeof value !== "string") continue;
+      //? Checking index may be faster than doing both `startsWith` & `includes`.
+      const matchIndex = value.toLocaleLowerCase().indexOf(_query);
+      if (matchIndex === 0) {
+        startsWithQuery = true;
+        break;
+      }
+      if (matchIndex !== -1) containsQuery = true;
+    }
+
+    if (startsWithQuery) prefixMatches.push(item);
+    else if (containsQuery) otherMatches.push(item);
+  }
+
+  return prefixMatches.concat(otherMatches);
 }

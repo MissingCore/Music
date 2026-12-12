@@ -1,44 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { containSorter, lowerHas, lowerStart, matchSort } from "../utils";
-
-describe("lowerHas", () => {
-  test("matches case-insensitively", () => {
-    expect(lowerHas("The Beatles", "beat")).toBe(true);
-  });
-
-  test("rejects non-string values", () => {
-    expect(lowerHas(undefined, "test")).toBe(false);
-    expect(lowerHas(null, "test")).toBe(false);
-  });
-});
-
-describe("lowerStart", () => {
-  test("matches case-insensitive prefixes", () => {
-    expect(lowerStart("Abbey Road", "ab")).toBe(true);
-  });
-
-  test("rejects non-string values", () => {
-    expect(lowerStart(42, "4")).toBe(false);
-  });
-});
-
-describe("matchSort", () => {
-  test("moves matching items ahead without changing their relative order", () => {
-    const items = [
-      { name: "partial" },
-      { name: "match first" },
-      { name: "match second" },
-    ];
-
-    expect(matchSort(items, (item) => item.name.startsWith("match"))).toEqual([
-      { name: "match first" },
-      { name: "match second" },
-      { name: "partial" },
-    ]);
-  });
-});
+import { containSorter } from "../utils";
 
 describe("containSorter", () => {
   test("filters matches and prioritizes values starting with the query", () => {
@@ -68,9 +31,32 @@ describe("containSorter", () => {
     ]);
   });
 
+  test("trims the query before searching", () => {
+    const items = [{ name: "Album" }, { name: "Live Album" }];
+
+    expect(containSorter(items, " album ", ["name"])).toEqual([
+      { name: "Album" },
+      { name: "Live Album" },
+    ]);
+  });
+
+  test("returns the original list for an empty query", () => {
+    const items = [{ name: "One" }, { name: "Two" }];
+
+    expect(containSorter(items, "   ", ["name"])).toBe(items);
+  });
+
   test("returns an empty array when nothing matches", () => {
     expect(
       containSorter([{ name: "One" }, { name: "Two" }], "three", ["name"]),
     ).toEqual([]);
+  });
+
+  test("ignores non-string values", () => {
+    const items = [{ name: null }, { name: 42 }, { name: "The Album" }];
+
+    expect(containSorter(items, "album", ["name"])).toEqual([
+      { name: "The Album" },
+    ]);
   });
 });
