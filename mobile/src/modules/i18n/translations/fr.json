@@ -30,7 +30,7 @@
     "settings": "Paramètres",
     "upcoming": "À venir",
     "playingFrom": "Joue depuis",
-    "library": null,
+    "library": "Bibliothèque",
     "instructions": "Instructions",
     "disc": "Disque {{count}}",
     "eps": "EPs",
@@ -184,7 +184,7 @@
     },
     "backup": {
       "title": "Sauvegarde",
-      "description": "Transférez les données de cette application d'un appareil à l'autre via un fichier `music_backup.json`.",
+      "description": "Transférez les données sélectionnées depuis cette application vers d'autres appareils à l'aide de plusieurs fichiers JSON.\n\nPour importer plusieurs fichiers, il faut appuyer longuement lors de la sélection des fichiers.",
       "extra": {
         "export": "Exporter",
         "exportSuccess": "L'exportation s'est déroulée avec succès.",

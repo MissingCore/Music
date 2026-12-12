@@ -35,9 +35,9 @@
     "disc": "CD {{count}}",
     "eps": null,
     "singles": null,
-    "share": null,
-    "expand": null,
-    "minimize": null
+    "share": "Teilen",
+    "expand": "Erweitern",
+    "minimize": "Minimieren"
   },
   "template": {
     "entryAdd": "{{- name}} hinzufügen",
@@ -49,7 +49,7 @@
     "notFound": "{{- name}} existiert nicht",
     "entryMove": "Verschiebe {{- name}}",
     "entryShow": "{{- name}} anzeigen",
-    "entryShowAll": null,
+    "entryShowAll": "Alle {{- name}} anzeigen",
     "entryHide": "{{- name}} verstecken",
     "entryEnable": "{{- name}} aktivieren",
     "entryDisable": "{{- name}} deaktivieren",
@@ -159,8 +159,8 @@
         "vinyl": "Vinyl",
         "vinylOld": "Vinyl (Alt)",
         "none": "Nichts",
-        "immersive": null,
-        "alternativeInfoLayout": null,
+        "immersive": "Immersiv",
+        "alternativeInfoLayout": "Alternatives Info-Layout",
         "standardVinylSpeed": null
       }
     },
@@ -204,27 +204,27 @@
       }
     },
     "dbOptimization": {
-      "title": null,
-      "brief": null,
+      "title": "Datenbank optimieren",
+      "brief": "Es sind {{count}} Optimierungsziele verfügbar.",
       "extra": {
-        "start": null,
-        "success": null
+        "start": "Optimieren...",
+        "success": "Optimierungen abgeschlossen."
       }
     },
     "recap": {
-      "title": null,
-      "brief": null,
+      "title": "Recap",
+      "brief": "Ihre Top-Titel, Künstler und Wiedergabeverlauf.",
       "extra": {
         "recapTemplate": null,
         "playCount": "{{count}} Wiedergaben",
         "mostPlayed": "Meist Gespielt {{- name}}",
-        "top": null,
-        "timeRange": null,
-        "allTime": null,
-        "lastDays": null,
-        "listeningTime": null,
+        "top": "Top {{- name}}",
+        "timeRange": "Zeitfenster",
+        "allTime": "Gesamt",
+        "lastDays": "Letzte {{amount}} Tage",
+        "listeningTime": "Hörzeit",
         "totalListeningTime": null,
-        "totalPlays": null,
+        "totalPlays": "Gesamtwiedergaben",
         "uniqueTracks": null,
         "uniqueArtists": null
       }
@@ -235,7 +235,7 @@
     },
     "saveErrors": {
       "title": "Fehler beim Speichern",
-      "brief": "Der Grund, warum nicht einige Lieder gespeichert wurden schauen."
+      "brief": "Sieh dir an, warum einige Titel nicht gespeichert wurden."
     },
     "playback": {
       "title": "Wiedergabe",
@@ -244,7 +244,7 @@
         "options": "Wiedergabeoptionen",
         "pitch": null,
         "speed": "Wiedergabegeschwindigkeit",
-        "restoreVolume": null,
+        "restoreVolume": "App-Lautstärke speichern",
         "volume": "App-Lautstärke"
       }
     },
@@ -271,15 +271,15 @@
         "source": null,
         "cached": null,
         "providersInstructions": {
-          "line1": null,
-          "line2": null
+          "line1": "Aus rechtlichen Gründen stellen wir nicht automatisch Online-Quellen für die Anzeige von Liedtexten bereit, da wir keine Lizenz dafür besitzen. Stattdessen unterstützen wir Anbieter, mit denen Sie festlegen können, woher wir die Liedtexte beziehen dürfen.",
+          "line2": "Erfahren Sie, wie Sie einen Lyric Provider erstellen."
         }
       }
     },
     "scanning": {
       "title": "Scannen",
       "extra": {
-        "useMediaStore": null,
+        "useMediaStore": "🧪 MediaStore Scanner verwenden",
         "useMediaStoreBrief": "Extrem schnell, aber möglicherweise nicht so genau. Erfordert Android 11+."
       }
     },
@@ -468,14 +468,14 @@
     "miniplayer": {
       "title": "Miniplayer",
       "extra": {
-        "dragToDismiss": null,
+        "dragToDismiss": "Zum Schließen ziehen",
         "swipeControls": "Wischgesten"
       }
     },
     "nowPlaying": {
       "title": "Aktuelle Wiedergabe",
       "extra": {
-        "artworkPlaybackToggle": null
+        "artworkPlaybackToggle": "Wiedergabe über Cover umschalten"
       }
     },
     "queue": {
