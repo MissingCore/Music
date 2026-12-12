@@ -23,7 +23,6 @@ import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
 import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
 import { EmptyItem } from "~/_next/shared/ui/_primitives/empty";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
-import { LegendList } from "~/_next/shared/ui/_primitives/legend-list";
 import { Ripple } from "~/_next/shared/ui/_primitives/ripple";
 import { ChipButton } from "~/_next/shared/ui/button/chip-button";
 import { Divider } from "~/_next/shared/ui/divider";
@@ -54,7 +53,7 @@ export default function Artist({
     );
   return (
     <AdaptiveLayout artwork={data.artwork}>
-      <MediaListLayout.AppBar />
+      <MediaListLayout.Accessories />
       <EditArtistSheet ref={sheetRef} name={data.name} artwork={data.artwork} />
       <ScreenContents
         discography={data.discography}
@@ -200,7 +199,7 @@ function ScreenContents({
   ]);
 
   return (
-    <LegendList
+    <MediaListLayout.ScrollableLegendList
       numColumns={totalColumns}
       data={combinedData}
       keyExtractor={(item) => `${item.type}-${item.key}`}

@@ -78,6 +78,7 @@ import { DeferredRender } from "./components/DeferredRender";
 import { PagePlaceholder } from "./components/Placeholder";
 import { TopAppBar } from "./components/TopAppBar";
 
+import { ScrollContextProvider } from "~/_next/shared/modules/scroll";
 import { SearchProvider } from "~/_next/shared/modules/search";
 
 //#region Root Screens
@@ -305,19 +306,21 @@ export const RootStack = createNativeStackNavigator({
             id={id}
           >
             <SearchProvider>
-              <Suspense
-                //? Reset Suspense boundary on navigation.
-                //?   - https://react.dev/reference/react/Suspense#resetting-suspense-boundaries-on-navigation
-                key={`${name}-${id}`}
-                fallback={
-                  <PagePlaceholder
-                    isPending
-                    wrapperClassName="pt-safe-offset-18"
-                  />
-                }
-              >
-                {children}
-              </Suspense>
+              <ScrollContextProvider>
+                <Suspense
+                  //? Reset Suspense boundary on navigation.
+                  //?   - https://react.dev/reference/react/Suspense#resetting-suspense-boundaries-on-navigation
+                  key={`${name}-${id}`}
+                  fallback={
+                    <PagePlaceholder
+                      isPending
+                      wrapperClassName="pt-safe-offset-18"
+                    />
+                  }
+                >
+                  {children}
+                </Suspense>
+              </ScrollContextProvider>
             </SearchProvider>
           </PlayFromProvider>
         );

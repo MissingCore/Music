@@ -5,17 +5,25 @@ import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View, useWindowDimensions } from "react-native";
+import { useAnimatedScrollHandler } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PlaybackControls, Queue } from "~/stores/Playback/actions";
+
+import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
 
 import { getImageUri } from "~/lib/file-system";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
 import { MultiSelectMenu } from "~/_next/features/multi-select";
 import { useMultiSelectStore } from "~/_next/features/multi-select/store";
+import { useScrollContext } from "~/_next/shared/modules/scroll";
+import { Scrollbar as RawScrollbar } from "~/_next/shared/modules/scroll/scrollbar";
 import { useSearchStore } from "~/_next/shared/modules/search";
 import { cn } from "~/_next/shared/modules/theme/utils";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
 import { Image } from "~/_next/shared/ui/_primitives/image";
+import type { LegendListProps } from "~/_next/shared/ui/_primitives/legend-list";
+import { LegendList } from "~/_next/shared/ui/_primitives/legend-list";
 import { BlurContainer } from "~/_next/shared/ui/blur-container";
 import {
   BlurIconButton,
@@ -30,13 +38,27 @@ import { Text } from "~/_next/shared/ui/typography";
 import { Seconds } from "~/_next/shared/utils/date";
 import { OnRTL } from "~/_next/shared/utils/i18n";
 
+//#region Accessories
+/**
+ * "Accessories" for screens with adaptive layouts listing out lots of data.
+ * Includes a scrollbar and optionally search (via nearest `<SearchProvider />`.).
+ */
+export function Accessories({ searchEnabled = false }) {
+  return (
+    <>
+      <AppBar searchEnabled={searchEnabled} />
+      <Scrollbar />
+    </>
+  );
+}
+
 //#region App Bar
 /**
  * Top app bar built for adaptive layouts listing out lots of data.
  *
  * Optionally supports search via nearest `<SearchProvider />`.
  */
-export function AppBar({ searchEnabled = false }) {
+function AppBar({ searchEnabled }: { searchEnabled: boolean }) {
   const { t } = useTranslation();
   const navigation = useNavigation();
   const isFocused = useIsFocused();
@@ -103,6 +125,35 @@ function SearchBar() {
     </View>
   );
 }
+//#endregion
+
+//#region Scroll
+/** LegendList with built-in support for a scrollbar. */
+export function ScrollableLegendList<TData>(
+  props: Omit<
+    LegendListProps<TData>,
+    "ref" | "onContentSizeChange" | "onScroll"
+  >,
+) {
+  const { scrollRef, scrollableHeight, scrollHandlers } = useScrollContext();
+  const scrollListeners = useAnimatedScrollHandler(scrollHandlers);
+  return (
+    <LegendList
+      {...props}
+      ref={scrollRef}
+      onContentSizeChange={(_, height) => scrollableHeight.set(height)}
+      onScroll={scrollListeners}
+    />
+  );
+}
+
+/** Scrollbar built for non-home screens. */
+function Scrollbar() {
+  const { top } = useSafeAreaInsets();
+  const bottomOffset = useBottomActionsOffset();
+  return <RawScrollbar offset={{ top: top + 56, bottom: bottomOffset }} />;
+}
+//#endregion
 //#endregion
 
 //#region Header

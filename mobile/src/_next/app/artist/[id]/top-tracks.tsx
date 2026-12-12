@@ -20,7 +20,6 @@ import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
 import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
 import { useSearchStore } from "~/_next/shared/modules/search";
 import { containSorter } from "~/_next/shared/modules/search/utils";
-import { LegendList } from "~/_next/shared/ui/_primitives/legend-list";
 import { TText } from "~/_next/shared/ui/typography";
 
 type Props = StaticScreenProps<{ id: string }>;
@@ -41,7 +40,7 @@ export default function ArtistTopTracks({
     );
   return (
     <AdaptiveLayout artwork={data.artwork}>
-      <MediaListLayout.AppBar searchEnabled />
+      <MediaListLayout.Accessories searchEnabled />
       <ScreenContents topTracks={data.topTracks} />
     </AdaptiveLayout>
   );
@@ -57,7 +56,7 @@ function ScreenContents({ topTracks }: Pick<ScreenData, "topTracks">) {
   );
 
   return (
-    <LegendList
+    <MediaListLayout.ScrollableLegendList
       numColumns={trackColCnt}
       data={filteredTracks}
       keyExtractor={({ id }) => id}
