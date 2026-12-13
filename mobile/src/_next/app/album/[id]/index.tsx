@@ -2,32 +2,23 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { StaticScreenProps } from "@react-navigation/native";
-import { useNavigation } from "@react-navigation/native";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { View } from "react-native";
 
 import { PlaybackControls } from "~/stores/Playback/actions";
 
-import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
 import { GoBack } from "~/_next/app/_components/go-back";
 import { AdaptiveLayout } from "~/_next/app/_layouts/adaptive-layout";
 import * as MediaListLayout from "~/_next/app/_layouts/media-list-layout";
 import { useAlbum } from "./_loader";
 
 import type { ExtractQueryData } from "~/lib/react-query";
-import type { MediaItem } from "~/_next/data/types";
 import { SequenceNumber } from "~/_next/features/media/components/sequence-number";
 import { TrackItem } from "~/_next/features/media/components/track-item";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
-import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
 import { EmptyItem } from "~/_next/shared/ui/_primitives/empty";
-import { ChipButton } from "~/_next/shared/ui/button/chip-button";
-import { Divider } from "~/_next/shared/ui/divider";
-import { ImageCard } from "~/_next/shared/ui/image-item";
 import { Seconds } from "~/_next/shared/utils/date";
 import { columnMajorOrder } from "~/_next/shared/utils/object";
-import { isString } from "~/_next/shared/utils/validation";
 
 type ScreenData = ExtractQueryData<typeof useAlbum>;
 type ScreenTrack = ScreenData["tracks"][number];
@@ -76,27 +67,14 @@ export default function Album({
   );
 }
 
-type LazyListData =
-  | { type: "label"; key: string; data: string }
-  | { type: "divider"; key?: never; data?: never }
-  | { type: "empty"; key: string; data?: never }
-  | { type: "artist"; key: string; data: MediaItem.SchemaBase }
-  | { type: "track"; key: string; data: ScreenTrack }
-  | { type: "genre"; key?: never; data: string[] };
-
 function ScreenContents({
   Header,
   tracks,
   related,
 }: { Header: React.JSX.Element } & Pick<ScreenData, "tracks" | "related">) {
   const { t } = useTranslation();
-  const navigation = useNavigation();
   const source = usePlayFromSource();
-
-  const bottomOffset = useBottomActionsOffset();
-  const albumColCnt = useLayoutColumn("grid").count;
-  const trackColCnt = useLayoutColumn("list").count;
-  const totalColumns = trackColCnt * albumColCnt;
+  const { trackColCnt } = MediaListLayout.useMixedListColumns();
 
   const albumArtists = new Set(related.artists.map((a) => a.name));
 
@@ -133,7 +111,7 @@ function ScreenContents({
   }, [tracks]);
 
   const combinedData = useMemo(() => {
-    const results: LazyListData[] = [];
+    const results: Array<MediaListLayout.MixedListData<ScreenTrack>> = [];
 
     for (const { disc, tracks: discTracks } of trackGroups) {
       if (disc !== null) {
@@ -174,74 +152,30 @@ function ScreenContents({
   }, [t, trackColCnt, trackGroups, related]);
 
   return (
-    <MediaListLayout.ScrollableLegendList
-      numColumns={totalColumns}
+    <MediaListLayout.MixedList
       data={combinedData}
-      keyExtractor={(item) => `${item.type}-${item.key}`}
-      renderItem={({ item: { type, data } }) => {
-        if (type === "label") {
-          return <MediaListLayout.Label label={data} />;
-        } else if (type === "divider") {
-          return <Divider className="mt-4" />;
-        } else if (type === "empty") {
-          return <EmptyItem.Component />;
-        } else if (type === "artist") {
-          return (
-            <ImageCard
-              label={data.name}
-              artwork={data.artwork}
-              onPress={() => navigation.navigate("Artist", { id: data.id })}
-              fallback="face"
-              squircle
-            />
-          );
-        } else if (type === "track") {
-          const extraArtists = (data.artists ?? []).filter(
-            (a) => !albumArtists.has(a),
-          );
-          let supporting = Seconds.toReadableTime(data.duration);
-          if (extraArtists.length > 0)
-            supporting += ` • ${extraArtists.join(", ")}`;
-
-          return (
-            <TrackItem
-              id={data.id}
-              label={data.name}
-              supporting={supporting}
-              artwork={null}
-              Leading={<SequenceNumber value={data.track ?? "—"} />}
-              onPress={() =>
-                PlaybackControls.playFromList({ source, trackId: data.id })
-              }
-            />
-          );
-        } else if (type === "genre") {
-          return (
-            <View className="mt-4 flex-row flex-wrap gap-1.5">
-              {data.map((genre) => (
-                <ChipButton
-                  key={genre}
-                  label={genre}
-                  onPress={() => navigation.navigate("Genre", { id: genre })}
-                />
-              ))}
-            </View>
-          );
-        }
-        throw new Error(`Received invalid data type: "${type}"`);
-      }}
-      getItemType={(item) =>
-        item.type === "label" && !isString(item.data) ? "label-link" : item.type
-      }
-      overrideItemLayout={(layout, { type }) => {
-        if (type === "artist") layout.span = trackColCnt;
-        else if (type === "track" || type === "empty") {
-          layout.span = albumColCnt;
-        } else layout.span = totalColumns;
-      }}
       ListHeaderComponent={Header}
-      contentContainerClassName="gap-1.5 px-4"
-      contentContainerStyle={{ paddingBottom: bottomOffset }}
+      renderTrack={(data) => {
+        const extraArtists = (data.artists ?? []).filter(
+          (a) => !albumArtists.has(a),
+        );
+        let supporting = Seconds.toReadableTime(data.duration);
+        if (extraArtists.length > 0)
+          supporting += ` • ${extraArtists.join(", ")}`;
+
+        return (
+          <TrackItem
+            id={data.id}
+            label={data.name}
+            supporting={supporting}
+            artwork={null}
+            Leading={<SequenceNumber value={data.track ?? "—"} />}
+            onPress={() =>
+              PlaybackControls.playFromList({ source, trackId: data.id })
+            }
+          />
+        );
+      }}
     />
   );
 }

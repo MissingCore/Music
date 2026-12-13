@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { useIsFocused, useNavigation } from "@react-navigation/native";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View, useWindowDimensions } from "react-native";
 import { useAnimatedScrollHandler } from "react-native-reanimated";
@@ -13,30 +13,39 @@ import { PlaybackControls, Queue } from "~/stores/Playback/actions";
 import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
 
 import { getImageUri } from "~/lib/file-system";
+import type { MediaItem } from "~/_next/data/types";
+import { TrackItem } from "~/_next/features/media/components/track-item";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
 import { MultiSelectMenu } from "~/_next/features/multi-select";
 import { useMultiSelectStore } from "~/_next/features/multi-select/store";
+import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
 import { useScrollContext } from "~/_next/shared/modules/scroll";
 import { Scrollbar as RawScrollbar } from "~/_next/shared/modules/scroll/scrollbar";
 import { useSearchStore } from "~/_next/shared/modules/search";
 import { cn } from "~/_next/shared/modules/theme/utils";
+import { EmptyItem } from "~/_next/shared/ui/_primitives/empty";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
 import { Image } from "~/_next/shared/ui/_primitives/image";
 import type { LegendListProps } from "~/_next/shared/ui/_primitives/legend-list";
 import { LegendList } from "~/_next/shared/ui/_primitives/legend-list";
+import { Ripple } from "~/_next/shared/ui/_primitives/ripple";
 import { BlurContainer } from "~/_next/shared/ui/blur-container";
+import { ChipButton } from "~/_next/shared/ui/button/chip-button";
 import {
   BlurIconButton,
   IconButton,
 } from "~/_next/shared/ui/button/icon-button";
 import { TextButton } from "~/_next/shared/ui/button/text-button";
+import { Divider } from "~/_next/shared/ui/divider";
 import { TransitionGradient } from "~/_next/shared/ui/gradient";
+import { ImageCard } from "~/_next/shared/ui/image-item";
 import { TextInput } from "~/_next/shared/ui/input";
 import { Marquee } from "~/_next/shared/ui/marquee";
 import { Menu } from "~/_next/shared/ui/overlay/menu";
 import { Text } from "~/_next/shared/ui/typography";
 import { Seconds } from "~/_next/shared/utils/date";
 import { OnRTL } from "~/_next/shared/utils/i18n";
+import { isString } from "~/_next/shared/utils/validation";
 
 //#region Accessories
 /**
@@ -298,8 +307,145 @@ export function EditAction(props: { onPress: VoidFunction }) {
 //#endregion
 //#endregion
 
-//#region Rendered Content
-export function Label({ label }: { label: string }) {
+//#region Mixed List
+type LinkLabel = { label: string; onPress: VoidFunction; enabled: boolean };
+
+export type MixedListData<
+  TTrack extends MediaItem.DisplayTrack = MediaItem.DisplayTrack,
+> =
+  | { type: "label"; key: string; data: string | LinkLabel }
+  | { type: "divider"; key?: never; data?: never }
+  | { type: "empty"; key: string; data?: never }
+  | { type: "album"; key: string; data: MediaItem.DisplayAlbum }
+  | { type: "artist"; key: string; data: MediaItem.SchemaBase }
+  | { type: "track"; key: string; data: TTrack }
+  | { type: "genre"; key?: never; data: string[] };
+
+export function useMixedListColumns() {
+  const albumColCnt = useLayoutColumn("grid").count;
+  const trackColCnt = useLayoutColumn("list").count;
+  return useMemo(
+    () => ({ albumColCnt, trackColCnt }),
+    [albumColCnt, trackColCnt],
+  );
+}
+
+interface MixedListProps<TTrack extends MediaItem.DisplayTrack> extends Pick<
+  LegendListProps<MixedListData<TTrack>>,
+  "data" | "ListHeaderComponent"
+> {
+  renderTrack?: (item: TTrack) => React.JSX.Element;
+}
+
+/** List that handles rendering labels, tracks, albums, artists, and genres. */
+export function MixedList<TTrack extends MediaItem.DisplayTrack>({
+  data,
+  ListHeaderComponent,
+  renderTrack,
+}: MixedListProps<TTrack>) {
+  const navigation = useNavigation();
+  const source = usePlayFromSource();
+  const bottomOffset = useBottomActionsOffset();
+  const { albumColCnt, trackColCnt } = useMixedListColumns();
+  const totalColumns = albumColCnt * trackColCnt;
+
+  return (
+    <ScrollableLegendList
+      numColumns={totalColumns}
+      data={data}
+      keyExtractor={(item) => `${item.type}-${item.key}`}
+      renderItem={({ item: { type, data } }) => {
+        if (type === "label") {
+          if (isString(data)) return <Label label={data} />;
+          return (
+            <Ripple
+              onPress={data.onPress}
+              disabled={!data.enabled}
+              className="-mx-4 flex-row items-center px-4 py-1.5"
+            >
+              <Marquee wrapperClassName="grow-0">
+                <Text bold size="title1">
+                  {data.label}
+                </Text>
+              </Marquee>
+              {data.enabled ? (
+                <Icon name={OnRTL.decide("left", "right")} size={32} />
+              ) : null}
+            </Ripple>
+          );
+        } else if (type === "divider") {
+          return <Divider className="mt-4" />;
+        } else if (type === "empty") {
+          return <EmptyItem.Component />;
+        } else if (type === "album") {
+          return (
+            <ImageCard
+              label={data.name}
+              supporting={data.year}
+              artwork={data.artwork}
+              onPress={() => navigation.navigate("Album", { id: data.id })}
+            />
+          );
+        } else if (type === "artist") {
+          return (
+            <ImageCard
+              label={data.name}
+              artwork={data.artwork}
+              onPress={() => navigation.navigate("Artist", { id: data.id })}
+              fallback="face"
+              squircle
+            />
+          );
+        } else if (type === "track") {
+          if (renderTrack) return renderTrack(data);
+          return (
+            <TrackItem
+              id={data.id}
+              label={data.name}
+              supporting={data.album ?? "—"}
+              artwork={data.artwork}
+              onPress={() =>
+                PlaybackControls.playFromList({ source, trackId: data.id })
+              }
+            />
+          );
+        } else if (type === "genre") {
+          return (
+            <View className="mt-4 flex-row flex-wrap gap-1.5">
+              {data.map((genre) => (
+                <ChipButton
+                  key={genre}
+                  label={genre}
+                  onPress={() => navigation.navigate("Genre", { id: genre })}
+                />
+              ))}
+            </View>
+          );
+        }
+        throw new Error(`Received invalid data type: "${type}"`);
+      }}
+      getItemType={(item) =>
+        item.type === "label" && !isString(item.data) ? "label-link" : item.type
+      }
+      overrideItemLayout={(layout, { type }) => {
+        if (type === "album" || type === "artist") {
+          layout.span = trackColCnt;
+        } else if (type === "track" || type === "empty") {
+          layout.span = albumColCnt;
+        } else {
+          layout.span = totalColumns;
+        }
+      }}
+      ListHeaderComponent={ListHeaderComponent}
+      contentContainerClassName="gap-1.5 px-4"
+      contentContainerStyle={{ paddingBottom: bottomOffset }}
+    />
+  );
+}
+//#endregion
+
+//#region Internal
+function Label({ label }: { label: string }) {
   return (
     <Marquee wrapperClassName="py-1.5">
       <Text bold size="title1">
