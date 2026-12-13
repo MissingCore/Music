@@ -9,6 +9,7 @@ import type { Placeholder } from "./avatar";
 import { Avatar } from "./avatar";
 import { TransitionGradient } from "./gradient";
 import { Text } from "./typography";
+import { useTheme } from "../modules/theme";
 import { cn } from "../modules/theme/utils";
 
 export interface ImageItemProps {
@@ -22,17 +23,28 @@ export interface ImageItemProps {
 }
 
 //#region Card
-export function ImageCard(props: ImageItemProps) {
+export interface ImageCardProps extends ImageItemProps {
+  /** Alternative design where we fully round & inset the image slightly. */
+  squircle?: boolean;
+}
+
+export function ImageCard(props: ImageCardProps) {
+  const { secondaryBackground } = useTheme().colors;
   return (
     <Ripple
       onPress={props.onPress}
-      style={props.style}
+      style={[{ backgroundColor: secondaryBackground }, props.style]}
       className={cn(
         "aspect-square size-full overflow-hidden rounded-xl",
+        props.squircle && "p-2",
         props.className,
       )}
     >
-      <Avatar src={props.artwork} fallback={props.fallback ?? "music"} />
+      <Avatar
+        src={props.artwork}
+        fallback={props.fallback ?? "music"}
+        className={props.squircle ? "rounded-full" : undefined}
+      />
       <TransitionGradient color="#000" className="absolute inset-0" />
       <View
         pointerEvents="none"

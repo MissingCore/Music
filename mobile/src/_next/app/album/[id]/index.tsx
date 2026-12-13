@@ -17,6 +17,7 @@ import { useAlbum } from "./_loader";
 
 import type { ExtractQueryData } from "~/lib/react-query";
 import type { MediaItem } from "~/_next/data/types";
+import { SequenceNumber } from "~/_next/features/media/components/sequence-number";
 import { TrackItem } from "~/_next/features/media/components/track-item";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
 import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
@@ -54,7 +55,10 @@ export default function Album({
             artwork={data.artwork}
             Description={
               <MediaListLayout.Metadata
-                stats={t("plural.track", { count: data.numTracks })}
+                stats={[
+                  data.year,
+                  t("plural.track", { count: data.numTracks }),
+                ].join(" • ")}
                 duration={data.totalDuration}
               />
             }
@@ -133,7 +137,7 @@ function ScreenContents({
               label={data.name}
               artwork={data.artwork}
               onPress={() => navigation.navigate("Artist", { id: data.id })}
-              className="rounded-full"
+              squircle
             />
           );
         } else if (type === "track") {
@@ -142,7 +146,8 @@ function ScreenContents({
               id={data.id}
               label={data.name}
               supporting={data.album ?? "—"}
-              artwork={data.artwork}
+              artwork={null}
+              Leading={<SequenceNumber value={data.track ?? "—"} />}
               onPress={() =>
                 PlaybackControls.playFromList({ source, trackId: data.id })
               }
