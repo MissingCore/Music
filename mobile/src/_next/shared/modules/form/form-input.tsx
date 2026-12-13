@@ -208,7 +208,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
         onPress={changeImage}
         disabled={pending || isSubmitting}
         style={{ borderColor }}
-        className="relative size-28 rounded-xl border"
+        className="relative size-28 rounded-xl border disabled:opacity-25"
       >
         <Avatar src={value} />
         <Icon
