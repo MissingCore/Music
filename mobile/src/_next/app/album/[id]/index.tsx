@@ -25,6 +25,7 @@ import { EmptyItem } from "~/_next/shared/ui/_primitives/empty";
 import { ChipButton } from "~/_next/shared/ui/button/chip-button";
 import { Divider } from "~/_next/shared/ui/divider";
 import { ImageCard } from "~/_next/shared/ui/image-item";
+import { columnMajorOrder } from "~/_next/shared/utils/object";
 import { isString } from "~/_next/shared/utils/validation";
 
 type ScreenData = ExtractQueryData<typeof useAlbum>;
@@ -95,11 +96,59 @@ function ScreenContents({
   const trackColCnt = useLayoutColumn("list").count;
   const totalColumns = trackColCnt * albumColCnt;
 
+  const trackGroups = useMemo(() => {
+    const discTracks = new Map<number, ScreenData["tracks"]>();
+
+    const ungroupedTracks: ScreenData["tracks"] = [];
+    for (const track of tracks) {
+      if (track.disc == null) {
+        ungroupedTracks.push(track);
+      } else {
+        const group = discTracks.get(track.disc);
+        if (group) group.push(track);
+        else discTracks.set(track.disc, [track]);
+      }
+    }
+
+    const groups: Array<{
+      disc: number | null;
+      tracks: ScreenData["tracks"];
+    }> = Array.from(discTracks, ([disc, tracks]) => ({ disc, tracks }));
+
+    //? If we have only a single disc, don't render disc number.
+    if (groups.length <= 1) {
+      const allTracks = [...(groups[0]?.tracks ?? []), ...ungroupedTracks];
+      return allTracks.length > 0 ? [{ disc: null, tracks: allTracks }] : [];
+    }
+
+    if (ungroupedTracks.length > 0) {
+      groups.push({ disc: null, tracks: ungroupedTracks });
+    }
+
+    return groups;
+  }, [tracks]);
+
   const combinedData = useMemo(() => {
     const results: LazyListData[] = [];
 
-    for (const data of tracks) {
-      results.push({ type: "track", key: data.id, data });
+    for (const { disc, tracks: discTracks } of trackGroups) {
+      if (disc !== null) {
+        results.push({
+          type: "label",
+          key: `disc-${disc}`,
+          data: t("term.disc", { count: disc }),
+        });
+      }
+      const reorderedTracks = columnMajorOrder(discTracks, {
+        numCol: trackColCnt,
+        numRow: Math.ceil(discTracks.length / trackColCnt),
+        createEmptyItem: ({ row, col }) =>
+          EmptyItem.create(`${disc ?? "ungrouped"}-empty-${row}-${col}`),
+      });
+      for (const data of reorderedTracks) {
+        if (EmptyItem.is(data)) results.push({ type: "empty", key: data.id });
+        else results.push({ type: "track", key: `top-${data.id}`, data });
+      }
     }
 
     if (related.artists.length > 0 || related.genres.length > 0) {
@@ -118,7 +167,7 @@ function ScreenContents({
     }
 
     return results;
-  }, [t, tracks, related]);
+  }, [t, trackColCnt, trackGroups, related]);
 
   return (
     <MediaListLayout.ScrollableLegendList
