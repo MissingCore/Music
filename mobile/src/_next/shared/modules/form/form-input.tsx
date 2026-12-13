@@ -11,16 +11,23 @@ import { Config } from "../../config";
 
 import { useTheme } from "../theme";
 import { cn } from "../theme/utils";
+import { FlatList } from "../../ui/_primitives/flat-list";
 import { Icon } from "../../ui/_primitives/icon";
 import { Ripple } from "../../ui/_primitives/ripple";
 import { Avatar } from "../../ui/avatar";
 import { IconButton } from "../../ui/button/icon-button";
 import { TextInput } from "../../ui/input";
+import { Marquee } from "../../ui/marquee";
+import { SwitchInput } from "../../ui/switch";
 import { Text } from "../../ui/typography";
 import type { KeysOfValue } from "../../utils/types";
 
 //#region Label
-export function InputLabel(props: { label: string; className?: string }) {
+export function InputLabel(props: {
+  label: string;
+  Trailing?: React.JSX.Element;
+  className?: string;
+}) {
   return (
     <View
       className={cn(
@@ -31,6 +38,7 @@ export function InputLabel(props: { label: string; className?: string }) {
       <Text bold size="callout">
         {props.label}
       </Text>
+      {props.Trailing}
     </View>
   );
 }
@@ -75,8 +83,92 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
   }
   //#endregion
 
+  //#region Numeric
+  function Numeric({ label, field }: FormInputProps<number | null>) {
+    const { separator: borderColor } = useTheme().colors;
+    const { value, setField, isSubmitting } = useFormProperties<number | null>(
+      field,
+    );
+    return (
+      <View className="shrink grow">
+        <InputLabel label={label} />
+        <TextInput
+          inputMode="numeric"
+          editable={!isSubmitting}
+          value={value !== null ? String(value) : ""}
+          onChangeText={(text) =>
+            setField((prevVal) => {
+              const asRealNum = text.trim() === "" ? null : +text;
+              return Number.isNaN(asRealNum) ? prevVal : asRealNum;
+            })
+          }
+          className={baseInputStyles}
+          style={{ borderColor, textAlignVertical: "center" }}
+        />
+      </View>
+    );
+  }
+  //#endregion
+
+  //#region Array
+  function Array({ label, field }: FormInputProps<string[]>) {
+    const { t } = useTranslation();
+    const { separator: borderColor } = useTheme().colors;
+    const { value, setField, isSubmitting } =
+      useFormProperties<string[]>(field);
+    return (
+      <View className="shrink grow">
+        <InputLabel
+          label={label}
+          Trailing={
+            <IconButton
+              icon="add"
+              accessibilityLabel={t("template.entryAdd", { name: label })}
+              onPress={() => setField((prevValue) => [...prevValue, ""])}
+              disabled={isSubmitting}
+              className="disabled:opacity-25"
+            />
+          }
+        />
+        <FlatList
+          data={value}
+          keyExtractor={(_, index) => `${index}`}
+          renderItem={({ item, index: row }) => (
+            <View className="flex-row items-center gap-1">
+              <IconButton
+                icon="close"
+                accessibilityLabel={t("template.entryRemove", { name: item })}
+                onPress={() =>
+                  setField((prevValue) =>
+                    prevValue.filter((_, idx) => idx !== row),
+                  )
+                }
+                disabled={isSubmitting}
+                className="disabled:opacity-25"
+              />
+              <TextInput
+                editable={!isSubmitting}
+                value={item}
+                onChangeText={(text) =>
+                  setField((prevVal) =>
+                    prevVal.map((val, idx) => (idx === row ? text : val)),
+                  )
+                }
+                className={baseInputStyles}
+                style={{ borderColor, textAlignVertical: "center" }}
+              />
+            </View>
+          )}
+          scrollEnabled={false}
+          contentContainerClassName="gap-1.5"
+        />
+      </View>
+    );
+  }
+  //#endregion
+
   //#region Image
-  function ImageInput() {
+  function Image() {
     const { t } = useTranslation();
     const { separator: borderColor } = useTheme().colors;
     const [pending, setPending] = useState(false);
@@ -139,5 +231,23 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
   }
   //#endregion
 
-  return { Text: TextFormInput, Image: ImageInput };
+  //#region Switch
+  function Switch({ label, field }: FormInputProps<boolean>) {
+    const { value, setField, isSubmitting } = useFormProperties<boolean>(field);
+    return (
+      <View className="min-h-11 flex-row items-center justify-between gap-2">
+        <Marquee>
+          <InputLabel label={label} className="mb-0" />
+        </Marquee>
+        <SwitchInput
+          enabled={value}
+          onPress={() => setField((prevValue) => !prevValue)}
+          disabled={isSubmitting}
+        />
+      </View>
+    );
+  }
+  //#endregion
+
+  return { Text: TextFormInput, Numeric, Array, Image, Switch };
 }
