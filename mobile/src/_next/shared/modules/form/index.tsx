@@ -186,8 +186,16 @@ export function FormProvider<TSchema extends v.ObjectSchema<any, any>>(
         parsedData.output,
         Object.keys(parsedData.output).reduce(
           (prev, key: keyof v.InferOutput<TSchema>) => {
-            if (initData.current[key] !== parsedData.output[key])
-              prev[key] = parsedData.output[key];
+            const initialValue = initData.current[key];
+            const outputValue = parsedData.output[key];
+            const hasChanged =
+              Array.isArray(initialValue) && Array.isArray(outputValue)
+                ? initialValue.length !== outputValue.length ||
+                  (initialValue as string[]).some(
+                    (value, index) => value !== outputValue[index],
+                  )
+                : initialValue !== outputValue;
+            if (hasChanged) prev[key] = outputValue;
             return prev;
           },
           {} as Partial<v.InferOutput<TSchema>>,
