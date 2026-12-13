@@ -23,7 +23,7 @@ export const LocalMediaAlbumConnector = {
     //? 1. Get basic stored album details. Throws an error if the album doesn't exist.
     const album = await throwIfNoResults(
       db.query.albums.findFirst({
-        columns: { id: true, name: true, artwork: true },
+        columns: { id: true, name: true, artwork: true, isEP: true },
         where: (fields, { eq }) => eq(fields.id, id),
       }),
       `Failed to get data for album with id "${id}".`,

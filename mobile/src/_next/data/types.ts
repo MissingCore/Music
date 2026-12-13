@@ -65,6 +65,7 @@ export namespace Connector {
     /** Get information about this album. */
     get(id: string): Promise<
       MediaItem.MediaListBase & {
+        isEP: boolean;
         year: string | null;
         tracks: MediaItem.DisplayTrack[];
 
