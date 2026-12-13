@@ -129,7 +129,7 @@ function ScreenContents({
       });
       for (const data of reorderedTracks) {
         if (EmptyItem.is(data)) results.push({ type: "empty", key: data.id });
-        else results.push({ type: "track", key: `top-${data.id}`, data });
+        else results.push({ type: "track", key: data.id, data });
       }
     }
 
