@@ -5,6 +5,7 @@ export const q = {
   album: {
     all: ["album"] as const,
     detail: (id: string) => [...q.album.all, "detail", id] as const,
+    isFavorite: (id: string) => [...q.album.detail(id), "isFavorite"] as const,
   },
   artist: {
     all: ["artist"] as const,

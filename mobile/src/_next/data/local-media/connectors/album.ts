@@ -89,5 +89,23 @@ export const LocalMediaAlbumConnector = {
       .orderBy(iAsc(tracks.disc), iAsc(tracks.track));
     return results.map((t) => t.id);
   },
+
+  /** See if album is favorited. */
+  async isFavorite(id: string) {
+    const state = await db.query.albums.findFirst({
+      where: (fields, { eq }) => eq(fields.id, id),
+    });
+    return Boolean(state?.isFavorite);
+  },
   //#endregion
+
+  //#region Mutations
+  /** Update album entry itself (relations should be handled elsewhere). */
+  async update(
+    id: string,
+    values: Partial<Omit<typeof albums.$inferSelect, "id">>,
+  ) {
+    return db.update(albums).set(values).where(eq(albums.id, id));
+  },
+  //endregion
 } as const satisfies Connector.Album & Record<PropertyKey, unknown>;

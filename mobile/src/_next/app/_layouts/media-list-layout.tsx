@@ -261,7 +261,7 @@ export function AddToQueueAction(props: {
           icon="list-check"
           accessibilityLabel={t("feat.queue.extra.add")}
           onPress={() => setVisible((prev) => !prev)}
-          disabled={props.disabled}
+          disabled={props.trackIds.length === 0 || props.disabled}
           size="lg"
         />
       }

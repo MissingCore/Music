@@ -5,7 +5,8 @@ import type { StaticScreenProps } from "@react-navigation/native";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-import { PlaybackControls } from "~/stores/Playback/actions";
+import { usePlaybackStore } from "~/stores/Playback/store";
+import { PlaybackControls, PlaybackSettings } from "~/stores/Playback/actions";
 
 import { GoBack } from "~/_next/app/_components/go-back";
 import { AdaptiveLayout } from "~/_next/app/_layouts/adaptive-layout";
@@ -13,10 +14,12 @@ import * as MediaListLayout from "~/_next/app/_layouts/media-list-layout";
 import { useAlbum } from "./_loader";
 
 import type { ExtractQueryData } from "~/lib/react-query";
+import { AlbumFavoriteButton } from "~/_next/features/media/components/button-favorite";
 import { SequenceNumber } from "~/_next/features/media/components/sequence-number";
 import { TrackItem } from "~/_next/features/media/components/track-item";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
 import { EmptyItem } from "~/_next/shared/ui/_primitives/empty";
+import { BlurIconButton } from "~/_next/shared/ui/button/icon-button";
 import { Seconds } from "~/_next/shared/utils/date";
 import { columnMajorOrder } from "~/_next/shared/utils/object";
 
@@ -58,7 +61,20 @@ export default function Album({
               />
             }
             Actions={
-              <MediaListLayout.ActionBar playable={data.numTracks > 0} />
+              <MediaListLayout.ActionBar
+                playable={data.numTracks > 0}
+                LeftActions={[
+                  <Shuffle key="shuffle" />,
+                  <AlbumFavoriteButton key="favorite" id={id} />,
+                ]}
+                RightActions={[
+                  <MediaListLayout.AddToQueueAction
+                    key="add-to-queue"
+                    name={data.name}
+                    trackIds={data.tracks.map(({ id }) => id)}
+                  />,
+                ]}
+              />
             }
           />
         }
@@ -66,6 +82,22 @@ export default function Album({
     </AdaptiveLayout>
   );
 }
+
+//#region Actions
+function Shuffle() {
+  const { t } = useTranslation();
+  const isActive = usePlaybackStore((s) => s.shuffle);
+  return (
+    <BlurIconButton
+      icon="shuffle"
+      accessibilityLabel={t("term.shuffle")}
+      onPress={() => PlaybackSettings.toggleShuffle()}
+      size="lg"
+      style={isActive ? undefined : { backgroundImage: "" }}
+    />
+  );
+}
+//#endregion
 
 function ScreenContents({
   Header,
