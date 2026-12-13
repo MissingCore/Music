@@ -33,6 +33,7 @@ export function ImageCard(props: ImageCardProps) {
   return (
     <Ripple
       onPress={props.onPress}
+      color="secondaryBackground"
       style={[{ backgroundColor: secondaryBackground }, props.style]}
       className={cn(
         "aspect-square size-full overflow-hidden rounded-xl",
@@ -45,7 +46,10 @@ export function ImageCard(props: ImageCardProps) {
         fallback={props.fallback ?? "music"}
         className={props.squircle ? "rounded-full" : undefined}
       />
-      <TransitionGradient color="#000" className="absolute inset-0" />
+      <TransitionGradient
+        color={props.squircle ? secondaryBackground : "#000"}
+        className="absolute inset-0"
+      />
       <View
         pointerEvents="none"
         className="absolute inset-x-0 bottom-2 min-h-8 items-center justify-center px-4"

@@ -137,6 +137,7 @@ function ScreenContents({
               label={data.name}
               artwork={data.artwork}
               onPress={() => navigation.navigate("Artist", { id: data.id })}
+              fallback="face"
               squircle
             />
           );
