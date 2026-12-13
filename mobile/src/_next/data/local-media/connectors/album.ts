@@ -46,6 +46,7 @@ export const LocalMediaAlbumConnector = {
     const albumTracks = await db
       .select({
         ...Columns.DisplayTrack,
+        duration: tracks.duration,
         disc: tracks.disc,
         track: tracks.track,
       })

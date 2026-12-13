@@ -33,6 +33,7 @@ export namespace MediaItem {
     /** List of artist names (sorted). */
     artists: string[] | null;
 
+    duration?: number;
     disc?: number | null;
     track?: number | null;
   }
