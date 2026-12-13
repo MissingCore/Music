@@ -168,7 +168,7 @@ function ScreenContents({
     if (discography.singles.length > 0) {
       results.push({ type: "label", key: "singles", data: t("term.singles") });
       for (const data of discography.singles) {
-        results.push({ type: "track", key: data.id, data: data });
+        results.push({ type: "track", key: data.id, data });
       }
     }
 
