@@ -11,6 +11,7 @@ import {
   useFormContext,
   useSubmitAction,
 } from "..";
+import { Validator } from "../tokens";
 
 const mockGoBack = jest.fn();
 
@@ -20,7 +21,7 @@ jest.mock("@react-navigation/native", () => ({
 }));
 
 const schema = v.object({
-  name: v.pipe(v.string(), v.trim(), v.minLength(1)),
+  name: Validator.NonEmptyString,
   count: v.number(),
 });
 

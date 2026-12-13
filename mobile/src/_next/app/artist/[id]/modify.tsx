@@ -14,15 +14,16 @@ import { clearAllQueries } from "~/lib/react-query";
 import { LocalMediaAdapter } from "~/_next/data/local-media";
 import { createTypedFormInputs } from "~/_next/shared/modules/form/form-input";
 import { FormSheet } from "~/_next/shared/modules/form/form-sheet";
+import { Validator } from "~/_next/shared/modules/form/tokens";
 import { Hint } from "~/_next/shared/ui/hint";
 import type { SheetRef } from "~/_next/shared/ui/overlay/sheet";
 
 const ArtistFormSchema = v.object({
   // Context
-  initArtwork: v.nullable(v.string()),
+  initArtwork: Validator.NullableString,
   // Actual Fields
-  name: v.pipe(v.string(), v.trim(), v.minLength(1)),
-  artwork: v.nullable(v.string()),
+  name: Validator.NonEmptyString,
+  artwork: Validator.NullableString,
 });
 
 const FormInput =
