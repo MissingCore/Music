@@ -25,10 +25,12 @@ import { EmptyItem } from "~/_next/shared/ui/_primitives/empty";
 import { ChipButton } from "~/_next/shared/ui/button/chip-button";
 import { Divider } from "~/_next/shared/ui/divider";
 import { ImageCard } from "~/_next/shared/ui/image-item";
+import { Seconds } from "~/_next/shared/utils/date";
 import { columnMajorOrder } from "~/_next/shared/utils/object";
 import { isString } from "~/_next/shared/utils/validation";
 
 type ScreenData = ExtractQueryData<typeof useAlbum>;
+type ScreenTrack = ScreenData["tracks"][number];
 
 type Props = StaticScreenProps<{ id: string }>;
 
@@ -79,7 +81,7 @@ type LazyListData =
   | { type: "divider"; key?: never; data?: never }
   | { type: "empty"; key: string; data?: never }
   | { type: "artist"; key: string; data: MediaItem.SchemaBase }
-  | { type: "track"; key: string; data: MediaItem.DisplayTrack }
+  | { type: "track"; key: string; data: ScreenTrack }
   | { type: "genre"; key?: never; data: string[] };
 
 function ScreenContents({
@@ -96,10 +98,12 @@ function ScreenContents({
   const trackColCnt = useLayoutColumn("list").count;
   const totalColumns = trackColCnt * albumColCnt;
 
-  const trackGroups = useMemo(() => {
-    const discTracks = new Map<number, ScreenData["tracks"]>();
+  const albumArtists = new Set(related.artists.map((a) => a.name));
 
-    const ungroupedTracks: ScreenData["tracks"] = [];
+  const trackGroups = useMemo(() => {
+    const discTracks = new Map<number, ScreenTrack[]>();
+
+    const ungroupedTracks: ScreenTrack[] = [];
     for (const track of tracks) {
       if (track.disc == null) {
         ungroupedTracks.push(track);
@@ -112,7 +116,7 @@ function ScreenContents({
 
     const groups: Array<{
       disc: number | null;
-      tracks: ScreenData["tracks"];
+      tracks: ScreenTrack[];
     }> = Array.from(discTracks, ([disc, tracks]) => ({ disc, tracks }));
 
     //? If we have only a single disc, don't render disc number.
@@ -192,11 +196,18 @@ function ScreenContents({
             />
           );
         } else if (type === "track") {
+          const extraArtists = (data.artists ?? []).filter(
+            (a) => !albumArtists.has(a),
+          );
+          let supporting = Seconds.toReadableTime(data.duration);
+          if (extraArtists.length > 0)
+            supporting += ` • ${extraArtists.join(", ")}`;
+
           return (
             <TrackItem
               id={data.id}
               label={data.name}
-              supporting={data.album ?? "—"}
+              supporting={supporting}
               artwork={null}
               Leading={<SequenceNumber value={data.track ?? "—"} />}
               onPress={() =>
