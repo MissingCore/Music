@@ -71,7 +71,7 @@ export const LocalMediaAlbumConnector = {
     return {
       ...album,
       ...agg,
-      year: formatYearRange(minYear, maxYear),
+      year: formatYearRange(minYear, maxYear, null),
       tracks: albumTracks,
       related: {
         artists: albumArtists,

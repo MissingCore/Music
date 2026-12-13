@@ -39,6 +39,10 @@ export default function Album({
   const { t } = useTranslation();
   const { error, data } = useAlbum(id);
 
+  const stats: string[] = [];
+  if (data?.year) stats.push(data.year);
+  if (data?.numTracks) stats.push(t("plural.track", { count: data.numTracks }));
+
   if (error)
     return (
       <GoBack message={t("template.notFound", { name: t("term.album") })} />
@@ -55,10 +59,7 @@ export default function Album({
             artwork={data.artwork}
             Description={
               <MediaListLayout.Metadata
-                stats={[
-                  data.year,
-                  t("plural.track", { count: data.numTracks }),
-                ].join(" • ")}
+                stats={stats.join(" • ")}
                 duration={data.totalDuration}
               />
             }

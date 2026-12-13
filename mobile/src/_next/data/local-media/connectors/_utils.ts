@@ -91,8 +91,14 @@ export function formatDisplayAlbum({
   return { id, name, artwork, year: formatYearRange(minYear, maxYear) };
 }
 
-export function formatYearRange(minYear: number, maxYear: number) {
-  if (minYear === -1) return "————";
+export function formatYearRange<
+  TFallback extends string | null | undefined = "————",
+>(
+  minYear: number,
+  maxYear: number,
+  fallback?: TFallback,
+): TFallback extends null ? string | null : string {
+  if (minYear === -1) return fallback === undefined ? "————" : fallback;
   if (minYear === maxYear) return `${maxYear}`;
   return `${minYear} - ${maxYear}`;
 }
