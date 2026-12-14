@@ -138,8 +138,8 @@ function ScreenContents({
       tracks: ScreenTrack[];
     }> = Array.from(discTracks, ([disc, tracks]) => ({ disc, tracks }));
 
-    //? If we have only a single disc, don't render disc number.
-    if (groups.length <= 1) {
+    //? If we only have "Disc 1", don't render disc number.
+    if (groups.length === 1 && groups[0]!.disc === 1) {
       const allTracks = [...(groups[0]?.tracks ?? []), ...ungroupedTracks];
       return allTracks.length > 0 ? [{ disc: null, tracks: allTracks }] : [];
     }
