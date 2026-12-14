@@ -184,18 +184,21 @@ export function Header(props: {
   const dimensions = useWindowDimensions();
   const source = usePlayFromSource();
   return (
-    <View
-      style={{ height: Math.min(400, dimensions.height, dimensions.width) }}
-      //? Extra `0.75` of negative margin needed due to how gap works with
-      //? LegendList (it adds `gap/2` padding on each side when `numColumns > 1`).
-      className="relative -mx-4.75 items-center justify-end overflow-hidden"
-    >
-      <Image source={getImageUri(props.artwork)} className="absolute inset-0" />
-      <TransitionGradient
-        easing
-        className="absolute inset-x-0 bottom-0 h-3/5"
-      />
-      <View className="w-full p-4">
+    <View>
+      <View
+        style={{ height: Math.min(400, dimensions.height, dimensions.width) }}
+        //? Extra `0.75` of negative margin needed due to how gap works with
+        //? LegendList (it adds `gap/2` padding on each side when `numColumns > 1`).
+        className="relative -mx-4.75 items-center justify-end px-4"
+      >
+        <Image
+          source={getImageUri(props.artwork)}
+          className="absolute inset-0"
+        />
+        <TransitionGradient
+          easing
+          className="absolute inset-x-0 -bottom-1 h-1/3"
+        />
         <Marquee center>
           <Text bold size="largeTitle">
             {props.title}
@@ -208,23 +211,23 @@ export function Header(props: {
           <Icon name="time" color="secondaryLabel" size={20} />
           <Text color="secondaryLabel">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
         </Marquee>
-        <View className="mt-4 w-full flex-row items-center justify-center gap-2">
-          <View className="size-full max-w-26 shrink-0 flex-row items-center justify-end gap-2">
-            {props.LeftActions}
-          </View>
-          <IconButton
-            accessibilityLabel={t("term.play")}
-            icon="play-filled"
-            onPress={() => PlaybackControls.playFromList({ source })}
-            disabled={!(props.playable ?? true)}
-            iconColor="background"
-            color="label"
-            filled
-            className="h-12 max-w-32 shrink grow disabled:opacity-50"
-          />
-          <View className="size-full max-w-26 shrink-0 flex-row items-center justify-start gap-2">
-            {props.RightActions}
-          </View>
+      </View>
+      <View className="w-full flex-row items-center justify-center gap-2 py-6">
+        <View className="size-full max-w-26 shrink-0 flex-row items-center justify-end gap-2">
+          {props.LeftActions}
+        </View>
+        <IconButton
+          accessibilityLabel={t("term.play")}
+          icon="play-filled"
+          onPress={() => PlaybackControls.playFromList({ source })}
+          disabled={!(props.playable ?? true)}
+          iconColor="background"
+          color="label"
+          filled
+          className="h-12 max-w-32 shrink grow disabled:opacity-50"
+        />
+        <View className="size-full max-w-26 shrink-0 flex-row items-center justify-start gap-2">
+          {props.RightActions}
         </View>
       </View>
     </View>
@@ -350,7 +353,7 @@ export function MixedList<TTrack extends MediaItem.DisplayTrack>({
               disabled={!data.enabled}
               className="-mx-4 flex-row items-center px-4 py-1.5"
             >
-              <Marquee wrapperClassName="grow-0">
+              <Marquee>
                 <Text bold size="title1">
                   {data.label}
                 </Text>
