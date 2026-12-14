@@ -56,12 +56,12 @@ export const LocalMediaAlbumConnector = {
       })
       .from(tracks)
       .where(eq(tracks.albumId, id))
-      .leftJoin(albums, eq(tracks.albumId, albums.id))
+      .innerJoin(albums, eq(tracks.albumId, albums.id))
       .orderBy(iAsc(tracks.disc), iAsc(tracks.track));
 
     //? 4. Get album artists.
     const albumArtists = await getArtistsWithArtwork()
-      .leftJoin(albumsToArtists, eq(artists.name, albumsToArtists.artistName))
+      .innerJoin(albumsToArtists, eq(artists.name, albumsToArtists.artistName))
       .where(eq(albumsToArtists.albumId, id))
       .orderBy(iAsc(artists.name));
 
