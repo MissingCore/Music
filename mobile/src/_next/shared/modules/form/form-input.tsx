@@ -239,6 +239,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
           <InputLabel label={label} className="mb-0" />
         </Marquee>
         <SwitchInput
+          accessibilityLabel={label}
           enabled={value}
           onPress={() => setField((prevValue) => !prevValue)}
           disabled={isSubmitting}
