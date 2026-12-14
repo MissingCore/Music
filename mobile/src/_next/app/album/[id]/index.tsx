@@ -67,12 +67,8 @@ export default function Album({
           <MediaListLayout.Header
             title={data.name}
             artwork={data.artwork}
-            Description={
-              <MediaListLayout.Metadata
-                stats={stats.join(" • ")}
-                duration={data.totalDuration}
-              />
-            }
+            stats={stats.join(" • ")}
+            duration={data.totalDuration}
             Actions={
               <MediaListLayout.ActionBar
                 playable={data.numTracks > 0}

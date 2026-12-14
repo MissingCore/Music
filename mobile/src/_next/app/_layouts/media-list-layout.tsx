@@ -170,7 +170,8 @@ function Scrollbar() {
 export function Header(props: {
   title: string;
   artwork: string | null;
-  Description: React.JSX.Element;
+  stats: string;
+  duration: number;
   Actions: React.JSX.Element;
 }) {
   const dimensions = useWindowDimensions();
@@ -192,23 +193,16 @@ export function Header(props: {
             {props.title}
           </Text>
         </Marquee>
-        {props.Description}
+        <Marquee center contentContainerClassName="flex-row items-center">
+          <Text color="secondaryLabel">{props.stats}</Text>
+          {/* Work around for RTL languages. */}
+          <Text color="secondaryLabel">{" • "}</Text>
+          <Icon name="time" color="secondaryLabel" size={20} />
+          <Text color="secondaryLabel">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
+        </Marquee>
         {props.Actions}
       </View>
     </View>
-  );
-}
-
-/** Some statistics about the media being displayed. */
-export function Metadata(props: { stats: string; duration: number }) {
-  return (
-    <Marquee center contentContainerClassName="flex-row items-center">
-      <Text color="secondaryLabel">{props.stats}</Text>
-      {/* Work around for RTL languages. */}
-      <Text color="secondaryLabel">{" • "}</Text>
-      <Icon name="time" color="secondaryLabel" size={20} />
-      <Text color="secondaryLabel">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
-    </Marquee>
   );
 }
 

@@ -54,12 +54,8 @@ export default function Genre({
           <MediaListLayout.Header
             title={data.name}
             artwork={data.artwork}
-            Description={
-              <MediaListLayout.Metadata
-                stats={t("plural.track", { count: data.numTracks })}
-                duration={data.totalDuration}
-              />
-            }
+            stats={t("plural.track", { count: data.numTracks })}
+            duration={data.totalDuration}
             Actions={
               <MediaListLayout.ActionBar
                 RightActions={[
