@@ -69,26 +69,22 @@ export default function Album({
             artwork={data.artwork}
             stats={stats.join(" • ")}
             duration={data.totalDuration}
-            Actions={
-              <MediaListLayout.ActionBar
-                playable={data.numTracks > 0}
-                LeftActions={[
-                  <Shuffle key="shuffle" />,
-                  <AlbumFavoriteButton key="favorite" id={id} />,
-                ]}
-                RightActions={[
-                  <MediaListLayout.EditAction
-                    key="edit"
-                    onPress={() => sheetRef.current?.present()}
-                  />,
-                  <MediaListLayout.AddToQueueAction
-                    key="add-to-queue"
-                    name={data.name}
-                    trackIds={data.tracks.map(({ id }) => id)}
-                  />,
-                ]}
-              />
-            }
+            playable={data.numTracks > 0}
+            LeftActions={[
+              <Shuffle key="shuffle" />,
+              <AlbumFavoriteButton key="favorite" id={id} />,
+            ]}
+            RightActions={[
+              <MediaListLayout.EditAction
+                key="edit"
+                onPress={() => sheetRef.current?.present()}
+              />,
+              <MediaListLayout.AddToQueueAction
+                key="add-to-queue"
+                name={data.name}
+                trackIds={data.tracks.map(({ id }) => id)}
+              />,
+            ]}
           />
         }
       />

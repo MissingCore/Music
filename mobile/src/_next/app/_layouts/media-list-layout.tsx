@@ -166,15 +166,23 @@ function Scrollbar() {
 //#endregion
 
 //#region Header
+type ActionSlot = [React.JSX.Element] | [React.JSX.Element, React.JSX.Element];
+
 /** Expressive header for content displayed on screen. */
 export function Header(props: {
   title: string;
   artwork: string | null;
+  // Metadata section
   stats: string;
   duration: number;
-  Actions: React.JSX.Element;
+  // Action section
+  playable: boolean;
+  LeftActions?: ActionSlot;
+  RightActions?: ActionSlot;
 }) {
+  const { t } = useTranslation();
   const dimensions = useWindowDimensions();
+  const source = usePlayFromSource();
   return (
     <View
       style={{ height: Math.min(400, dimensions.height, dimensions.width) }}
@@ -200,45 +208,30 @@ export function Header(props: {
           <Icon name="time" color="secondaryLabel" size={20} />
           <Text color="secondaryLabel">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
         </Marquee>
-        {props.Actions}
+        <View className="mt-4 w-full flex-row items-center justify-center gap-2">
+          <View className="size-full max-w-26 shrink-0 flex-row items-center justify-end gap-2">
+            {props.LeftActions}
+          </View>
+          <IconButton
+            accessibilityLabel={t("term.play")}
+            icon="play-filled"
+            onPress={() => PlaybackControls.playFromList({ source })}
+            disabled={!(props.playable ?? true)}
+            iconColor="background"
+            color="label"
+            filled
+            className="h-12 max-w-32 shrink grow disabled:opacity-50"
+          />
+          <View className="size-full max-w-26 shrink-0 flex-row items-center justify-start gap-2">
+            {props.RightActions}
+          </View>
+        </View>
       </View>
     </View>
   );
 }
 
-//#region Actions
-type ActionSlot = [React.JSX.Element] | [React.JSX.Element, React.JSX.Element];
-
-/** Actions displayed in `MediaListLayout.Header`. */
-export function ActionBar(props: {
-  playable?: boolean;
-  LeftActions?: ActionSlot;
-  RightActions?: ActionSlot;
-}) {
-  const { t } = useTranslation();
-  const source = usePlayFromSource();
-  return (
-    <View className="mt-4 w-full flex-row items-center justify-center gap-2">
-      <View className="size-full max-w-26 shrink-0 flex-row items-center justify-end gap-2">
-        {props.LeftActions}
-      </View>
-      <IconButton
-        accessibilityLabel={t("term.play")}
-        icon="play-filled"
-        onPress={() => PlaybackControls.playFromList({ source })}
-        disabled={!(props.playable ?? true)}
-        iconColor="background"
-        color="label"
-        filled
-        className="h-12 max-w-32 shrink grow disabled:opacity-50"
-      />
-      <View className="size-full max-w-26 shrink-0 flex-row items-center justify-start gap-2">
-        {props.RightActions}
-      </View>
-    </View>
-  );
-}
-
+//#region Pre-Built Actions
 /** Opens menu to select whether list should be played next or at the end of the current queue. */
 export function AddToQueueAction(props: {
   name: string;
