@@ -129,6 +129,48 @@ describe("FormProvider", () => {
     expect(result.current.isSubmitting).toBe(false);
   });
 
+  test("omits unchanged arrays when another field changes", async () => {
+    const arraySchema = v.object({
+      name: Validator.NonEmptyString,
+      artists: v.array(Validator.NonEmptyString),
+    });
+    type ArrayFormData = v.InferOutput<typeof arraySchema>;
+    const arrayInitData: ArrayFormData = {
+      name: "Initial",
+      artists: ["Artist A", "Artist B"],
+    };
+    const onSubmit = jest.fn();
+    const wrapper = function FormProviderWrapper({
+      children,
+    }: PropsWithChildren) {
+      return (
+        <FormProvider
+          schema={arraySchema}
+          initData={arrayInitData}
+          onSubmit={onSubmit}
+          promptUnsavedChanges={false}
+        >
+          {children}
+        </FormProvider>
+      );
+    };
+    const { result } = await renderHook(() => useFormContext<ArrayFormData>(), {
+      wrapper,
+    });
+
+    await act(async () => {
+      result.current.setFields({ name: "Updated" });
+    });
+    await act(async () => {
+      await result.current.onSubmit();
+    });
+
+    expect(onSubmit).toHaveBeenCalledWith(
+      { name: "Updated", artists: ["Artist A", "Artist B"] },
+      { name: "Updated" },
+    );
+  });
+
   test("resets data when the initial data changes", async () => {
     let currentInitData = initData;
     const wrapper = function FormProviderWrapper({
