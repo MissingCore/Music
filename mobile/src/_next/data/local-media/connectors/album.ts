@@ -17,8 +17,7 @@ import { getArtistsWithArtwork } from "~/db/queries/artist";
 import { AlbumArtistsKey } from "~/data/album/utils";
 
 import { iAsc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
-import { chunkArray } from "~/_next/shared/utils/object";
-import { isNumber } from "~/_next/shared/utils/validation";
+import { chunkArray, pickKeys } from "~/_next/shared/utils/object";
 import { Columns, formatYearRange } from "./_utils";
 import type { Connector } from "../../types";
 
@@ -128,9 +127,9 @@ export const LocalMediaAlbumConnector = {
 
     return db.transaction((tx) => {
       const {
-        artists: albumArtists,
-        year,
-        genres: trackGenres,
+        artists: albumArtists = [],
+        year = null,
+        genres: trackGenres = [],
         artwork: altArtwork,
         ...albumValues
       } = values;
@@ -150,11 +149,11 @@ export const LocalMediaAlbumConnector = {
 
       //? 1. First update year & genres on tracks (if specified) before we
       //? potentially merge the album with an existing album.
-      if (isNumber(year)) {
+      if (year !== null) {
         tx.update(tracks).set({ year }).where(eq(tracks.albumId, id)).run();
       }
 
-      if (Array.isArray(trackGenres) && trackGenres.length > 0) {
+      if (trackGenres.length > 0) {
         tx.insert(genres)
           .values(trackGenres.map((name) => ({ name })))
           .onConflictDoNothing()
@@ -172,9 +171,9 @@ export const LocalMediaAlbumConnector = {
 
       //? 2. Identify if we need to update the album.
       const albumContents = {
-        ...albumValues,
+        ...pickKeys(albumValues, ["name", "isEP", "isFavorite"]),
         altArtwork,
-        artistsKey: AlbumArtistsKey.from(albumArtists ?? []) || undefined,
+        artistsKey: AlbumArtistsKey.from(albumArtists) || undefined,
       } satisfies Partial<typeof albums.$inferInsert>;
       (Object.keys(albumContents) as Array<keyof typeof albumContents>).forEach(
         (key) => {
@@ -193,7 +192,7 @@ export const LocalMediaAlbumConnector = {
       try {
         tx.update(albums).set(albumContents).where(eq(albums.id, id)).run();
         //? If `artistsKey` changes, we need to update the relations.
-        if (!albumArtists || albumContents.artistsKey === undefined) return;
+        if (albumArtists.length === 0 || !albumContents.artistsKey) return;
         tx.insert(artists)
           .values(albumArtists.map((name) => ({ name })))
           .onConflictDoNothing()
