@@ -77,6 +77,11 @@ export function EditAlbumSheet(props: {
           throw err;
         }
       }}
+      //? Prevent duplicates.
+      onConstraints={({ artists, genres }) =>
+        artists.length === new Set(artists.map((a) => a.trim())).size &&
+        genres.length === new Set(genres.map((g) => g.trim())).size
+      }
     >
       <View className="flex-row items-center gap-4">
         <FormInput.Image />
