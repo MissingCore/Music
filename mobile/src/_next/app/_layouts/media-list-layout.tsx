@@ -373,7 +373,9 @@ export function MixedList<TTrack extends MediaItem.DisplayTrack>({
               label={data.name}
               supporting={data.year}
               artwork={data.artwork}
-              onPress={() => navigation.navigate("Album", { id: data.id })}
+              onPress={() =>
+                navigation.navigate("Album", { id: data.id }, { pop: true })
+              }
             />
           );
         } else if (type === "artist") {
@@ -381,7 +383,9 @@ export function MixedList<TTrack extends MediaItem.DisplayTrack>({
             <ImageCard
               label={data.name}
               artwork={data.artwork}
-              onPress={() => navigation.navigate("Artist", { id: data.id })}
+              onPress={() =>
+                navigation.navigate("Artist", { id: data.id }, { pop: true })
+              }
               fallback="face"
               squircle
             />
@@ -406,7 +410,9 @@ export function MixedList<TTrack extends MediaItem.DisplayTrack>({
                 <ChipButton
                   key={genre}
                   label={genre}
-                  onPress={() => navigation.navigate("Genre", { id: genre })}
+                  onPress={() =>
+                    navigation.navigate("Genre", { id: genre }, { pop: true })
+                  }
                 />
               ))}
             </View>
