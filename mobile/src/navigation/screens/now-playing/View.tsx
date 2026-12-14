@@ -148,12 +148,15 @@ function Metadata({ track }: { track: Track }) {
 
 //#region Playback Controls
 function PlaybackControls() {
+  const buttonSize = usePreferenceStore((s) =>
+    s.largeNowPlayingButtons ? "xl" : undefined,
+  );
   return (
     <View className="mx-auto w-full max-w-96 flex-row items-center justify-between gap-2 rtl:flex-row-reverse">
       <ShuffleButton />
-      <PreviousButton />
-      <PlayToggleButton />
-      <NextButton />
+      <PreviousButton size={buttonSize} />
+      <PlayToggleButton size={buttonSize} />
+      <NextButton size={buttonSize} />
       <RepeatButton />
     </View>
   );

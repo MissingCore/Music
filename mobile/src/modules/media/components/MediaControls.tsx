@@ -44,7 +44,7 @@ export function ShuffleButton({ size = "lg" }: { size?: ButtonSize }) {
 }
 
 /** Toggles whether we're playing or not. */
-export function PlayToggleButton() {
+export function PlayToggleButton({ size = "lg" }: { size?: ButtonSize }) {
   const { t } = useTranslation();
   const isPlaying = usePlaybackStore((s) => s.isPlaying);
   return (
@@ -52,10 +52,10 @@ export function PlayToggleButton() {
       icon={isPlaying ? "pause-filled" : "play-arrow-filled"}
       accessibilityLabel={t(`term.${isPlaying ? "pause" : "play"}`)}
       onPress={() => PlaybackControls.playToggle()}
-      className={cn("bg-primary px-6 py-2", {
+      className={cn("bg-primary px-6", {
         "bg-surfaceContainerHigh": isPlaying,
       })}
-      size="lg"
+      size={size}
       rippleColor={isPlaying ? "surfaceContainerHighest" : "primaryDim"}
       _iconColor="onPrimary"
     />

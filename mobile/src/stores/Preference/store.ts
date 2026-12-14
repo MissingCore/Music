@@ -139,6 +139,7 @@ export const preferenceStore = createPersistedStore<PreferenceStore>(
     opaqueColors: false,
     mediaStoreScanner: false,
     queueAwareNext: false,
+    largeNowPlayingButtons: false,
   }),
   {
     name: "music::user-preferences",

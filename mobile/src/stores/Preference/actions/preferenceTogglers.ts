@@ -18,6 +18,7 @@ type ToggleableKey =
   | "checkForUpdates"
   | "dragClearPlayback"
   | "insertAtEndOfPlaylist"
+  | "largeNowPlayingButtons"
   | "quickAddQueue"
   | "quickFavorite"
   | "mediaStoreScanner"
