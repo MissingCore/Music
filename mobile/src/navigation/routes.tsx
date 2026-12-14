@@ -33,7 +33,6 @@ import Genre from "~/_next/app/genre/[id]";
 import { genreQuery } from "~/_next/app/genre/[id]/_loader";
 
 import Home from "./screens/HomeView";
-import ModifyAlbum from "./screens/albums/ModifyView";
 import Albums from "./screens/albums/View";
 import Artists from "./screens/artists/View";
 import Folders from "./screens/folders/View";
@@ -365,10 +364,6 @@ export const RootStack = createNativeStackNavigator({
     Font: FontScreenGroup,
     Form: {
       screens: {
-        ModifyAlbum: {
-          screen: ModifyAlbum,
-          options: { title: "form.edit" },
-        },
         CreatePlaylist: {
           screen: CreatePlaylist,
           options: { title: "form.create" },
