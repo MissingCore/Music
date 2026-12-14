@@ -23,5 +23,7 @@ export type AlbumSummary = {
   trackCount: number;
   isEP: boolean;
   /** Name of track in album. For singles, we'll display this instead. */
-  alias: string | null;
+  nameAlias: string | null;
+  /** Name of artist of track in album. For singles, we'll display this instead. */
+  artistAlias: string | null;
 };

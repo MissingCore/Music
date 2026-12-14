@@ -108,7 +108,8 @@ export async function getAlbumsSummary<
       duration: sum(orderedAlbumTracks.duration),
       addedTime: max(orderedAlbumTracks.addedTime),
       trackCount: count(orderedAlbumTracks.id),
-      alias: min(orderedAlbumTracks.name),
+      nameAlias: min(orderedAlbumTracks.name),
+      artistAlias: min(orderedAlbumTracks.artists),
       //! This field is "hacked" in.
       ...(withTracks
         ? {
@@ -134,13 +135,25 @@ export async function getAlbumsSummary<
     .orderBy(iAsc(albums.name), iAsc(albums.artistsKey));
 
   return results
-    .map(({ tracks, ...album }) => ({
-      ...album,
-      artistName: AlbumArtistsKey.toString(album.artistsKey),
-      duration: Number(album.duration) || 0,
-      addedTime: album.addedTime ?? -1,
-      ...(withTracks ? { tracks: parseAlbumTracks(tracks) } : {}),
-    }))
+    .map(({ tracks, artistAlias: unprocessedArtistAlias, ...album }) => {
+      let artistAlias: string | null = null;
+      try {
+        if (unprocessedArtistAlias !== null) {
+          const res = JSON.parse(unprocessedArtistAlias);
+          if (Array.isArray(res) && res.length > 0)
+            artistAlias = res.join(", ");
+        }
+      } catch {}
+
+      return {
+        ...album,
+        artistName: AlbumArtistsKey.toString(album.artistsKey),
+        duration: Number(album.duration) || 0,
+        addedTime: album.addedTime ?? -1,
+        artistAlias,
+        ...(withTracks ? { tracks: parseAlbumTracks(tracks) } : {}),
+      };
+    })
     .sort((a, b) => a.name.localeCompare(b.name)) as TWithTracks extends true
     ? Array<AlbumSummary & { tracks: CommonTrack[] }>
     : AlbumSummary[];

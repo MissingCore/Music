@@ -34,7 +34,11 @@ export default function Albums() {
         })
         .map((al) => {
           if (al.trackCount !== 1) return al;
-          return { ...al, name: al.alias ?? al.name };
+          return {
+            ...al,
+            name: al.nameAlias ?? al.name,
+            artistName: al.artistAlias ?? al.artistName,
+          };
         })
         .sort((a, b) => a.name.localeCompare(b.name)),
     [data, minAlbumLength, showSingles, showEPs, showAlbums],
