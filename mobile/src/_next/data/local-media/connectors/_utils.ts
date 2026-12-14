@@ -90,6 +90,18 @@ export function formatDisplayAlbum({
   Record<"minYear" | "maxYear", number>): MediaItem.DisplayAlbum {
   return { id, name, artwork, year: formatYearRange(minYear, maxYear) };
 }
+
+export function formatYearRange<
+  TFallback extends string | null | undefined = "————",
+>(
+  minYear: number,
+  maxYear: number,
+  fallback?: TFallback,
+): TFallback extends null ? string | null : string {
+  if (minYear === -1) return fallback === undefined ? "————" : fallback;
+  if (minYear === maxYear) return `${maxYear}`;
+  return `${minYear} - ${maxYear}`;
+}
 //#endregion
 
 //#region Reusable Implementations
@@ -154,13 +166,5 @@ export function updateCategory(
       tx.insert(trackRelSchema).values(chunk).onConflictDoNothing().run(),
     );
   });
-}
-//#endregion
-
-//#region Internal Utils
-function formatYearRange(minYear: number, maxYear: number) {
-  if (minYear === -1) return "————";
-  if (minYear === maxYear) return `${maxYear}`;
-  return `${minYear} - ${maxYear}`;
 }
 //#endregion

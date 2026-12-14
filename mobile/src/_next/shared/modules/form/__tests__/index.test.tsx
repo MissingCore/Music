@@ -11,6 +11,7 @@ import {
   useFormContext,
   useSubmitAction,
 } from "..";
+import { Validator } from "../tokens";
 
 const mockGoBack = jest.fn();
 
@@ -20,7 +21,7 @@ jest.mock("@react-navigation/native", () => ({
 }));
 
 const schema = v.object({
-  name: v.pipe(v.string(), v.trim(), v.minLength(1)),
+  name: Validator.NonEmptyString,
   count: v.number(),
 });
 
@@ -126,6 +127,48 @@ describe("FormProvider", () => {
       { name: "Updated" },
     );
     expect(result.current.isSubmitting).toBe(false);
+  });
+
+  test("omits unchanged arrays when another field changes", async () => {
+    const arraySchema = v.object({
+      name: Validator.NonEmptyString,
+      artists: v.array(Validator.NonEmptyString),
+    });
+    type ArrayFormData = v.InferOutput<typeof arraySchema>;
+    const arrayInitData: ArrayFormData = {
+      name: "Initial",
+      artists: ["Artist A", "Artist B"],
+    };
+    const onSubmit = jest.fn();
+    const wrapper = function FormProviderWrapper({
+      children,
+    }: PropsWithChildren) {
+      return (
+        <FormProvider
+          schema={arraySchema}
+          initData={arrayInitData}
+          onSubmit={onSubmit}
+          promptUnsavedChanges={false}
+        >
+          {children}
+        </FormProvider>
+      );
+    };
+    const { result } = await renderHook(() => useFormContext<ArrayFormData>(), {
+      wrapper,
+    });
+
+    await act(async () => {
+      result.current.setFields({ name: "Updated" });
+    });
+    await act(async () => {
+      await result.current.onSubmit();
+    });
+
+    expect(onSubmit).toHaveBeenCalledWith(
+      { name: "Updated", artists: ["Artist A", "Artist B"] },
+      { name: "Updated" },
+    );
   });
 
   test("resets data when the initial data changes", async () => {

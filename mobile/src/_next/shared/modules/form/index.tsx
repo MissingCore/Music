@@ -50,6 +50,9 @@ type FormState<TData extends Record<string, any>> = {
   /** Partially update some fields in `data`. Under the hood, the previous state is spread. */
   setFields: Dispatch<Partial<TData> | ((prevState: TData) => Partial<TData>)>;
 
+  /** Resets the internally tracked data to `initData`. */
+  reset: VoidFunction;
+
   hasChanged: boolean;
   passedConstraints: boolean;
   canSubmit: boolean;
@@ -186,8 +189,16 @@ export function FormProvider<TSchema extends v.ObjectSchema<any, any>>(
         parsedData.output,
         Object.keys(parsedData.output).reduce(
           (prev, key: keyof v.InferOutput<TSchema>) => {
-            if (initData.current[key] !== parsedData.output[key])
-              prev[key] = parsedData.output[key];
+            const initialValue = initData.current[key];
+            const outputValue = parsedData.output[key];
+            const hasChanged =
+              Array.isArray(initialValue) && Array.isArray(outputValue)
+                ? initialValue.length !== outputValue.length ||
+                  (initialValue as string[]).some(
+                    (value, index) => value !== outputValue[index],
+                  )
+                : initialValue !== outputValue;
+            if (hasChanged) prev[key] = outputValue;
             return prev;
           },
           {} as Partial<v.InferOutput<TSchema>>,
@@ -204,12 +215,15 @@ export function FormProvider<TSchema extends v.ObjectSchema<any, any>>(
     setData(initData.current);
   }, [navigation]);
 
+  const reset = useCallback(() => setData(initData.current), []);
+
   return (
     <FormStateContext
       value={{
         data,
         setField: setData,
         setFields,
+        reset,
         hasChanged,
         passedConstraints,
         canSubmit,

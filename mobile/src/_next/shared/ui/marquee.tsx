@@ -82,12 +82,13 @@ export function Marquee(props: MarqueeProps) {
       //? Our prior `Marquee` implementation's `onLayout` on the `ScrollView`
       //? only re-fired due to styling on the gradients being re-calculated.
       key={String(recalculateLayout)}
-      className={cn("shrink grow", props.wrapperClassName)}
+      className={cn("shrink", props.wrapperClassName)}
     >
       <ScrollView
         onLayout={(e) => containerWidth.set(e.nativeEvent.layout.width)}
         horizontal
         scrollEnabled={false}
+        className="grow-0"
         contentContainerClassName={cn("grow items-center", {
           "justify-center": props.center,
         })}

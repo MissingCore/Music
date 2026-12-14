@@ -24,6 +24,8 @@ import { StyleSheet } from "react-native";
 import { PortalHost as TeleportHost } from "react-native-teleport";
 
 import { MediaOverlayProvider } from "~/_next/features/media/modules/overlay";
+import Album from "~/_next/app/album/[id]";
+import { albumQuery } from "~/_next/app/album/[id]/_loader";
 import Artist from "~/_next/app/artist/[id]";
 import { artistQuery } from "~/_next/app/artist/[id]/_loader";
 import ArtistTopTracks from "~/_next/app/artist/[id]/top-tracks";
@@ -31,8 +33,6 @@ import Genre from "~/_next/app/genre/[id]";
 import { genreQuery } from "~/_next/app/genre/[id]/_loader";
 
 import Home from "./screens/HomeView";
-import Album from "./screens/albums/CurrentView";
-import ModifyAlbum from "./screens/albums/ModifyView";
 import Albums from "./screens/albums/View";
 import Artists from "./screens/artists/View";
 import Folders from "./screens/folders/View";
@@ -328,7 +328,12 @@ export const RootStack = createNativeStackNavigator({
       screenOptions: { headerShown: false },
       screens: {
         Playlist,
-        Album,
+        Album: createNativeStackScreen({
+          screen: Album,
+          UNSTABLE_loader: async ({ params }) => {
+            await ensureQueryData(albumQuery(params.id));
+          },
+        }),
         Artist: createNativeStackScreen({
           screen: Artist,
           UNSTABLE_loader: async ({ params }) => {
@@ -359,10 +364,6 @@ export const RootStack = createNativeStackNavigator({
     Font: FontScreenGroup,
     Form: {
       screens: {
-        ModifyAlbum: {
-          screen: ModifyAlbum,
-          options: { title: "form.edit" },
-        },
         CreatePlaylist: {
           screen: CreatePlaylist,
           options: { title: "form.create" },

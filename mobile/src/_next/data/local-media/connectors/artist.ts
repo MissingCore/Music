@@ -8,7 +8,6 @@ import {
   albums,
   albumsToArtists,
   artists,
-  genres,
   tracks,
   tracksPlayEvents,
   tracksToArtists,
@@ -154,16 +153,14 @@ export const LocalMediaArtistConnector = {
 
     //? 7. Get the genres the artist has released music for.
     const artistGenres = await db
-      .select({ name: genres.name })
+      .selectDistinct({ name: tracksToGenres.genreName })
       .from(tracksToArtists)
       .innerJoin(
         tracksToGenres,
         eq(tracksToArtists.trackId, tracksToGenres.trackId),
       )
-      .innerJoin(genres, eq(tracksToGenres.genreName, genres.name))
       .where(eq(tracksToArtists.artistName, id))
-      .groupBy(genres.name)
-      .orderBy(iAsc(genres.name));
+      .orderBy(iAsc(tracksToGenres.genreName));
 
     return {
       ...artist,

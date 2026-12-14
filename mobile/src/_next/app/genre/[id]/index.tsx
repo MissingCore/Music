@@ -44,29 +44,25 @@ export default function Genre({
   return (
     <AdaptiveLayout artwork={data.artwork}>
       <MediaListLayout.Accessories searchEnabled />
-      <EditGenreSheet ref={sheetRef} name={data.name} artwork={data.artwork} />
+      <EditGenreSheet
+        ref={sheetRef}
+        _ctx={{ id, name: data.name, artwork: data.artwork }}
+      />
       <ScreenContents
         topTracks={data.topTracks}
         Header={
           <MediaListLayout.Header
             title={data.name}
             artwork={data.artwork}
-            Description={
-              <MediaListLayout.Metadata
-                stats={t("plural.track", { count: data.numTracks })}
-                duration={data.totalDuration}
-              />
-            }
-            Actions={
-              <MediaListLayout.ActionBar
-                RightActions={[
-                  <MediaListLayout.EditAction
-                    key="edit"
-                    onPress={() => sheetRef.current?.present()}
-                  />,
-                ]}
-              />
-            }
+            stats={t("plural.track", { count: data.numTracks })}
+            duration={data.totalDuration}
+            playable={data.numTracks > 0}
+            RightActions={[
+              <MediaListLayout.EditAction
+                key="edit"
+                onPress={() => sheetRef.current?.present()}
+              />,
+            ]}
           />
         }
       />

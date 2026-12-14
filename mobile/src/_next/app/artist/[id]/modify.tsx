@@ -14,24 +14,25 @@ import { clearAllQueries } from "~/lib/react-query";
 import { LocalMediaAdapter } from "~/_next/data/local-media";
 import { createTypedFormInputs } from "~/_next/shared/modules/form/form-input";
 import { FormSheet } from "~/_next/shared/modules/form/form-sheet";
+import { Validator } from "~/_next/shared/modules/form/tokens";
 import { Hint } from "~/_next/shared/ui/hint";
 import type { SheetRef } from "~/_next/shared/ui/overlay/sheet";
 
 const ArtistFormSchema = v.object({
   // Context
-  initArtwork: v.nullable(v.string()),
+  initArtwork: Validator.NullableString,
   // Actual Fields
-  name: v.pipe(v.string(), v.trim(), v.minLength(1)),
-  artwork: v.nullable(v.string()),
+  name: Validator.NonEmptyString,
+  artwork: Validator.NullableString,
 });
 
-const FormInput =
-  createTypedFormInputs<v.InferOutput<typeof ArtistFormSchema>>();
+type ArtistForm = v.InferOutput<typeof ArtistFormSchema>;
+
+const FormInput = createTypedFormInputs<ArtistForm>();
 
 export function EditArtistSheet(props: {
   ref: SheetRef;
-  name: string;
-  artwork: string | null;
+  _ctx: Omit<ArtistForm, "initArtwork"> & { id: string };
 }) {
   const { t } = useTranslation();
   const navigation = useNavigation("Artist");
@@ -41,19 +42,19 @@ export function EditArtistSheet(props: {
       label={t("form.edit")}
       schema={ArtistFormSchema}
       initData={{
-        initArtwork: props.artwork,
-        name: props.name,
-        artwork: props.artwork,
+        initArtwork: props._ctx.artwork,
+        name: props._ctx.name,
+        artwork: props._ctx.artwork,
       }}
       onSubmit={async (_, changes) => {
         try {
-          await LocalMediaAdapter.artist.update(props.name, changes);
+          await LocalMediaAdapter.artist.update(props._ctx.id, changes);
 
           clearAllQueries();
           props.ref.current?.dismiss();
           if (changes.name) {
             await Resynchronize.onRename({
-              oldSource: { type: "artist", id: props.name },
+              oldSource: { type: "artist", id: props._ctx.id },
               newSource: { type: "artist", id: changes.name },
             });
             const { activeTrack } = playbackStore.getState();

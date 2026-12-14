@@ -6,8 +6,6 @@ import { useState } from "react";
 import { useWindowDimensions } from "react-native";
 
 import { queries as q } from "~/data/keyStore";
-import { updateAlbum } from "~/data/album/api";
-import { useAlbum } from "~/data/album/queries";
 import { updatePlaylist } from "~/data/playlist/api";
 import { usePlaylist } from "~/data/playlist/queries";
 import { updateTrack } from "~/data/track/api";
@@ -24,25 +22,6 @@ import { MediaImage } from "~/modules/media/components/MediaImage";
 import type { MediaType } from "~/stores/Playback/types";
 
 type ArtworkSheetProps = { id: string; ref: TrueSheetRef };
-
-/** Sheet allowing us to change the artwork of an album. */
-export function AlbumArtworkSheet({ id, ref }: ArtworkSheetProps) {
-  const { data } = useAlbum(id);
-  return (
-    <DetachedSheet ref={ref} contentContainerClassName="items-center">
-      <BaseArtworkSheetContent
-        type="album"
-        imageSource={data?.artwork ?? null}
-        onUpdateArtwork={(altArtwork) => updateAlbum(id, { altArtwork })}
-        onSuccess={async () => {
-          clearAllQueries();
-          await Resynchronize.onActiveTrack({ type: "album", id });
-        }}
-        disabled={data?.altArtwork === null}
-      />
-    </DetachedSheet>
-  );
-}
 
 /** Sheet allowing us to change the artwork of a playlist. */
 export function PlaylistArtworkSheet({ id, ref }: ArtworkSheetProps) {

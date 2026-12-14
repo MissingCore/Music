@@ -33,7 +33,7 @@ export function TextInput({ className, style, ...props }: InputProps) {
       //  - https://github.com/facebook/react-native/pull/48523
       //  - https://github.com/facebook/react-native/issues/50692
       className={cn(
-        "px-3 py-2 text-body",
+        "shrink px-3 py-2 text-body",
         { "opacity-25": props.editable === false },
         className,
       )}

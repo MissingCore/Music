@@ -32,6 +32,10 @@ export namespace MediaItem {
     album: string | null;
     /** List of artist names (sorted). */
     artists: string[] | null;
+
+    duration?: number;
+    disc?: number | null;
+    track?: number | null;
   }
   //#endregion
 
@@ -57,6 +61,25 @@ export namespace MediaItem {
 }
 
 export namespace Connector {
+  export interface Album {
+    /** Get information about this album. */
+    get(id: string): Promise<
+      MediaItem.MediaListBase & {
+        isEP: boolean;
+        year: string | null;
+        tracks: MediaItem.DisplayTrack[];
+
+        related: {
+          artists: MediaItem.SchemaBase[];
+          genres: string[];
+        };
+      }
+    >;
+
+    /** Return a list of track ids (sorted by disc + track numbers). */
+    getTrackIds(id: string): Promise<string[]>;
+  }
+
   export interface Artist {
     /** Get information about this artist (including discography). */
     get(id: string): Promise<
@@ -108,11 +131,13 @@ export namespace Connector {
 }
 
 export interface Adapter<
+  TAlbumConnector extends Connector.Album = Connector.Album,
   TArtistConnector extends Connector.Artist = Connector.Artist,
   TGenreConnector extends Connector.Genre = Connector.Genre,
   TPlaylistConnector extends Connector.Playlist = Connector.Playlist,
   TTrackConnector extends Connector.Track = Connector.Track,
 > {
+  album: TAlbumConnector;
   artist: TArtistConnector;
   genre: TGenreConnector;
   playlist: TPlaylistConnector;

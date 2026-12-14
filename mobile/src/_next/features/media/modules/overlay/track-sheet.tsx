@@ -165,6 +165,7 @@ function ArtistsLink({ data: { artists } }: { data: MediaItem.Track }) {
               Leading={
                 <Avatar
                   src={artwork}
+                  fallback="face"
                   className="m-0.5 mr-0 size-9 rounded-full"
                 />
               }
@@ -290,7 +291,7 @@ function Metadata({
       </Marquee>
       <Divider />
       <View className="flex-row items-center gap-2">
-        <Marquee>
+        <Marquee wrapperClassName="grow">
           <Text size="caption1">{uri}</Text>
         </Marquee>
         {isString(metadata?.format) ? (

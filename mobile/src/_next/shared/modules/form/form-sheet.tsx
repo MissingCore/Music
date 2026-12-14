@@ -6,7 +6,12 @@ import { View } from "react-native";
 import type * as v from "valibot";
 
 import type { FormProviderArguments } from ".";
-import { FormProvider, useBackAction, useSubmitAction } from ".";
+import {
+  FormProvider,
+  useBackAction,
+  useFormContext,
+  useSubmitAction,
+} from ".";
 
 import { IconButton } from "../../ui/button/icon-button";
 import { Marquee } from "../../ui/marquee";
@@ -19,26 +24,40 @@ export function FormSheet<TSchema extends v.ObjectSchema<any, any>>({
   label,
   children,
   ...props
-}: {
-  ref: SheetRef;
-  label: string;
-  children: React.ReactNode;
-} & Omit<FormProviderArguments<TSchema>, "handleGoBack">) {
+}: Omit<FormProviderArguments<TSchema>, "handleGoBack"> &
+  Omit<RenderedSheetProps, "setVisibility">) {
   const [presented, setPresented] = useState(false);
   return (
     <FormProvider
       {...props}
       handleGoBack={presented ? () => ref.current?.dismiss() : undefined}
     >
-      <ScrollableSheet
-        ref={ref}
-        dismissible={false}
-        setVisibility={setPresented}
-        header={<FormSheetHeader label={label} />}
-      >
+      <RenderedSheet ref={ref} label={label} setVisibility={setPresented}>
         {children}
-      </ScrollableSheet>
+      </RenderedSheet>
     </FormProvider>
+  );
+}
+
+interface RenderedSheetProps {
+  ref: SheetRef;
+  label: string;
+  setVisibility: (visible: boolean) => void;
+  children: React.ReactNode;
+}
+
+function RenderedSheet(props: RenderedSheetProps) {
+  const { reset } = useFormContext();
+  return (
+    <ScrollableSheet
+      ref={props.ref}
+      dismissible={false}
+      setVisibility={props.setVisibility}
+      header={<FormSheetHeader label={props.label} />}
+      onCleanup={reset}
+    >
+      {props.children}
+    </ScrollableSheet>
   );
 }
 
@@ -47,11 +66,11 @@ function FormSheetHeader({ label }: { label: string }) {
   const submitAction = useSubmitAction();
   return (
     <View className="flex-row items-center justify-between p-2 pb-0">
-      <IconButton {...backAction} className="disabled:opacity-25" />
+      <IconButton {...backAction} />
       <Marquee center>
         <Text bold>{label}</Text>
       </Marquee>
-      <IconButton {...submitAction} className="disabled:opacity-25" />
+      <IconButton {...submitAction} />
     </View>
   );
 }

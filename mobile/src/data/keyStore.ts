@@ -6,7 +6,7 @@ import { ne } from "drizzle-orm";
 
 import { playlists } from "~/db/schema";
 
-import { getAlbum, getAlbumsSummary } from "./album/api";
+import { getAlbumsSummary } from "./album/api";
 import { getArtistsSummary } from "./artist/api";
 import { getFavoriteLists } from "./favorite/api";
 import { getGenresSummary } from "./genre/api";
@@ -32,12 +32,6 @@ export const queries = {
       return queryOptions({
         queryKey: [...this._def, "all"],
         queryFn: () => getAlbumsSummary(),
-      });
-    },
-    detail(albumId: string) {
-      return queryOptions({
-        queryKey: [...this._def, "detail", albumId],
-        queryFn: () => getAlbum(albumId),
       });
     },
   },
