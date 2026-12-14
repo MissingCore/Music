@@ -133,6 +133,10 @@ export const AppCleanUp = {
       .filter(({ tracksToGenres }) => tracksToGenres.length === 0)
       .map(({ name }) => name);
     await db.delete(genres).where(inArray(genres.name, unusedGenres));
+
+    console.log(
+      `Deleted ${unusedAlbumIds.length} unlinked albums, ${unusedArtistNames.length} unlinked artists, and ${unusedGenres.length} unlinked genres.`,
+    );
   },
 
   /**

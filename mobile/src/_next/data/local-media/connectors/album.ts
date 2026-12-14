@@ -115,7 +115,7 @@ export const LocalMediaAlbumConnector = {
       isEP: boolean;
       isFavorite: boolean;
       /** Overrides track `year` value. */
-      year: number;
+      year: number | null;
       /** Overrides track `genre` relations. */
       genres: string[];
     }>,

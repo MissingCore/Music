@@ -2,19 +2,22 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { toast } from "@missingcore/ui/toast";
+import { useNavigation } from "@react-navigation/native";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import * as v from "valibot";
 
+import { Resynchronize } from "~/stores/Playback/actions";
+
 import { clearAllQueries } from "~/lib/react-query";
+import { AppCleanUp } from "~/modules/startup/scanning/core/cleanup";
+import { LocalMediaAdapter } from "~/_next/data/local-media";
 import { createTypedFormInputs } from "~/_next/shared/modules/form/form-input";
 import { FormSheet } from "~/_next/shared/modules/form/form-sheet";
 import { Validator } from "~/_next/shared/modules/form/tokens";
 import { Divider } from "~/_next/shared/ui/divider";
 import { Hint } from "~/_next/shared/ui/hint";
 import type { SheetRef } from "~/_next/shared/ui/overlay/sheet";
-
-import { wait } from "~/_next/shared/utils/promise";
 
 const AlbumFormSchema = v.object({
   // Context
@@ -34,12 +37,14 @@ const FormInput =
 
 export function EditAlbumSheet(props: {
   ref: SheetRef;
+  id: string;
   name: string;
   artwork: string | null;
   artists: string[];
   isEP: boolean;
 }) {
   const { t } = useTranslation();
+  const navigation = useNavigation("Album");
   return (
     <FormSheet
       ref={props.ref}
@@ -54,11 +59,19 @@ export function EditAlbumSheet(props: {
         year: null,
         genres: [],
       }}
-      onSubmit={async (_, _changes) => {
+      onSubmit={async (_, changes) => {
         try {
-          await wait(2000);
+          const newAlbumId = await LocalMediaAdapter.album.update(
+            props.id,
+            changes,
+          );
+
           clearAllQueries();
           props.ref.current?.dismiss();
+          if (newAlbumId) navigation.setParams({ id: newAlbumId });
+
+          await Resynchronize.onActiveTrack({ type: "album", id: props.id });
+          await AppCleanUp.media();
         } catch (err) {
           toast.tError("err.flow.generic.title");
           throw err;
