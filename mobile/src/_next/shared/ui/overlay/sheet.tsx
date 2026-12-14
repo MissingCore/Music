@@ -81,6 +81,7 @@ export function Sheet(props: SheetProps) {
         detents={["auto"]}
         dismissible={props.dismissible}
         scrollableRef={scrollableRef}
+        scrollableOptions={{ keyboardScrollOffset: 16 }}
 
         onWillPresent={() => props.setVisibility?.(true)}
         onDidDismiss={() => {
