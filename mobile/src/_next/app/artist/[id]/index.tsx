@@ -38,7 +38,10 @@ export default function Artist({
   return (
     <AdaptiveLayout artwork={data.artwork}>
       <MediaListLayout.Accessories />
-      <EditArtistSheet ref={sheetRef} name={data.name} artwork={data.artwork} />
+      <EditArtistSheet
+        ref={sheetRef}
+        _ctx={{ id, name: data.name, artwork: data.artwork }}
+      />
       <ScreenContents
         discography={data.discography}
         related={data.related}

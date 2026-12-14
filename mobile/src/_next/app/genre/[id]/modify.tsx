@@ -24,13 +24,13 @@ const GenreFormSchema = v.object({
   artwork: Validator.NullableString,
 });
 
-const FormInput =
-  createTypedFormInputs<v.InferOutput<typeof GenreFormSchema>>();
+type GenreForm = v.InferOutput<typeof GenreFormSchema>;
+
+const FormInput = createTypedFormInputs<GenreForm>();
 
 export function EditGenreSheet(props: {
   ref: SheetRef;
-  name: string;
-  artwork: string | null;
+  _ctx: Omit<GenreForm, "initArtwork"> & { id: string };
 }) {
   const { t } = useTranslation();
   const navigation = useNavigation("Genre");
@@ -40,19 +40,19 @@ export function EditGenreSheet(props: {
       label={t("form.edit")}
       schema={GenreFormSchema}
       initData={{
-        initArtwork: props.artwork,
-        name: props.name,
-        artwork: props.artwork,
+        initArtwork: props._ctx.artwork,
+        name: props._ctx.name,
+        artwork: props._ctx.artwork,
       }}
       onSubmit={async (_, changes) => {
         try {
-          await LocalMediaAdapter.genre.update(props.name, changes);
+          await LocalMediaAdapter.genre.update(props._ctx.id, changes);
 
           clearAllQueries();
           props.ref.current?.dismiss();
           if (changes.name) {
             await Resynchronize.onRename({
-              oldSource: { type: "genre", id: props.name },
+              oldSource: { type: "genre", id: props._ctx.id },
               newSource: { type: "genre", id: changes.name },
             });
 

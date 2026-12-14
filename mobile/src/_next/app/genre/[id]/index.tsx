@@ -44,7 +44,10 @@ export default function Genre({
   return (
     <AdaptiveLayout artwork={data.artwork}>
       <MediaListLayout.Accessories searchEnabled />
-      <EditGenreSheet ref={sheetRef} name={data.name} artwork={data.artwork} />
+      <EditGenreSheet
+        ref={sheetRef}
+        _ctx={{ id, name: data.name, artwork: data.artwork }}
+      />
       <ScreenContents
         topTracks={data.topTracks}
         Header={

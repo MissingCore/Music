@@ -52,11 +52,13 @@ export default function Album({
       <MediaListLayout.Accessories />
       <EditAlbumSheet
         ref={sheetRef}
-        id={id}
-        name={data.name}
-        artwork={data.artwork}
-        artists={data.related.artists.map((a) => a.name)}
-        isEP={data.isEP}
+        _ctx={{
+          id,
+          name: data.name,
+          artwork: data.artwork,
+          artists: data.related.artists.map((a) => a.name),
+          isEP: data.isEP,
+        }}
       />
       <ScreenContents
         tracks={data.tracks}

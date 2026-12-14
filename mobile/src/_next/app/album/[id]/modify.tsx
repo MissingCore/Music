@@ -32,16 +32,13 @@ const AlbumFormSchema = v.object({
   genres: v.array(Validator.NonEmptyString),
 });
 
-const FormInput =
-  createTypedFormInputs<v.InferOutput<typeof AlbumFormSchema>>();
+type AlbumForm = v.InferOutput<typeof AlbumFormSchema>;
+
+const FormInput = createTypedFormInputs<AlbumForm>();
 
 export function EditAlbumSheet(props: {
   ref: SheetRef;
-  id: string;
-  name: string;
-  artwork: string | null;
-  artists: string[];
-  isEP: boolean;
+  _ctx: Omit<AlbumForm, "initArtwork" | "year" | "genres"> & { id: string };
 }) {
   const { t } = useTranslation();
   const navigation = useNavigation("Album");
@@ -51,18 +48,18 @@ export function EditAlbumSheet(props: {
       label={t("form.edit")}
       schema={AlbumFormSchema}
       initData={{
-        initArtwork: props.artwork,
-        name: props.name,
-        artwork: props.artwork,
-        artists: props.artists,
-        isEP: props.isEP,
+        initArtwork: props._ctx.artwork,
+        name: props._ctx.name,
+        artwork: props._ctx.artwork,
+        artists: props._ctx.artists,
+        isEP: props._ctx.isEP,
         year: null,
         genres: [],
       }}
       onSubmit={async (_, changes) => {
         try {
           const newAlbumId = await LocalMediaAdapter.album.update(
-            props.id,
+            props._ctx.id,
             changes,
           );
 
@@ -70,7 +67,10 @@ export function EditAlbumSheet(props: {
           props.ref.current?.dismiss();
           if (newAlbumId) navigation.setParams({ id: newAlbumId });
 
-          await Resynchronize.onActiveTrack({ type: "album", id: props.id });
+          await Resynchronize.onActiveTrack({
+            type: "album",
+            id: props._ctx.id,
+          });
           await AppCleanUp.media();
         } catch (err) {
           toast.tError("err.flow.generic.title");

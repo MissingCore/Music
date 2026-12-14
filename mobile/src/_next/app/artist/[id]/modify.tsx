@@ -26,13 +26,13 @@ const ArtistFormSchema = v.object({
   artwork: Validator.NullableString,
 });
 
-const FormInput =
-  createTypedFormInputs<v.InferOutput<typeof ArtistFormSchema>>();
+type ArtistForm = v.InferOutput<typeof ArtistFormSchema>;
+
+const FormInput = createTypedFormInputs<ArtistForm>();
 
 export function EditArtistSheet(props: {
   ref: SheetRef;
-  name: string;
-  artwork: string | null;
+  _ctx: Omit<ArtistForm, "initArtwork"> & { id: string };
 }) {
   const { t } = useTranslation();
   const navigation = useNavigation("Artist");
@@ -42,19 +42,19 @@ export function EditArtistSheet(props: {
       label={t("form.edit")}
       schema={ArtistFormSchema}
       initData={{
-        initArtwork: props.artwork,
-        name: props.name,
-        artwork: props.artwork,
+        initArtwork: props._ctx.artwork,
+        name: props._ctx.name,
+        artwork: props._ctx.artwork,
       }}
       onSubmit={async (_, changes) => {
         try {
-          await LocalMediaAdapter.artist.update(props.name, changes);
+          await LocalMediaAdapter.artist.update(props._ctx.id, changes);
 
           clearAllQueries();
           props.ref.current?.dismiss();
           if (changes.name) {
             await Resynchronize.onRename({
-              oldSource: { type: "artist", id: props.name },
+              oldSource: { type: "artist", id: props._ctx.id },
               newSource: { type: "artist", id: changes.name },
             });
             const { activeTrack } = playbackStore.getState();
