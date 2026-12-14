@@ -69,8 +69,6 @@ interface SheetProps extends Pick<
   setVisibility?: (visible: boolean) => void;
 }
 
-const MAX_SHEET_HEIGHT = 640;
-
 export function Sheet(props: SheetProps) {
   const { background: backgroundColor } = useTheme().colors;
   const scrollableRef = useAnimatedRef();
@@ -97,7 +95,6 @@ export function Sheet(props: SheetProps) {
         footerOptions={{ position: "absolute" }}
         footerStyle={{ backgroundColor }}
 
-        maxContentHeight={MAX_SHEET_HEIGHT}
         grabber={false}
         cornerRadius={24}
         backgroundColor={backgroundColor}
