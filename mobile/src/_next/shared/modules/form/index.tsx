@@ -50,6 +50,9 @@ type FormState<TData extends Record<string, any>> = {
   /** Partially update some fields in `data`. Under the hood, the previous state is spread. */
   setFields: Dispatch<Partial<TData> | ((prevState: TData) => Partial<TData>)>;
 
+  /** Resets the internally tracked data to `initData`. */
+  reset: VoidFunction;
+
   hasChanged: boolean;
   passedConstraints: boolean;
   canSubmit: boolean;
@@ -212,12 +215,15 @@ export function FormProvider<TSchema extends v.ObjectSchema<any, any>>(
     setData(initData.current);
   }, [navigation]);
 
+  const reset = useCallback(() => setData(initData.current), []);
+
   return (
     <FormStateContext
       value={{
         data,
         setField: setData,
         setFields,
+        reset,
         hasChanged,
         passedConstraints,
         canSubmit,
