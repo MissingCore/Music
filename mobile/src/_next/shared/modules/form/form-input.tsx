@@ -126,7 +126,6 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
               accessibilityLabel={t("template.entryAdd", { name: label })}
               onPress={() => setField((prevValue) => [...prevValue, ""])}
               disabled={isSubmitting}
-              className="disabled:opacity-25"
             />
           }
         />
@@ -144,7 +143,6 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
                   )
                 }
                 disabled={isSubmitting}
-                className="disabled:opacity-25"
               />
               <TextInput
                 editable={!isSubmitting}
@@ -222,6 +220,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
             icon="minimize"
             accessibilityLabel={t("form.reset")}
             onPress={resetImage}
+            disabled={pending || isSubmitting}
             iconColor="#FFF"
             className="absolute top-1 right-1 size-10 bg-black/25"
           />

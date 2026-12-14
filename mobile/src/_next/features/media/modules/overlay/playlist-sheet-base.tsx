@@ -181,7 +181,6 @@ function CreateForm(props: {
           filled
           color="accent"
           size="lg"
-          className="disabled:opacity-25"
         />
       </View>
     </SheetFooter>

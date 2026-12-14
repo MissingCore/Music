@@ -224,7 +224,7 @@ export function Header(props: {
           iconColor="background"
           color="label"
           filled
-          className="h-12 max-w-32 shrink grow disabled:opacity-50"
+          className="h-12 max-w-32 shrink grow"
         />
         <View className="size-full max-w-26 shrink-0 flex-row items-center justify-start gap-2">
           {props.RightActions}

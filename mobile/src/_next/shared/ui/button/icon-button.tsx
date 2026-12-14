@@ -35,7 +35,7 @@ export function IconButton({
     <WrapperComponent
       {...props}
       className={cn(
-        "items-center justify-center rounded-full",
+        "items-center justify-center rounded-full disabled:opacity-25",
         SIZES_CONFIG[size].className,
         className,
       )}
