@@ -291,7 +291,7 @@ function Metadata({
       </Marquee>
       <Divider />
       <View className="flex-row items-center gap-2">
-        <Marquee>
+        <Marquee wrapperClassName="grow">
           <Text size="caption1">{uri}</Text>
         </Marquee>
         {isString(metadata?.format) ? (
