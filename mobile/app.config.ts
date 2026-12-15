@@ -155,7 +155,7 @@ const widgetPluginConfig: WithAndroidWidgetsParams = {
       targetCellHeight: 2,
       description:
         "[Experimental] Displays track artwork and allows for play/pause.",
-      previewImage: "./assets/widget/artwork-player.png",
+      previewImage: "./assets/widget/light/artwork-player.png",
     },
     {
       name: "NowPlaying",
@@ -165,7 +165,7 @@ const widgetPluginConfig: WithAndroidWidgetsParams = {
       targetCellWidth: 2,
       targetCellHeight: 2,
       description: "[Experimental] Quick access to your media controls.",
-      previewImage: "./assets/widget/now-playing.png",
+      previewImage: "./assets/widget/light/now-playing.png",
       widgetFeatures: "reconfigurable",
     },
     {
@@ -176,7 +176,7 @@ const widgetPluginConfig: WithAndroidWidgetsParams = {
       targetCellWidth: 4,
       targetCellHeight: 2,
       description: "[Experimental] Quick access to your media controls.",
-      previewImage: "./assets/widget/resizable-now-playing.png",
+      previewImage: "./assets/widget/light/resizable-now-playing.png",
       resizeMode: "horizontal",
       widgetFeatures: "reconfigurable",
     },
@@ -188,7 +188,7 @@ const widgetPluginConfig: WithAndroidWidgetsParams = {
       targetCellWidth: 2,
       targetCellHeight: 1,
       description: "[Experimental] Quick access to your media controls.",
-      previewImage: "./assets/widget/skinny-now-playing.png",
+      previewImage: "./assets/widget/light/skinny-now-playing.png",
       resizeMode: "horizontal",
       widgetFeatures: "reconfigurable",
     },
