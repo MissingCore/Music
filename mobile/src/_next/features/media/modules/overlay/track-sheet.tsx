@@ -201,7 +201,7 @@ function PrimaryActions({
   return (
     <View className="flex-row gap-2">
       <TextButton
-        icon="list-plus"
+        icon="playlist-add"
         label={t("feat.modalTrack.extra.addToPlaylist")}
         onPress={sheetAction(presentPlaylistSheet)}
         filled

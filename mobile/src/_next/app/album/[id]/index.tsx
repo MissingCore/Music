@@ -130,11 +130,10 @@ function Shuffle() {
   const isActive = usePlaybackStore((s) => s.shuffle);
   return (
     <BlurIconButton
-      icon="shuffle"
+      icon={isActive ? "switch-3" : "arrows-right"}
       aria-label={t("term.shuffle")}
       onPress={() => PlaybackSettings.toggleShuffle()}
       size="lg"
-      style={isActive ? undefined : { backgroundImage: "" }}
     />
   );
 }

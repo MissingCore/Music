@@ -216,7 +216,7 @@ export function Header(props: {
         </View>
         <IconButton
           aria-label={t("term.play")}
-          icon="play-filled"
+          icon="player-play-filled"
           onPress={() => PlaybackControls.playFromList({ source })}
           disabled={!(props.playable ?? true)}
           iconColor="background"

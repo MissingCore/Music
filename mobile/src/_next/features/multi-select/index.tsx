@@ -66,7 +66,7 @@ export function MultiSelectMenu() {
         </BlurContainer>
         <BlurContainer>
           <IconButton
-            icon="list-plus"
+            icon="playlist-add"
             aria-label={t("feat.modalTrack.extra.addToPlaylist")}
             onPress={() => addToPlaylistsSheetRef.current?.present()}
             className="size-10.5"

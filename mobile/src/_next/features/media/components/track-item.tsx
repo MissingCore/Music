@@ -122,7 +122,7 @@ function TrackActions(props: { id: string; name: string }) {
         />
       )}
       <IconButton
-        icon="more-2"
+        icon="dots-vertical-filled"
         aria-label={t("template.entrySeeMore", { name: props.name })}
         onPress={() => presentTrack(props.id)}
       />

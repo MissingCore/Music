@@ -14,7 +14,7 @@ export function Hint(props: { hint: string | string[] }) {
       style={{ backgroundColor }}
       className="flex-row items-center gap-2 rounded-lg p-3"
     >
-      <Icon name="information" color="background" />
+      <Icon name="info-circle" color="background" />
       <Text color="background" size="callout" className="shrink grow">
         {Array.isArray(props.hint) ? props.hint.join("\n\n") : props.hint}
       </Text>
