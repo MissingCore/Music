@@ -52,7 +52,7 @@ export function MultiSelectMenu() {
         <BlurContainer>
           <IconButton
             icon="close"
-            accessibilityLabel={t("form.close")}
+            aria-label={t("form.close")}
             onPress={Selected.clear}
             className="size-10.5"
           />
@@ -67,7 +67,7 @@ export function MultiSelectMenu() {
         <BlurContainer>
           <IconButton
             icon="list-plus"
-            accessibilityLabel={t("feat.modalTrack.extra.addToPlaylist")}
+            aria-label={t("feat.modalTrack.extra.addToPlaylist")}
             onPress={() => addToPlaylistsSheetRef.current?.present()}
             className="size-10.5"
           />
@@ -80,9 +80,7 @@ export function MultiSelectMenu() {
           >
             <IconButton
               icon="eye-2-off-filled"
-              accessibilityLabel={t("template.entryHide", {
-                name: t("term.tracks"),
-              })}
+              aria-label={t("template.entryHide", { name: t("term.tracks") })}
               onPress={Selected.hide}
               className="size-10.5"
             />

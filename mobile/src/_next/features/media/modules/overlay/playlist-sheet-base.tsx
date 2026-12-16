@@ -114,7 +114,7 @@ export function PlaylistSheetBase({
           return (
             <Ripple
               role="checkbox"
-              accessibilityState={{ checked }}
+              aria-checked={checked}
               onPress={() => handleToggleInPlaylist(name, inLists.has(name))}
               className="min-h-12 flex-row items-center justify-between gap-2 rounded-lg p-3"
             >
@@ -172,7 +172,7 @@ function CreateForm(props: {
         />
         <IconButton
           icon="add"
-          accessibilityLabel={t("form.create")}
+          aria-label={t("form.create")}
           onPress={async () => {
             Keyboard.dismiss();
             await inputForm.onSubmit();

@@ -38,7 +38,7 @@ export function TrackFavoriteButton({ id }: { id: string }) {
   return (
     <IconButton
       icon={isFav ? "star-filled" : "star"}
-      accessibilityLabel={t(`term.${isFav ? "unF" : "f"}avorite`)}
+      aria-label={t(`term.${isFav ? "unF" : "f"}avorite`)}
       onPress={() => mutateGuard(toggleFavoriteStatus)}
     />
   );

@@ -292,7 +292,7 @@ describe("form actions", () => {
 
     expect(result.current.submitAction).toMatchObject({
       icon: "check",
-      accessibilityLabel: "form.apply",
+      "aria-label": "form.apply",
       disabled: true,
     });
     expect(result.current.backAction.disabled).toBe(false);

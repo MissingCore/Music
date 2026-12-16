@@ -134,7 +134,7 @@ function Header({
           <TrackFavoriteButton id={id} />
           <IconButton
             icon="share"
-            accessibilityLabel={t("term.share")}
+            aria-label={t("term.share")}
             onPress={() => shareFile(uri)}
           />
         </View>
@@ -209,14 +209,14 @@ function PrimaryActions({
       />
       <IconButton
         icon="pencil"
-        accessibilityLabel={t("form.edit")}
+        aria-label={t("form.edit")}
         onPress={sheetAction(() => navigation.navigate("ModifyTrack", { id }))}
         filled
         color="tertiaryBackgroundAlpha"
       />
       <IconButton
         icon="message-square-quote"
-        accessibilityLabel={t("feat.lyrics.title")}
+        aria-label={t("feat.lyrics.title")}
         onPress={sheetAction(() =>
           navigation.navigate("LyricForm", { trackId: id }),
         )}
@@ -226,7 +226,7 @@ function PrimaryActions({
       <ConfirmAction prompt={[t("template.entryHide", { name })]}>
         <IconButton
           icon="delete"
-          accessibilityLabel={t("template.entryHide", { name })}
+          aria-label={t("template.entryHide", { name })}
           onPress={sheetAction(() => mutateGuard(hideTrack))}
           filled
           color="tertiaryBackgroundAlpha"

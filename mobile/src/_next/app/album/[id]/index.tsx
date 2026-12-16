@@ -118,7 +118,7 @@ function Favorite({ id }: { id: string }) {
   return (
     <BlurIconButton
       icon={isFav ? "star-filled" : "star"}
-      accessibilityLabel={t(`term.${isFav ? "unF" : "f"}avorite`)}
+      aria-label={t(`term.${isFav ? "unF" : "f"}avorite`)}
       onPress={() => mutateGuard(toggleFavoriteStatus, isFav)}
       size="lg"
     />
@@ -131,7 +131,7 @@ function Shuffle() {
   return (
     <BlurIconButton
       icon="shuffle"
-      accessibilityLabel={t("term.shuffle")}
+      aria-label={t("term.shuffle")}
       onPress={() => PlaybackSettings.toggleShuffle()}
       size="lg"
       style={isActive ? undefined : { backgroundImage: "" }}

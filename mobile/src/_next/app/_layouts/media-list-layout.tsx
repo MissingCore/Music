@@ -81,7 +81,7 @@ function AppBar({ searchEnabled }: { searchEnabled: boolean }) {
         <View className="h-14 w-full flex-row items-center gap-2 px-1">
           <BlurIconButton
             icon={OnRTL.decide("arrow-right", "arrow-left")}
-            accessibilityLabel={t("form.back")}
+            aria-label={t("form.back")}
             onPress={() => navigation.goBack()}
           />
           {searchEnabled ? <SearchBar /> : null}
@@ -119,9 +119,7 @@ function SearchBar() {
       </BlurContainer>
       <IconButton
         icon={searchEnabled ? "close" : "search"}
-        accessibilityLabel={t(
-          searchEnabled ? "form.close" : "feat.search.title",
-        )}
+        aria-label={t(searchEnabled ? "form.close" : "feat.search.title")}
         onPress={() => {
           setSearchEnabled((prev) => !prev);
           if (searchEnabled) setQuery("");
@@ -217,7 +215,7 @@ export function Header(props: {
           {props.LeftActions}
         </View>
         <IconButton
-          accessibilityLabel={t("term.play")}
+          aria-label={t("term.play")}
           icon="play-filled"
           onPress={() => PlaybackControls.playFromList({ source })}
           disabled={!(props.playable ?? true)}
@@ -249,7 +247,7 @@ export function AddToQueueAction(props: {
       anchor={
         <BlurIconButton
           icon="list-check"
-          accessibilityLabel={t("feat.queue.extra.add")}
+          aria-label={t("feat.queue.extra.add")}
           onPress={() => setVisible((prev) => !prev)}
           disabled={props.trackIds.length === 0 || props.disabled}
           size="lg"
@@ -288,7 +286,7 @@ export function EditAction(props: { onPress: VoidFunction }) {
   return (
     <BlurIconButton
       icon="pencil"
-      accessibilityLabel={t("form.edit")}
+      aria-label={t("form.edit")}
       onPress={props.onPress}
       size="lg"
     />

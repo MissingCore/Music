@@ -15,7 +15,7 @@ const SIZES_CONFIG = {
 } as const;
 
 export interface IconButtonProps extends Omit<RippleProps, "children"> {
-  accessibilityLabel: string;
+  "aria-label": string;
   icon: SupportedIconName;
   filled?: boolean;
   iconColor?: AppColor;

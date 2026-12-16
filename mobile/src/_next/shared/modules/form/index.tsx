@@ -262,7 +262,7 @@ export function useBackAction() {
     () =>
       ({
         icon: "close",
-        accessibilityLabel: t("form.back"),
+        "aria-label": t("form.back"),
         onPress: () => {
           if (hasChanged && promptEnabled) return setShowConfirmation(true);
           goBack();
@@ -281,7 +281,7 @@ export function useSubmitAction() {
     () =>
       ({
         icon: "check",
-        accessibilityLabel: t("form.apply"),
+        "aria-label": t("form.apply"),
         onPress: onSubmit,
         disabled: !canSubmit || isSubmitting,
       }) satisfies IconButtonProps,

@@ -123,7 +123,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
           Trailing={
             <IconButton
               icon="add"
-              accessibilityLabel={t("template.entryAdd", { name: label })}
+              aria-label={t("template.entryAdd", { name: label })}
               onPress={() => setField((prevValue) => [...prevValue, ""])}
               disabled={isSubmitting}
             />
@@ -136,7 +136,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
             <View className="flex-row items-center gap-1">
               <IconButton
                 icon="close"
-                accessibilityLabel={t("template.entryRemove", { name: item })}
+                aria-label={t("template.entryRemove", { name: item })}
                 onPress={() =>
                   setField((prevValue) =>
                     prevValue.filter((_, idx) => idx !== row),
@@ -203,6 +203,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
 
     return (
       <Ripple
+        aria-label={t("feat.artwork.extra.change")}
         onPress={changeImage}
         disabled={pending || isSubmitting}
         style={{ borderColor }}
@@ -218,7 +219,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
         {canResetField ? (
           <IconButton
             icon="minimize"
-            accessibilityLabel={t("form.reset")}
+            aria-label={t("form.reset")}
             onPress={resetImage}
             disabled={pending || isSubmitting}
             iconColor="#FFF"
@@ -239,7 +240,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
           <InputLabel label={label} className="mb-0" />
         </Marquee>
         <SwitchInput
-          accessibilityLabel={label}
+          aria-label={label}
           enabled={value}
           onPress={() => setField((prevValue) => !prevValue)}
           disabled={isSubmitting}

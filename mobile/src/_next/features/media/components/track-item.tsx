@@ -117,13 +117,13 @@ function TrackActions(props: { id: string; name: string }) {
       {quickAddQueue && (
         <IconButton
           icon="list-start"
-          accessibilityLabel={t("feat.queue.extra.playNext")}
+          aria-label={t("feat.queue.extra.playNext")}
           onPress={() => Queue.add(props)}
         />
       )}
       <IconButton
         icon="more-2"
-        accessibilityLabel={t("template.entrySeeMore", { name: props.name })}
+        aria-label={t("template.entrySeeMore", { name: props.name })}
         onPress={() => presentTrack(props.id)}
       />
     </Pressable>

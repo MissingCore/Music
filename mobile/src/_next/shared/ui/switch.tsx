@@ -42,7 +42,7 @@ export function Switch({ enabled, interactable = false }: SwitchProps) {
 }
 
 interface SwitchInputProps {
-  accessibilityLabel: string;
+  "aria-label": string;
   enabled: boolean;
   onPress: VoidFunction;
   disabled?: boolean;
@@ -51,8 +51,8 @@ interface SwitchInputProps {
 export function SwitchInput(props: SwitchInputProps) {
   return (
     <Pressable
-      accessibilityLabel={props.accessibilityLabel}
       role="switch"
+      aria-label={props["aria-label"]}
       aria-checked={props.enabled}
       aria-disabled={props.disabled}
       onPress={props.onPress}
