@@ -122,7 +122,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
           label={label}
           Trailing={
             <IconButton
-              icon="add"
+              icon="plus"
               aria-label={t("template.entryAdd", { name: label })}
               onPress={() => setField((prevValue) => [...prevValue, ""])}
               disabled={isSubmitting}
@@ -135,7 +135,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
           renderItem={({ item, index: row }) => (
             <View className="flex-row items-center gap-1">
               <IconButton
-                icon="close"
+                icon="x"
                 aria-label={t("template.entryRemove", { name: item })}
                 onPress={() =>
                   setField((prevValue) =>

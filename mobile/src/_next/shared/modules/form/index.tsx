@@ -261,7 +261,7 @@ export function useBackAction() {
   return useMemo(
     () =>
       ({
-        icon: "close",
+        icon: "x",
         "aria-label": t("form.back"),
         onPress: () => {
           if (hasChanged && promptEnabled) return setShowConfirmation(true);

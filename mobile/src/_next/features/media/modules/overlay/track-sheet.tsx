@@ -215,7 +215,7 @@ function PrimaryActions({
         color="tertiaryBackgroundAlpha"
       />
       <IconButton
-        icon="message-square-quote"
+        icon="message"
         aria-label={t("feat.lyrics.title")}
         onPress={sheetAction(() =>
           navigation.navigate("LyricForm", { trackId: id }),
@@ -225,7 +225,7 @@ function PrimaryActions({
       />
       <ConfirmAction prompt={[t("template.entryHide", { name })]}>
         <IconButton
-          icon="delete"
+          icon="trash"
           aria-label={t("template.entryHide", { name })}
           onPress={sheetAction(() => mutateGuard(hideTrack))}
           filled

@@ -118,7 +118,7 @@ function SearchBar() {
         ) : null}
       </BlurContainer>
       <IconButton
-        icon={searchEnabled ? "close" : "search"}
+        icon={searchEnabled ? "x" : "search"}
         aria-label={t(searchEnabled ? "form.close" : "feat.search.title")}
         onPress={() => {
           setSearchEnabled((prev) => !prev);

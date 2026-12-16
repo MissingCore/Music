@@ -51,7 +51,7 @@ export function MultiSelectMenu() {
       <View className="h-14 w-full flex-row items-center justify-between gap-2 px-1">
         <BlurContainer>
           <IconButton
-            icon="close"
+            icon="x"
             aria-label={t("form.close")}
             onPress={Selected.clear}
             className="size-10.5"
