@@ -54,7 +54,7 @@
 | react-native-svg | MIT | https://github.com/software-mansion/react-native-svg |
 | react-native-teleport | MIT | https://github.com/kirillzyusko/react-native-teleport |
 | react-native-worklets | MIT | https://github.com/software-mansion/react-native-reanimated/tree/main/packages/react-native-worklets |
-| tabler Icons | MIT | hhttps://github.com/tabler/tabler-icons |
+| tabler Icons | MIT | https://github.com/tabler/tabler-icons |
 | tailwind-merge | MIT | https://github.com/dcastil/tailwind-merge |
 | uniwind | MIT | https://github.com/uni-stack/uniwind |
 | valibot | MIT | https://github.com/open-circle/valibot |
