@@ -218,7 +218,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
         />
         {canResetField ? (
           <IconButton
-            icon="minimize"
+            icon="minus"
             aria-label={t("form.reset")}
             onPress={resetImage}
             disabled={pending || isSubmitting}

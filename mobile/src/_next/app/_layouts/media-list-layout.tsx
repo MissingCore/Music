@@ -206,7 +206,7 @@ export function Header(props: {
           <Text color="secondaryLabel">{props.stats}</Text>
           {/* Work around for RTL languages. */}
           <Text color="secondaryLabel">{" • "}</Text>
-          <Icon name="time" color="secondaryLabel" size={20} />
+          <Icon name="clock" color="secondaryLabel" size={20} />
           <Text color="secondaryLabel">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
         </Marquee>
       </View>
@@ -357,7 +357,10 @@ export function MixedList<TTrack extends MediaItem.DisplayTrack>({
                 </Text>
               </Marquee>
               {data.enabled ? (
-                <Icon name={OnRTL.decide("left", "right")} size={32} />
+                <Icon
+                  name={`chevron-${OnRTL.decide("left", "right")}`}
+                  size={32}
+                />
               ) : null}
             </Ripple>
           );

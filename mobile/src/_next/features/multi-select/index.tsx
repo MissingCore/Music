@@ -79,7 +79,7 @@ export function MultiSelectMenu() {
             ]}
           >
             <IconButton
-              icon="eye-2-off-filled"
+              icon="eye-off"
               aria-label={t("template.entryHide", { name: t("term.tracks") })}
               onPress={Selected.hide}
               className="size-10.5"

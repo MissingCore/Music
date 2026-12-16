@@ -306,7 +306,7 @@ function Metadata({
           className="flex-row items-center gap-1 rounded-sm px-1.5 py-1"
           style={{ backgroundColor: tertiaryBackground }}
         >
-          <Icon name="time" size={16} />
+          <Icon name="clock" size={16} />
           <Text size="caption1">{Seconds.toReadableTime(duration)}</Text>
         </View>
       </View>
