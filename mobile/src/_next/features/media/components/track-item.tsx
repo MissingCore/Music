@@ -116,7 +116,7 @@ function TrackActions(props: { id: string; name: string }) {
       {quickFavorite && <TrackFavoriteButton id={props.id} />}
       {quickAddQueue && (
         <IconButton
-          icon="list-start"
+          icon="arrow-bar-to-up"
           aria-label={t("feat.queue.extra.playNext")}
           onPress={() => Queue.add(props)}
         />

@@ -246,7 +246,7 @@ export function AddToQueueAction(props: {
       visible={visible}
       anchor={
         <BlurIconButton
-          icon="list-check"
+          icon="list"
           aria-label={t("feat.queue.extra.add")}
           onPress={() => setVisible((prev) => !prev)}
           disabled={props.trackIds.length === 0 || props.disabled}
@@ -257,7 +257,7 @@ export function AddToQueueAction(props: {
       onDismiss={() => setVisible(false)}
     >
       <TextButton
-        icon="list-start"
+        icon="arrow-bar-to-up"
         label={t("feat.queue.extra.playNext")}
         onPress={() => {
           Queue.add({ id: props.trackIds, name: props.name });
@@ -267,7 +267,7 @@ export function AddToQueueAction(props: {
         className="w-full justify-start rounded-none"
       />
       <TextButton
-        icon="list-end"
+        icon="arrow-bar-to-down"
         label={t("feat.queue.extra.playLast")}
         onPress={() => {
           Queue.addToEnd({ id: props.trackIds, name: props.name });

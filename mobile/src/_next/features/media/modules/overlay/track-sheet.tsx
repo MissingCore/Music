@@ -241,7 +241,7 @@ function QueueActions({ data: { id, name } }: { data: MediaItem.Track }) {
   return (
     <View className="flex-row gap-2">
       <TextButton
-        icon="list-start"
+        icon="arrow-bar-to-up"
         label={t("feat.queue.extra.playNext")}
         onPress={() => Queue.add({ id, name })}
         filled
@@ -249,7 +249,7 @@ function QueueActions({ data: { id, name } }: { data: MediaItem.Track }) {
         className="rounded-lg"
       />
       <TextButton
-        icon="list-end"
+        icon="arrow-bar-to-down"
         label={t("feat.queue.extra.playLast")}
         onPress={() => Queue.addToEnd({ id, name })}
         filled
