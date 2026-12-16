@@ -79,7 +79,9 @@ function ScreenContents({
   const trackColCnt = useLayoutColumn("list").count;
 
   const filteredTracks = useSearchStore(
-    useShallow((s) => containSorter(topTracks, s.query, ["name", "artistStr"])),
+    useShallow((s) =>
+      containSorter(topTracks, s.query, ["name", "album", "artistStr"]),
+    ),
   );
 
   return (
