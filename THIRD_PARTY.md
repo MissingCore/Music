@@ -32,7 +32,6 @@
 | ionicons | MIT | https://github.com/ionic-team/ionicons |
 | jotai | MIT | https://github.com/pmndrs/jotai |
 | Material Symbols | Apache-2.0 | https://github.com/google/material-design-icons |
-| MingCute Icons | Apache-2.0 | https://github.com/mingcute-design/mingcute-icons |
 | NDot日本語 | OFL-1.1 | https://x.com/NdotJP_Font |
 | react | MIT | https://github.com/react/react |
 | react-i18next | MIT | https://github.com/i18next/react-i18next |
@@ -55,6 +54,7 @@
 | react-native-svg | MIT | https://github.com/software-mansion/react-native-svg |
 | react-native-teleport | MIT | https://github.com/kirillzyusko/react-native-teleport |
 | react-native-worklets | MIT | https://github.com/software-mansion/react-native-reanimated/tree/main/packages/react-native-worklets |
+| tabler Icons | MIT | https://github.com/tabler/tabler-icons |
 | tailwind-merge | MIT | https://github.com/dcastil/tailwind-merge |
 | uniwind | MIT | https://github.com/uni-stack/uniwind |
 | valibot | MIT | https://github.com/open-circle/valibot |

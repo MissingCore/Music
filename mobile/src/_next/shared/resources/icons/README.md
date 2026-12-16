@@ -1,3 +1,9 @@
 # Icon Specifications
 
-Icons are currently sourced from [`MingCute Icons`](https://github.com/mingcute-design/mingcute-icons).
+Icons are currently sourced from [`tabler Icons`](https://tabler.io/icons) using the following options:
+
+- **Size:** `24`
+- **Stroke:** `1.5`
+- **Color:** `currentColor`
+
+> "Filled" icon will have `-filled` in the file name.

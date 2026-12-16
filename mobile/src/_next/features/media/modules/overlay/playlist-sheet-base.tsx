@@ -121,7 +121,7 @@ export function PlaylistSheetBase({
               <Marquee>
                 <Text>{name}</Text>
               </Marquee>
-              <Icon name={checked ? "check" : "add"} />
+              <Icon name={checked ? "check" : "plus"} />
             </Ripple>
           );
         }}
@@ -171,7 +171,7 @@ function CreateForm(props: {
           className="h-12 grow"
         />
         <IconButton
-          icon="add"
+          icon="plus"
           aria-label={t("form.create")}
           onPress={async () => {
             Keyboard.dismiss();

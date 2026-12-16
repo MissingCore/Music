@@ -118,7 +118,7 @@ function SearchBar() {
         ) : null}
       </BlurContainer>
       <IconButton
-        icon={searchEnabled ? "close" : "search"}
+        icon={searchEnabled ? "x" : "search"}
         aria-label={t(searchEnabled ? "form.close" : "feat.search.title")}
         onPress={() => {
           setSearchEnabled((prev) => !prev);
@@ -206,7 +206,7 @@ export function Header(props: {
           <Text color="secondaryLabel">{props.stats}</Text>
           {/* Work around for RTL languages. */}
           <Text color="secondaryLabel">{" • "}</Text>
-          <Icon name="time" color="secondaryLabel" size={20} />
+          <Icon name="clock" color="secondaryLabel" size={20} />
           <Text color="secondaryLabel">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
         </Marquee>
       </View>
@@ -216,7 +216,7 @@ export function Header(props: {
         </View>
         <IconButton
           aria-label={t("term.play")}
-          icon="play-filled"
+          icon="player-play-filled"
           onPress={() => PlaybackControls.playFromList({ source })}
           disabled={!(props.playable ?? true)}
           iconColor="background"
@@ -246,7 +246,7 @@ export function AddToQueueAction(props: {
       visible={visible}
       anchor={
         <BlurIconButton
-          icon="list-check"
+          icon="list"
           aria-label={t("feat.queue.extra.add")}
           onPress={() => setVisible((prev) => !prev)}
           disabled={props.trackIds.length === 0 || props.disabled}
@@ -257,7 +257,7 @@ export function AddToQueueAction(props: {
       onDismiss={() => setVisible(false)}
     >
       <TextButton
-        icon="list-start"
+        icon="arrow-bar-to-up"
         label={t("feat.queue.extra.playNext")}
         onPress={() => {
           Queue.add({ id: props.trackIds, name: props.name });
@@ -267,7 +267,7 @@ export function AddToQueueAction(props: {
         className="w-full justify-start rounded-none"
       />
       <TextButton
-        icon="list-end"
+        icon="arrow-bar-to-down"
         label={t("feat.queue.extra.playLast")}
         onPress={() => {
           Queue.addToEnd({ id: props.trackIds, name: props.name });
@@ -357,7 +357,10 @@ export function MixedList<TTrack extends MediaItem.DisplayTrack>({
                 </Text>
               </Marquee>
               {data.enabled ? (
-                <Icon name={OnRTL.decide("left", "right")} size={32} />
+                <Icon
+                  name={`chevron-${OnRTL.decide("left", "right")}`}
+                  size={32}
+                />
               ) : null}
             </Ripple>
           );

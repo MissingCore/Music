@@ -116,13 +116,13 @@ function TrackActions(props: { id: string; name: string }) {
       {quickFavorite && <TrackFavoriteButton id={props.id} />}
       {quickAddQueue && (
         <IconButton
-          icon="list-start"
+          icon="arrow-bar-to-up"
           aria-label={t("feat.queue.extra.playNext")}
           onPress={() => Queue.add(props)}
         />
       )}
       <IconButton
-        icon="more-2"
+        icon="dots-vertical-filled"
         aria-label={t("template.entrySeeMore", { name: props.name })}
         onPress={() => presentTrack(props.id)}
       />

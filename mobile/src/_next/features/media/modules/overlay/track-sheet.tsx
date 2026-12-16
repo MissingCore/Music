@@ -201,7 +201,7 @@ function PrimaryActions({
   return (
     <View className="flex-row gap-2">
       <TextButton
-        icon="list-plus"
+        icon="playlist-add"
         label={t("feat.modalTrack.extra.addToPlaylist")}
         onPress={sheetAction(presentPlaylistSheet)}
         filled
@@ -215,7 +215,7 @@ function PrimaryActions({
         color="tertiaryBackgroundAlpha"
       />
       <IconButton
-        icon="message-square-quote"
+        icon="message"
         aria-label={t("feat.lyrics.title")}
         onPress={sheetAction(() =>
           navigation.navigate("LyricForm", { trackId: id }),
@@ -225,7 +225,7 @@ function PrimaryActions({
       />
       <ConfirmAction prompt={[t("template.entryHide", { name })]}>
         <IconButton
-          icon="delete"
+          icon="trash"
           aria-label={t("template.entryHide", { name })}
           onPress={sheetAction(() => mutateGuard(hideTrack))}
           filled
@@ -241,7 +241,7 @@ function QueueActions({ data: { id, name } }: { data: MediaItem.Track }) {
   return (
     <View className="flex-row gap-2">
       <TextButton
-        icon="list-start"
+        icon="arrow-bar-to-up"
         label={t("feat.queue.extra.playNext")}
         onPress={() => Queue.add({ id, name })}
         filled
@@ -249,7 +249,7 @@ function QueueActions({ data: { id, name } }: { data: MediaItem.Track }) {
         className="rounded-lg"
       />
       <TextButton
-        icon="list-end"
+        icon="arrow-bar-to-down"
         label={t("feat.queue.extra.playLast")}
         onPress={() => Queue.addToEnd({ id, name })}
         filled
@@ -306,7 +306,7 @@ function Metadata({
           className="flex-row items-center gap-1 rounded-sm px-1.5 py-1"
           style={{ backgroundColor: tertiaryBackground }}
         >
-          <Icon name="time" size={16} />
+          <Icon name="clock" size={16} />
           <Text size="caption1">{Seconds.toReadableTime(duration)}</Text>
         </View>
       </View>

@@ -51,7 +51,7 @@ export function MultiSelectMenu() {
       <View className="h-14 w-full flex-row items-center justify-between gap-2 px-1">
         <BlurContainer>
           <IconButton
-            icon="close"
+            icon="x"
             aria-label={t("form.close")}
             onPress={Selected.clear}
             className="size-10.5"
@@ -66,7 +66,7 @@ export function MultiSelectMenu() {
         </BlurContainer>
         <BlurContainer>
           <IconButton
-            icon="list-plus"
+            icon="playlist-add"
             aria-label={t("feat.modalTrack.extra.addToPlaylist")}
             onPress={() => addToPlaylistsSheetRef.current?.present()}
             className="size-10.5"
@@ -79,7 +79,7 @@ export function MultiSelectMenu() {
             ]}
           >
             <IconButton
-              icon="eye-2-off-filled"
+              icon="eye-off"
               aria-label={t("template.entryHide", { name: t("term.tracks") })}
               onPress={Selected.hide}
               className="size-10.5"
