@@ -1,8 +1,10 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { NavigationBar } from "@zoontek/react-native-navigation-bar";
 import { colord } from "colord";
 import { createContext, use, useMemo } from "react";
+import { StatusBar } from "react-native";
 
 import { THEMES } from "./tokens";
 import type {
@@ -53,7 +55,16 @@ export function ThemeProvider({
       },
     };
   }, [parentTheme, scheme, colors, fonts]);
-  return <ThemeContext value={mergedTheme}>{children}</ThemeContext>;
+
+  const decorationColor = mergedTheme.scheme === "light" ? "dark" : "light";
+
+  return (
+    <ThemeContext value={mergedTheme}>
+      <StatusBar barStyle={`${decorationColor}-content`} />
+      <NavigationBar barStyle={`${decorationColor}-content`} />
+      {children}
+    </ThemeContext>
+  );
 }
 
 export function RootThemeProvider(props: DeepRequired<ThemeProviderProps>) {
