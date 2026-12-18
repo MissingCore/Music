@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { and, asc, desc, eq, isNotNull, or, sql } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 
 import { db } from "..";
 import { albums, genres, tracks, tracksToGenres } from "../schema";
@@ -12,25 +12,23 @@ export function getGenresWithArtwork() {
     .select({
       id: genres.name,
       name: genres.name,
-      artwork: sql<
-        string | null
-      >`coalesce(${genres.artwork}, ${latestTrackArtwork})`,
+      artwork: sql<string | null>`
+        coalesce(
+          ${genres.artwork},
+          (
+            SELECT COALESCE(t.artwork, a.artwork)
+            FROM ${tracksToGenres}
+            INNER JOIN ${tracks} t
+              ON ${tracksToGenres.trackId} = t.id
+            LEFT JOIN ${albums} a
+              ON t.album_id = a.id
+            WHERE ${tracksToGenres.genreName} = genres.name
+              AND COALESCE(t.artwork, a.artwork) IS NOT NULL
+            ORDER BY t.year DESC, t.modification_time DESC, t.name ASC
+            LIMIT 1
+          )
+        )
+      `,
     })
     .from(genres);
 }
-
-const latestTrackArtwork = db
-  .select({
-    artwork: sql<string | null>`coalesce(${tracks.artwork}, ${albums.artwork})`,
-  })
-  .from(tracksToGenres)
-  .innerJoin(tracks, eq(tracksToGenres.trackId, tracks.id))
-  .leftJoin(albums, eq(tracks.albumId, albums.id))
-  .where(
-    and(
-      eq(tracksToGenres.genreName, genres.name),
-      or(isNotNull(tracks.artwork), isNotNull(albums.artwork)),
-    ),
-  )
-  .orderBy(desc(tracks.year), desc(tracks.modificationTime), asc(tracks.name))
-  .limit(1);
