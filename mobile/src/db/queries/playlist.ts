@@ -21,7 +21,7 @@ function decodePlaylistArtwork(value: unknown): PlaylistArtwork {
   return parsedArtwork;
 }
 
-/** Playlist artwork prefers custom artwork, then the first four positioned tracks. */
+/** Playlist artwork prefers custom artwork, then the first four distinct & defined artwork. */
 export function getPlaylistsWithArtwork() {
   return db
     .select({
