@@ -34,7 +34,7 @@ export function getPlaylistsWithArtwork() {
             (
               SELECT json_group_array(track_artwork)
               FROM (
-                SELECT DISTINCT COALESCE(t.artwork, a.artwork) AS track_artwork
+                SELECT COALESCE(t.artwork, a.artwork) AS track_artwork
                 FROM ${tracksToPlaylists}
                 INNER JOIN ${tracks} t
                   ON ${tracksToPlaylists.trackId} = t.id
@@ -42,7 +42,8 @@ export function getPlaylistsWithArtwork() {
                   ON t.album_id = a.id
                 WHERE ${tracksToPlaylists.playlistName} = playlists.name
                   AND COALESCE(t.artwork, a.artwork) IS NOT NULL
-                ORDER BY ${tracksToPlaylists.position} ASC
+                GROUP BY track_artwork
+                ORDER BY MIN(${tracksToPlaylists.position})
                 LIMIT 4
               )
             ),
