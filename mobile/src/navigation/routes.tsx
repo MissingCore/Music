@@ -31,6 +31,8 @@ import { artistQuery } from "~/_next/app/artist/[id]/_loader";
 import ArtistTopTracks from "~/_next/app/artist/[id]/top-tracks";
 import Genre from "~/_next/app/genre/[id]";
 import { genreQuery } from "~/_next/app/genre/[id]/_loader";
+import Playlist from "~/_next/app/playlist/[id]";
+import { playlistQuery } from "~/_next/app/playlist/[id]/_loader";
 
 import Home from "./screens/HomeView";
 import Albums from "./screens/albums/View";
@@ -40,7 +42,6 @@ import Genres from "./screens/genres/View";
 import Upcoming from "./screens/now-playing/UpcomingView";
 import NowPlaying from "./screens/now-playing/View";
 import CreatePlaylist from "./screens/playlists/CreateView";
-import Playlist from "./screens/playlists/CurrentView";
 import ModifyPlaylist from "./screens/playlists/ModifyView";
 import Playlists from "./screens/playlists/View";
 import AppearanceSettings from "./screens/settings/AppearanceSettingsView";
@@ -327,7 +328,6 @@ export const RootStack = createNativeStackNavigator({
       },
       screenOptions: { headerShown: false },
       screens: {
-        Playlist,
         Album: createNativeStackScreen({
           screen: Album,
           UNSTABLE_loader: async ({ params }) => {
@@ -357,6 +357,12 @@ export const RootStack = createNativeStackNavigator({
           screen: Genre,
           UNSTABLE_loader: async ({ params }) => {
             await ensureQueryData(genreQuery(params.id));
+          },
+        }),
+        Playlist: createNativeStackScreen({
+          screen: Playlist,
+          UNSTABLE_loader: async ({ params }) => {
+            await ensureQueryData(playlistQuery(params.id));
           },
         }),
       },
