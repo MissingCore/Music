@@ -41,6 +41,7 @@ export function getPlaylistsWithArtwork() {
                 LEFT JOIN ${albums} a
                   ON t.album_id = a.id
                 WHERE ${tracksToPlaylists.playlistName} = playlists.name
+                  AND COALESCE(t.artwork, a.artwork) IS NOT NULL
                 ORDER BY ${tracksToPlaylists.position} ASC
                 LIMIT 4
               )
