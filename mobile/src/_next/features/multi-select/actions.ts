@@ -8,6 +8,7 @@ import { preferenceStore } from "~/stores/Preference/store";
 
 import { clearAllQueries } from "~/lib/react-query";
 import { LocalMediaAdapter } from "~/_next/data/local-media";
+import { wait } from "~/_next/shared/utils/promise";
 import { multiSelectStore } from "./store";
 
 export const Selected = {
@@ -34,8 +35,15 @@ export const Selected = {
   },
 
   /** Adds or removes tracks from playlist. */
-  async updatePlaylist(playlistName: string, remove = false) {
+  async updatePlaylist(playlistName: string, remove = false, dismiss = false) {
     const selectedIds = multiSelectStore.getState().selected;
+    // Dismiss menu after we get the selected track ids.
+    if (dismiss) {
+      Selected.clear();
+      //? Briefly delay execution so that React can re-render and dismiss
+      //? the menu before the transaction blocks the thread.
+      await wait(1);
+    }
     if (selectedIds.size === 0) return "skip";
 
     try {
