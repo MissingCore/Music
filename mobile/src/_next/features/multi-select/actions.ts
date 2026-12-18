@@ -22,6 +22,9 @@ export const Selected = {
     const selectedIds = Array.from(multiSelectStore.getState().selected);
     // Dismiss multi-select menu while we hide the tracks in the background.
     Selected.clear();
+    //? Briefly delay execution so that React can re-render and dismiss
+    //? the menu before the transaction blocks the thread.
+    await wait(1);
     if (selectedIds.length === 0) return;
 
     try {
