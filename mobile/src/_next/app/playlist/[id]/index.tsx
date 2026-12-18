@@ -101,7 +101,10 @@ function ScreenContents({
       ListHeaderComponent={Header}
       ListEmptyComponent={
         <View className="p-8">
-          <TText textKey="err.msg.noResults" center />
+          <TText
+            textKey={`err.msg.no${tracks.length === 0 ? "Tracks" : "Results"}`}
+            center
+          />
         </View>
       }
       contentContainerClassName="gap-1.5 px-4"
