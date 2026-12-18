@@ -204,18 +204,23 @@ export function Header(props: {
           easing
           className="absolute inset-x-0 -bottom-1 h-1/3"
         />
-        <Marquee center>
-          <Text bold size="largeTitle">
-            {props.title}
-          </Text>
-        </Marquee>
-        <Marquee center contentContainerClassName="flex-row items-center">
-          <Text color="secondaryLabel">{props.stats}</Text>
-          {/* Work around for RTL languages. */}
-          <Text color="secondaryLabel">{" • "}</Text>
-          <Icon name="clock" color="secondaryLabel" size={20} />
-          <Text color="secondaryLabel">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
-        </Marquee>
+        <View className="-mx-4">
+          <Marquee center contentContainerClassName="px-4">
+            <Text bold size="largeTitle">
+              {props.title}
+            </Text>
+          </Marquee>
+          <Marquee
+            center
+            contentContainerClassName="flex-row items-center px-4"
+          >
+            <Text color="secondaryLabel">{props.stats}</Text>
+            {/* Work around for RTL languages. */}
+            <Text color="secondaryLabel">{" • "}</Text>
+            <Icon name="clock" color="secondaryLabel" size={20} />
+            <Text color="secondaryLabel">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
+          </Marquee>
+        </View>
       </View>
       <View className="w-full flex-row items-center justify-center gap-2 py-6">
         <View className="size-full max-w-26 shrink-0 flex-row items-center justify-end gap-2">
