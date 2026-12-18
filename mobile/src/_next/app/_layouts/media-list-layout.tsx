@@ -2,17 +2,24 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { useIsFocused, useNavigation } from "@react-navigation/native";
+import type { UseMutationResult } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View, useWindowDimensions } from "react-native";
 import { useAnimatedScrollHandler } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { PlaybackControls, Queue } from "~/stores/Playback/actions";
+import { usePlaybackStore } from "~/stores/Playback/store";
+import {
+  PlaybackControls,
+  PlaybackSettings,
+  Queue,
+} from "~/stores/Playback/actions";
 
 import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
 
 import { getImageUri } from "~/lib/file-system";
+import { mutateGuard } from "~/lib/react-query";
 import type { MediaItem } from "~/_next/data/types";
 import { TrackItem } from "~/_next/features/media/components/track-item";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
@@ -288,6 +295,38 @@ export function EditAction(props: { onPress: VoidFunction }) {
       icon="pencil"
       aria-label={t("form.edit")}
       onPress={props.onPress}
+      size="lg"
+    />
+  );
+}
+
+/** Base for "Favorite" action on screen. */
+export function FavoriteAction(props: {
+  status: boolean | undefined;
+  toggle: UseMutationResult<string | undefined, Error, boolean, unknown>;
+}) {
+  const { t } = useTranslation();
+  const status = props.status ?? false;
+  const isFav = props.toggle.isPending ? !status : status;
+  return (
+    <BlurIconButton
+      icon={isFav ? "star-filled" : "star"}
+      aria-label={t(`term.${isFav ? "unF" : "f"}avorite`)}
+      onPress={() => mutateGuard(props.toggle, isFav)}
+      size="lg"
+    />
+  );
+}
+
+/** Pre-styled component for toggling the "shuffle" playback preference. */
+export function ShuffleAction() {
+  const { t } = useTranslation();
+  const isActive = usePlaybackStore((s) => s.shuffle);
+  return (
+    <BlurIconButton
+      icon={isActive ? "switch-3" : "arrows-right"}
+      aria-label={t("term.shuffle")}
+      onPress={() => PlaybackSettings.toggleShuffle()}
       size="lg"
     />
   );
