@@ -26,7 +26,7 @@ export default (): ExpoConfig => {
     name: "Music",
     slug: "Music",
     description: "A Nothing inspired music player.",
-    version: "3.10.0-rc.3",
+    version: "3.10.0",
     platforms: ["android"],
     githubUrl: "https://github.com/MissingCore/Music",
     orientation: "portrait",
@@ -38,7 +38,7 @@ export default (): ExpoConfig => {
     assetBundlePatterns: ["**/*"],
     android: {
       package: "com.cyanchill.missingcore.music",
-      versionCode: 2390,
+      versionCode: 2400,
       allowBackup: false,
       adaptiveIcon: {
         foregroundImage: `./assets/${BUILD_THEME}/adaptive-icon.png`,
@@ -159,7 +159,7 @@ const widgetPluginConfig: WithAndroidWidgetsParams = {
       targetCellHeight: 2,
       description:
         "[Experimental] Displays track artwork and allows for play/pause.",
-      previewImage: "./assets/widget/artwork-player.png",
+      previewImage: "./assets/widget/light/artwork-player.png",
     },
     {
       name: "NowPlaying",
@@ -169,7 +169,7 @@ const widgetPluginConfig: WithAndroidWidgetsParams = {
       targetCellWidth: 2,
       targetCellHeight: 2,
       description: "[Experimental] Quick access to your media controls.",
-      previewImage: "./assets/widget/now-playing.png",
+      previewImage: "./assets/widget/light/now-playing.png",
       widgetFeatures: "reconfigurable",
     },
     {
@@ -180,7 +180,7 @@ const widgetPluginConfig: WithAndroidWidgetsParams = {
       targetCellWidth: 4,
       targetCellHeight: 2,
       description: "[Experimental] Quick access to your media controls.",
-      previewImage: "./assets/widget/resizable-now-playing.png",
+      previewImage: "./assets/widget/light/resizable-now-playing.png",
       resizeMode: "horizontal",
       widgetFeatures: "reconfigurable",
     },
@@ -192,7 +192,7 @@ const widgetPluginConfig: WithAndroidWidgetsParams = {
       targetCellWidth: 2,
       targetCellHeight: 1,
       description: "[Experimental] Quick access to your media controls.",
-      previewImage: "./assets/widget/skinny-now-playing.png",
+      previewImage: "./assets/widget/light/skinny-now-playing.png",
       resizeMode: "horizontal",
       widgetFeatures: "reconfigurable",
     },

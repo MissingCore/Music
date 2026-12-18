@@ -34,6 +34,9 @@ import { ConfirmableAction } from "~/components/Modal";
 export default function ExperimentalSettings() {
   const { t } = useTranslation();
   const queueAwareNext = usePreferenceStore((s) => s.queueAwareNext);
+  const largeNowPlayingButtons = usePreferenceStore(
+    (s) => s.largeNowPlayingButtons,
+  );
   const atmosphereEffect = usePreferenceStore((s) => s.atmosphereEffect);
   const opaqueColors = usePreferenceStore((s) => s.opaqueColors);
   const disableAndroidAuto = usePreferenceStore((s) => s.disableAndroidAuto);
@@ -41,12 +44,22 @@ export default function ExperimentalSettings() {
 
   return (
     <ListLayout>
-      <SegmentedList.Item
-        labelText="feat.queue.extra.queueAwareNext"
-        supportingText={t("feat.queue.extra.queueAwareNextBrief")}
-        onPress={PreferenceTogglers.toggleQueueAwareNext}
-        Trailing={<Switch enabled={queueAwareNext} />}
-      />
+      <SegmentedList>
+        <SegmentedList.Item
+          labelText="feat.queue.extra.queueAwareNext"
+          supportingText={t("feat.queue.extra.queueAwareNextBrief")}
+          onPress={PreferenceTogglers.toggleQueueAwareNext}
+          Trailing={<Switch enabled={queueAwareNext} />}
+        />
+        <SegmentedList.Item
+          labelText="Large Playback Controls"
+          supportingText={
+            'Show larger playback controls on the "Now Playing" screen.'
+          }
+          onPress={PreferenceTogglers.toggleKey("largeNowPlayingButtons")}
+          Trailing={<Switch enabled={largeNowPlayingButtons} />}
+        />
+      </SegmentedList>
 
       <SegmentedList>
         <SegmentedList.Item

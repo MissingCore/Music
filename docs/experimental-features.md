@@ -23,6 +23,13 @@ We support the default 5-band equalizer with 10 provided presets and the option 
 > [!NOTE]
 > Having this feature enabled may cause the app to feel slower (ie: slower navigation, slower opening of sheets).
 
+## Large Playback Controls
+
+Show larger playback controls on the "Now Playing" screen.
+
+> [!NOTE]
+> This is most likely a temporary setting as we will probably update the "Now Playing" screen design for v4.
+
 ## Lyric Providers
 
 See the [dedicated `Lyrics Provider` documentation for more information](./lyrics.md#-experimental-lyrics-providers).

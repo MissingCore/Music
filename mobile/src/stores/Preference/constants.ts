@@ -141,6 +141,12 @@ export interface PreferenceStore {
    * added track. Tracking resets after app session ends.
    */
   queueAwareNext: boolean;
+  /**
+   *  Render larger player buttons on the "Now Playing" screen.
+   *
+   * @deprecated - This is temporary since the "Now Playing" design may change in v4.
+   */
+  largeNowPlayingButtons: boolean;
 }
 
 export const OmittedFields: string[] = [
