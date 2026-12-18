@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { StaticScreenProps } from "@react-navigation/native";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -15,8 +14,6 @@ import { useAlbum } from "./_loader";
 import { EditAlbumSheet } from "./modify";
 
 import type { ExtractQueryData } from "~/lib/react-query";
-import { q } from "~/_next/data/key-store";
-import { LocalMediaAdapter } from "~/_next/data/local-media";
 import { SequenceNumber } from "~/_next/features/media/components/sequence-number";
 import { TrackItem } from "~/_next/features/media/components/track-item";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
@@ -72,7 +69,11 @@ export default function Album({
             playable={data.numTracks > 0}
             LeftActions={[
               <MediaListLayout.ShuffleAction key="shuffle" />,
-              <Favorite key="favorite" id={id} />,
+              <MediaListLayout.FavoriteAction
+                key="favorite"
+                id={id}
+                type="album"
+              />,
             ]}
             RightActions={[
               <MediaListLayout.EditAction
@@ -91,31 +92,6 @@ export default function Album({
     </AdaptiveLayout>
   );
 }
-
-//#region Actions
-function Favorite({ id }: { id: string }) {
-  const queryClient = useQueryClient();
-  const { data: favoriteStatus } = useQuery({
-    queryKey: q.album.isFavorite(id),
-    queryFn: () => LocalMediaAdapter.album.isFavorite(id),
-  });
-  const toggleFavoriteStatus = useMutation({
-    mutationFn: (currStatus: boolean) =>
-      LocalMediaAdapter.album.update(id, { isFavorite: !currStatus }),
-    onSuccess: () => {
-      //! FIXME: Query invalidation is currently "incomplete".
-      queryClient.invalidateQueries({ queryKey: q.album.isFavorite(id) });
-    },
-  });
-
-  return (
-    <MediaListLayout.FavoriteAction
-      status={favoriteStatus}
-      toggle={toggleFavoriteStatus}
-    />
-  );
-}
-//#endregion
 
 function ScreenContents({
   Header,

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { useIsFocused, useNavigation } from "@react-navigation/native";
-import type { UseMutationResult } from "@tanstack/react-query";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View, useWindowDimensions } from "react-native";
@@ -20,6 +20,8 @@ import { useBottomActionsOffset } from "~/navigation/components/BottomActions/us
 
 import { getImageUri } from "~/lib/file-system";
 import { mutateGuard } from "~/lib/react-query";
+import { q } from "~/_next/data/key-store";
+import { LocalMediaAdapter } from "~/_next/data/local-media";
 import type { MediaItem } from "~/_next/data/types";
 import { TrackItem } from "~/_next/features/media/components/track-item";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
@@ -307,17 +309,36 @@ export function EditAction(props: { onPress: VoidFunction }) {
 
 /** Base for "Favorite" action on screen. */
 export function FavoriteAction(props: {
-  status: boolean | undefined;
-  toggle: UseMutationResult<unknown, Error, boolean, unknown>;
+  id: string;
+  type: "album" | "playlist";
 }) {
   const { t } = useTranslation();
-  const status = props.status ?? false;
-  const isFav = props.toggle.isPending ? !status : status;
+  const queryClient = useQueryClient();
+  const { data: favoriteStatus } = useQuery({
+    queryKey: q[props.type].isFavorite(props.id),
+    queryFn: () => LocalMediaAdapter[props.type].isFavorite(props.id),
+  });
+  const toggleFavoriteStatus = useMutation({
+    mutationFn: (currStatus: boolean) =>
+      LocalMediaAdapter[props.type].update(props.id, {
+        isFavorite: !currStatus,
+      }) as Promise<void>,
+    onSuccess: () => {
+      //! FIXME: Query invalidation is currently "incomplete".
+      queryClient.invalidateQueries({
+        queryKey: q[props.type].isFavorite(props.id),
+      });
+    },
+  });
+
+  const status = favoriteStatus ?? false;
+  const isFav = toggleFavoriteStatus.isPending ? !status : status;
+
   return (
     <BlurIconButton
       icon={isFav ? "star-filled" : "star"}
       aria-label={t(`term.${isFav ? "unF" : "f"}avorite`)}
-      onPress={() => mutateGuard(props.toggle, isFav)}
+      onPress={() => mutateGuard(toggleFavoriteStatus, isFav)}
       size="lg"
     />
   );
