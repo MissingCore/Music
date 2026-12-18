@@ -30,7 +30,7 @@
     "settings": "Configuración",
     "upcoming": "A continuación",
     "playingFrom": "Reproduciendo desde",
-    "library": null,
+    "library": "Biblioteca",
     "instructions": "Instrucciones",
     "disc": "Disco {{count}}",
     "eps": "EPs",
@@ -184,7 +184,7 @@
     },
     "backup": {
       "title": "Copia de seguridad",
-      "description": "Exporta o importa datos de esta app a otros dispositivos usando un archivo `music_backup.json`.",
+      "description": "Transfiere los datos seleccionados de la aplicación a otros dispositivos mediante archivos JSON. (`music_backup.json`)\n\nPara importar varios archivos, mantén pulsado al seleccionarlos.",
       "extra": {
         "export": "Exportar",
         "exportSuccess": "Exportación completada.",
