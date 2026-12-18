@@ -17,7 +17,11 @@ import { getArtistsWithArtwork } from "~/db/queries/artist";
 import { AlbumArtistsKey } from "~/data/album/utils";
 
 import { iAsc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
-import { chunkArray, pickKeys } from "~/_next/shared/utils/object";
+import {
+  chunkArray,
+  getChangedFields,
+  pickKeys,
+} from "~/_next/shared/utils/object";
 import { Columns, formatYearRange } from "./_utils";
 import type { Connector } from "../../types";
 
@@ -169,23 +173,13 @@ export const LocalMediaAlbumConnector = {
         );
       }
 
-      //? 2. Identify if we need to update the album.
-      const albumContents = {
+      //? 2. Identify if we need to update the album. Exit early if nothing
+      //? needs to be updated.
+      const albumContents = getChangedFields(priorValues, {
         ...pickKeys(albumValues, ["name", "isEP", "isFavorite"]),
         altArtwork,
         artistsKey: AlbumArtistsKey.from(albumArtists) || undefined,
-      } satisfies Partial<typeof albums.$inferInsert>;
-      (Object.keys(albumContents) as Array<keyof typeof albumContents>).forEach(
-        (key) => {
-          if (
-            albumContents[key] === undefined ||
-            albumContents[key] === priorValues[key]
-          )
-            delete albumContents[key];
-        },
-      );
-
-      // Exit since we're not updating anything on the album object.
+      });
       if (Object.keys(albumContents).length === 0) return;
 
       //? 3. Update album entry & relations.

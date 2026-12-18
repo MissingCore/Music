@@ -10,7 +10,11 @@ import { getPlaylistsWithArtwork } from "~/db/queries/playlist";
 import { FavoritesPlaylistKey } from "~/_next/features/media/tokens";
 import { sanitizePlaylistName } from "~/_next/features/media/utils";
 import { iAsc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
-import { chunkArray, pickKeys } from "~/_next/shared/utils/object";
+import {
+  chunkArray,
+  getChangedFields,
+  pickKeys,
+} from "~/_next/shared/utils/object";
 import { Columns } from "./_utils";
 import type { Connector } from "../../types";
 
@@ -179,21 +183,12 @@ export const LocalMediaPlaylistConnector = {
         ).forEach((chunk) => tx.insert(tracksToPlaylists).values(chunk).run());
       }
 
-      //? 2. Identify if we need to update the playlist.
-      const playlistContents = {
-        ...pickKeys(playlistValues, ["isFavorite"]),
-      } satisfies Partial<typeof playlists.$inferInsert>;
-      (
-        Object.keys(playlistContents) as Array<keyof typeof playlistContents>
-      ).forEach((key) => {
-        if (
-          playlistContents[key] === undefined ||
-          playlistContents[key] === priorValues[key]
-        )
-          delete playlistContents[key];
-      });
-
-      // Exit since we're not updating anything on the playlist object.
+      //? 2. Identify if we need to update the playlist. Exit early if nothing
+      //? needs to be updated.
+      const playlistContents = getChangedFields(
+        priorValues,
+        pickKeys(playlistValues, ["isFavorite"]),
+      );
       if (Object.keys(playlistContents).length === 0) return;
 
       //? 3. Update playlist entry.
