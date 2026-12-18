@@ -10,7 +10,7 @@ import { getPlaylistsWithArtwork } from "~/db/queries/playlist";
 import { FavoritesPlaylistKey } from "~/_next/features/media/tokens";
 import { sanitizePlaylistName } from "~/_next/features/media/utils";
 import { iAsc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
-import { chunkArray } from "~/_next/shared/utils/object";
+import { chunkArray, pickKeys } from "~/_next/shared/utils/object";
 import { Columns } from "./_utils";
 import type { Connector } from "../../types";
 
@@ -66,6 +66,14 @@ export const LocalMediaPlaylistConnector = {
       .where(eq(tracksToPlaylists.playlistName, id))
       .orderBy(iAsc(tracksToPlaylists.position));
     return results.map((t) => t.id);
+  },
+
+  /** See if playlist is favorited. */
+  async isFavorite(id: string) {
+    const state = await db.query.playlists.findFirst({
+      where: (fields, { eq }) => eq(fields.name, id),
+    });
+    return Boolean(state?.isFavorite);
   },
   //#endregion
 
@@ -139,22 +147,65 @@ export const LocalMediaPlaylistConnector = {
    */
   async update(
     id: string,
-    value: {
+    values: Partial<{
+      isFavorite: boolean;
       /** Ordered list of track ids. */
       tracks: string[];
-    },
+    }>,
   ) {
+    //? Skip if nothing gets updated.
+    if (UpdatableFields.every((field) => values[field] === undefined)) return;
+
     return db.transaction((tx) => {
-      tx.delete(tracksToPlaylists)
-        .where(eq(tracksToPlaylists.playlistName, id))
+      const { tracks: playlistTracks, ...playlistValues } = values;
+
+      const priorValues = tx
+        .select()
+        .from(playlists)
+        .where(eq(playlists.name, id))
+        .get();
+      if (!priorValues) return;
+
+      //? 1. Update track relations if provided.
+      if (playlistTracks) {
+        tx.delete(tracksToPlaylists)
+          .where(eq(tracksToPlaylists.playlistName, id))
+          .run();
+        chunkArray(
+          playlistTracks.map((trackId, position) => {
+            return { playlistName: id, trackId, position };
+          }),
+          400,
+        ).forEach((chunk) => tx.insert(tracksToPlaylists).values(chunk).run());
+      }
+
+      //? 2. Identify if we need to update the playlist.
+      const playlistContents = {
+        ...pickKeys(playlistValues, ["isFavorite"]),
+      } satisfies Partial<typeof playlists.$inferInsert>;
+      (
+        Object.keys(playlistContents) as Array<keyof typeof playlistContents>
+      ).forEach((key) => {
+        if (
+          playlistContents[key] === undefined ||
+          playlistContents[key] === priorValues[key]
+        )
+          delete playlistContents[key];
+      });
+
+      // Exit since we're not updating anything on the playlist object.
+      if (Object.keys(playlistContents).length === 0) return;
+
+      //? 3. Update playlist entry.
+      tx.update(playlists)
+        .set(playlistContents)
+        .where(eq(playlists.name, id))
         .run();
-      chunkArray(
-        value.tracks.map((trackId, position) => {
-          return { playlistName: id, trackId, position };
-        }),
-        400,
-      ).forEach((chunk) => tx.insert(tracksToPlaylists).values(chunk).run());
     });
   },
   //#endregion
 } as const satisfies Connector.Playlist & Record<PropertyKey, unknown>;
+
+//#region Internal
+const UpdatableFields = ["isFavorite", "tracks"] as const;
+//#endregion

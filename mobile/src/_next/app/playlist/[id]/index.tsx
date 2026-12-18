@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { StaticScreenProps } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useShallow } from "zustand/react/shallow";
@@ -15,6 +17,8 @@ import * as MediaListLayout from "~/_next/app/_layouts/media-list-layout";
 import { usePlaylist } from "./_loader";
 
 import type { ExtractQueryData } from "~/lib/react-query";
+import { q } from "~/_next/data/key-store";
+import { LocalMediaAdapter } from "~/_next/data/local-media";
 import { TrackItem } from "~/_next/features/media/components/track-item";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
 import { FavoritesPlaylistKey } from "~/_next/features/media/tokens";
@@ -33,6 +37,7 @@ export default function Playlist({
   },
 }: Props) {
   const { t } = useTranslation();
+  const navigation = useNavigation();
   const { error, data } = usePlaylist(id);
 
   if (error)
@@ -61,12 +66,52 @@ export default function Playlist({
             stats={t("plural.track", { count: data.numTracks })}
             duration={data.totalDuration}
             playable={data.numTracks > 0}
+            LeftActions={[
+              <MediaListLayout.ShuffleAction key="shuffle" />,
+              <Favorite key="favorite" id={id} />,
+            ]}
+            RightActions={[
+              <MediaListLayout.EditAction
+                key="edit"
+                onPress={() => navigation.navigate("ModifyPlaylist", { id })}
+              />,
+              <MediaListLayout.AddToQueueAction
+                key="add-to-queue"
+                name={data.name}
+                trackIds={data.tracks.map(({ id }) => id)}
+              />,
+            ]}
           />
         }
       />
     </AdaptiveLayout>
   );
 }
+
+//#region Actions
+function Favorite({ id }: { id: string }) {
+  const queryClient = useQueryClient();
+  const { data: favoriteStatus } = useQuery({
+    queryKey: q.playlist.isFavorite(id),
+    queryFn: () => LocalMediaAdapter.playlist.isFavorite(id),
+  });
+  const toggleFavoriteStatus = useMutation({
+    mutationFn: (currStatus: boolean) =>
+      LocalMediaAdapter.playlist.update(id, { isFavorite: !currStatus }),
+    onSuccess: () => {
+      //! FIXME: Query invalidation is currently "incomplete".
+      queryClient.invalidateQueries({ queryKey: q.playlist.isFavorite(id) });
+    },
+  });
+
+  return (
+    <MediaListLayout.FavoriteAction
+      status={favoriteStatus}
+      toggle={toggleFavoriteStatus}
+    />
+  );
+}
+//#endregion
 
 function ScreenContents({
   Header,

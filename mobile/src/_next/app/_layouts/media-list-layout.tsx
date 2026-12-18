@@ -308,7 +308,7 @@ export function EditAction(props: { onPress: VoidFunction }) {
 /** Base for "Favorite" action on screen. */
 export function FavoriteAction(props: {
   status: boolean | undefined;
-  toggle: UseMutationResult<string | undefined, Error, boolean, unknown>;
+  toggle: UseMutationResult<unknown, Error, boolean, unknown>;
 }) {
   const { t } = useTranslation();
   const status = props.status ?? false;
