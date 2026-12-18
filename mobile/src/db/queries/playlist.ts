@@ -15,7 +15,7 @@ function decodePlaylistArtwork(value: unknown): PlaylistArtwork {
   let parsedArtwork: PlaylistArtwork = value;
   try {
     const res = JSON.parse(value);
-    if (Array.isArray(res)) parsedArtwork = res;
+    if (Array.isArray(res)) parsedArtwork = res.length === 1 ? res[0] : res;
     else parsedArtwork = null;
   } catch {}
   return parsedArtwork;
@@ -34,7 +34,7 @@ export function getPlaylistsWithArtwork() {
             (
               SELECT json_group_array(track_artwork)
               FROM (
-                SELECT COALESCE(t.artwork, a.artwork) AS track_artwork
+                SELECT DISTINCT COALESCE(t.artwork, a.artwork) AS track_artwork
                 FROM ${tracksToPlaylists}
                 INNER JOIN ${tracks} t
                   ON ${tracksToPlaylists.trackId} = t.id
