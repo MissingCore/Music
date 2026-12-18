@@ -8,7 +8,7 @@ import { albums, playlists, tracks, tracksToPlaylists } from "../schema";
 
 import { isString } from "~/utils/validation";
 
-type PlaylistArtwork = string | Array<string | null> | null;
+type PlaylistArtwork = string | null | string[];
 
 function decodePlaylistArtwork(value: unknown): PlaylistArtwork {
   if (!isString(value)) return null;

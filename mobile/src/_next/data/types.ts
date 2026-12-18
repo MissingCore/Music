@@ -123,7 +123,7 @@ export namespace Connector {
     /** Get information about this playlist. */
     get(id: string): Promise<
       Omit<MediaItem.MediaListBase, "artwork"> & {
-        artwork: string | null | Array<string | null>;
+        artwork: string | null | string[];
         tracks: MediaItem.DisplayTrack[];
       }
     >;
