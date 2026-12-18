@@ -44,6 +44,13 @@ export default function Playlist({
     return (
       <GoBack message={t("template.notFound", { name: t("term.playlist") })} />
     );
+
+  const LeftActions = [
+    <MediaListLayout.ShuffleAction key="shuffle" />,
+  ] as unknown as [React.JSX.Element, React.JSX.Element];
+  if (id !== FavoritesPlaylistKey)
+    LeftActions.push(<Favorite key="favorite" id={id} />);
+
   return (
     <AdaptiveLayout
       //! FIXME: Temporary until we can handle image arrays.
@@ -66,10 +73,7 @@ export default function Playlist({
             stats={t("plural.track", { count: data.numTracks })}
             duration={data.totalDuration}
             playable={data.numTracks > 0}
-            LeftActions={[
-              <MediaListLayout.ShuffleAction key="shuffle" />,
-              <Favorite key="favorite" id={id} />,
-            ]}
+            LeftActions={LeftActions}
             RightActions={[
               <MediaListLayout.EditAction
                 key="edit"
