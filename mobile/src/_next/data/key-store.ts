@@ -19,6 +19,8 @@ export const q = {
     all: ["playlist"] as const,
     ids: () => [...q.playlist.all, "ids"] as const,
     detail: (id: string) => [...q.playlist.all, "detail", id] as const,
+    isFavorite: (id: string) =>
+      [...q.playlist.detail(id), "isFavorite"] as const,
   },
   track: {
     all: ["track"] as const,

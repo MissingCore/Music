@@ -2,17 +2,26 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { useIsFocused, useNavigation } from "@react-navigation/native";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View, useWindowDimensions } from "react-native";
 import { useAnimatedScrollHandler } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { PlaybackControls, Queue } from "~/stores/Playback/actions";
+import { usePlaybackStore } from "~/stores/Playback/store";
+import {
+  PlaybackControls,
+  PlaybackSettings,
+  Queue,
+} from "~/stores/Playback/actions";
 
 import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
 
 import { getImageUri } from "~/lib/file-system";
+import { mutateGuard } from "~/lib/react-query";
+import { q } from "~/_next/data/key-store";
+import { LocalMediaAdapter } from "~/_next/data/local-media";
 import type { MediaItem } from "~/_next/data/types";
 import { TrackItem } from "~/_next/features/media/components/track-item";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
@@ -197,18 +206,23 @@ export function Header(props: {
           easing
           className="absolute inset-x-0 -bottom-1 h-1/3"
         />
-        <Marquee center>
-          <Text bold size="largeTitle">
-            {props.title}
-          </Text>
-        </Marquee>
-        <Marquee center contentContainerClassName="flex-row items-center">
-          <Text color="secondaryLabel">{props.stats}</Text>
-          {/* Work around for RTL languages. */}
-          <Text color="secondaryLabel">{" • "}</Text>
-          <Icon name="clock" color="secondaryLabel" size={20} />
-          <Text color="secondaryLabel">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
-        </Marquee>
+        <View className="-mx-4">
+          <Marquee center contentContainerClassName="px-4">
+            <Text bold size="largeTitle">
+              {props.title}
+            </Text>
+          </Marquee>
+          <Marquee
+            center
+            contentContainerClassName="flex-row items-center px-4"
+          >
+            <Text color="secondaryLabel">{props.stats}</Text>
+            {/* Work around for RTL languages. */}
+            <Text color="secondaryLabel">{" • "}</Text>
+            <Icon name="clock" color="secondaryLabel" size={20} />
+            <Text color="secondaryLabel">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
+          </Marquee>
+        </View>
       </View>
       <View className="w-full flex-row items-center justify-center gap-2 py-6">
         <View className="size-full max-w-26 shrink-0 flex-row items-center justify-end gap-2">
@@ -288,6 +302,57 @@ export function EditAction(props: { onPress: VoidFunction }) {
       icon="pencil"
       aria-label={t("form.edit")}
       onPress={props.onPress}
+      size="lg"
+    />
+  );
+}
+
+/** Base for "Favorite" action on screen. */
+export function FavoriteAction(props: {
+  id: string;
+  type: "album" | "playlist";
+}) {
+  const { t } = useTranslation();
+  const queryClient = useQueryClient();
+  const { data: favoriteStatus } = useQuery({
+    queryKey: q[props.type].isFavorite(props.id),
+    queryFn: () => LocalMediaAdapter[props.type].isFavorite(props.id),
+  });
+  const toggleFavoriteStatus = useMutation({
+    mutationFn: (currStatus: boolean) =>
+      LocalMediaAdapter[props.type].update(props.id, {
+        isFavorite: !currStatus,
+      }) as Promise<void>,
+    onSuccess: () => {
+      //! FIXME: Query invalidation is currently "incomplete".
+      queryClient.invalidateQueries({
+        queryKey: q[props.type].isFavorite(props.id),
+      });
+    },
+  });
+
+  const status = favoriteStatus ?? false;
+  const isFav = toggleFavoriteStatus.isPending ? !status : status;
+
+  return (
+    <BlurIconButton
+      icon={isFav ? "star-filled" : "star"}
+      aria-label={t(`term.${isFav ? "unF" : "f"}avorite`)}
+      onPress={() => mutateGuard(toggleFavoriteStatus, isFav)}
+      size="lg"
+    />
+  );
+}
+
+/** Pre-styled component for toggling the "shuffle" playback preference. */
+export function ShuffleAction() {
+  const { t } = useTranslation();
+  const isActive = usePlaybackStore((s) => s.shuffle);
+  return (
+    <BlurIconButton
+      icon={isActive ? "switch-3" : "arrows-right"}
+      aria-label={t("term.shuffle")}
+      onPress={() => PlaybackSettings.toggleShuffle()}
       size="lg"
     />
   );

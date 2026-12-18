@@ -2,12 +2,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { StaticScreenProps } from "@react-navigation/native";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-import { usePlaybackStore } from "~/stores/Playback/store";
-import { PlaybackControls, PlaybackSettings } from "~/stores/Playback/actions";
+import { PlaybackControls } from "~/stores/Playback/actions";
 
 import { GoBack } from "~/_next/app/_components/go-back";
 import { AdaptiveLayout } from "~/_next/app/_layouts/adaptive-layout";
@@ -16,14 +14,10 @@ import { useAlbum } from "./_loader";
 import { EditAlbumSheet } from "./modify";
 
 import type { ExtractQueryData } from "~/lib/react-query";
-import { mutateGuard } from "~/lib/react-query";
-import { q } from "~/_next/data/key-store";
-import { LocalMediaAdapter } from "~/_next/data/local-media";
 import { SequenceNumber } from "~/_next/features/media/components/sequence-number";
 import { TrackItem } from "~/_next/features/media/components/track-item";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
 import { EmptyItem } from "~/_next/shared/ui/_primitives/empty";
-import { BlurIconButton } from "~/_next/shared/ui/button/icon-button";
 import { useSheetRef } from "~/_next/shared/ui/overlay/sheet";
 import { Seconds } from "~/_next/shared/utils/date";
 import { columnMajorOrder } from "~/_next/shared/utils/object";
@@ -74,8 +68,12 @@ export default function Album({
             duration={data.totalDuration}
             playable={data.numTracks > 0}
             LeftActions={[
-              <Shuffle key="shuffle" />,
-              <Favorite key="favorite" id={id} />,
+              <MediaListLayout.ShuffleAction key="shuffle" />,
+              <MediaListLayout.FavoriteAction
+                key="favorite"
+                id={id}
+                type="album"
+              />,
             ]}
             RightActions={[
               <MediaListLayout.EditAction
@@ -94,50 +92,6 @@ export default function Album({
     </AdaptiveLayout>
   );
 }
-
-//#region Actions
-function Favorite({ id }: { id: string }) {
-  const { t } = useTranslation();
-  const queryClient = useQueryClient();
-  const { data: favoriteStatus } = useQuery({
-    queryKey: q.album.isFavorite(id),
-    queryFn: () => LocalMediaAdapter.album.isFavorite(id),
-  });
-  const toggleFavoriteStatus = useMutation({
-    mutationFn: (currStatus: boolean) =>
-      LocalMediaAdapter.album.update(id, { isFavorite: !currStatus }),
-    onSuccess: () => {
-      //! FIXME: Query invalidation is currently "incomplete".
-      queryClient.invalidateQueries({ queryKey: q.album.isFavorite(id) });
-    },
-  });
-
-  const status = favoriteStatus ?? false;
-  const isFav = toggleFavoriteStatus.isPending ? !status : status;
-
-  return (
-    <BlurIconButton
-      icon={isFav ? "star-filled" : "star"}
-      aria-label={t(`term.${isFav ? "unF" : "f"}avorite`)}
-      onPress={() => mutateGuard(toggleFavoriteStatus, isFav)}
-      size="lg"
-    />
-  );
-}
-
-function Shuffle() {
-  const { t } = useTranslation();
-  const isActive = usePlaybackStore((s) => s.shuffle);
-  return (
-    <BlurIconButton
-      icon={isActive ? "switch-3" : "arrows-right"}
-      aria-label={t("term.shuffle")}
-      onPress={() => PlaybackSettings.toggleShuffle()}
-      size="lg"
-    />
-  );
-}
-//#endregion
 
 function ScreenContents({
   Header,

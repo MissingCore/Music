@@ -120,6 +120,14 @@ export namespace Connector {
     /** Get the ids of playlists already saved. */
     ids(): Promise<string[]>;
 
+    /** Get information about this playlist. */
+    get(id: string): Promise<
+      Omit<MediaItem.MediaListBase, "artwork"> & {
+        artwork: string | null | string[];
+        tracks: MediaItem.DisplayTrack[];
+      }
+    >;
+
     /** Return a list of track ids (sorted by position). */
     getTrackIds(id: string): Promise<string[]>;
   }

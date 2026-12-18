@@ -1,7 +1,13 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { chunkArray, columnMajorOrder, omitKeys, pickKeys } from "../object";
+import {
+  chunkArray,
+  columnMajorOrder,
+  getChangedFields,
+  omitKeys,
+  pickKeys,
+} from "../object";
 
 describe("chunkArray", () => {
   test("splits into chunks and keeps the remainder", () => {
@@ -50,6 +56,29 @@ describe("columnMajorOrder", () => {
 
   test("throws if we pass more data than expected", () => {
     expect(() => columnMajorOrder([1, 2], { numCol: 1, numRow: 1 })).toThrow();
+  });
+});
+
+describe("getChangedFields", () => {
+  const beforeObj = { a: 1, b: "2", c: false, d: true, e: null };
+
+  test("returns all fields when every value has changed", () => {
+    const afterObj = { a: 2, b: "3" };
+    const result = getChangedFields(beforeObj, afterObj);
+
+    expect(result).toEqual(afterObj);
+    expect(result).not.toBe(afterObj);
+  });
+
+  test("excludes fields with undefined values or unchanged values", () => {
+    const afterObj = { a: 1, b: "3", c: false, d: undefined, e: null };
+
+    // @ts-expect-error - Ignore type-error on `beforeObj`.
+    expect(getChangedFields(beforeObj, afterObj)).toEqual({ b: "3" });
+  });
+
+  test("returns an empty object when no fields changed", () => {
+    expect(getChangedFields(beforeObj, beforeObj)).toEqual({});
   });
 });
 

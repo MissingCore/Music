@@ -29,6 +29,9 @@ export function TrackFavoriteButton({ id }: { id: string }) {
     onSuccess: () => {
       //! FIXME: Query invalidation is currently "incomplete".
       queryClient.invalidateQueries({ queryKey: q.track.detail(id) });
+      queryClient.invalidateQueries({
+        queryKey: q.playlist.detail(FavoritesPlaylistKey),
+      });
     },
   });
 

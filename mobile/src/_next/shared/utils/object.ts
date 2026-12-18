@@ -40,6 +40,22 @@ export function columnMajorOrder<T, TEmpty = undefined>(
   return reordered;
 }
 
+/**
+ * Returns a partial of `afterObj` such that:
+ *  1. `undefined` key-value entries are removed.
+ *  2. Key-value entries which appears in `beforeObj` unchanged are removed.
+ */
+export function getChangedFields<
+  TAfter extends Record<string, string | number | boolean | null | undefined>,
+  TBefore extends TAfter,
+>(beforeObj: TBefore, afterObj: TAfter) {
+  return Object.fromEntries(
+    Object.entries(afterObj).filter(
+      ([key, value]) => value !== undefined && beforeObj[key] !== value,
+    ),
+  ) as Partial<TAfter>;
+}
+
 /** Return object without the specified keys. */
 export function omitKeys<T extends Record<string, any>, K extends keyof T>(
   obj: T,
