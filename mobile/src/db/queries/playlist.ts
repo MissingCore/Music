@@ -6,7 +6,7 @@ import { sql } from "drizzle-orm";
 import { db } from "..";
 import { albums, playlists, tracks, tracksToPlaylists } from "../schema";
 
-import { isString } from "~/utils/validation";
+import { isNumber, isString } from "~/utils/validation";
 
 type PlaylistArtwork = string | null | string[];
 
@@ -16,7 +16,9 @@ function decodePlaylistArtwork(value: unknown): PlaylistArtwork {
   try {
     const res = JSON.parse(value);
     if (Array.isArray(res)) parsedArtwork = res.length === 1 ? res[0] : res;
-    else parsedArtwork = null;
+    else if (isNumber(res)) {
+      parsedArtwork = value; //? MD5 hash may just be a number.
+    } else parsedArtwork = null;
   } catch {}
   return parsedArtwork;
 }
