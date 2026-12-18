@@ -1,0 +1,54 @@
+// Copyright (C) 2024 - present, MissingCore
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import { sql } from "drizzle-orm";
+
+import { db } from "..";
+import { albums, playlists, tracks, tracksToPlaylists } from "../schema";
+
+import { isString } from "~/utils/validation";
+
+type PlaylistArtwork = string | Array<string | null> | null;
+
+function decodePlaylistArtwork(value: unknown): PlaylistArtwork {
+  if (!isString(value)) return null;
+  let parsedArtwork: PlaylistArtwork = value;
+  try {
+    const res = JSON.parse(value);
+    if (Array.isArray(res)) parsedArtwork = res;
+    else parsedArtwork = null;
+  } catch {}
+  return parsedArtwork;
+}
+
+/** Playlist artwork prefers custom artwork, then the first four positioned tracks. */
+export function getPlaylistsWithArtwork() {
+  return db
+    .select({
+      id: playlists.name,
+      name: playlists.name,
+      artwork: sql<PlaylistArtwork>`
+        COALESCE(
+          ${playlists.artwork},
+          NULLIF(
+            (
+              SELECT json_group_array(track_artwork)
+              FROM (
+                SELECT COALESCE(t.artwork, a.artwork) AS track_artwork
+                FROM ${tracksToPlaylists}
+                INNER JOIN ${tracks} t
+                  ON ${tracksToPlaylists.trackId} = t.id
+                LEFT JOIN ${albums} a
+                  ON t.album_id = a.id
+                WHERE ${tracksToPlaylists.playlistName} = playlists.name
+                ORDER BY ${tracksToPlaylists.position} ASC
+                LIMIT 4
+              )
+            ),
+            '[]'
+          )
+        )
+      `.mapWith(decodePlaylistArtwork),
+    })
+    .from(playlists);
+}

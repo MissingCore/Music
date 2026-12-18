@@ -4,12 +4,14 @@
 import { and, eq, max, sql } from "drizzle-orm";
 
 import { db } from "~/db";
-import { playlists, tracksToPlaylists } from "~/db/schema";
+import { albums, playlists, tracks, tracksToPlaylists } from "~/db/schema";
+import { getPlaylistsWithArtwork } from "~/db/queries/playlist";
 
 import { FavoritesPlaylistKey } from "~/_next/features/media/tokens";
 import { sanitizePlaylistName } from "~/_next/features/media/utils";
-import { iAsc } from "~/_next/shared/utils/drizzle";
+import { iAsc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
 import { chunkArray } from "~/_next/shared/utils/object";
+import { Columns } from "./_utils";
 import type { Connector } from "../../types";
 
 export const LocalMediaPlaylistConnector = {
@@ -25,6 +27,38 @@ export const LocalMediaPlaylistConnector = {
   //#endregion
 
   //#region One
+  async get(id) {
+    //? 1. Get basic stored playlist details. Throws an error if the playlist doesn't exist.
+    const [playlist] = await throwIfNoResults(
+      getPlaylistsWithArtwork().where(eq(playlists.name, id)).limit(1),
+      `Failed to get data for playlist "${id}".`,
+    );
+
+    //? 2. Get aggregated data related to its tracks.
+    const [agg] = await throwIfNoResults(
+      db
+        .select(Columns.ListAggregation)
+        .from(tracksToPlaylists)
+        .where(eq(tracksToPlaylists.playlistName, id))
+        .innerJoin(tracks, eq(tracksToPlaylists.trackId, tracks.id)),
+    );
+
+    //? 3. Get tracks, sorted by position.
+    const playlistTracks = await db
+      .select(Columns.DisplayTrack)
+      .from(tracksToPlaylists)
+      .where(eq(tracksToPlaylists.playlistName, id))
+      .innerJoin(tracks, eq(tracksToPlaylists.trackId, tracks.id))
+      .leftJoin(albums, eq(tracks.albumId, albums.id))
+      .orderBy(iAsc(tracksToPlaylists.position));
+
+    return {
+      ...playlist,
+      ...agg,
+      tracks: playlistTracks,
+    };
+  },
+
   async getTrackIds(id) {
     const results = await db
       .select({ id: tracksToPlaylists.trackId })
