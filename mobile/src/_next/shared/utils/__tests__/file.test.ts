@@ -68,6 +68,15 @@ describe("getFileParts", () => {
     expect(result.basename).toBe(basename);
     expect(result.filename).toBe(filename);
   });
+
+  test("preserves %, #, and spaces in raw file strings", () => {
+    const rawDirectory = "/storage/emulated/0/100% Hits/AC#DC";
+    const rawBasename = "My Song #1%.mp3";
+    const result = getFileParts(scheme + rawDirectory + "/" + rawBasename);
+    expect(result.directory).toBe(rawDirectory);
+    expect(result.basename).toBe(rawBasename);
+    expect(result.filename).toBe("My Song #1%");
+  });
 });
 
 describe("joinPaths", () => {
@@ -111,5 +120,11 @@ describe("joinPaths", () => {
     expect(joinPaths("/storage/emulated/0", "More Media/sóng.mp3")).toBe(
       "file:///storage/emulated/0/More Media/sóng.mp3",
     );
+  });
+
+  test("preserves %, #, and spaces in raw strings", () => {
+    expect(
+      joinPaths("/storage/100% Media/AC#DC", "More Media/song #1%.mp3"),
+    ).toBe("file:///storage/100% Media/AC#DC/More Media/song #1%.mp3");
   });
 });
