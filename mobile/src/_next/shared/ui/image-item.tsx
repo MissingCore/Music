@@ -11,6 +11,7 @@ import { TransitionGradient } from "./gradient";
 import { Text } from "./typography";
 import { useTheme } from "../modules/theme";
 import { cn } from "../modules/theme/utils";
+import { withAlpha } from "../utils/color";
 
 export interface ImageItemProps {
   artwork: string | null;
@@ -54,11 +55,20 @@ export function ImageCard(props: ImageCardProps) {
         pointerEvents="none"
         className="absolute inset-x-0 bottom-2 min-h-8 items-center justify-center px-4"
       >
-        <Text numberOfLines={props.supporting ? 1 : 2} center>
+        <Text
+          numberOfLines={props.supporting ? 1 : 2}
+          center
+          color={props.squircle ? undefined : "#FFF"}
+        >
           {props.label}
         </Text>
         {props.supporting ? (
-          <Text numberOfLines={1} center color="secondaryLabel" size="footnote">
+          <Text
+            numberOfLines={1}
+            center
+            color={props.squircle ? "secondaryLabel" : withAlpha("#FFF", 0.75)}
+            size="footnote"
+          >
             {props.supporting}
           </Text>
         ) : null}
