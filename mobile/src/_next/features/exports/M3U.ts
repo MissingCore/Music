@@ -101,8 +101,9 @@ export async function exportPlaylistAsM3U(id: string, absolute?: boolean) {
   // Generate content structure for file.
   //  - https://en.wikipedia.org/wiki/M3U#Extended_M3U
   playlist.tracks.forEach(({ name, duration, artists }, idx) => {
-    const artistName = artists?.join(" & ");
-    fileContent.push(`#EXTINF:${Math.round(duration)},${artistName} - ${name}`);
+    let extInf = `#EXTINF:${Math.round(duration)},`;
+    if (artists) extInf += `${artists.join(" & ")} - `;
+    fileContent.push(`${extInf}${name}`);
     fileContent.push(filePaths[idx]!);
   });
   fileContent.push(""); // Add an empty line at the end of the file.
