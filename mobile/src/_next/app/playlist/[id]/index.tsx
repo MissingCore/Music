@@ -50,11 +50,14 @@ export default function Playlist({
       <MediaListLayout.FavoriteAction key="favorite" id={id} type="playlist" />,
     );
 
+  //? The "collage" aspect will only be for linking to this screen. For the screen
+  //? we'll base everything off the 1st defined artwork.
+  const renderedArtwork = Array.isArray(data.artwork)
+    ? data.artwork[0] || null
+    : data.artwork;
+
   return (
-    <AdaptiveLayout
-      //! FIXME: Temporary until we can handle image arrays.
-      artwork={Array.isArray(data.artwork) ? data.artwork[0] : data.artwork}
-    >
+    <AdaptiveLayout artwork={renderedArtwork}>
       <MediaListLayout.Accessories searchEnabled />
       <ScreenContents
         tracks={data.tracks}
@@ -65,10 +68,7 @@ export default function Playlist({
                 ? t("term.favoriteTracks")
                 : data.name
             }
-            //! FIXME: Temporary until we can handle image arrays.
-            artwork={
-              Array.isArray(data.artwork) ? data.artwork[0]! : data.artwork
-            }
+            artwork={renderedArtwork}
             stats={t("plural.track", { count: data.numTracks })}
             duration={data.totalDuration}
             playable={data.numTracks > 0}
