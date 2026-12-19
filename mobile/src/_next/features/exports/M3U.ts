@@ -15,7 +15,7 @@ import { getFileParts, joinPaths } from "~/_next/shared/utils/file";
 
 //#region Import
 export async function readM3UPlaylist() {
-  const m3uFile = await pickFile("audio/x-mpegurl");
+  const m3uFile = await pickFile(["audio/x-mpegurl", "application/x-mpegURL"]);
 
   let fileLocation = await getActualPath(m3uFile.contentUri);
   //! One of the versions between Android 11 & 15 breaks `getActualPath` for
