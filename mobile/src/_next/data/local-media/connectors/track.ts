@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { eq, getTableColumns, inArray } from "drizzle-orm";
+import { and, eq, getTableColumns, inArray } from "drizzle-orm";
 
 import { db } from "~/db";
 import {
@@ -14,12 +14,23 @@ import {
 import { getArtistsWithArtwork } from "~/db/queries/artist";
 
 import { FavoritesPlaylistKey } from "~/_next/features/media/tokens";
+import type { DrizzleFilter } from "~/_next/shared/utils/drizzle";
 import { iAsc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
 import { chunkArray, pickKeys } from "~/_next/shared/utils/object";
 import { Columns } from "./_utils";
 import type { Connector } from "../../types";
 
 export const LocalMediaTrackConnector = {
+  //#region Many
+  async all(conditions: DrizzleFilter = []) {
+    return db
+      .select(Columns.DisplayTrack)
+      .from(tracks)
+      .leftJoin(albums, eq(tracks.albumId, albums.id))
+      .where(and(...conditions));
+  },
+  //#endregion
+
   //#region One
   async get(id: string) {
     const [track] = await throwIfNoResults(

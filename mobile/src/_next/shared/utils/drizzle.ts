@@ -5,6 +5,9 @@ import type { SQLWrapper } from "drizzle-orm";
 import { sql } from "drizzle-orm";
 import type { AnySQLiteColumn, SQLiteColumn } from "drizzle-orm/sqlite-core";
 
+/** Operations passed to `where` clause. */
+export type DrizzleFilter = Array<SQLWrapper | undefined>;
+
 //#region Custom Filters
 //? Ref: https://orm.drizzle.team/docs/sql#sql-in-orderby
 

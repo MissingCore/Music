@@ -55,6 +55,8 @@ export const Columns = {
     )`.mapWith((val): string[] | null =>
       val !== null ? JSON.parse(val) : null,
     ),
+    uri: tracks.uri,
+    duration: tracks.duration,
   },
 
   /**
