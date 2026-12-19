@@ -24,7 +24,7 @@ export async function readM3UPlaylist() {
     m3uFile.contentUri.includes("Download") &&
     !fileLocation?.includes("Download")
   ) {
-    fileLocation = `/storage/emulated/0/Download${decodeURIComponent(m3uFile.contentUri.split("Download")[1]!)}`;
+    fileLocation = `/storage/emulated/0/Download${decodeURIComponent(m3uFile.contentUri.split("Download").slice(1).join("Download"))}`;
   }
   if (!fileLocation) throw new Error(t("err.flow.generic.title"));
 
