@@ -67,15 +67,13 @@ export default function Album({
             stats={stats.join(" • ")}
             duration={data.totalDuration}
             playable={data.numTracks > 0}
-            LeftActions={[
+            Actions={[
               <MediaListLayout.ShuffleAction key="shuffle" />,
               <MediaListLayout.FavoriteAction
                 key="favorite"
                 id={id}
                 type="album"
               />,
-            ]}
-            RightActions={[
               <MediaListLayout.EditAction
                 key="edit"
                 onPress={() => sheetRef.current?.present()}

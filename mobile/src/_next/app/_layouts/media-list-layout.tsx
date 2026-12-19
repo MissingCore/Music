@@ -38,6 +38,7 @@ import { Image } from "~/_next/shared/ui/_primitives/image";
 import type { LegendListProps } from "~/_next/shared/ui/_primitives/legend-list";
 import { LegendList } from "~/_next/shared/ui/_primitives/legend-list";
 import { Ripple } from "~/_next/shared/ui/_primitives/ripple";
+import { ScrollView } from "~/_next/shared/ui/_primitives/scroll-view";
 import { BlurContainer } from "~/_next/shared/ui/blur-container";
 import { ChipButton } from "~/_next/shared/ui/button/chip-button";
 import {
@@ -173,8 +174,6 @@ function Scrollbar() {
 //#endregion
 
 //#region Header
-type ActionSlot = [React.JSX.Element] | [React.JSX.Element, React.JSX.Element];
-
 /** Expressive header for content displayed on screen. */
 export function Header(props: {
   title: string;
@@ -184,8 +183,7 @@ export function Header(props: {
   duration: number;
   // Action section
   playable: boolean;
-  LeftActions?: ActionSlot;
-  RightActions?: ActionSlot;
+  Actions?: React.JSX.Element[];
 }) {
   const { t } = useTranslation();
   const dimensions = useWindowDimensions();
@@ -196,7 +194,7 @@ export function Header(props: {
         style={{ height: Math.min(400, dimensions.height, dimensions.width) }}
         //? Extra `0.75` of negative margin needed due to how gap works with
         //? LegendList (it adds `gap/2` padding on each side when `numColumns > 1`).
-        className="relative -mx-4.75 items-center justify-end px-4"
+        className="relative -mx-4.75 justify-end px-4"
       >
         <Image
           source={getImageUri(props.artwork)}
@@ -207,15 +205,12 @@ export function Header(props: {
           className="absolute inset-x-0 -bottom-1 h-1/3"
         />
         <View className="-mx-4">
-          <Marquee center contentContainerClassName="px-4">
+          <Marquee contentContainerClassName="px-4">
             <Text bold size="largeTitle">
               {props.title}
             </Text>
           </Marquee>
-          <Marquee
-            center
-            contentContainerClassName="flex-row items-center px-4"
-          >
+          <Marquee contentContainerClassName="flex-row items-center px-4">
             <Text color="secondaryLabel">{props.stats}</Text>
             {/* Work around for RTL languages. */}
             <Text color="secondaryLabel">{" • "}</Text>
@@ -224,10 +219,7 @@ export function Header(props: {
           </Marquee>
         </View>
       </View>
-      <View className="w-full flex-row items-center justify-center gap-2 py-6">
-        <View className="size-full max-w-26 shrink-0 flex-row items-center justify-end gap-2">
-          {props.LeftActions}
-        </View>
+      <View className="-mx-4.75 flex-row gap-2 py-6 pl-4">
         <IconButton
           aria-label={t("term.play")}
           icon="player-play-filled"
@@ -236,11 +228,14 @@ export function Header(props: {
           iconColor="background"
           color="label"
           filled
-          className="h-12 max-w-32 shrink grow"
+          className="h-12 w-32"
         />
-        <View className="size-full max-w-26 shrink-0 flex-row items-center justify-start gap-2">
-          {props.RightActions}
-        </View>
+        <ScrollView
+          horizontal
+          contentContainerClassName="items-center gap-2 pr-4"
+        >
+          {props.Actions}
+        </ScrollView>
       </View>
     </View>
   );
