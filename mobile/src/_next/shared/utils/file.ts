@@ -29,3 +29,16 @@ export function getFileParts(uri: string) {
 
   return { scheme, directory, basename, filename };
 }
+
+/** Easily join path components together to create a file. */
+export function joinPaths(dirPath: string, relativeFilePath: string) {
+  // Ensure `dirPath` starts with `file:///` and ends with a trailing slash.
+  let urlStart = dirPath;
+  if (dirPath.startsWith("/")) urlStart = urlStart.slice(1);
+  if (!dirPath.endsWith("/")) urlStart += "/";
+  if (!urlStart.startsWith("file:///")) urlStart = `file:///${urlStart}`;
+  // We expect `relativeFilePath` to not start with a leading slash.
+  const baseUrl = new URL(relativeFilePath, urlStart);
+  // Undo any encoding caused when passing `path` with encodeable components.
+  return decodeURI(baseUrl.toString());
+}

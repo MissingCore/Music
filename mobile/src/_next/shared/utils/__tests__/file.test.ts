@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { getFileParts } from "../file";
+import { getFileParts, joinPaths } from "../file";
 
 describe("getFileParts", () => {
   const scheme = "file://";
@@ -67,5 +67,49 @@ describe("getFileParts", () => {
     expect(result.directory).toBe("/");
     expect(result.basename).toBe(basename);
     expect(result.filename).toBe(filename);
+  });
+});
+
+describe("joinPaths", () => {
+  test("joins a directory and relative file path", () => {
+    expect(joinPaths("/storage/emulated/0", "Music/song.mp3")).toBe(
+      "file:///storage/emulated/0/Music/song.mp3",
+    );
+  });
+
+  test("adds a trailing slash when the directory does not have one", () => {
+    expect(joinPaths("/storage/emulated/0", "song.mp3")).toBe(
+      "file:///storage/emulated/0/song.mp3",
+    );
+  });
+
+  test("preserves an existing file URI and trailing slash", () => {
+    expect(joinPaths("file:///storage/emulated/0/", "Music/song.mp3")).toBe(
+      "file:///storage/emulated/0/Music/song.mp3",
+    );
+  });
+
+  test("adds file scheme to a directory that is missing it", () => {
+    expect(joinPaths("storage/emulated/0", "song.mp3")).toBe(
+      "file:///storage/emulated/0/song.mp3",
+    );
+  });
+
+  test("handles nested relative paths", () => {
+    expect(joinPaths("/storage/emulated/0", "Artist/Album/song.mp3")).toBe(
+      "file:///storage/emulated/0/Artist/Album/song.mp3",
+    );
+  });
+
+  test("resolves parent directory segments", () => {
+    expect(joinPaths("/storage/emulated/0/Music", "../song.mp3")).toBe(
+      "file:///storage/emulated/0/song.mp3",
+    );
+  });
+
+  test("decodes URI components from spaces and unicode", () => {
+    expect(joinPaths("/storage/emulated/0", "More Media/sóng.mp3")).toBe(
+      "file:///storage/emulated/0/More Media/sóng.mp3",
+    );
   });
 });
