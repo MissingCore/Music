@@ -32,6 +32,7 @@ import { useScrollContext } from "~/_next/shared/modules/scroll";
 import { Scrollbar as RawScrollbar } from "~/_next/shared/modules/scroll/scrollbar";
 import { useSearchStore } from "~/_next/shared/modules/search";
 import { cn } from "~/_next/shared/modules/theme/utils";
+import { EdgeFadeView } from "~/_next/shared/ui/_primitives/edge-fade-view";
 import { EmptyItem } from "~/_next/shared/ui/_primitives/empty";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
 import { Image } from "~/_next/shared/ui/_primitives/image";
@@ -219,7 +220,7 @@ export function Header(props: {
           </Marquee>
         </View>
       </View>
-      <View className="-mx-4.75 flex-row gap-2 py-6 pl-4">
+      <View className="-mx-4.75 flex-row py-6 pl-4">
         <IconButton
           aria-label={t("term.play")}
           icon="player-play-filled"
@@ -228,14 +229,21 @@ export function Header(props: {
           iconColor="background"
           color="label"
           filled
-          className="h-12 w-32"
+          className="z-10 h-12 w-32"
         />
-        <ScrollView
-          horizontal
-          contentContainerClassName="items-center gap-2 pr-4"
+        <EdgeFadeView
+          start={24}
+          end={16}
+          curve="smoother"
+          className="-ml-4 shrink"
         >
-          {props.Actions}
-        </ScrollView>
+          <ScrollView
+            horizontal
+            contentContainerClassName="items-center gap-2 pr-4 pl-6"
+          >
+            {props.Actions}
+          </ScrollView>
+        </EdgeFadeView>
       </View>
     </View>
   );
