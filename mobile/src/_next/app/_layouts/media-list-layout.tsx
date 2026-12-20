@@ -203,18 +203,22 @@ export function Header(props: {
           <Image source={getImageUri(props.artwork)} className="size-full" />
         </EdgeFadeView>
         <View className="-mx-4">
-          <Marquee contentContainerClassName="px-4">
-            <Text bold size="largeTitle">
-              {props.title}
-            </Text>
-          </Marquee>
-          <Marquee contentContainerClassName="flex-row items-center px-4">
-            <Text color="secondaryLabel">{props.stats}</Text>
-            {/* Work around for RTL languages. */}
-            <Text color="secondaryLabel">{" • "}</Text>
-            <Icon name="clock" color="secondaryLabel" size={20} />
-            <Text color="secondaryLabel">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
-          </Marquee>
+          <EdgeFadeView start={16} end={16}>
+            <Marquee contentContainerClassName="px-4">
+              <Text bold size="largeTitle">
+                {props.title}
+              </Text>
+            </Marquee>
+          </EdgeFadeView>
+          <EdgeFadeView start={16} end={16}>
+            <Marquee contentContainerClassName="flex-row items-center px-4">
+              <Text color="secondaryLabel">{props.stats}</Text>
+              {/* Work around for RTL languages. */}
+              <Text color="secondaryLabel">{" • "}</Text>
+              <Icon name="clock" color="secondaryLabel" size={20} />
+              <Text color="secondaryLabel">{` ${Seconds.toReadableTime(props.duration, true)} `}</Text>
+            </Marquee>
+          </EdgeFadeView>
         </View>
       </View>
       <View className="-mx-4.75 flex-row py-6 pl-4">
