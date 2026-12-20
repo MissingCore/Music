@@ -16,6 +16,7 @@ import type { AnimatedRef } from "react-native-reanimated";
 import { useAnimatedRef } from "react-native-reanimated";
 import { withUniwind } from "uniwind";
 
+import { GestureHandlerRootView } from "../_primitives/gesture-handler-root-view";
 import type { LegendListProps } from "../_primitives/legend-list";
 import { LegendList } from "../_primitives/legend-list";
 import type { ScrollViewProps } from "../_primitives/scroll-view";
@@ -100,7 +101,11 @@ export function Sheet(props: SheetProps) {
         backgroundColor={backgroundColor}
         style={{ backgroundColor }}
       >
-        <SheetRefContext value={props.ref}>{props.children}</SheetRefContext>
+        <SheetRefContext value={props.ref}>
+          <GestureHandlerRootView className="shrink grow">
+            {props.children}
+          </GestureHandlerRootView>
+        </SheetRefContext>
       </WrappedSheet>
     </ScrollableRefContext>
   );

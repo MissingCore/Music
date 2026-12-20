@@ -1,6 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { useMemo } from "react";
 import type { ViewStyle } from "react-native";
 import { View } from "react-native";
 
@@ -81,18 +82,34 @@ export function ImageCard(props: ImageCardProps) {
 //#region List Item
 export interface ImageListItemProps extends ImageItemProps {
   onLongPress?: VoidFunction;
+  /** Rendered before `Leading`. */
+  PreLeading?: React.JSX.Element;
+  /** Defaults to rendering `Avatar` based off of provided `artwork`. */
   Leading?: React.JSX.Element;
   Trailing?: React.JSX.Element;
+  /** Renders as `View` with press events ignored. */
+  asView?: boolean;
 }
 
-export function ImageListItem(props: ImageListItemProps) {
+export function ImageListItem({
+  onPress,
+  onLongPress,
+  asView = false,
+  ...props
+}: ImageListItemProps) {
+  const Wrapper = asView ? View : Ripple;
+  const actions = useMemo(
+    () => (asView ? {} : { onPress, onLongPress }),
+    [onPress, onLongPress, asView],
+  );
   return (
-    <Ripple
-      onPress={props.onPress}
-      onLongPress={props.onLongPress}
+    <Wrapper
+      collapsable={!asView}
+      {...actions}
       style={props.style}
       className={cn("h-14 flex-row items-center rounded-lg", props.className)}
     >
+      {props.PreLeading}
       {props.Leading ? (
         props.Leading
       ) : (
@@ -111,7 +128,7 @@ export function ImageListItem(props: ImageListItemProps) {
         ) : null}
       </View>
       {props.Trailing}
-    </Ripple>
+    </Wrapper>
   );
 }
 //#endregion
