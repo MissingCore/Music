@@ -49,6 +49,8 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
     label: string;
     //? The `& string` is to strip the `number | symbol` from the type.
     field: KeysOfValue<TData, TResult> & string;
+    /** Applies "disabled" styling on supported inputs. Defaults to `true`. */
+    enabled?: boolean;
   }
 
   /** Helper to simplify getting the outputs. */
@@ -65,17 +67,21 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
   const baseInputStyles = "h-12 w-full rounded-lg border";
 
   //#region Text
-  function TextFormInput({ label, field }: FormInputProps<string>) {
+  function TextFormInput({
+    label,
+    field,
+    enabled = true,
+  }: FormInputProps<string>) {
     const { separator: borderColor } = useTheme().colors;
     const { value, setField, isSubmitting } = useFormProperties<string>(field);
     return (
-      <View className="shrink grow">
+      <View className="w-full shrink">
         <InputLabel label={label} />
         <TextInput
-          editable={!isSubmitting}
+          editable={enabled && !isSubmitting}
           value={value}
           onChangeText={(text) => setField(() => text)}
-          className={baseInputStyles}
+          className={cn(baseInputStyles, !enabled && "opacity-75")}
           style={{ borderColor, textAlignVertical: "center" }}
         />
       </View>
@@ -90,7 +96,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
       field,
     );
     return (
-      <View className="shrink grow">
+      <View className="w-full shrink">
         <InputLabel label={label} />
         <TextInput
           inputMode="numeric"
@@ -117,7 +123,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
     const { value, setField, isSubmitting } =
       useFormProperties<string[]>(field);
     return (
-      <View className="shrink grow">
+      <View className="w-full shrink">
         <InputLabel
           label={label}
           Trailing={
