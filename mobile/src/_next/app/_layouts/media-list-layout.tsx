@@ -48,7 +48,6 @@ import {
 } from "~/_next/shared/ui/button/icon-button";
 import { TextButton } from "~/_next/shared/ui/button/text-button";
 import { Divider } from "~/_next/shared/ui/divider";
-import { TransitionGradient } from "~/_next/shared/ui/gradient";
 import { ImageCard } from "~/_next/shared/ui/image-item";
 import { TextInput } from "~/_next/shared/ui/input";
 import { Marquee } from "~/_next/shared/ui/marquee";
@@ -189,22 +188,20 @@ export function Header(props: {
   const { t } = useTranslation();
   const dimensions = useWindowDimensions();
   const source = usePlayFromSource();
+
+  const imageHeight = Math.min(400, dimensions.height, dimensions.width);
+
   return (
     <View>
       <View
-        style={{ height: Math.min(400, dimensions.height, dimensions.width) }}
+        style={{ height: imageHeight }}
         //? Extra `0.75` of negative margin needed due to how gap works with
         //? LegendList (it adds `gap/2` padding on each side when `numColumns > 1`).
         className="relative -mx-4.75 justify-end px-4"
       >
-        <Image
-          source={getImageUri(props.artwork)}
-          className="absolute inset-0"
-        />
-        <TransitionGradient
-          easing
-          className="absolute inset-x-0 -bottom-1 h-1/3"
-        />
+        <EdgeFadeView bottom={imageHeight / 3} className="absolute inset-0">
+          <Image source={getImageUri(props.artwork)} className="size-full" />
+        </EdgeFadeView>
         <View className="-mx-4">
           <Marquee contentContainerClassName="px-4">
             <Text bold size="largeTitle">
@@ -231,12 +228,7 @@ export function Header(props: {
           filled
           className="z-10 h-12 w-32"
         />
-        <EdgeFadeView
-          start={24}
-          end={16}
-          curve="smoother"
-          className="-ml-4 shrink"
-        >
+        <EdgeFadeView start={24} end={16} className="-ml-4 shrink">
           <ScrollView
             horizontal
             contentContainerClassName="items-center gap-2 pr-4 pl-6"
