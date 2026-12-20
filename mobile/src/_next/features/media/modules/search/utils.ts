@@ -16,22 +16,7 @@ import { getArtistsWithArtwork } from "~/db/queries/artist";
 import { getPlaylistsWithArtwork } from "~/db/queries/playlist";
 
 import { iAsc } from "~/lib/drizzle";
-import type { MediaItem } from "~/_next/data/types";
-
-type SearchScope = "album" | "artist" | "playlist" | "track";
-
-type SearchResults = {
-  album: Array<MediaItem.SchemaBase & { artists: string[] }>;
-  artist: MediaItem.SchemaBase[];
-  playlist: Array<
-    Omit<MediaItem.SchemaBase, "artwork"> & {
-      artwork: string | null | string[];
-    }
-  >;
-  track: Array<
-    MediaItem.SchemaBase & { album: string | null; artists: string[] | null }
-  >;
-};
+import type { SearchResults, SearchScope } from "./types";
 
 export async function getSearchResults<TScope extends SearchScope>(
   query: string,
