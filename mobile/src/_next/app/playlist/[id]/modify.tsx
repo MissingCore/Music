@@ -12,6 +12,8 @@ import * as v from "valibot";
 import { q } from "~/_next/data/key-store";
 import { LocalMediaAdapter } from "~/_next/data/local-media";
 import type { MediaItem } from "~/_next/data/types";
+import { DBSearchSheet } from "~/_next/features/media/modules/search/sheet";
+import type { SearchCallback } from "~/_next/features/media/modules/search/types";
 import { FavoritesPlaylistKey } from "~/_next/features/media/tokens";
 import { sanitizePlaylistName } from "~/_next/features/media/utils";
 import { useFormContext } from "~/_next/shared/modules/form";
@@ -27,7 +29,7 @@ import { Icon } from "~/_next/shared/ui/_primitives/icon";
 import { IconButton } from "~/_next/shared/ui/button/icon-button";
 import { ImageListItem } from "~/_next/shared/ui/image-item";
 import type { SheetRef } from "~/_next/shared/ui/overlay/sheet";
-import { SheetLegendList } from "~/_next/shared/ui/overlay/sheet";
+import { SheetLegendList, useSheetRef } from "~/_next/shared/ui/overlay/sheet";
 import { TText } from "~/_next/shared/ui/typography";
 import { moveArray } from "~/_next/shared/utils/object";
 
@@ -128,6 +130,8 @@ export function EditPlaylistSheet(props: {
 }
 
 //#region Form
+const scopes = ["album", "track"] as const;
+
 function FormContents() {
   const { t } = useTranslation();
   const {
@@ -135,6 +139,7 @@ function FormContents() {
     setFields,
     isSubmitting,
   } = useFormState();
+  const searchSheetRef = useSheetRef();
 
   const removeTrack = useCallback(
     (id: string) =>
@@ -152,44 +157,59 @@ function FormContents() {
     [setFields],
   );
 
+  const handleResults = useMemo<Pick<SearchCallback, "album" | "track">>(
+    () => ({
+      album: async (album) => console.log("[Album]", album),
+      track: async (track) => console.log("[Track]", track),
+    }),
+    [],
+  );
+
   return (
-    <DragList
-      // @ts-expect-error - List is compatible.
-      CustomList={SheetLegendList}
-      pointerEvents={isSubmitting ? "none" : "auto"}
-      estimatedItemSize={62}
-      data={trackIds}
-      keyExtractor={(tId) => tId}
-      renderItem={(args) => (
-        <RenderedItem
-          {...args}
-          isSubmitting={isSubmitting}
-          onRemove={removeTrack}
-        />
-      )}
-      onReordered={reorderTrack}
-      extraData={{ isSubmitting }}
-      ListHeaderComponent={
-        <View className="gap-4">
-          <View className="flex-row items-center gap-4">
-            <FormInput.Image />
-            <NameField />
-          </View>
-          <InputLabel
-            label={t("term.tracks")}
-            Trailing={
-              <IconButton
-                icon="plus"
-                aria-label={t("template.entryAdd", { name: t("term.track") })}
-                onPress={() => console.log("Opening search sheet...")}
-                disabled={isSubmitting}
-              />
-            }
+    <>
+      <DBSearchSheet
+        ref={searchSheetRef}
+        scopes={scopes}
+        resultActions={handleResults}
+      />
+      <DragList
+        // @ts-expect-error - List is compatible.
+        CustomList={SheetLegendList}
+        pointerEvents={isSubmitting ? "none" : "auto"}
+        estimatedItemSize={62}
+        data={trackIds}
+        keyExtractor={(tId) => tId}
+        renderItem={(args) => (
+          <RenderedItem
+            {...args}
+            isSubmitting={isSubmitting}
+            onRemove={removeTrack}
           />
-        </View>
-      }
-      contentContainerClassName="gap-1.5"
-    />
+        )}
+        onReordered={reorderTrack}
+        extraData={{ isSubmitting }}
+        ListHeaderComponent={
+          <View className="gap-4">
+            <View className="flex-row items-center gap-4">
+              <FormInput.Image />
+              <NameField />
+            </View>
+            <InputLabel
+              label={t("term.tracks")}
+              Trailing={
+                <IconButton
+                  icon="plus"
+                  aria-label={t("template.entryAdd", { name: t("term.track") })}
+                  onPress={() => searchSheetRef.current?.present()}
+                  disabled={isSubmitting}
+                />
+              }
+            />
+          </View>
+        }
+        contentContainerClassName="gap-1.5"
+      />
+    </>
   );
 }
 //#endregion

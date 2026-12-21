@@ -11,6 +11,7 @@ import { useSearchStore } from "~/_next/shared/modules/search";
 import { useTheme } from "~/_next/shared/modules/theme";
 import { cn } from "~/_next/shared/modules/theme/utils";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
+import type { LegendListSignature } from "~/_next/shared/ui/_primitives/legend-list";
 import { LegendList } from "~/_next/shared/ui/_primitives/legend-list";
 import { Avatar } from "~/_next/shared/ui/avatar";
 import { IconButton } from "~/_next/shared/ui/button/icon-button";
@@ -35,7 +36,12 @@ const queryKey = (query: string, scopes: ScopeArray) => [
   query,
 ];
 
-export function DebouncedSearchInput({ scopes }: { scopes: ScopeArray }) {
+/**
+ * Debounced search input for querying results in database.
+ *
+ * **Must be wrapped in `<SearchProvider />`.
+ */
+export function Input({ scopes }: { scopes: ScopeArray }) {
   const { t } = useTranslation();
   const { secondaryBackground } = useTheme().colors;
   const queryClient = useQueryClient();
@@ -100,6 +106,8 @@ export function DebouncedSearchInput({ scopes }: { scopes: ScopeArray }) {
 interface SearchListProps<TScope extends SearchScope> {
   scopes: readonly TScope[];
   resultActions: Pick<SearchCallback, TScope>;
+
+  CustomList?: LegendListSignature;
 }
 
 type FormattedResult<TData> = TData & { supporting?: string };
@@ -115,9 +123,15 @@ type MixedData =
     }
   | { type: "track"; key: string; data: FormattedResult<SearchResult.Track> };
 
-export function SearchList<TScope extends SearchScope>({
+/**
+ * List rendering results queried from database.
+ *
+ * **Must be wrapped in `<SearchProvider />`.
+ */
+export function ResultsList<TScope extends SearchScope>({
   scopes,
   resultActions,
+  CustomList = LegendList,
 }: SearchListProps<TScope>) {
   const { t } = useTranslation();
   const query = useSearchStore((s) => s.query);
@@ -161,7 +175,7 @@ export function SearchList<TScope extends SearchScope>({
   }, [t, data]);
 
   return (
-    <LegendList
+    <CustomList
       numColumns={colCnt}
       data={mergedResults}
       keyExtractor={(item) => `${item.type}-${item.key}`}
@@ -201,6 +215,10 @@ export function SearchList<TScope extends SearchScope>({
           );
         }
       }}
+      getItemType={(item) => item.type}
+      overrideItemLayout={(layout, { type }) => {
+        if (type === "label") layout.span = colCnt;
+      }}
       ListEmptyComponent={
         query ? (
           <View className="p-8">
@@ -208,7 +226,9 @@ export function SearchList<TScope extends SearchScope>({
           </View>
         ) : undefined
       }
-      contentContainerClassName="gap-1.5"
+      contentContainerClassName={cn("gap-1.5", {
+        "-mt-2": mergedResults.length === 0,
+      })}
     />
   );
 }
