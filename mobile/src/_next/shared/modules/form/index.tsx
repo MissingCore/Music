@@ -60,6 +60,12 @@ type FormState<TData extends Record<string, any>> = {
 
   isSubmitting: boolean;
   setIsSubmitting: Dispatch<SetStateAction<boolean>>;
+
+  /**
+   * Used to toggle the `UnsavedChangesPrompt` backhandler depending on the scenario.
+   * For example, when a sheet is stacked on top of this.
+   */
+  setBackHandlerEnabled: Dispatch<SetStateAction<boolean>>;
 };
 
 const FormStateContext = createContext<FormState<any>>(null as never);
@@ -102,6 +108,7 @@ export function FormProvider<TSchema extends v.ObjectSchema<any, any>>(
   const [data, setData] = useState(props.initData);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
+  const [backHandlerEnabled, setBackHandlerEnabled] = useState(true);
 
   //? Use stable callbacks (via refs) to minimize re-renders. The only props
   //? that can be changed are: `initData`, `onSubmit`, and `handleGoBack`.
@@ -230,6 +237,7 @@ export function FormProvider<TSchema extends v.ObjectSchema<any, any>>(
         onSubmit,
         isSubmitting,
         setIsSubmitting,
+        setBackHandlerEnabled,
       }}
     >
       <UnsavedChangesContext
@@ -241,7 +249,7 @@ export function FormProvider<TSchema extends v.ObjectSchema<any, any>>(
       >
         <GoBackContext value={handleGoBack}>
           {props.children}
-          <UnsavedChangesPrompt />
+          <UnsavedChangesPrompt backHandlerEnabled={backHandlerEnabled} />
         </GoBackContext>
       </UnsavedChangesContext>
     </FormStateContext>
@@ -291,7 +299,11 @@ export function useSubmitAction() {
 //#endregion
 
 //#region Internal
-function UnsavedChangesPrompt() {
+function UnsavedChangesPrompt({
+  backHandlerEnabled,
+}: {
+  backHandlerEnabled: boolean;
+}) {
   const { t } = useTranslation();
   const isFocused = useIsFocused();
   const { hasChanged, isSubmitting } = useFormContext();
@@ -312,7 +324,7 @@ function UnsavedChangesPrompt() {
       return true;
     },
     [hasChanged, isSubmitting, promptEnabled, goBack],
-    isFocused,
+    isFocused && backHandlerEnabled,
   );
 
   return (

@@ -3,6 +3,7 @@
 
 import { act, renderHook } from "@testing-library/react-native";
 import type { PropsWithChildren } from "react";
+import { BackHandler } from "react-native";
 import * as v from "valibot";
 
 import {
@@ -204,6 +205,29 @@ describe("FormProvider", () => {
     expect(result.current.data).toEqual(nextInitData);
     expect(result.current.hasChanged).toBe(false);
     expect(result.current.canSubmit).toBe(false);
+  });
+
+  test("suspends back handling while an overlay is presented", async () => {
+    const addEventListener = jest.spyOn(BackHandler, "addEventListener");
+    const { result, unmount } = await renderHook(
+      () => useFormContext<FormData>(),
+      { wrapper: createWrapper() },
+    );
+
+    expect(addEventListener).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      result.current.setBackHandlerEnabled(false);
+    });
+    expect(addEventListener).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      result.current.setBackHandlerEnabled(true);
+    });
+    expect(addEventListener).toHaveBeenCalledTimes(2);
+
+    unmount();
+    addEventListener.mockRestore();
   });
 
   test("includes omitted fields in the validated submission and change set", async () => {

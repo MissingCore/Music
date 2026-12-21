@@ -138,6 +138,7 @@ function FormContents() {
     data: { trackIds },
     setFields,
     isSubmitting,
+    setBackHandlerEnabled,
   } = useFormState();
   const searchSheetRef = useSheetRef();
 
@@ -155,6 +156,11 @@ function FormContents() {
         trackIds: moveArray(prev.trackIds, { from, to }),
       })),
     [setFields],
+  );
+
+  const handleSearchVisibility = useCallback(
+    (visible: boolean) => setBackHandlerEnabled(!visible),
+    [setBackHandlerEnabled],
   );
 
   const handleResults = useMemo<Pick<SearchCallback, "album" | "track">>(
@@ -179,6 +185,7 @@ function FormContents() {
         ref={searchSheetRef}
         scopes={scopes}
         resultActions={handleResults}
+        setVisibility={handleSearchVisibility}
       />
       <DragList
         // @ts-expect-error - List is compatible.
