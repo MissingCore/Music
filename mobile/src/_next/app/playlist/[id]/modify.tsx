@@ -288,7 +288,7 @@ function RenderedItem({
       onPress={() => {}}
       PreLeading={
         <IconButton
-          icon="circle-minus"
+          icon="x"
           aria-label={t("template.entryRemove", { name: track.name })}
           onPress={() => onRemove(trackId)}
           disabled={isDragging}
