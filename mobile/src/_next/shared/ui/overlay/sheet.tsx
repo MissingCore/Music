@@ -14,6 +14,7 @@ import type { ViewProps } from "react-native";
 import { View } from "react-native";
 import type { AnimatedRef } from "react-native-reanimated";
 import { useAnimatedRef } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { withUniwind } from "uniwind";
 
 import { GestureHandlerRootView } from "../_primitives/gesture-handler-root-view";
@@ -93,9 +94,8 @@ export function Sheet(props: SheetProps) {
         headerStyle={{ backgroundColor }}
         //? We get incorrect automatic insets for `SheetLegendList` if we
         //? don't provide a footer with a height.
-        footer={props.footer ?? <SheetFooter className="p-0" />}
+        footer={props.footer ?? <SheetFooter className="px-0 pb-safe!" />}
         footerOptions={{ position: "absolute" }}
-        footerStyle={{ backgroundColor }}
 
         grabber={false}
         cornerRadius={24}
@@ -115,12 +115,13 @@ export function Sheet(props: SheetProps) {
 
 //#region Decoration
 export function SheetFooter({ className, style, ...props }: ViewProps) {
+  const { bottom } = useSafeAreaInsets();
   const { background: backgroundColor } = useTheme().colors;
   return (
     <View
       {...props}
-      className={cn("min-h-px p-2 pt-0", className)}
-      style={[{ backgroundColor }, style]}
+      className={cn("min-h-px px-2 pb-safe-offset-2", className)}
+      style={[{ backgroundColor, marginBottom: -bottom }, style]}
     />
   );
 }

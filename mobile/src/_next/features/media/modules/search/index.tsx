@@ -2,21 +2,26 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useMemo, useRef } from "react";
+import { createContext, use, useCallback, useMemo, useRef } from "react";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
+import type { StoreApi } from "zustand";
+import { createStore, useStore } from "zustand";
 
 import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
 import {
+  SearchProvider,
   useInitialSearchQuery,
   useSearchStore,
 } from "~/_next/shared/modules/search";
 import { useTheme } from "~/_next/shared/modules/theme";
 import { cn } from "~/_next/shared/modules/theme/utils";
+import { FlatList } from "~/_next/shared/ui/_primitives/flat-list";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
 import type { LegendListSignature } from "~/_next/shared/ui/_primitives/legend-list";
 import { LegendList } from "~/_next/shared/ui/_primitives/legend-list";
 import { Avatar } from "~/_next/shared/ui/avatar";
+import { ChipButton } from "~/_next/shared/ui/button/chip-button";
 import { IconButton } from "~/_next/shared/ui/button/icon-button";
 import { ImageListItem } from "~/_next/shared/ui/image-item";
 import { TextInput, useInputRef } from "~/_next/shared/ui/input";
@@ -39,6 +44,48 @@ const searchQueryKey = (query: string, scopes: ScopeArray) => [
   query,
 ];
 
+//#region Provider
+type SearchFilter = "all" | SearchScope;
+
+interface SearchFiltersStore {
+  options: SearchFilter[];
+  setOptions: (options: SearchFilter[]) => void;
+  active: SearchFilter;
+  setActiveFilter: (filter: SearchFilter) => void;
+}
+
+const SearchFilterContext = createContext<StoreApi<SearchFiltersStore>>(
+  null as never,
+);
+
+export function Provider(props: { children: React.ReactNode }) {
+  const storeRef = useRef<StoreApi<SearchFiltersStore>>(null);
+  if (!storeRef.current) {
+    storeRef.current = createStore<SearchFiltersStore>()((set) => ({
+      options: [],
+      setOptions: (options) => set({ options }),
+      active: "all",
+      setActiveFilter: (filter) => set({ active: filter }),
+    }));
+  }
+  return (
+    <SearchProvider>
+      <SearchFilterContext value={storeRef.current}>
+        {props.children}
+      </SearchFilterContext>
+    </SearchProvider>
+  );
+}
+
+export function useSearchFiltersStore<T>(
+  selector: (state: SearchFiltersStore) => T,
+) {
+  const store = use(SearchFilterContext);
+  return useStore(store, selector);
+}
+//#endregion
+
+//#region Input
 /**
  * Debounced search input for querying results in database.
  *
@@ -107,7 +154,9 @@ export function Input({ scopes }: { scopes: ScopeArray }) {
     </View>
   );
 }
+//#endregion
 
+//#region Results
 interface SearchListProps<TScope extends SearchScope> {
   scopes: readonly TScope[];
   resultActions: Pick<SearchCallback, TScope>;
@@ -157,13 +206,33 @@ export function ResultsList<TScope extends SearchScope>({
     prevResults.current = undefined;
   }
 
+  const displayedData = useMemo(() => data || prevResults.current, [data]);
+
+  //#region Filter Handling
+  const activeFilter = useSearchFiltersStore((s) => s.active);
+  const setActiveFilter = useSearchFiltersStore((s) => s.setActiveFilter);
+  const setFilterOptions = useSearchFiltersStore((s) => s.setOptions);
+
+  const visibleTabs = useMemo(() => {
+    const availableTabs = Object.keys(displayedData ?? {});
+    if (availableTabs.length === 0) return [];
+    return ["all", ...availableTabs] as SearchFilter[];
+  }, [displayedData]);
+
+  if (visibleTabs.length === 0 && activeFilter !== "all") {
+    setActiveFilter("all");
+  } else {
+    setFilterOptions(visibleTabs);
+  }
+  //#endregion
+
   const mergedResults: MixedData[] = useMemo(() => {
-    const displayedData = data || prevResults.current;
     if (!displayedData) return [];
     const results: MixedData[] = [];
 
     const asTuples = Object.entries(displayedData) as Array<[SearchScope, any]>;
     for (const [type, items] of asTuples) {
+      if (activeFilter !== "all" && activeFilter !== type) continue;
       results.push({ type: "label", key: type, data: t(`term.${type}s`) });
       for (const item of items) {
         let supporting: string | undefined;
@@ -175,7 +244,7 @@ export function ResultsList<TScope extends SearchScope>({
     }
 
     return results;
-  }, [t, data]);
+  }, [t, displayedData, activeFilter]);
 
   return (
     <CustomList
@@ -235,3 +304,35 @@ export function ResultsList<TScope extends SearchScope>({
     />
   );
 }
+
+//#region Filters
+export function SearchFilters() {
+  const { t } = useTranslation();
+  const options = useSearchFiltersStore((s) => s.options);
+  const active = useSearchFiltersStore((s) => s.active);
+  const setActive = useSearchFiltersStore((s) => s.setActiveFilter);
+  if (options.length === 0) return null;
+  return (
+    <FlatList
+      horizontal
+      data={options}
+      keyExtractor={(tab) => tab}
+      renderItem={({ item: tab }) => {
+        const isSelected = active === tab;
+        return (
+          <ChipButton
+            label={t(`term.${tab}`)}
+            onPress={() => setActive(tab)}
+            disabled={isSelected}
+            filled
+            color={isSelected ? "accent" : "secondaryBackground"}
+            className={cn({ "rounded-sm": !isSelected })}
+          />
+        );
+      }}
+      contentContainerClassName="gap-1.5 p-2"
+    />
+  );
+}
+//#endregion
+//#endregion

@@ -1,7 +1,8 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { SearchProvider } from "~/_next/shared/modules/search";
+import { View } from "react-native";
+
 import type { SheetRef } from "~/_next/shared/ui/overlay/sheet";
 import {
   Sheet,
@@ -21,13 +22,16 @@ export function DBSearchSheet<TScope extends SearchScope>(
   props: DBSearchSheetProps<TScope>,
 ) {
   return (
-    <SearchProvider>
+    <DBSearch.Provider>
       <Sheet
         ref={props.ref}
         footer={
-          <SheetFooter>
-            <DBSearch.Input scopes={props.scopes} />
-          </SheetFooter>
+          <View>
+            <DBSearch.SearchFilters />
+            <SheetFooter>
+              <DBSearch.Input scopes={props.scopes} />
+            </SheetFooter>
+          </View>
         }
       >
         <DBSearch.ResultsList
@@ -36,6 +40,6 @@ export function DBSearchSheet<TScope extends SearchScope>(
           resultActions={props.resultActions}
         />
       </Sheet>
-    </SearchProvider>
+    </DBSearch.Provider>
   );
 }
