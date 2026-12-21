@@ -26,7 +26,7 @@ export function FormSheet<TSchema extends v.ObjectSchema<any, any>>({
   custom,
   footer,
   ...props
-}: Omit<FormProviderArguments<TSchema>, "handleGoBack"> &
+}: Omit<FormProviderArguments<TSchema>, "handleGoBack" | "pausePrompt"> &
   Omit<RenderedSheetProps, "getFocusState">) {
   const [focused, setFocused] = useState(false);
   return (

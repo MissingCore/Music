@@ -46,9 +46,9 @@ export default function Playlist({
       <GoBack message={t("template.notFound", { name: t("term.playlist") })} />
     );
 
-  const LeftActions = [<MediaListLayout.ShuffleAction key="shuffle" />];
+  const LeftMostActions = [<MediaListLayout.ShuffleAction key="shuffle" />];
   if (id !== FavoritesPlaylistKey)
-    LeftActions.push(
+    LeftMostActions.push(
       <MediaListLayout.FavoriteAction key="favorite" id={id} type="playlist" />,
     );
 
@@ -83,7 +83,7 @@ export default function Playlist({
             duration={data.totalDuration}
             playable={data.numTracks > 0}
             Actions={[
-              ...LeftActions,
+              ...LeftMostActions,
               <MediaListLayout.EditAction
                 key="edit"
                 onPress={() => editSheetRef.current?.present()}

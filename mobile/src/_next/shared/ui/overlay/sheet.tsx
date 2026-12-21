@@ -82,8 +82,8 @@ export function Sheet(props: SheetProps) {
         scrollableRef={scrollableRef}
         scrollableOptions={{ keyboardScrollOffset: 16 }}
 
-        onDidFocus={() => props.getFocusState?.(true)}
-        onDidBlur={() => props.getFocusState?.(false)}
+        onWillFocus={() => props.getFocusState?.(true)}
+        onWillBlur={() => props.getFocusState?.(false)}
         onDidDismiss={() => {
           props.onCleanup?.();
           props.getFocusState?.(false);

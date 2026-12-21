@@ -33,7 +33,7 @@ import type {
 type ScopeArray = readonly SearchScope[];
 
 const SEARCH_DEBOUNCE_MS = 300;
-const queryKey = (query: string, scopes: ScopeArray) => [
+const searchQueryKey = (query: string, scopes: ScopeArray) => [
   "search",
   scopes,
   query,
@@ -63,13 +63,14 @@ export function Input({ scopes }: { scopes: ScopeArray }) {
       //? Skip debounce when query is empty or results are cached.
       if (
         sanitizedStr === "" ||
-        queryClient.getQueryData(queryKey(sanitizedStr, scopes)) !== undefined
+        queryClient.getQueryData(searchQueryKey(sanitizedStr, scopes)) !==
+          undefined
       ) {
         return setQuery(sanitizedStr);
       }
 
       debounceTimerRef.current = setTimeout(
-        () => setQuery(text),
+        () => setQuery(sanitizedStr),
         SEARCH_DEBOUNCE_MS,
       );
     },
@@ -100,7 +101,7 @@ export function Input({ scopes }: { scopes: ScopeArray }) {
           clearTimeout(debounceTimerRef.current);
           setQuery("");
         }}
-        disabled={query.trim() === ""}
+        disabled={query === ""}
         className="mr-0.5 disabled:invisible"
       />
     </View>
@@ -140,7 +141,7 @@ export function ResultsList<TScope extends SearchScope>({
   const { t } = useTranslation();
   const query = useSearchStore((s) => s.query);
   const { isPending, data } = useQuery({
-    queryKey: ["media-search", scopes, query],
+    queryKey: searchQueryKey(query, scopes),
     queryFn: () =>
       getSearchResults(query, scopes) as Promise<Partial<SearchResults>>,
     enabled: query !== "",
