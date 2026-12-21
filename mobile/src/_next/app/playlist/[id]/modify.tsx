@@ -159,10 +159,18 @@ function FormContents() {
 
   const handleResults = useMemo<Pick<SearchCallback, "album" | "track">>(
     () => ({
-      album: async (album) => console.log("[Album]", album),
-      track: async (track) => console.log("[Track]", track),
+      album: async ({ id }) => {
+        const albumTrackIds = await LocalMediaAdapter.album.getTrackIds(id);
+        setFields((prev) => ({
+          trackIds: mergeStringArrays(prev.trackIds, albumTrackIds),
+        }));
+      },
+      track: ({ id }) =>
+        setFields((prev) => ({
+          trackIds: prev.trackIds.filter((tId) => tId !== id).concat(id),
+        })),
     }),
-    [],
+    [setFields],
   );
 
   return (
@@ -250,7 +258,7 @@ function NameField() {
 }
 //#endregion
 
-//#endregion Rendered Item
+//#region Rendered Item
 type RenderItemProps = DragListRenderItemInfo<string> & {
   isSubmitting: boolean;
   onRemove: (id: string) => void;
@@ -299,5 +307,12 @@ function RenderedItem({
       className={cn({ "opacity-25": isSubmitting })}
     />
   );
+}
+//#endregion
+
+//#region Helpers
+export function mergeStringArrays(base: string[], incoming: string[]) {
+  const incomingSet = new Set(incoming);
+  return base.filter((str) => !incomingSet.has(str)).concat(incoming);
 }
 //#endregion
