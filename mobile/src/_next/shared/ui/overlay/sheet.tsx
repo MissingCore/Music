@@ -92,7 +92,7 @@ export function Sheet(props: SheetProps) {
         headerStyle={{ backgroundColor }}
         //? We get incorrect automatic insets for `SheetLegendList` if we
         //? don't provide a footer with a height.
-        footer={props.footer ?? <SheetFooter />}
+        footer={props.footer ?? <SheetFooter className="p-0" />}
         footerOptions={{ position: "absolute" }}
         footerStyle={{ backgroundColor }}
 
@@ -118,7 +118,7 @@ export function SheetFooter({ className, style, ...props }: ViewProps) {
   return (
     <View
       {...props}
-      className={cn("min-h-px", className)}
+      className={cn("min-h-px p-2 pt-0", className)}
       style={[{ backgroundColor }, style]}
     />
   );

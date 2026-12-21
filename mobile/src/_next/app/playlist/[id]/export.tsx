@@ -29,7 +29,7 @@ export function ExportPlaylistSheet(props: { ref: SheetRef; id: string }) {
     <ScrollableSheet
       ref={props.ref}
       footer={
-        <SheetFooter className="p-2 pt-0">
+        <SheetFooter>
           <TextButton
             label={t("feat.playlist.extra.m3uExport")}
             onPress={() => mutateGuard(exportPlaylist, exportType)}
