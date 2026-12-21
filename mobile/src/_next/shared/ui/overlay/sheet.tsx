@@ -70,7 +70,11 @@ interface SheetProps extends Pick<
   /** Callback to know if the sheet is the topmost presented sheet. */
   getFocusState?: (focused: boolean) => void;
 
-  /** Deduction of max sheet height. */
+  /**
+   * Deduction of max sheet height. This makes sense for portrait mode as
+   * when in landscape, sheets behind the top-most sheet will resize to
+   * that sheet's height.
+   */
   stackedOffset?: number;
 }
 
