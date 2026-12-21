@@ -48,13 +48,14 @@ export function DebouncedSearchInput({ scopes }: { scopes: ScopeArray }) {
   const debouncedSetQuery = useCallback(
     (text: string) => {
       clearTimeout(debounceTimerRef.current);
+      const sanitizedStr = text.trim();
 
       //? Skip debounce when query is empty or results are cached.
       if (
-        text.trim() === "" ||
-        queryClient.getQueryData(queryKey(text, scopes)) !== undefined
+        sanitizedStr === "" ||
+        queryClient.getQueryData(queryKey(sanitizedStr, scopes)) !== undefined
       ) {
-        return setQuery(text);
+        return setQuery(sanitizedStr);
       }
 
       debounceTimerRef.current = setTimeout(
@@ -133,6 +134,8 @@ export function SearchList<TScope extends SearchScope>({
   //? new query.
   if (!isPending && prevResults !== data) {
     prevResults.current = data;
+  } else if (query === "") {
+    prevResults.current = undefined;
   }
 
   const mergedResults: MixedData[] = useMemo(() => {
@@ -199,7 +202,7 @@ export function SearchList<TScope extends SearchScope>({
         }
       }}
       ListEmptyComponent={
-        query.trim() ? (
+        query ? (
           <View className="p-8">
             <TText textKey="err.msg.noResults" center />
           </View>
