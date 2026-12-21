@@ -156,12 +156,10 @@ export function ResultsList<TScope extends SearchScope>({
     const displayedData = data || prevResults.current;
     if (!displayedData) return [];
     const results: MixedData[] = [];
-    const showLabel = Object.keys(displayedData).length > 1;
 
     const asTuples = Object.entries(displayedData) as Array<[SearchScope, any]>;
     for (const [type, items] of asTuples) {
-      if (showLabel)
-        results.push({ type: "label", key: type, data: t(`term.${type}s`) });
+      results.push({ type: "label", key: type, data: t(`term.${type}s`) });
       for (const item of items) {
         let supporting: string | undefined;
         if (item.artists === null) supporting = "—";
