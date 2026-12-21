@@ -92,7 +92,11 @@ export function EditPlaylistSheet(props: {
     queryKey: q.playlist.ids(),
     queryFn: LocalMediaAdapter.playlist.ids,
   });
-  const { isPending, data: allTracks } = useQuery({
+  const {
+    isPending,
+    isError,
+    data: allTracks,
+  } = useQuery({
     queryKey: q.track.all,
     queryFn: () => LocalMediaAdapter.track.all(),
   });
@@ -109,7 +113,7 @@ export function EditPlaylistSheet(props: {
     [playlistNames],
   );
 
-  if (isPending) return null;
+  if (isPending || isError) return null;
   return (
     <CachedTracksContext value={cachedTracksValue}>
       <FormSheet
@@ -361,7 +365,7 @@ function RenderedItem({
     <ImageListItem
       artwork={track.artwork}
       label={track.name}
-      supporting={track.artists ? track.artists.join(",") : "—"}
+      supporting={track.artists ? track.artists.join(", ") : "—"}
       onPress={() => {}}
       PreLeading={
         <IconButton

@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { createContext, use, useMemo, useRef } from "react";
+import { createContext, use, useRef } from "react";
 import type { StoreApi } from "zustand";
 import { createStore, useStore } from "zustand";
 
@@ -37,5 +37,7 @@ export function useSearchStore<T>(selector: (state: SearchStore) => T) {
  * inside the `SearchProvider` and we only care about the initial value.
  */
 export function useInitialSearchQuery() {
-  return useMemo(() => use(SearchContext).getState().query, []);
+  const store = use(SearchContext);
+  const initialQueryRef = useRef(store.getState().query);
+  return initialQueryRef.current;
 }
