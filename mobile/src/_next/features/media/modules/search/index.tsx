@@ -7,7 +7,10 @@ import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
-import { useSearchStore } from "~/_next/shared/modules/search";
+import {
+  useInitialSearchQuery,
+  useSearchStore,
+} from "~/_next/shared/modules/search";
 import { useTheme } from "~/_next/shared/modules/theme";
 import { cn } from "~/_next/shared/modules/theme/utils";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
@@ -45,6 +48,7 @@ export function Input({ scopes }: { scopes: ScopeArray }) {
   const { t } = useTranslation();
   const { secondaryBackground } = useTheme().colors;
   const queryClient = useQueryClient();
+  const initialQuery = useInitialSearchQuery();
   const query = useSearchStore((s) => s.query);
   const setQuery = useSearchStore((s) => s.setQuery);
   const inputRef = useInputRef();
@@ -83,7 +87,7 @@ export function Input({ scopes }: { scopes: ScopeArray }) {
         autoFocus
         placeholder={t("feat.search.extra.searchMedia")}
         //? Doesn't need to be controlled as it's only changed here.
-        defaultValue={query}
+        defaultValue={initialQuery}
         onChangeText={debouncedSetQuery}
         className="h-12 shrink grow"
         style={{ textAlignVertical: "center" }}
