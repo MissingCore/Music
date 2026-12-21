@@ -15,7 +15,6 @@ interface DBSearchSheetProps<TScope extends SearchScope> {
   ref: SheetRef;
   scopes: readonly TScope[];
   resultActions: Pick<SearchCallback, TScope>;
-  setVisibility?: (visible: boolean) => void;
 }
 
 export function DBSearchSheet<TScope extends SearchScope>(
@@ -25,7 +24,6 @@ export function DBSearchSheet<TScope extends SearchScope>(
     <SearchProvider>
       <Sheet
         ref={props.ref}
-        setVisibility={props.setVisibility}
         footer={
           <SheetFooter>
             <DBSearch.Input scopes={props.scopes} />

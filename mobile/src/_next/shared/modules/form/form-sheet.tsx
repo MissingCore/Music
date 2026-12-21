@@ -27,17 +27,18 @@ export function FormSheet<TSchema extends v.ObjectSchema<any, any>>({
   footer,
   ...props
 }: Omit<FormProviderArguments<TSchema>, "handleGoBack"> &
-  Omit<RenderedSheetProps, "setVisibility">) {
-  const [presented, setPresented] = useState(false);
+  Omit<RenderedSheetProps, "getFocusState">) {
+  const [focused, setFocused] = useState(false);
   return (
     <FormProvider
       {...props}
-      handleGoBack={presented ? () => ref.current?.dismiss() : undefined}
+      pausePrompt={!focused}
+      handleGoBack={focused ? () => ref.current?.dismiss() : undefined}
     >
       <RenderedSheet
         ref={ref}
         label={label}
-        setVisibility={setPresented}
+        getFocusState={setFocused}
         custom={custom}
         footer={footer}
       >
@@ -50,7 +51,7 @@ export function FormSheet<TSchema extends v.ObjectSchema<any, any>>({
 interface RenderedSheetProps {
   ref: SheetRef;
   label: string;
-  setVisibility: (visible: boolean) => void;
+  getFocusState: (focused: boolean) => void;
   children: React.ReactNode;
   /**
    * Set to `true` if we want to have custom internals in the sheet such
@@ -67,7 +68,7 @@ function RenderedSheet(props: RenderedSheetProps) {
     <SheetContainer
       ref={props.ref}
       dismissible={false}
-      setVisibility={props.setVisibility}
+      getFocusState={props.getFocusState}
       header={<FormSheetHeader label={props.label} />}
       footer={props.footer}
       onCleanup={reset}

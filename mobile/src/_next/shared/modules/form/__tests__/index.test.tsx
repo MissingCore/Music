@@ -207,23 +207,33 @@ describe("FormProvider", () => {
     expect(result.current.canSubmit).toBe(false);
   });
 
-  test("suspends back handling while an overlay is presented", async () => {
+  test("pauses and resumes back handling when the prompt is paused", async () => {
     const addEventListener = jest.spyOn(BackHandler, "addEventListener");
-    const { result, unmount } = await renderHook(
+    let pausePrompt = false;
+    const wrapper = ({ children }: PropsWithChildren) => (
+      <FormProvider
+        schema={schema}
+        initData={initData}
+        onSubmit={jest.fn()}
+        pausePrompt={pausePrompt}
+        promptUnsavedChanges={false}
+      >
+        {children}
+      </FormProvider>
+    );
+    const { rerender, unmount } = await renderHook(
       () => useFormContext<FormData>(),
-      { wrapper: createWrapper() },
+      { wrapper },
     );
 
     expect(addEventListener).toHaveBeenCalledTimes(1);
 
-    await act(async () => {
-      result.current.setBackHandlerEnabled(false);
-    });
+    pausePrompt = true;
+    await rerender(undefined);
     expect(addEventListener).toHaveBeenCalledTimes(1);
 
-    await act(async () => {
-      result.current.setBackHandlerEnabled(true);
-    });
+    pausePrompt = false;
+    await rerender(undefined);
     expect(addEventListener).toHaveBeenCalledTimes(2);
 
     unmount();

@@ -66,8 +66,8 @@ interface SheetProps extends Pick<
 
   /** Called when sheet is dismissed. */
   onCleanup?: VoidFunction;
-  /** Callback to know if the sheet is presented or not. */
-  setVisibility?: (visible: boolean) => void;
+  /** Callback to know if the sheet is the topmost presented sheet. */
+  getFocusState?: (focused: boolean) => void;
 }
 
 export function Sheet(props: SheetProps) {
@@ -82,10 +82,11 @@ export function Sheet(props: SheetProps) {
         scrollableRef={scrollableRef}
         scrollableOptions={{ keyboardScrollOffset: 16 }}
 
-        onWillPresent={() => props.setVisibility?.(true)}
+        onDidFocus={() => props.getFocusState?.(true)}
+        onDidBlur={() => props.getFocusState?.(false)}
         onDidDismiss={() => {
           props.onCleanup?.();
-          props.setVisibility?.(false);
+          props.getFocusState?.(false);
         }}
 
         header={props.header}

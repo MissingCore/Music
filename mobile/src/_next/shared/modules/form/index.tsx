@@ -41,6 +41,8 @@ export type FormProviderArguments<TSchema extends v.ObjectSchema<any, any>> = {
   handleGoBack?: VoidFunction;
   /** Determine if the "Unsaved Changes" prompt can be disabled. Defaults `true`. */
   promptUnsavedChanges?: boolean;
+  /** Pause the prompt and its back handler while this form is covered by an overlay. */
+  pausePrompt?: boolean;
 };
 
 type FormState<TData extends Record<string, any>> = {
@@ -60,12 +62,6 @@ type FormState<TData extends Record<string, any>> = {
 
   isSubmitting: boolean;
   setIsSubmitting: Dispatch<SetStateAction<boolean>>;
-
-  /**
-   * Used to toggle the `UnsavedChangesPrompt` backhandler depending on the scenario.
-   * For example, when a sheet is stacked on top of this.
-   */
-  setBackHandlerEnabled: Dispatch<SetStateAction<boolean>>;
 };
 
 const FormStateContext = createContext<FormState<any>>(null as never);
@@ -108,7 +104,6 @@ export function FormProvider<TSchema extends v.ObjectSchema<any, any>>(
   const [data, setData] = useState(props.initData);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
-  const [backHandlerEnabled, setBackHandlerEnabled] = useState(true);
 
   //? Use stable callbacks (via refs) to minimize re-renders. The only props
   //? that can be changed are: `initData`, `onSubmit`, and `handleGoBack`.
@@ -237,7 +232,6 @@ export function FormProvider<TSchema extends v.ObjectSchema<any, any>>(
         onSubmit,
         isSubmitting,
         setIsSubmitting,
-        setBackHandlerEnabled,
       }}
     >
       <UnsavedChangesContext
@@ -249,7 +243,7 @@ export function FormProvider<TSchema extends v.ObjectSchema<any, any>>(
       >
         <GoBackContext value={handleGoBack}>
           {props.children}
-          <UnsavedChangesPrompt backHandlerEnabled={backHandlerEnabled} />
+          <UnsavedChangesPrompt pausePrompt={props.pausePrompt ?? false} />
         </GoBackContext>
       </UnsavedChangesContext>
     </FormStateContext>
@@ -299,11 +293,7 @@ export function useSubmitAction() {
 //#endregion
 
 //#region Internal
-function UnsavedChangesPrompt({
-  backHandlerEnabled,
-}: {
-  backHandlerEnabled: boolean;
-}) {
+function UnsavedChangesPrompt({ pausePrompt }: { pausePrompt: boolean }) {
   const { t } = useTranslation();
   const isFocused = useIsFocused();
   const { hasChanged, isSubmitting } = useFormContext();
@@ -324,12 +314,12 @@ function UnsavedChangesPrompt({
       return true;
     },
     [hasChanged, isSubmitting, promptEnabled, goBack],
-    isFocused && backHandlerEnabled,
+    isFocused && !pausePrompt,
   );
 
   return (
     <Dialog
-      visible={promptEnabled && showConfirmation}
+      visible={promptEnabled && showConfirmation && !pausePrompt}
       onClose={() => setShowConfirmation(false)}
     >
       <TText textKey="form.unsaved" />
