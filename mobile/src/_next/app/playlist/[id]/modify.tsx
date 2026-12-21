@@ -11,6 +11,8 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import * as v from "valibot";
 
+import { Resynchronize } from "~/stores/Playback/actions";
+
 import { clearAllQueries } from "~/lib/react-query";
 import { q } from "~/_next/data/key-store";
 import { LocalMediaAdapter } from "~/_next/data/local-media";
@@ -62,7 +64,7 @@ const PlaylistFormSchema = v.object({
     v.transform(sanitizePlaylistName),
   ),
   artwork: Validator.NullableString,
-  trackIds: v.pipe(v.array(Validator.NonEmptyString), v.minLength(1)),
+  trackIds: v.pipe(v.array(Validator.NonEmptyString)),
 });
 
 type PlaylistForm = v.InferOutput<typeof PlaylistFormSchema>;
@@ -85,6 +87,7 @@ export function EditPlaylistSheet(props: {
   _ctx: Omit<PlaylistForm, "initArtwork">;
 }) {
   const { t } = useTranslation();
+  const navigation = useNavigation("Playlist");
   const { data: playlistNames } = useQuery({
     queryKey: q.playlist.ids(),
     queryFn: LocalMediaAdapter.playlist.ids,
@@ -120,7 +123,30 @@ export function EditPlaylistSheet(props: {
           artwork: props._ctx.artwork,
           trackIds: props._ctx.trackIds,
         }}
-        onSubmit={async (_, changes) => console.log(changes)}
+        onSubmit={async (_, { trackIds, ...changes }) => {
+          try {
+            await LocalMediaAdapter.playlist.update(props._ctx.id, {
+              ...changes,
+              tracks: trackIds ? trackIds : undefined,
+            });
+
+            if (changes.name) {
+              await Resynchronize.onRename({
+                oldSource: { type: "playlist", id: props._ctx.id },
+                newSource: { type: "playlist", id: changes.name },
+              });
+            }
+
+            props.ref.current?.dismiss();
+            if (changes.name) navigation.setParams({ id: changes.name });
+            //! FIXME: Clears query after a delay. Otherwise, the "error" flow
+            //! triggers before the screen navigates away.
+            await wait(250);
+            clearAllQueries();
+          } catch {
+            toast.tError("err.flow.generic.title");
+          }
+        }}
         //? Validate uniqueness.
         onConstraints={({ name }) => {
           let isUnique = false;

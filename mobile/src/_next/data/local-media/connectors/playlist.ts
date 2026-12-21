@@ -157,6 +157,8 @@ export const LocalMediaPlaylistConnector = {
   async update(
     id: string,
     values: Partial<{
+      name: string;
+      artwork: string | null;
       isFavorite: boolean;
       /** Ordered list of track ids. */
       tracks: string[];
@@ -192,20 +194,26 @@ export const LocalMediaPlaylistConnector = {
       //? needs to be updated.
       const playlistContents = getChangedFields(
         priorValues,
-        pickKeys(playlistValues, ["isFavorite"]),
+        pickKeys(playlistValues, ["name", "artwork", "isFavorite"]),
       );
       if (Object.keys(playlistContents).length === 0) return;
 
-      //? 3. Update playlist entry.
+      //? 3. Update playlist entry & relations.
       tx.update(playlists)
         .set(playlistContents)
         .where(eq(playlists.name, id))
         .run();
+      if (playlistContents.name) {
+        tx.update(tracksToPlaylists)
+          .set({ playlistName: playlistContents.name })
+          .where(eq(tracksToPlaylists.playlistName, id))
+          .run();
+      }
     });
   },
   //#endregion
 } as const satisfies Connector.Playlist & Record<PropertyKey, unknown>;
 
 //#region Internal
-const UpdatableFields = ["isFavorite", "tracks"] as const;
+const UpdatableFields = ["name", "artwork", "isFavorite", "tracks"] as const;
 //#endregion
