@@ -154,6 +154,7 @@ export function updateCategory(
     tx.insert(categorySchema).values(newEntry).onConflictDoNothing().run();
 
     //? Update track relations.
+    //?   - We can't do updates as it's possible to have conflicts.
     const trackIds = tx
       .delete(trackRelSchema)
       .where(eq(trackRelKeyField, id))
