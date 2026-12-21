@@ -198,17 +198,11 @@ export const LocalMediaPlaylistConnector = {
       );
       if (Object.keys(playlistContents).length === 0) return;
 
-      //? 3. Update playlist entry & relations.
+      //? 3. Update playlist entry & relations (`name` change will cascade).
       tx.update(playlists)
         .set(playlistContents)
         .where(eq(playlists.name, id))
         .run();
-      if (playlistContents.name) {
-        tx.update(tracksToPlaylists)
-          .set({ playlistName: playlistContents.name })
-          .where(eq(tracksToPlaylists.playlistName, id))
-          .run();
-      }
     });
   },
   //#endregion
