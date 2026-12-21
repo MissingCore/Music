@@ -37,5 +37,5 @@ export function useSearchStore<T>(selector: (state: SearchStore) => T) {
  * inside the `SearchProvider` and we only care about the initial value.
  */
 export function useInitialSearchQuery() {
-  return useMemo(() => use(SearchContext).getInitialState().query, []);
+  return useMemo(() => use(SearchContext).getState().query, []);
 }

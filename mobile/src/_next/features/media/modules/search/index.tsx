@@ -2,7 +2,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { createContext, use, useCallback, useMemo, useRef } from "react";
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+} from "react";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 import type { StoreApi } from "zustand";
@@ -48,10 +55,10 @@ const searchQueryKey = (query: string, scopes: ScopeArray) => [
 type SearchFilter = "all" | SearchScope;
 
 interface SearchFiltersStore {
-  options: SearchFilter[];
-  setOptions: (options: SearchFilter[]) => void;
   active: SearchFilter;
+  options: SearchFilter[];
   setActiveFilter: (filter: SearchFilter) => void;
+  setOptions: (options: SearchFilter[]) => void;
 }
 
 const SearchFilterContext = createContext<StoreApi<SearchFiltersStore>>(
@@ -61,11 +68,20 @@ const SearchFilterContext = createContext<StoreApi<SearchFiltersStore>>(
 export function Provider(props: { children: React.ReactNode }) {
   const storeRef = useRef<StoreApi<SearchFiltersStore>>(null);
   if (!storeRef.current) {
-    storeRef.current = createStore<SearchFiltersStore>()((set) => ({
-      options: [],
-      setOptions: (options) => set({ options }),
+    storeRef.current = createStore<SearchFiltersStore>()((set, get) => ({
       active: "all",
+      options: [],
       setActiveFilter: (filter) => set({ active: filter }),
+      setOptions: (options) => {
+        const state = get();
+        const optionsUnchanged =
+          options.length === state.options.length &&
+          options.every((option, index) => option === state.options[index]);
+        const active = options.includes(state.active) ? state.active : "all";
+
+        if (optionsUnchanged && active === state.active) return;
+        set({ options: optionsUnchanged ? state.options : options, active });
+      },
     }));
   }
   return (
@@ -210,20 +226,16 @@ export function ResultsList<TScope extends SearchScope>({
 
   //#region Filter Handling
   const activeFilter = useSearchFiltersStore((s) => s.active);
-  const setActiveFilter = useSearchFiltersStore((s) => s.setActiveFilter);
   const setFilterOptions = useSearchFiltersStore((s) => s.setOptions);
 
-  const visibleTabs = useMemo(() => {
-    const availableTabs = Object.keys(displayedData ?? {});
-    if (availableTabs.length === 0) return [];
-    return ["all", ...availableTabs] as SearchFilter[];
+  const visibleTabs = useMemo<SearchFilter[]>(() => {
+    const availableScopes = Object.keys(displayedData ?? {}) as SearchScope[];
+    return availableScopes.length > 0 ? ["all", ...availableScopes] : [];
   }, [displayedData]);
 
-  if (visibleTabs.length === 0 && activeFilter !== "all") {
-    setActiveFilter("all");
-  } else {
+  useEffect(() => {
     setFilterOptions(visibleTabs);
-  }
+  }, [setFilterOptions, visibleTabs]);
   //#endregion
 
   const mergedResults: MixedData[] = useMemo(() => {
