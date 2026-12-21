@@ -3,7 +3,13 @@
 
 import { isSystemDarkMode } from "@missingcore/native-utils/color";
 
-import type { DefaultTheme, FontSize, Theme } from "./types";
+import type {
+  DefaultTheme,
+  FixedColorRole,
+  FontSize,
+  HexColor,
+  Theme,
+} from "./types";
 
 //#region Fonts
 export const FONT_FAMILY = {
@@ -27,9 +33,16 @@ export const FONT_SIZE = {
 //#endregion
 
 //#region Theme
+const FIXED_COLORS: Record<FixedColorRole, HexColor> = {
+  dangerBackground: "#C8102E",
+  dangerLabel: "#FFFFFF",
+};
+
 const LIGHT_THEME: Theme = {
   scheme: "light",
   colors: {
+    ...FIXED_COLORS,
+
     background: "#F2F2F2",
     secondaryBackground: "#FFFFFF",
     tertiaryBackground: "#D9D9D9",
@@ -55,6 +68,8 @@ const LIGHT_THEME: Theme = {
 const DARK_THEME: Theme = {
   scheme: "dark",
   colors: {
+    ...FIXED_COLORS,
+
     background: "#000000",
     secondaryBackground: "#1C1C1C",
     tertiaryBackground: "#292929",

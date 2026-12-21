@@ -3,12 +3,15 @@
 
 import type { DragListRenderItemInfo } from "@missingcore/ui/drag-list";
 import { DragList, useDragListState } from "@missingcore/ui/drag-list";
+import { toast } from "@missingcore/ui/toast";
+import { useNavigation } from "@react-navigation/native";
 import { useQuery } from "@tanstack/react-query";
 import { createContext, use, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import * as v from "valibot";
 
+import { clearAllQueries } from "~/lib/react-query";
 import { q } from "~/_next/data/key-store";
 import { LocalMediaAdapter } from "~/_next/data/local-media";
 import type { MediaItem } from "~/_next/data/types";
@@ -27,11 +30,18 @@ import { useTheme } from "~/_next/shared/modules/theme";
 import { cn } from "~/_next/shared/modules/theme/utils";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
 import { IconButton } from "~/_next/shared/ui/button/icon-button";
+import { TextButton } from "~/_next/shared/ui/button/text-button";
 import { ImageListItem } from "~/_next/shared/ui/image-item";
+import { ConfirmAction } from "~/_next/shared/ui/overlay/confirm-action";
 import type { SheetRef } from "~/_next/shared/ui/overlay/sheet";
-import { SheetLegendList, useSheetRef } from "~/_next/shared/ui/overlay/sheet";
+import {
+  SheetFooter,
+  SheetLegendList,
+  useSheetRef,
+} from "~/_next/shared/ui/overlay/sheet";
 import { TText } from "~/_next/shared/ui/typography";
 import { moveArray } from "~/_next/shared/utils/object";
+import { wait } from "~/_next/shared/utils/promise";
 
 //#region Schema
 const PlaylistFormSchema = v.object({
@@ -121,6 +131,13 @@ export function EditPlaylistSheet(props: {
           } catch {}
           return isUnique;
         }}
+        footer={
+          props._ctx.id !== FavoritesPlaylistKey ? (
+            <SheetFooter>
+              <DeletePlaylist id={props._ctx.id} />
+            </SheetFooter>
+          ) : undefined
+        }
         custom
       >
         <FormContents />
@@ -128,6 +145,40 @@ export function EditPlaylistSheet(props: {
     </CachedTracksContext>
   );
 }
+
+//#region Delete Action
+function DeletePlaylist({ id }: { id: string }) {
+  const { t } = useTranslation();
+  const navigation = useNavigation("Playlist");
+  const { isSubmitting, setIsSubmitting } = useFormState();
+  return (
+    <ConfirmAction prompt={[t("form.delete")]}>
+      <TextButton
+        label={t("form.delete")}
+        onPress={async () => {
+          setIsSubmitting(true);
+          try {
+            await wait(1);
+            await LocalMediaAdapter.playlist.delete(id);
+            navigation.goBack();
+            //! FIXME: Clears query after a delay. Otherwise, the "error" flow
+            //! triggers before the screen navigates away.
+            await wait(250);
+            clearAllQueries();
+          } catch {
+            toast.tError("err.flow.generic.title");
+          }
+          setIsSubmitting(false);
+        }}
+        disabled={isSubmitting}
+        filled
+        color="dangerBackground"
+        textColor="dangerLabel"
+      />
+    </ConfirmAction>
+  );
+}
+//#endregion
 
 //#region Form
 const scopes = ["album", "track"] as const;

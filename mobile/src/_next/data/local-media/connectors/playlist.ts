@@ -100,6 +100,11 @@ export const LocalMediaPlaylistConnector = {
     });
   },
 
+  /** Deletes playlist. */
+  async delete(id: string) {
+    return db.delete(playlists).where(eq(playlists.name, id));
+  },
+
   /** "Toggles" track in playlist. */
   async toggleTrack(
     entry: { playlistName: string; trackId: string },
