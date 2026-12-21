@@ -20,8 +20,8 @@ import type { SearchResults, SearchScope } from "./types";
 
 export async function getSearchResults<TScope extends SearchScope>(
   query: string,
-  scopes: TScope[],
-): Promise<Pick<SearchResults, TScope>> {
+  scopes: readonly TScope[],
+): Promise<Partial<Pick<SearchResults, TScope>>> {
   const results = {} as SearchResults;
 
   if (query === "") return results;
@@ -29,7 +29,7 @@ export async function getSearchResults<TScope extends SearchScope>(
 
   for (const scope of scopes) {
     if (scope === "album") {
-      results.album = await db
+      const result = await db
         .select({
           id: albums.id,
           name: albums.name,
@@ -57,8 +57,9 @@ export async function getSearchResults<TScope extends SearchScope>(
           `,
           iAsc(albums.name),
         );
+      if (result.length > 0) results.album = result;
     } else if (scope === "artist") {
-      results.artist = await getArtistsWithArtwork()
+      const result = await getArtistsWithArtwork()
         .where(like(sql`lower(${artists.name})`, `%${lowerQuery}%`))
         .orderBy(
           sql`
@@ -70,8 +71,9 @@ export async function getSearchResults<TScope extends SearchScope>(
           `,
           iAsc(artists.name),
         );
+      if (result.length > 0) results.artist = result;
     } else if (scope === "playlist") {
-      results.playlist = await getPlaylistsWithArtwork()
+      const result = await getPlaylistsWithArtwork()
         .where(like(sql`lower(${playlists.name})`, `%${lowerQuery}%`))
         .orderBy(
           sql`
@@ -83,8 +85,9 @@ export async function getSearchResults<TScope extends SearchScope>(
           `,
           iAsc(playlists.name),
         );
+      if (result.length > 0) results.playlist = result;
     } else if (scope === "track") {
-      results.track = await db
+      const result = await db
         .select({
           id: tracks.id,
           name: tracks.name,
@@ -122,6 +125,7 @@ export async function getSearchResults<TScope extends SearchScope>(
           `,
           iAsc(tracks.name),
         );
+      if (result.length > 0) results.track = result;
     }
   }
 

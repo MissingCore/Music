@@ -26,3 +26,10 @@ export type SearchResults = {
   playlist: SearchResult.Playlist[];
   track: SearchResult.Track[];
 };
+
+export type SearchCallback = {
+  album: (item: SearchResult.Album) => void | Promise<void>;
+  artist: (item: SearchResult.Artist) => void | Promise<void>;
+  playlist: (item: SearchResult.Playlist) => void | Promise<void>;
+  track: (item: SearchResult.Track) => void | Promise<void>;
+};

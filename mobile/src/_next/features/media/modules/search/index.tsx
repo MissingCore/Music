@@ -1,26 +1,41 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { useQueryClient } from "@tanstack/react-query";
-import { useCallback, useRef } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useMemo, useRef } from "react";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 
+import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
 import { useSearchStore } from "~/_next/shared/modules/search";
 import { useTheme } from "~/_next/shared/modules/theme";
+import { cn } from "~/_next/shared/modules/theme/utils";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
+import { LegendList } from "~/_next/shared/ui/_primitives/legend-list";
+import { Avatar } from "~/_next/shared/ui/avatar";
 import { IconButton } from "~/_next/shared/ui/button/icon-button";
+import { ImageListItem } from "~/_next/shared/ui/image-item";
 import { TextInput, useInputRef } from "~/_next/shared/ui/input";
-import type { SearchScope } from "./types";
+import { Marquee } from "~/_next/shared/ui/marquee";
+import { Text, TText } from "~/_next/shared/ui/typography";
+import { getSearchResults } from "./utils";
+import type {
+  SearchCallback,
+  SearchResult,
+  SearchResults,
+  SearchScope,
+} from "./types";
+
+type ScopeArray = readonly SearchScope[];
 
 const SEARCH_DEBOUNCE_MS = 300;
-const queryKey = (query: string, scopes: SearchScope[]) => [
+const queryKey = (query: string, scopes: ScopeArray) => [
   "search",
   scopes,
   query,
 ];
 
-export function DebouncedSearchInput({ scopes }: { scopes: SearchScope[] }) {
+export function DebouncedSearchInput({ scopes }: { scopes: ScopeArray }) {
   const { t } = useTranslation();
   const { secondaryBackground } = useTheme().colors;
   const queryClient = useQueryClient();
@@ -78,5 +93,119 @@ export function DebouncedSearchInput({ scopes }: { scopes: SearchScope[] }) {
         className="mr-0.5 disabled:invisible"
       />
     </View>
+  );
+}
+
+interface SearchListProps<TScope extends SearchScope> {
+  scopes: readonly TScope[];
+  resultActions: Pick<SearchCallback, TScope>;
+}
+
+type FormattedResult<TData> = TData & { supporting?: string };
+
+type MixedData =
+  | { type: "label"; key: string; data: string }
+  | { type: "album"; key: string; data: FormattedResult<SearchResult.Album> }
+  | { type: "artist"; key: string; data: FormattedResult<SearchResult.Artist> }
+  | {
+      type: "playlist";
+      key: string;
+      data: FormattedResult<SearchResult.Playlist>;
+    }
+  | { type: "track"; key: string; data: FormattedResult<SearchResult.Track> };
+
+export function SearchList<TScope extends SearchScope>({
+  scopes,
+  resultActions,
+}: SearchListProps<TScope>) {
+  const { t } = useTranslation();
+  const query = useSearchStore((s) => s.query);
+  const { isPending, data } = useQuery({
+    queryKey: ["media-search", scopes, query],
+    queryFn: () =>
+      getSearchResults(query, scopes) as Promise<Partial<SearchResults>>,
+    enabled: query !== "",
+  });
+  const prevResults = useRef<Partial<SearchResults> | undefined>(undefined);
+  const colCnt = useLayoutColumn("list").count;
+
+  //? Keep prior query results displayed while we're fetching data for the
+  //? new query.
+  if (!isPending && prevResults !== data) {
+    prevResults.current = data;
+  }
+
+  const mergedResults: MixedData[] = useMemo(() => {
+    const displayedData = data || prevResults.current;
+    if (!displayedData) return [];
+    const results: MixedData[] = [];
+    const showLabel = Object.keys(displayedData).length > 1;
+
+    const asTuples = Object.entries(displayedData) as Array<[SearchScope, any]>;
+    for (const [type, items] of asTuples) {
+      if (showLabel)
+        results.push({ type: "label", key: type, data: t(`term.${type}s`) });
+      for (const item of items) {
+        let supporting: string | undefined;
+        if (item.artists === null) supporting = "—";
+        else if (Array.isArray(item.artists))
+          supporting = item.artists.join(", ");
+        results.push({ type, key: item.id, data: { ...item, supporting } });
+      }
+    }
+
+    return results;
+  }, [t, data]);
+
+  return (
+    <LegendList
+      numColumns={colCnt}
+      data={mergedResults}
+      keyExtractor={(item) => `${item.type}-${item.key}`}
+      renderItem={({ item: { type, data } }) => {
+        if (type === "label") {
+          return (
+            <Marquee wrapperClassName="py-1.5">
+              <Text bold size="title1">
+                {data}
+              </Text>
+            </Marquee>
+          );
+        } else {
+          const isArtist = type === "artist";
+          const artwork = Array.isArray(data.artwork)
+            ? data.artwork[0] || null
+            : data.artwork;
+          return (
+            <ImageListItem
+              artwork={null}
+              label={data.name}
+              supporting={data.supporting}
+              // @ts-expect-error - Typing should be correct.
+              onPress={() => resultActions[type]?.(data)}
+              //! FIXME: Need to support "collage" image for playlist results.
+              Leading={
+                <Avatar
+                  src={artwork}
+                  fallback={isArtist ? "face" : "music"}
+                  className={cn("size-14 rounded-lg", {
+                    "rounded-full": isArtist,
+                  })}
+                />
+              }
+              className={cn({ "rounded-full": isArtist })}
+            />
+          );
+        }
+      }}
+      ListEmptyComponent={
+        query.trim() ? (
+          <View className="p-8">
+            <TText textKey="err.msg.noResults" center />
+          </View>
+        ) : undefined
+      }
+      contentContainerClassName="gap-1.5"
+    />
   );
 }
