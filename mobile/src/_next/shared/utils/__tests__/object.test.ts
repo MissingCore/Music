@@ -5,6 +5,7 @@ import {
   chunkArray,
   columnMajorOrder,
   getChangedFields,
+  moveArray,
   omitKeys,
   pickKeys,
 } from "../object";
@@ -79,6 +80,43 @@ describe("getChangedFields", () => {
 
   test("returns an empty object when no fields changed", () => {
     expect(getChangedFields(beforeObj, beforeObj)).toEqual({});
+  });
+});
+
+describe("moveArray", () => {
+  test("moves values to specified indices", () => {
+    expect(moveArray([0, 1, 2, 3, 4, 5], { from: 2, to: 5 })).toEqual([
+      0, 1, 3, 4, 5, 2,
+    ]);
+    expect(moveArray([0, 1, 2, 3, 4, 5], { from: 5, to: 2 })).toEqual([
+      0, 1, 5, 2, 3, 4,
+    ]);
+    expect(moveArray([0, 1, 2, 3, 4, 5], { from: 5, to: 0 })).toEqual([
+      5, 0, 1, 2, 3, 4,
+    ]);
+  });
+
+  test("moves the value to the end when `to` exceeds the array length", () => {
+    expect(moveArray([0, 1, 2, 3, 4, 5], { from: 1, to: 10 })).toEqual([
+      0, 2, 3, 4, 5, 1,
+    ]);
+  });
+
+  test("returns an empty array unchanged", () => {
+    const arr: unknown[] = [];
+    expect(moveArray(arr, { from: 1, to: 2 })).toBe(arr);
+  });
+
+  test("does not move an item when `from` equals `to`", () => {
+    const arr = [0, 1, 2, 3, 4, 5];
+    expect(moveArray(arr, { from: 0, to: 0 })).toBe(arr);
+    expect(moveArray(arr, { from: 1, to: 1 })).toBe(arr);
+    expect(moveArray(arr, { from: 5, to: 5 })).toBe(arr);
+  });
+
+  test("throws an error when `from` is outside the array bounds", () => {
+    expect(() => moveArray([0, 1], { from: -1, to: 2 })).toThrow();
+    expect(() => moveArray([0, 1], { from: 3, to: 2 })).toThrow();
   });
 });
 
