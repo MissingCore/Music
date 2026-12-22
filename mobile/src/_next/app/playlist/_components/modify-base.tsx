@@ -113,7 +113,7 @@ export function ModifyPlaylistSheetBase(props: ModifyPlaylistSheetBaseProps) {
     <CachedTracksContext value={cachedTracksValue}>
       <FormSheet
         ref={props.ref}
-        label={t("form.edit")}
+        label={t(`form.${props._ctx ? "edit" : "create"}`)}
         schema={PlaylistFormSchema}
         initData={{
           initArtwork: props._ctx?.artwork ?? null,
