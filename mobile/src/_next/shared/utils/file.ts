@@ -33,12 +33,15 @@ export function getFileParts(uri: string) {
 /** Easily join path components together to create a file. */
 export function joinPaths(dirPath: string, relativeFilePath: string) {
   // Ensure `dirPath` starts with `file:///` and ends with a trailing slash.
-  let urlStart = dirPath;
-  if (dirPath.startsWith("/")) urlStart = urlStart.slice(1);
-  if (!dirPath.endsWith("/")) urlStart += "/";
-  if (!urlStart.startsWith("file:///")) urlStart = `file:///${urlStart}`;
-  // We expect `relativeFilePath` to not start with a leading slash.
-  const baseUrl = new URL(getSafeUri(relativeFilePath), getSafeUri(urlStart));
+  let urlBase = dirPath;
+  if (dirPath.startsWith("/")) urlBase = urlBase.slice(1);
+  if (!dirPath.endsWith("/")) urlBase += "/";
+  if (!urlBase.startsWith("file:///")) urlBase = `file:///${urlBase}`;
+  // Ensure `relativeFilePath` doesn't start with a leading `/`.
+  let relativeRef = relativeFilePath;
+  if (relativeFilePath.startsWith("/")) relativeRef = relativeFilePath.slice(1);
+
+  const baseUrl = new URL(getSafeUri(relativeRef), getSafeUri(urlBase));
   // Undo any encoding caused when passing `path` with encodeable components.
   return decodeURIComponent(baseUrl.toString());
 }

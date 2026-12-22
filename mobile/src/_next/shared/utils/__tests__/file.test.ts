@@ -81,7 +81,13 @@ describe("getFileParts", () => {
 
 describe("joinPaths", () => {
   test("joins a directory and relative file path", () => {
-    expect(joinPaths("/storage/emulated/0", "Music/song.mp3")).toBe(
+    const resolved = "file:///storage/emulated/0/Music/song.mp3";
+    expect(joinPaths("/storage/emulated/0", "Music/song.mp3")).toBe(resolved);
+    expect(joinPaths("/storage/emulated/0", "./Music/song.mp3")).toBe(resolved);
+  });
+
+  test("remove leading slash if relative path starts with one", () => {
+    expect(joinPaths("/storage/emulated/0", "/Music/song.mp3")).toBe(
       "file:///storage/emulated/0/Music/song.mp3",
     );
   });
