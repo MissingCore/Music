@@ -20,7 +20,6 @@ import { PlaylistArtworkSheet } from "~/navigation/sheets/ArtworkSheet";
 import { useBottomActionsOffset } from "~/navigation/components/BottomActions/useBottomActions";
 import type { MenuAction } from "~/navigation/components/CurrentListMenu";
 import { CurrentListMenu } from "~/navigation/components/CurrentListMenu";
-import { ExportM3USheet } from "./sheets/ExportM3USheet";
 
 import { mutateGuard } from "~/lib/react-query";
 import { IconButton } from "~/components/Form/Button/Icon";
@@ -41,7 +40,6 @@ export default function Playlist({
   const { isPending, error, data } = usePlaylistForScreen(id);
   const favoritePlaylist = useFavoritePlaylist(id);
   const artworkSheetRef = useSheetRef();
-  const exportSheetRef = useSheetRef();
 
   const trackSource = { type: "playlist", id } as const;
   const presets = useTrackListPreset({ data: data?.tracks, trackSource });
@@ -53,13 +51,8 @@ export default function Playlist({
         labelKey: "form.edit",
         onPress: () => navigation.navigate("ModifyPlaylist", { id }),
       },
-      {
-        icon: "file-save",
-        labelKey: "feat.playlist.extra.m3uExport",
-        onPress: () => exportSheetRef.current?.present(),
-      },
     ],
-    [navigation, id, exportSheetRef],
+    [navigation, id],
   );
 
   if (isPending || error) return <CurrentListSkeleton pending={isPending} />;
@@ -75,7 +68,6 @@ export default function Playlist({
   return (
     <>
       <PlaylistArtworkSheet ref={artworkSheetRef} id={id} />
-      <ExportM3USheet ref={exportSheetRef} id={id} />
 
       <CurrentListLayout
         // List Header Props
