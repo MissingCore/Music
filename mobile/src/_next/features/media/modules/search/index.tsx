@@ -222,7 +222,10 @@ export function ResultsList<TScope extends SearchScope>({
     prevResults.current = undefined;
   }
 
-  const displayedData = useMemo(() => data || prevResults.current, [data]);
+  const displayedData = useMemo(
+    () => (query !== "" ? data || prevResults.current : undefined),
+    [query, data],
+  );
 
   //#region Filter Handling
   const activeFilter = useSearchFiltersStore((s) => s.active);

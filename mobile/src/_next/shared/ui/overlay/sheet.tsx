@@ -107,7 +107,7 @@ export function Sheet(props: SheetProps) {
         headerStyle={{ backgroundColor }}
         //? We get incorrect automatic insets for `SheetLegendList` if we
         //? don't provide a footer with a height.
-        footer={props.footer ?? <SheetFooter className="px-0 pb-safe!" />}
+        footer={props.footer ?? <SheetFooter className="pb-safe!" />}
         footerOptions={{ position: "absolute" }}
 
         grabber={false}
