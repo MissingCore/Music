@@ -38,17 +38,19 @@ export function joinPaths(dirPath: string, relativeFilePath: string) {
   if (!dirPath.endsWith("/")) urlStart += "/";
   if (!urlStart.startsWith("file:///")) urlStart = `file:///${urlStart}`;
   // We expect `relativeFilePath` to not start with a leading slash.
-  const basePath = urlStart.slice("file:///".length);
-  const resolvedSegments: string[] = [];
+  const baseUrl = new URL(getSafeUri(relativeFilePath), getSafeUri(urlStart));
+  // Undo any encoding caused when passing `path` with encodeable components.
+  return decodeURIComponent(baseUrl.toString());
+}
 
-  for (const segment of `${basePath}${relativeFilePath}`.split("/")) {
-    if (segment === "" || segment === ".") continue;
-    if (segment === "..") {
-      resolvedSegments.pop();
-    } else {
-      resolvedSegments.push(segment);
-    }
-  }
-
-  return `file:///${resolvedSegments.join("/")}`;
+/** Returns a string that safely handles special characters such as "%", "?", and "#". */
+export function getSafeUri(uri: string) {
+  // It's important to replace the "%" first as if we put it later on, it'll
+  // break the decoding for "?" & "#".
+  return uri
+    .replaceAll("%", "%25")
+    .replaceAll("?", "%3F")
+    .replaceAll("#", "%23")
+    .replaceAll("[", "%5B")
+    .replaceAll("]", "%5D");
 }
