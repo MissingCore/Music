@@ -29,7 +29,7 @@ export function TextButton({
     <WrapperComponent
       {...props}
       className={cn(
-        "h-11 flex-1 shrink flex-row items-center justify-center gap-2 rounded-full px-3",
+        "h-11 flex-1 shrink flex-row items-center justify-center gap-2 rounded-full px-3 disabled:opacity-25",
         className,
       )}
     >

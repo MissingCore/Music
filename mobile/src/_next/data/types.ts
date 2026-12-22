@@ -32,8 +32,9 @@ export namespace MediaItem {
     album: string | null;
     /** List of artist names (sorted). */
     artists: string[] | null;
+    uri: string;
 
-    duration?: number;
+    duration: number;
     disc?: number | null;
     track?: number | null;
   }
@@ -133,6 +134,9 @@ export namespace Connector {
   }
 
   export interface Track {
+    /** Get all tracks. */
+    all(): Promise<MediaItem.DisplayTrack[]>;
+
     /** Get information about this track. */
     get(id: string): Promise<MediaItem.Track>;
   }
