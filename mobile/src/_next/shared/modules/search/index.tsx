@@ -29,3 +29,15 @@ export function useSearchStore<T>(selector: (state: SearchStore) => T) {
   const store = use(SearchContext);
   return useStore(store, selector);
 }
+
+/**
+ * Returns the initial search query.
+ *
+ * This is useful when used inside of a conditionally rendered component
+ * inside the `SearchProvider` and we only care about the initial value.
+ */
+export function useInitialSearchQuery() {
+  const store = use(SearchContext);
+  const initialQueryRef = useRef(store.getState().query);
+  return initialQueryRef.current;
+}

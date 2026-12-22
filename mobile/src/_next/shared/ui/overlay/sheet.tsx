@@ -11,9 +11,10 @@ import {
   useRef,
 } from "react";
 import type { ViewProps } from "react-native";
-import { View } from "react-native";
+import { View, useWindowDimensions } from "react-native";
 import type { AnimatedRef } from "react-native-reanimated";
 import { useAnimatedRef } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { withUniwind } from "uniwind";
 
 import type { LegendListProps } from "../_primitives/legend-list";
@@ -67,11 +68,23 @@ interface SheetProps extends Pick<
   onCleanup?: VoidFunction;
   /** Callback to know if the sheet is presented or not. */
   setVisibility?: (visible: boolean) => void;
+
+  /**
+   * Deduction of max sheet height. This makes sense for portrait mode as
+   * when in landscape, sheets behind the top-most sheet will resize to
+   * that sheet's height.
+   */
+  stackedOffset?: number;
 }
 
 export function Sheet(props: SheetProps) {
   const { background: backgroundColor } = useTheme().colors;
   const scrollableRef = useAnimatedRef();
+
+  const topOffset = useSafeAreaInsets().top;
+  const screenHeight = useWindowDimensions().height;
+  const sheetMaxHeight = screenHeight - topOffset - (props.stackedOffset ?? 0);
+
   return (
     <ScrollableRefContext value={scrollableRef}>
       <WrappedSheet
@@ -80,6 +93,7 @@ export function Sheet(props: SheetProps) {
         dismissible={props.dismissible}
         scrollableRef={scrollableRef}
         scrollableOptions={{ keyboardScrollOffset: 16 }}
+        maxContentHeight={sheetMaxHeight}
 
         onWillPresent={() => props.setVisibility?.(true)}
         onDidDismiss={() => {
@@ -91,9 +105,8 @@ export function Sheet(props: SheetProps) {
         headerStyle={{ backgroundColor }}
         //? We get incorrect automatic insets for `SheetLegendList` if we
         //? don't provide a footer with a height.
-        footer={props.footer ?? <SheetFooter />}
+        footer={props.footer ?? <SheetFooter className="pb-safe!" />}
         footerOptions={{ position: "absolute" }}
-        footerStyle={{ backgroundColor }}
 
         grabber={false}
         cornerRadius={24}
@@ -109,12 +122,13 @@ export function Sheet(props: SheetProps) {
 
 //#region Decoration
 export function SheetFooter({ className, style, ...props }: ViewProps) {
+  const { bottom } = useSafeAreaInsets();
   const { background: backgroundColor } = useTheme().colors;
   return (
     <View
       {...props}
-      className={cn("min-h-px", className)}
-      style={[{ backgroundColor }, style]}
+      className={cn("min-h-px px-2 pb-safe-offset-2", className)}
+      style={[{ backgroundColor, marginBottom: -bottom }, style]}
     />
   );
 }
@@ -132,7 +146,13 @@ export function SheetLegendList<TData>({
     <LegendList
       ref={scrollableRef}
       {...props}
-      contentContainerClassName={cn("gap-1.5 p-2", contentContainerClassName)}
+      contentContainerClassName={cn(
+        "gap-1.5 p-2",
+        //? Used to get rid of weird hacks for removing the extra padding when
+        //? we render a footer.
+        { "pt-0": props.data?.length === 0 },
+        contentContainerClassName,
+      )}
     />
   );
 }
