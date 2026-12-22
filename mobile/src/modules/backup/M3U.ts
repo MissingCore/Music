@@ -3,16 +3,14 @@
 
 import { getActualPath } from "@missingcore/react-native-actual-path";
 import { inArray } from "drizzle-orm";
-import { Paths } from "expo-file-system";
 
 import { db } from "~/db";
 
 import i18next from "~/modules/i18n";
-import { getPlaylist } from "~/data/playlist/api";
 import { getTracks } from "~/data/track/api";
 import { structuredTracksView } from "~/data/views";
 
-import { joinPaths, pickDirectory, pickFile } from "~/lib/file-system";
+import { joinPaths, pickFile } from "~/lib/file-system";
 
 //#region Import
 export async function readM3UPlaylist() {
@@ -75,44 +73,5 @@ export async function readM3UPlaylist() {
     name: fileName,
     tracks: trackUris.map((uri) => playlistTrackMap[uri]).filter((t) => !!t),
   };
-}
-//#endregion
-
-//#region Export
-export async function exportPlaylistAsM3U(id: string, absolute?: boolean) {
-  const playlist = await getPlaylist(id);
-
-  // User selects location to put M3U file.
-  const dir = await pickDirectory();
-
-  // Create a new file in specified directory & write contents.
-  const m3uFile = dir.createFile(
-    playlist.name,
-    "application/x-mpegURL", // For specifically `.m3u8`
-  );
-
-  // Get readable `file://` location from SAF uri.
-  const fileLocation = await getActualPath(m3uFile.contentUri);
-  if (!fileLocation) throw new Error(i18next.t("err.flow.generic.title"));
-  const fileDirectory = fileLocation.split("/").slice(0, -1).join("/");
-
-  // Get the absolute or relative paths.
-  const filePaths = playlist.tracks.map((t) => {
-    const uri = t.uri.slice(7); // Remove the `file://` at the front.
-    return absolute ? uri : Paths.relative(fileDirectory, uri);
-  });
-
-  const fileContent = ["#EXTM3U"];
-  // Generate content structure for file.
-  //  - https://en.wikipedia.org/wiki/M3U#Extended_M3U
-  playlist.tracks.forEach(({ name, duration, artists }, idx) => {
-    const artistName = artists?.join(" & ");
-    fileContent.push(`#EXTINF:${Math.round(duration)},${artistName} - ${name}`);
-    fileContent.push(filePaths[idx]!);
-  });
-  fileContent.push(""); // Add an empty line at the end of the file.
-
-  // Write to file.
-  m3uFile.write(fileContent.join("\r\n"));
 }
 //#endregion

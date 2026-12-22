@@ -42,7 +42,6 @@ import Genres from "./screens/genres/View";
 import Upcoming from "./screens/now-playing/UpcomingView";
 import NowPlaying from "./screens/now-playing/View";
 import CreatePlaylist from "./screens/playlists/CreateView";
-import ModifyPlaylist from "./screens/playlists/ModifyView";
 import Playlists from "./screens/playlists/View";
 import AppearanceSettings from "./screens/settings/AppearanceSettingsView";
 import AppUpdate from "./screens/settings/AppUpdateView";
@@ -373,10 +372,6 @@ export const RootStack = createNativeStackNavigator({
         CreatePlaylist: {
           screen: CreatePlaylist,
           options: { title: "form.create" },
-        },
-        ModifyPlaylist: {
-          screen: ModifyPlaylist,
-          options: { title: "form.edit" },
         },
         ModifyTrack: {
           screen: ModifyTrack,
