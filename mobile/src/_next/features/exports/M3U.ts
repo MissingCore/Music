@@ -109,6 +109,6 @@ export async function exportPlaylistAsM3U(id: string, absolute?: boolean) {
   fileContent.push(""); // Add an empty line at the end of the file.
 
   // Write to file.
-  m3uFile.write(fileContent.join("\r\n"));
+  await m3uFile.write(fileContent.join("\r\n"));
 }
 //#endregion
