@@ -152,7 +152,13 @@ export function SheetLegendList<TData>({
     <LegendList
       ref={scrollableRef}
       {...props}
-      contentContainerClassName={cn("gap-1.5 p-2", contentContainerClassName)}
+      contentContainerClassName={cn(
+        "gap-1.5 p-2",
+        //? Used to get rid of weird hacks for removing the extra padding when
+        //? we render a footer.
+        { "pt-0": props.data?.length === 0 },
+        contentContainerClassName,
+      )}
     />
   );
 }

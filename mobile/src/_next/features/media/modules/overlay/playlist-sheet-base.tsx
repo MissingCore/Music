@@ -125,9 +125,6 @@ export function PlaylistSheetBase({
             </Ripple>
           );
         }}
-        contentContainerClassName={
-          playlistNames?.length === 0 ? "pb-0" : undefined
-        }
       />
     </Sheet>
   );

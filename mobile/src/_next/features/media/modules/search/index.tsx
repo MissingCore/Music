@@ -308,9 +308,7 @@ export function ResultsList<TScope extends SearchScope>({
           </View>
         ) : undefined
       }
-      contentContainerClassName={cn("gap-1.5", {
-        "-mt-2": mergedResults.length === 0,
-      })}
+      contentContainerClassName="gap-1.5"
     />
   );
 }

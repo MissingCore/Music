@@ -296,7 +296,7 @@ function FormContents() {
             />
           </View>
         }
-        contentContainerClassName="gap-1.5"
+        contentContainerClassName="pt-2"
       />
     </>
   );
