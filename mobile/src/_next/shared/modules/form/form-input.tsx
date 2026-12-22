@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
@@ -175,8 +175,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
   function Image() {
     const { t } = useTranslation();
     const { separator: borderColor } = useTheme().colors;
-    const [pending, setPending] = useState(false);
-    const { data } = useFormContext<TData>();
+    const { data, setIsSubmitting } = useFormContext<TData>();
     const { value, setField, isSubmitting } =
       useFormProperties<string>("artwork");
 
@@ -187,13 +186,13 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
         );
         return;
       }
-      setPending(true);
+      setIsSubmitting(true);
       try {
         const image = await Config.pickImage();
         if (image) setField(() => image);
       } catch {}
-      setPending(false);
-    }, [data?.artwork, setField]);
+      setIsSubmitting(false);
+    }, [data?.artwork, setField, setIsSubmitting]);
 
     const resetImage = useCallback(() => {
       if (data?.initArtwork === undefined) {
@@ -211,7 +210,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
       <Ripple
         aria-label={t("feat.artwork.extra.change")}
         onPress={changeImage}
-        disabled={pending || isSubmitting}
+        disabled={isSubmitting}
         style={{ borderColor }}
         className="relative size-28 rounded-xl border disabled:opacity-25"
       >
@@ -227,7 +226,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
             icon="minus"
             aria-label={t("form.reset")}
             onPress={resetImage}
-            disabled={pending || isSubmitting}
+            disabled={isSubmitting}
             iconColor="#FFF"
             className="absolute top-1 right-1 size-10 bg-black/25"
           />
