@@ -7,7 +7,7 @@ import { extendTailwindMerge } from "tailwind-merge";
 
 import { FONT_FAMILY, FONT_SIZE } from "./tokens";
 import type { BundledFont, Font } from "./types";
-import { getFileName, removeFileExtension } from "../../utils/string";
+import { getFileParts } from "../../utils/file";
 
 //#region Font
 export function getFont(
@@ -23,7 +23,7 @@ export function getFont(
   let usedFont = font as BundledFont;
 
   if (typeof font === "object") {
-    const fontName = removeFileExtension(getFileName(font.uri) ?? "");
+    const fontName = getFileParts(font.uri).filename;
     if (!!fontName) return fontName;
     usedFont = headline ? "NType" : "Geist";
   }

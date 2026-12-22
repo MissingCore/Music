@@ -46,6 +46,8 @@ For importing M3U files:
 - We support relative paths.
 - We **DO NOT** support M3U files that link to other M3U files.
 
+> Note: We expect all paths in an M3U file to follow the same structure (ie: no mixed absolute & relative paths).
+
 For exporting M3U files:
 
 - We support absolute paths (ie: `/storage/emulated/0/...`).

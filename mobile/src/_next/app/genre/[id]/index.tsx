@@ -57,7 +57,7 @@ export default function Genre({
             stats={t("plural.track", { count: data.numTracks })}
             duration={data.totalDuration}
             playable={data.numTracks > 0}
-            RightActions={[
+            Actions={[
               <MediaListLayout.EditAction
                 key="edit"
                 onPress={() => sheetRef.current?.present()}
