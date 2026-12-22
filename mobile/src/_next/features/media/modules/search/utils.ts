@@ -1,7 +1,6 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { SQL } from "drizzle-orm";
 import { eq, or, sql } from "drizzle-orm";
 
 import { db } from "~/db";
@@ -16,16 +15,8 @@ import {
 import { getArtistsWithArtwork } from "~/db/queries/artist";
 import { getPlaylistsWithArtwork } from "~/db/queries/playlist";
 
-import { iAsc } from "~/lib/drizzle";
+import { escapeWildcard, escILike, iAsc } from "~/_next/shared/utils/drizzle";
 import type { SearchResults, SearchScope } from "./types";
-
-function escapeLikePattern(value: string) {
-  return value.replace(/[\\%_]/g, "\\$&");
-}
-
-function likeLiteral(expression: SQL, pattern: string) {
-  return sql`${expression} LIKE ${pattern} ESCAPE ${"\\"}`;
-}
 
 export async function getSearchResults<TScope extends SearchScope>(
   query: string,
@@ -34,9 +25,7 @@ export async function getSearchResults<TScope extends SearchScope>(
   const results = {} as SearchResults;
 
   if (query === "") return results;
-  const lowerQuery = query.toLowerCase();
-  const escapedQuery = escapeLikePattern(query);
-  const escapedLowerQuery = escapeLikePattern(lowerQuery);
+  const escapedQuery = escapeWildcard(query);
 
   for (const scope of scopes) {
     if (scope === "album") {
@@ -54,19 +43,15 @@ export async function getSearchResults<TScope extends SearchScope>(
         .groupBy(albums.id)
         .where(
           or(
-            likeLiteral(sql`lower(${albums.name})`, `%${escapedLowerQuery}%`),
-            likeLiteral(
-              sql`lower(${albumsToArtists.artistName})`,
-              `${escapedLowerQuery}%`,
-            ),
+            escILike(albums.name, `%${escapedQuery}%`),
+            escILike(albumsToArtists.artistName, `${escapedQuery}%`),
           ),
         )
         .orderBy(
           sql`
             CASE
-              WHEN ${likeLiteral(sql`albums.name`, `${escapedQuery}%`)} THEN 1
-              WHEN ${likeLiteral(sql`LOWER(albums.name)`, `${escapedLowerQuery}%`)} THEN 2
-              ELSE 3
+              WHEN ${escILike(albums.name, `${escapedQuery}%`)} THEN 1
+              ELSE 2
             END
           `,
           iAsc(albums.name),
@@ -74,15 +59,12 @@ export async function getSearchResults<TScope extends SearchScope>(
       if (result.length > 0) results.album = result;
     } else if (scope === "artist") {
       const result = await getArtistsWithArtwork()
-        .where(
-          likeLiteral(sql`lower(${artists.name})`, `%${escapedLowerQuery}%`),
-        )
+        .where(escILike(artists.name, `%${escapedQuery}%`))
         .orderBy(
           sql`
             CASE
-              WHEN ${likeLiteral(sql`artists.name`, `${escapedQuery}%`)} THEN 1
-              WHEN ${likeLiteral(sql`LOWER(artists.name)`, `${escapedLowerQuery}%`)} THEN 2
-              ELSE 3
+              WHEN ${escILike(artists.name, `${escapedQuery}%`)} THEN 1
+              ELSE 2
             END
           `,
           iAsc(artists.name),
@@ -90,15 +72,12 @@ export async function getSearchResults<TScope extends SearchScope>(
       if (result.length > 0) results.artist = result;
     } else if (scope === "playlist") {
       const result = await getPlaylistsWithArtwork()
-        .where(
-          likeLiteral(sql`lower(${playlists.name})`, `%${escapedLowerQuery}%`),
-        )
+        .where(escILike(playlists.name, `%${escapedQuery}%`))
         .orderBy(
           sql`
             CASE
-              WHEN ${likeLiteral(sql`playlists.name`, `${escapedQuery}%`)} THEN 1
-              WHEN ${likeLiteral(sql`LOWER(playlists.name)`, `${escapedLowerQuery}%`)} THEN 2
-              ELSE 3
+              WHEN ${escILike(playlists.name, `${escapedQuery}%`)} THEN 1
+              ELSE 2
             END
           `,
           iAsc(playlists.name),
@@ -128,20 +107,16 @@ export async function getSearchResults<TScope extends SearchScope>(
         .groupBy(tracks.id)
         .where(
           or(
-            likeLiteral(sql`lower(${tracks.name})`, `%${escapedLowerQuery}%`),
-            likeLiteral(sql`lower(${albums.name})`, `${escapedLowerQuery}%`),
-            likeLiteral(
-              sql`lower(${tracksToArtists.artistName})`,
-              `${escapedLowerQuery}%`,
-            ),
+            escILike(tracks.name, `%${escapedQuery}%`),
+            escILike(albums.name, `${escapedQuery}%`),
+            escILike(tracksToArtists.artistName, `${escapedQuery}%`),
           ),
         )
         .orderBy(
           sql`
             CASE
-              WHEN ${likeLiteral(sql`tracks.name`, `${escapedQuery}%`)} THEN 1
-              WHEN ${likeLiteral(sql`LOWER(tracks.name)`, `${escapedLowerQuery}%`)} THEN 2
-              ELSE 3
+              WHEN ${escILike(tracks.name, `${escapedQuery}%`)} THEN 1
+              ELSE 2
             END
           `,
           iAsc(tracks.name),

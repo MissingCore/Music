@@ -9,11 +9,28 @@ import type { AnySQLiteColumn, SQLiteColumn } from "drizzle-orm/sqlite-core";
 export type DrizzleFilter = Array<SQLWrapper | undefined>;
 
 //#region Custom Filters
-//? Ref: https://orm.drizzle.team/docs/sql#sql-in-orderby
+//#region Patterns
+/**
+ * Case-insensitive `like` function with default "escaped"
+ * character behavior (using `\`).
+ */
+export const escILike = (
+  expression: AnySQLiteColumn | SQLiteColumn | SQLWrapper,
+  pattern: string,
+) => sql`LOWER(${expression}) LIKE LOWER(${pattern}) ESCAPE '\\'`;
 
+/** Escapes SQLite's wildcard characters (`%`, `_`) with `\`. */
+export function escapeWildcard(value: string) {
+  return value.replace(/[\\%_]/g, "\\$&");
+}
+//#endregion
+
+//#region Sorting
 /**
  * Case-insensitive `asc` function. If 2 values are the "same", the
  * uppercase one comes first.
+ *
+ * Ref: https://orm.drizzle.team/docs/sql#sql-in-orderby
  */
 export const iAsc = (column: AnySQLiteColumn | SQLiteColumn | SQLWrapper) =>
   sql`${column} COLLATE NOCASE ASC, ${column} ASC`;
@@ -21,9 +38,12 @@ export const iAsc = (column: AnySQLiteColumn | SQLiteColumn | SQLWrapper) =>
 /**
  * Case-insensitive `desc` function. If 2 values are the "same", the
  * lowercase one comes first.
+ *
+ * Ref: https://orm.drizzle.team/docs/sql#sql-in-orderby
  */
 export const iDesc = (column: AnySQLiteColumn | SQLiteColumn | SQLWrapper) =>
   sql`${column} COLLATE NOCASE DESC, ${column} DESC`;
+//#endregion
 //#endregion
 
 /** Ensures an item is defined or an array has at least 1 item. */
