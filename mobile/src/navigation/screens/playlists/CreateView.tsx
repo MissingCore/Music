@@ -11,7 +11,7 @@ import { createPlaylist } from "~/data/playlist/api";
 import { PagePlaceholder } from "~/navigation/components/Placeholder";
 
 import { wait } from "~/utils/promise";
-import { readM3UPlaylist } from "~/modules/backup/M3U";
+import { readM3UPlaylist } from "~/_next/features/exports/M3U";
 import {
   ModifyPlaylistBase,
   usePreloadReferenceData,

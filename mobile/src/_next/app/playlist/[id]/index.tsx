@@ -14,6 +14,7 @@ import { GoBack } from "~/_next/app/_components/go-back";
 import { AdaptiveLayout } from "~/_next/app/_layouts/adaptive-layout";
 import * as MediaListLayout from "~/_next/app/_layouts/media-list-layout";
 import { usePlaylist } from "./_loader";
+import { ExportPlaylistSheet } from "./export";
 
 import type { ExtractQueryData } from "~/lib/react-query";
 import { TrackItem } from "~/_next/features/media/components/track-item";
@@ -22,6 +23,8 @@ import { FavoritesPlaylistKey } from "~/_next/features/media/tokens";
 import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
 import { useSearchStore } from "~/_next/shared/modules/search";
 import { containSorter } from "~/_next/shared/modules/search/utils";
+import { BlurIconButton } from "~/_next/shared/ui/button/icon-button";
+import { useSheetRef } from "~/_next/shared/ui/overlay/sheet";
 import { TText } from "~/_next/shared/ui/typography";
 
 type ScreenData = ExtractQueryData<typeof usePlaylist>;
@@ -36,47 +39,53 @@ export default function Playlist({
   const { t } = useTranslation();
   const navigation = useNavigation();
   const { error, data } = usePlaylist(id);
+  const exportSheetRef = useSheetRef();
 
   if (error)
     return (
       <GoBack message={t("template.notFound", { name: t("term.playlist") })} />
     );
 
-  const LeftActions = [
-    <MediaListLayout.ShuffleAction key="shuffle" />,
-  ] as unknown as [React.JSX.Element, React.JSX.Element];
+  const LeftMostActions = [<MediaListLayout.ShuffleAction key="shuffle" />];
   if (id !== FavoritesPlaylistKey)
-    LeftActions.push(
+    LeftMostActions.push(
       <MediaListLayout.FavoriteAction key="favorite" id={id} type="playlist" />,
     );
 
+  const playlistName =
+    data.id === FavoritesPlaylistKey ? t("term.favoriteTracks") : data.name;
+  //? The "collage" aspect will only be for linking to this screen. For the screen
+  //? we'll base everything off the 1st defined artwork.
+  const renderedArtwork = Array.isArray(data.artwork)
+    ? data.artwork[0] || null
+    : data.artwork;
+
   return (
-    <AdaptiveLayout
-      //! FIXME: Temporary until we can handle image arrays.
-      artwork={Array.isArray(data.artwork) ? data.artwork[0] : data.artwork}
-    >
+    <AdaptiveLayout artwork={renderedArtwork}>
       <MediaListLayout.Accessories searchEnabled />
+      <ExportPlaylistSheet ref={exportSheetRef} id={id} />
       <ScreenContents
         tracks={data.tracks}
         Header={
           <MediaListLayout.Header
-            title={
-              data.id === FavoritesPlaylistKey
-                ? t("term.favoriteTracks")
-                : data.name
-            }
-            //! FIXME: Temporary until we can handle image arrays.
-            artwork={
-              Array.isArray(data.artwork) ? data.artwork[0]! : data.artwork
-            }
+            title={playlistName}
+            artwork={renderedArtwork}
             stats={t("plural.track", { count: data.numTracks })}
             duration={data.totalDuration}
             playable={data.numTracks > 0}
-            LeftActions={LeftActions}
-            RightActions={[
+            Actions={[
+              ...LeftMostActions,
               <MediaListLayout.EditAction
                 key="edit"
                 onPress={() => navigation.navigate("ModifyPlaylist", { id })}
+              />,
+              <BlurIconButton
+                key="export"
+                icon="file-export"
+                aria-label={t("feat.playlist.extra.m3uExport")}
+                onPress={() => exportSheetRef.current?.present()}
+                disabled={data.numTracks === 0}
+                size="lg"
               />,
               <MediaListLayout.AddToQueueAction
                 key="add-to-queue"
