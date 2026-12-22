@@ -105,7 +105,7 @@ export function useSearchFiltersStore<T>(
 /**
  * Debounced search input for querying results in database.
  *
- * **Must be wrapped in `<SearchProvider />`.
+ * **Must be wrapped in `<DBSearch.Provider />`.
  */
 export function Input({ scopes }: { scopes: ScopeArray }) {
   const { t } = useTranslation();
@@ -196,7 +196,7 @@ type MixedData =
 /**
  * List rendering results queried from database.
  *
- * **Must be wrapped in `<SearchProvider />`.
+ * **Must be wrapped in `<DBSearch.Provider />`.
  */
 export function ResultsList<TScope extends SearchScope>({
   scopes,
