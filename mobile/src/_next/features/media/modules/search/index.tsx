@@ -228,14 +228,12 @@ export function ResultsList<TScope extends SearchScope>({
   const activeFilter = useSearchFiltersStore((s) => s.active);
   const setFilterOptions = useSearchFiltersStore((s) => s.setOptions);
 
-  const visibleTabs = useMemo<SearchFilter[]>(() => {
-    const availableScopes = Object.keys(displayedData ?? {}) as SearchScope[];
-    return availableScopes.length > 0 ? ["all", ...availableScopes] : [];
-  }, [displayedData]);
-
   useEffect(() => {
-    setFilterOptions(visibleTabs);
-  }, [setFilterOptions, visibleTabs]);
+    const availableScopes = Object.keys(displayedData ?? {}) as SearchScope[];
+    setFilterOptions(
+      availableScopes.length > 0 ? ["all", ...availableScopes] : [],
+    );
+  }, [setFilterOptions, displayedData]);
   //#endregion
 
   const mergedResults: MixedData[] = useMemo(() => {
