@@ -21,7 +21,7 @@ import { wait } from "~/_next/shared/utils/promise";
 export function CreatePlaylistSheet(props: { ref: SheetRef }) {
   const navigation = useNavigation("Playlists");
 
-  const onUpdatePlaylist: OnSubmitPlaylist = useCallback(
+  const onCreatePlaylist: OnSubmitPlaylist = useCallback(
     async ({ trackIds, ...data }) => {
       try {
         await LocalMediaAdapter.playlist.create({ ...data, tracks: trackIds });
@@ -39,7 +39,7 @@ export function CreatePlaylistSheet(props: { ref: SheetRef }) {
   return (
     <ModifyPlaylistSheetBase
       ref={props.ref}
-      onSubmit={onUpdatePlaylist}
+      onSubmit={onCreatePlaylist}
       footerAction={
         <SheetFooter>
           <ImportM3UPlaylist />
