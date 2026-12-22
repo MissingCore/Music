@@ -105,7 +105,7 @@ export function Sheet(props: SheetProps) {
         headerStyle={{ backgroundColor }}
         //? We get incorrect automatic insets for `SheetLegendList` if we
         //? don't provide a footer with a height.
-        footer={props.footer ?? <SheetFooter />}
+        footer={props.footer ?? <SheetFooter className="px-0 pb-safe!" />}
         footerOptions={{ position: "absolute" }}
         footerStyle={{ backgroundColor }}
 
@@ -123,12 +123,13 @@ export function Sheet(props: SheetProps) {
 
 //#region Decoration
 export function SheetFooter({ className, style, ...props }: ViewProps) {
+  const { bottom } = useSafeAreaInsets();
   const { background: backgroundColor } = useTheme().colors;
   return (
     <View
       {...props}
-      className={cn("min-h-px", className)}
-      style={[{ backgroundColor }, style]}
+      className={cn("min-h-px px-2 pb-safe-offset-2", className)}
+      style={[{ backgroundColor, marginBottom: -bottom }, style]}
     />
   );
 }
@@ -146,7 +147,13 @@ export function SheetLegendList<TData>({
     <LegendList
       ref={scrollableRef}
       {...props}
-      contentContainerClassName={cn("gap-1.5 p-2", contentContainerClassName)}
+      contentContainerClassName={cn(
+        "gap-1.5 p-2",
+        //? Used to get rid of weird hacks for removing the extra padding when
+        //? we render a footer.
+        { "pt-0": props.data?.length === 0 },
+        contentContainerClassName,
+      )}
     />
   );
 }

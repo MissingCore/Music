@@ -125,9 +125,6 @@ export function PlaylistSheetBase({
             </Ripple>
           );
         }}
-        contentContainerClassName={
-          playlistNames?.length === 0 ? "pb-0" : undefined
-        }
       />
     </Sheet>
   );
@@ -159,7 +156,7 @@ function CreateForm(props: {
   });
 
   return (
-    <SheetFooter className="p-2 pt-0">
+    <SheetFooter>
       <View
         className="flex-row items-center overflow-hidden rounded-full"
         style={{ backgroundColor: secondaryBackground }}
