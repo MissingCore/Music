@@ -11,9 +11,10 @@ import {
   useRef,
 } from "react";
 import type { ViewProps } from "react-native";
-import { View } from "react-native";
+import { View, useWindowDimensions } from "react-native";
 import type { AnimatedRef } from "react-native-reanimated";
 import { useAnimatedRef } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { withUniwind } from "uniwind";
 
 import type { LegendListProps } from "../_primitives/legend-list";
@@ -67,11 +68,23 @@ interface SheetProps extends Pick<
   onCleanup?: VoidFunction;
   /** Callback to know if the sheet is presented or not. */
   setVisibility?: (visible: boolean) => void;
+
+  /**
+   * Deduction of max sheet height. This makes sense for portrait mode as
+   * when in landscape, sheets behind the top-most sheet will resize to
+   * that sheet's height.
+   */
+  stackedOffset?: number;
 }
 
 export function Sheet(props: SheetProps) {
   const { background: backgroundColor } = useTheme().colors;
   const scrollableRef = useAnimatedRef();
+
+  const topOffset = useSafeAreaInsets().top;
+  const screenHeight = useWindowDimensions().height;
+  const sheetMaxHeight = screenHeight - topOffset - (props.stackedOffset ?? 0);
+
   return (
     <ScrollableRefContext value={scrollableRef}>
       <WrappedSheet
@@ -80,6 +93,7 @@ export function Sheet(props: SheetProps) {
         dismissible={props.dismissible}
         scrollableRef={scrollableRef}
         scrollableOptions={{ keyboardScrollOffset: 16 }}
+        maxContentHeight={sheetMaxHeight}
 
         onWillPresent={() => props.setVisibility?.(true)}
         onDidDismiss={() => {
