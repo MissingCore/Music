@@ -25,6 +25,7 @@ import { LocalMediaAdapter } from "~/_next/data/local-media";
 import type { MediaItem } from "~/_next/data/types";
 import { TrackItem } from "~/_next/features/media/components/track-item";
 import { usePlayFromSource } from "~/_next/features/media/modules/play-from";
+import { arePlayFromSourceEqual } from "~/_next/features/media/modules/play-from/utils";
 import { MultiSelectMenu } from "~/_next/features/multi-select";
 import { useMultiSelectStore } from "~/_next/features/multi-select/store";
 import { useLayoutColumn } from "~/_next/hooks/use-layout-column";
@@ -185,12 +186,8 @@ export function Header(props: {
   playable: boolean;
   Actions?: React.JSX.Element[];
 }) {
-  const { t } = useTranslation();
   const dimensions = useWindowDimensions();
-  const source = usePlayFromSource();
-
   const imageHeight = Math.min(400, dimensions.height, dimensions.width);
-
   return (
     <View>
       <View
@@ -222,16 +219,7 @@ export function Header(props: {
         </View>
       </View>
       <View className="-mx-4.75 flex-row py-6 pl-4">
-        <IconButton
-          aria-label={t("term.play")}
-          icon="player-play-filled"
-          onPress={() => PlaybackControls.playFromList({ source })}
-          disabled={!(props.playable ?? true)}
-          iconColor="background"
-          color="label"
-          filled
-          className="z-10 h-12 w-32"
-        />
+        <PlayMediaListButton playable={props.playable} />
         <EdgeFadeView start={24} end={16} className="-ml-4 shrink">
           <ScrollView
             horizontal
@@ -242,6 +230,31 @@ export function Header(props: {
         </EdgeFadeView>
       </View>
     </View>
+  );
+}
+
+/** Play/pause button linked to whether the current list is being played. */
+function PlayMediaListButton({ playable = true }) {
+  const { t } = useTranslation();
+  const source = usePlayFromSource();
+  const showPause = usePlaybackStore(
+    (s) => s.isPlaying && arePlayFromSourceEqual(s.playingFrom, source),
+  );
+  return (
+    <IconButton
+      aria-label={t(`term.${showPause ? "pause" : "play"}`)}
+      icon={`player-${showPause ? "pause" : "play"}-filled`}
+      onPress={() =>
+        showPause
+          ? PlaybackControls.pause()
+          : PlaybackControls.playFromList({ source })
+      }
+      disabled={!playable}
+      iconColor="background"
+      color="label"
+      filled
+      className="z-10 h-12 w-32"
+    />
   );
 }
 
