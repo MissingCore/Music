@@ -186,6 +186,7 @@ type MixedData =
   | { type: "label"; key: string; data: string }
   | { type: "album"; key: string; data: FormattedResult<SearchResult.Album> }
   | { type: "artist"; key: string; data: FormattedResult<SearchResult.Artist> }
+  | { type: "folder"; key: string; data: FormattedResult<SearchResult.Folder> }
   | {
       type: "playlist";
       key: string;
@@ -249,10 +250,14 @@ export function ResultsList<TScope extends SearchScope>({
       results.push({ type: "label", key: type, data: t(`term.${type}s`) });
       for (const item of items) {
         let supporting: string | undefined;
-        if (item.artists === null) supporting = "—";
+        if (!item.artists) supporting = type === "folder" ? item.path : "—";
         else if (Array.isArray(item.artists))
           supporting = item.artists.join(", ");
-        results.push({ type, key: item.id, data: { ...item, supporting } });
+        results.push({
+          type,
+          key: type === "folder" ? item.path : item.id,
+          data: { ...item, supporting },
+        });
       }
     }
 
@@ -275,9 +280,9 @@ export function ResultsList<TScope extends SearchScope>({
           );
         } else {
           const isArtist = type === "artist";
-          const artwork = Array.isArray(data.artwork)
-            ? data.artwork[0] || null
-            : data.artwork;
+          const artwork =
+            (Array.isArray(data.artwork) ? data.artwork[0] : data.artwork) ||
+            null;
           return (
             <ImageListItem
               artwork={null}
@@ -289,7 +294,9 @@ export function ResultsList<TScope extends SearchScope>({
               Leading={
                 <Avatar
                   src={artwork}
-                  fallback={isArtist ? "face" : "music"}
+                  fallback={
+                    isArtist ? "face" : type === "folder" ? "folder" : "music"
+                  }
                   className={cn("size-14 rounded-lg", {
                     "rounded-full": isArtist,
                   })}

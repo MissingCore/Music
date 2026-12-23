@@ -3,12 +3,19 @@
 
 import type { MediaItem } from "~/_next/data/types";
 
-export type SearchScope = "album" | "artist" | "playlist" | "track";
+export type SearchScope = "album" | "artist" | "folder" | "playlist" | "track";
 
 export namespace SearchResult {
   export type Album = MediaItem.SchemaBase & { artists: string[] };
 
   export type Artist = MediaItem.SchemaBase;
+
+  export type Folder = {
+    name: string;
+    path: string;
+    parentPath: string | null;
+    artwork?: never;
+  };
 
   export type Playlist = Omit<MediaItem.SchemaBase, "artwork"> & {
     artwork: string | null | string[];
@@ -23,6 +30,7 @@ export namespace SearchResult {
 export type SearchResults = {
   album: SearchResult.Album[];
   artist: SearchResult.Artist[];
+  folder: SearchResult.Folder[];
   playlist: SearchResult.Playlist[];
   track: SearchResult.Track[];
 };
@@ -30,6 +38,7 @@ export type SearchResults = {
 export type SearchCallback = {
   album: (item: SearchResult.Album) => void | Promise<void>;
   artist: (item: SearchResult.Artist) => void | Promise<void>;
+  folder: (item: SearchResult.Folder) => void | Promise<void>;
   playlist: (item: SearchResult.Playlist) => void | Promise<void>;
   track: (item: SearchResult.Track) => void | Promise<void>;
 };

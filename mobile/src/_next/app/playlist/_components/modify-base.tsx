@@ -143,7 +143,7 @@ export function ModifyPlaylistSheetBase(props: ModifyPlaylistSheetBaseProps) {
 }
 
 //#region Form
-const scopes = ["album", "track"] as const;
+const scopes = ["album", "folder", "track"] as const;
 
 function FormContents({ id }: { id?: string }) {
   const { t } = useTranslation();
@@ -170,12 +170,19 @@ function FormContents({ id }: { id?: string }) {
     [setFields],
   );
 
-  const handleResults = useMemo<Pick<SearchCallback, "album" | "track">>(
+  const handleResults = useMemo<Pick<SearchCallback, (typeof scopes)[number]>>(
     () => ({
       album: async ({ id, name }) => {
         const albumTrackIds = await LocalMediaAdapter.album.getTrackIds(id);
         setFields((prev) => ({
           trackIds: mergeStringArrays(prev.trackIds, albumTrackIds),
+        }));
+        toast(t("template.entryAdded", { name }));
+      },
+      folder: async ({ name, path }) => {
+        const folderTrackIds = await LocalMediaAdapter.folder.getTrackIds(path);
+        setFields((prev) => ({
+          trackIds: mergeStringArrays(prev.trackIds, folderTrackIds),
         }));
         toast(t("template.entryAdded", { name }));
       },

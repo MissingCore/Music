@@ -11,6 +11,7 @@ import { cn } from "../modules/theme/utils";
 const Placeholders = {
   music: require("~/_next/shared/resources/music-glyph.png"),
   face: require("~/_next/shared/resources/face-glyph.png"),
+  folder: require("~/_next/shared/resources/folder.png"),
 } as const;
 
 export type Placeholder = keyof typeof Placeholders;

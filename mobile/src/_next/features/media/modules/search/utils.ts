@@ -8,6 +8,7 @@ import {
   albums,
   albumsToArtists,
   artists,
+  fileNodes,
   playlists,
   tracks,
   tracksToArtists,
@@ -70,6 +71,34 @@ export async function getSearchResults<TScope extends SearchScope>(
           iAsc(artists.name),
         );
       if (result.length > 0) results.artist = result;
+    } else if (scope === "folder") {
+      const matchingFolders = await db
+        .select()
+        .from(fileNodes)
+        .where(or(escILike(fileNodes.name, `%${escapedQuery}%`)))
+        .orderBy(
+          sql`
+            CASE
+              WHEN ${escILike(fileNodes.name, `${escapedQuery}%`)} THEN 1
+              ELSE 2
+            END
+          `,
+          iAsc(fileNodes.name),
+        );
+
+      if (matchingFolders.length > 0) {
+        const trackFolders = await db
+          .selectDistinct({ parentFolder: tracks.parentFolder })
+          .from(tracks);
+        const trackFolderPaths = new Set(
+          trackFolders.map(({ parentFolder }) => parentFolder),
+        );
+        const result = matchingFolders.filter(({ path }) =>
+          trackFolderPaths.has(`file:///${path}`),
+        );
+
+        if (result.length > 0) results.folder = result;
+      }
     } else if (scope === "playlist") {
       const result = await getPlaylistsWithArtwork()
         .where(escILike(playlists.name, `%${escapedQuery}%`))
