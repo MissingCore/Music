@@ -1,8 +1,8 @@
 diff --git a/react-native.js b/react-native.js
-index af10db77da05c2d83874c90ab512332a165d2636..d385c18b0be9b17843f2adcfdb92637ea79daf4f 100644
+index b910e9c1e65634f84caaa3c40babe36728bd00e0..a0d51db58452ba860142f363afbb7fd5177890d9 100644
 --- a/react-native.js
 +++ b/react-native.js
-@@ -9014,6 +9014,13 @@ var LegendListInner = typedForwardRef(function LegendListInner2(props, forwarded
+@@ -9058,6 +9058,13 @@ var LegendListInner = typedForwardRef(function LegendListInner2(props, forwarded
      } : {}
    };
    const style = { ...StyleSheet.flatten(styleProp) };
@@ -17,10 +17,10 @@ index af10db77da05c2d83874c90ab512332a165d2636..d385c18b0be9b17843f2adcfdb92637e
    const stylePaddingBottomState = extractPadding(style, contentContainerStyle, "Bottom");
    const stylePaddingLeftState = extractPadding(style, contentContainerStyle, "Left");
 diff --git a/react-native.mjs b/react-native.mjs
-index f662b799069ad5c63efc3ffb6a1bdd04034b157a..5440763b42bd4bd9c0a5f3e11cde64ed6c171287 100644
+index e08638d5b594400ad803438a2a964a72308af96a..7e5b4f4e525c0e815c7d1252cd2b992194f71dc0 100644
 --- a/react-native.mjs
 +++ b/react-native.mjs
-@@ -8993,6 +8993,13 @@ var LegendListInner = typedForwardRef(function LegendListInner2(props, forwarded
+@@ -9037,6 +9037,13 @@ var LegendListInner = typedForwardRef(function LegendListInner2(props, forwarded
      } : {}
    };
    const style = { ...StyleSheet.flatten(styleProp) };
