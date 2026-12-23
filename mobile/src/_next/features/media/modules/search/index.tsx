@@ -25,7 +25,10 @@ import { useTheme } from "~/_next/shared/modules/theme";
 import { cn } from "~/_next/shared/modules/theme/utils";
 import { FlatList } from "~/_next/shared/ui/_primitives/flat-list";
 import { Icon } from "~/_next/shared/ui/_primitives/icon";
-import type { LegendListSignature } from "~/_next/shared/ui/_primitives/legend-list";
+import type {
+  LegendListProps,
+  LegendListSignature,
+} from "~/_next/shared/ui/_primitives/legend-list";
 import { LegendList } from "~/_next/shared/ui/_primitives/legend-list";
 import { Avatar } from "~/_next/shared/ui/avatar";
 import { ChipButton } from "~/_next/shared/ui/button/chip-button";
@@ -41,6 +44,7 @@ import type {
   SearchResults,
   SearchScope,
 } from "./types";
+import { TrackActions } from "../../components/track-item";
 
 type ScopeArray = readonly SearchScope[];
 
@@ -173,9 +177,14 @@ export function Input({ scopes }: { scopes: ScopeArray }) {
 //#endregion
 
 //#region Results
-interface SearchListProps<TScope extends SearchScope> {
+interface SearchListProps<TScope extends SearchScope> extends Pick<
+  LegendListProps,
+  "contentContainerClassName" | "contentContainerStyle"
+> {
   scopes: readonly TScope[];
   resultActions: Pick<SearchCallback, TScope>;
+  /** Displays track actions when rendering track search results. */
+  showTrackActions?: boolean;
 
   CustomList?: LegendListSignature;
 }
@@ -202,7 +211,10 @@ type MixedData =
 export function ResultsList<TScope extends SearchScope>({
   scopes,
   resultActions,
+  showTrackActions = false,
   CustomList = LegendList,
+  contentContainerClassName,
+  contentContainerStyle,
 }: SearchListProps<TScope>) {
   const { t } = useTranslation();
   const query = useSearchStore((s) => s.query);
@@ -250,9 +262,10 @@ export function ResultsList<TScope extends SearchScope>({
       results.push({ type: "label", key: type, data: t(`term.${type}s`) });
       for (const item of items) {
         let supporting: string | undefined;
-        if (!item.artists) supporting = type === "folder" ? item.path : "—";
+        if (item.artists === null) supporting = "—";
         else if (Array.isArray(item.artists))
           supporting = item.artists.join(", ");
+        else if (type === "folder") supporting = item.path;
         results.push({
           type,
           key: type === "folder" ? item.path : item.id,
@@ -304,6 +317,11 @@ export function ResultsList<TScope extends SearchScope>({
                   })}
                 />
               }
+              Trailing={
+                showTrackActions && type === "track" ? (
+                  <TrackActions id={data.id} name={data.name} />
+                ) : undefined
+              }
               className={cn({ "rounded-full": isArtist })}
             />
           );
@@ -314,19 +332,20 @@ export function ResultsList<TScope extends SearchScope>({
         if (type === "label") layout.span = colCnt;
       }}
       ListEmptyComponent={
-        query ? (
+        query && !isPending ? (
           <View className="p-8">
             <TText textKey="err.msg.noResults" center />
           </View>
         ) : undefined
       }
-      contentContainerClassName="gap-1.5"
+      contentContainerClassName={cn("gap-1.5", contentContainerClassName)}
+      contentContainerStyle={contentContainerStyle}
     />
   );
 }
 
 //#region Filters
-export function SearchFilters() {
+export function SearchFilters(props: { className?: string }) {
   const { t } = useTranslation();
   const options = useSearchFiltersStore((s) => s.options);
   const active = useSearchFiltersStore((s) => s.active);
@@ -350,7 +369,7 @@ export function SearchFilters() {
           />
         );
       }}
-      contentContainerClassName="gap-1.5 p-2"
+      contentContainerClassName={cn("gap-1.5 p-2", props.className)}
     />
   );
 }

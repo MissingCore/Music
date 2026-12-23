@@ -103,7 +103,7 @@ export function TrackItem({ id, onPress, Leading, ...props }: TrackItemProps) {
   );
 }
 
-function TrackActions(props: { id: string; name: string }) {
+export function TrackActions(props: { id: string; name: string }) {
   const { t } = useTranslation();
   const quickAddQueue = usePreferenceStore((s) => s.quickAddQueue);
   const quickFavorite = usePreferenceStore((s) => s.quickFavorite);

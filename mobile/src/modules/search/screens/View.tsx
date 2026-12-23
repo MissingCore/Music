@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { useNavigation } from "@react-navigation/native";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
@@ -10,8 +10,8 @@ import { PlaybackControls } from "~/stores/Playback/actions";
 
 import { AccentText } from "~/components/Typography/AccentText";
 import { ReservedPlaylists } from "~/modules/media/constants";
-import { SearchEngine } from "../components/SearchEngine";
-import type { SearchCallbacks } from "../types";
+import * as DBSearch from "~/_next/features/media/modules/search";
+import type { SearchCallback } from "~/_next/features/media/modules/search/types";
 
 /** List of media we want to appear in the search. */
 const searchScope = ["album", "artist", "folder", "playlist", "track"] as const;
@@ -19,9 +19,10 @@ const searchScope = ["album", "artist", "folder", "playlist", "track"] as const;
 export default function Search() {
   const { t } = useTranslation();
   const navigation = useNavigation("Search");
+  const [filterHeight, setFilterHeight] = useState(48);
 
   /* Actions that we want to run when we click on a search item. */
-  const searchCallbacks: SearchCallbacks = useMemo(
+  const searchCallbacks: SearchCallback = useMemo(
     () => ({
       /* Visit the media's page. */
       album: ({ id }) => navigation.navigate("Album", { id }),
@@ -53,13 +54,26 @@ export default function Search() {
   );
 
   return (
-    <View className="shrink grow gap-6 px-4 pt-2">
-      <AccentText>{t("feat.search.title")}</AccentText>
-      <SearchEngine
-        searchScope={searchScope}
-        callbacks={searchCallbacks}
-        withTrackActions
-      />
+    <View className="shrink grow px-4 pt-2">
+      <AccentText className="mb-6">{t("feat.search.title")}</AccentText>
+      <DBSearch.Provider>
+        <DBSearch.Input scopes={searchScope} />
+        <View className="relative shrink grow">
+          <View
+            onLayout={(e) => setFilterHeight(e.nativeEvent.layout.height)}
+            className="absolute inset-x-0 top-0 z-100 -mx-4 min-h-12"
+          >
+            <DBSearch.SearchFilters className="px-4" />
+          </View>
+          <DBSearch.ResultsList
+            scopes={searchScope}
+            resultActions={searchCallbacks}
+            showTrackActions
+            contentContainerClassName="pb-safe-offset-4"
+            contentContainerStyle={{ paddingTop: filterHeight }}
+          />
+        </View>
+      </DBSearch.Provider>
     </View>
   );
 }
