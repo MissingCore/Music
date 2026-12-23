@@ -69,13 +69,6 @@ interface SheetProps extends Pick<
   onCleanup?: VoidFunction;
   /** Callback to know if the sheet is the topmost presented sheet. */
   getFocusState?: (focused: boolean) => void;
-
-  /**
-   * Deduction of max sheet height. This makes sense for portrait mode as
-   * when in landscape, sheets behind the top-most sheet will resize to
-   * that sheet's height.
-   */
-  stackedOffset?: number;
 }
 
 export function Sheet(props: SheetProps) {
@@ -84,7 +77,7 @@ export function Sheet(props: SheetProps) {
 
   const topOffset = useSafeAreaInsets().top;
   const screenHeight = useWindowDimensions().height;
-  const sheetMaxHeight = screenHeight - topOffset - (props.stackedOffset ?? 0);
+  const sheetMaxHeight = screenHeight - topOffset - 64;
 
   return (
     <ScrollableRefContext value={scrollableRef}>

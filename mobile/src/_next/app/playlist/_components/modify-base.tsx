@@ -3,6 +3,7 @@
 
 import type { DragListRenderItemInfo } from "@missingcore/ui/drag-list";
 import { DragList, useDragListState } from "@missingcore/ui/drag-list";
+import { toast } from "@missingcore/ui/toast";
 import { useQuery } from "@tanstack/react-query";
 import { createContext, use, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -171,18 +172,21 @@ function FormContents({ id }: { id?: string }) {
 
   const handleResults = useMemo<Pick<SearchCallback, "album" | "track">>(
     () => ({
-      album: async ({ id }) => {
+      album: async ({ id, name }) => {
         const albumTrackIds = await LocalMediaAdapter.album.getTrackIds(id);
         setFields((prev) => ({
           trackIds: mergeStringArrays(prev.trackIds, albumTrackIds),
         }));
+        toast(t("template.entryAdded", { name }));
       },
-      track: ({ id }) =>
+      track: ({ id, name }) => {
         setFields((prev) => ({
           trackIds: prev.trackIds.filter((tId) => tId !== id).concat(id),
-        })),
+        }));
+        toast(t("template.entryAdded", { name }));
+      },
     }),
-    [setFields],
+    [t, setFields],
   );
 
   return (
