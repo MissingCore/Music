@@ -16,23 +16,32 @@ import {
 import { IconButton } from "../../ui/button/icon-button";
 import { Marquee } from "../../ui/marquee";
 import type { SheetRef } from "../../ui/overlay/sheet";
-import { ScrollableSheet } from "../../ui/overlay/sheet";
+import { ScrollableSheet, Sheet } from "../../ui/overlay/sheet";
 import { Text } from "../../ui/typography";
 
 export function FormSheet<TSchema extends v.ObjectSchema<any, any>>({
   ref,
   label,
   children,
+  custom,
+  footer,
   ...props
-}: Omit<FormProviderArguments<TSchema>, "handleGoBack"> &
-  Omit<RenderedSheetProps, "setVisibility">) {
-  const [presented, setPresented] = useState(false);
+}: Omit<FormProviderArguments<TSchema>, "handleGoBack" | "pausePrompt"> &
+  Omit<RenderedSheetProps, "getFocusState">) {
+  const [focused, setFocused] = useState(false);
   return (
     <FormProvider
       {...props}
-      handleGoBack={presented ? () => ref.current?.dismiss() : undefined}
+      pausePrompt={!focused}
+      handleGoBack={focused ? () => ref.current?.dismiss() : undefined}
     >
-      <RenderedSheet ref={ref} label={label} setVisibility={setPresented}>
+      <RenderedSheet
+        ref={ref}
+        label={label}
+        getFocusState={setFocused}
+        custom={custom}
+        footer={footer}
+      >
         {children}
       </RenderedSheet>
     </FormProvider>
@@ -42,22 +51,30 @@ export function FormSheet<TSchema extends v.ObjectSchema<any, any>>({
 interface RenderedSheetProps {
   ref: SheetRef;
   label: string;
-  setVisibility: (visible: boolean) => void;
+  getFocusState: (focused: boolean) => void;
   children: React.ReactNode;
+  /**
+   * Set to `true` if we want to have custom internals in the sheet such
+   * as using a `SheetLegendList`.
+   */
+  custom?: boolean;
+  footer?: React.JSX.Element;
 }
 
 function RenderedSheet(props: RenderedSheetProps) {
   const { reset } = useFormContext();
+  const SheetContainer = props.custom ? Sheet : ScrollableSheet;
   return (
-    <ScrollableSheet
+    <SheetContainer
       ref={props.ref}
       dismissible={false}
-      setVisibility={props.setVisibility}
+      getFocusState={props.getFocusState}
       header={<FormSheetHeader label={props.label} />}
+      footer={props.footer}
       onCleanup={reset}
     >
       {props.children}
-    </ScrollableSheet>
+    </SheetContainer>
   );
 }
 

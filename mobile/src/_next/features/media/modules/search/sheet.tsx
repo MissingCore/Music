@@ -33,7 +33,6 @@ export function DBSearchSheet<TScope extends SearchScope>(
             </SheetFooter>
           </View>
         }
-        stackedOffset={52}
       >
         <DBSearch.ResultsList
           CustomList={SheetLegendList}

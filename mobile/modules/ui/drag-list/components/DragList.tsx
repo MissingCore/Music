@@ -69,6 +69,8 @@ interface DragListProps<TData> extends Pick<
 
   /** Indicates to LegendList when the list should re-render. */
   extraData?: Record<string, any>;
+
+  CustomList?: typeof WrappedAnimatedLegendList;
 }
 
 export function DragList<TData>(props: DragListProps<TData>) {
@@ -93,6 +95,7 @@ function DragListImpl<TData>({
   onDragEnd,
   onReordered,
   extraData: _extraData = {},
+  CustomList = WrappedAnimatedLegendList,
   ...props
 }: DragListProps<TData>) {
   const enabled = useSharedValue(true);
@@ -277,7 +280,7 @@ function DragListImpl<TData>({
 
   return (
     <GestureDetector gesture={gestures}>
-      <WrappedAnimatedLegendList
+      <CustomList
         {...props}
         // @ts-expect-error - Ref is compatible.
         ref={listRef}

@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
@@ -49,6 +49,8 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
     label: string;
     //? The `& string` is to strip the `number | symbol` from the type.
     field: KeysOfValue<TData, TResult> & string;
+    /** Applies "disabled" styling on supported inputs. Defaults to `true`. */
+    enabled?: boolean;
   }
 
   /** Helper to simplify getting the outputs. */
@@ -65,17 +67,21 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
   const baseInputStyles = "h-12 w-full rounded-lg border";
 
   //#region Text
-  function TextFormInput({ label, field }: FormInputProps<string>) {
+  function TextFormInput({
+    label,
+    field,
+    enabled = true,
+  }: FormInputProps<string>) {
     const { separator: borderColor } = useTheme().colors;
     const { value, setField, isSubmitting } = useFormProperties<string>(field);
     return (
-      <View className="shrink grow">
+      <View className="w-full shrink">
         <InputLabel label={label} />
         <TextInput
-          editable={!isSubmitting}
+          editable={enabled && !isSubmitting}
           value={value}
           onChangeText={(text) => setField(() => text)}
-          className={baseInputStyles}
+          className={cn(baseInputStyles, !enabled && "opacity-75")}
           style={{ borderColor, textAlignVertical: "center" }}
         />
       </View>
@@ -90,7 +96,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
       field,
     );
     return (
-      <View className="shrink grow">
+      <View className="w-full shrink">
         <InputLabel label={label} />
         <TextInput
           inputMode="numeric"
@@ -117,7 +123,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
     const { value, setField, isSubmitting } =
       useFormProperties<string[]>(field);
     return (
-      <View className="shrink grow">
+      <View className="w-full shrink">
         <InputLabel
           label={label}
           Trailing={
@@ -169,8 +175,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
   function Image() {
     const { t } = useTranslation();
     const { separator: borderColor } = useTheme().colors;
-    const [pending, setPending] = useState(false);
-    const { data } = useFormContext<TData>();
+    const { data, setIsSubmitting } = useFormContext<TData>();
     const { value, setField, isSubmitting } =
       useFormProperties<string>("artwork");
 
@@ -181,13 +186,13 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
         );
         return;
       }
-      setPending(true);
+      setIsSubmitting(true);
       try {
         const image = await Config.pickImage();
         if (image) setField(() => image);
       } catch {}
-      setPending(false);
-    }, [data?.artwork, setField]);
+      setIsSubmitting(false);
+    }, [data?.artwork, setField, setIsSubmitting]);
 
     const resetImage = useCallback(() => {
       if (data?.initArtwork === undefined) {
@@ -205,7 +210,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
       <Ripple
         aria-label={t("feat.artwork.extra.change")}
         onPress={changeImage}
-        disabled={pending || isSubmitting}
+        disabled={isSubmitting}
         style={{ borderColor }}
         className="relative size-28 rounded-xl border disabled:opacity-25"
       >
@@ -221,7 +226,7 @@ export function createTypedFormInputs<TData extends Record<string, any>>() {
             icon="minus"
             aria-label={t("form.reset")}
             onPress={resetImage}
-            disabled={pending || isSubmitting}
+            disabled={isSubmitting}
             iconColor="#FFF"
             className="absolute top-1 right-1 size-10 bg-black/25"
           />

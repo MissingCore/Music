@@ -37,17 +37,39 @@ export async function readM3UPlaylist() {
     .map((line) => line.replace(/\\/g, "/"));
   if (trackPaths.length === 0) throw new Error(t("err.msg.noContent"));
 
-  // Determine "strategy" (absolute or relative paths) based off of first result.
-  const firstPath = trackPaths[0]!;
-  let strategy: "absolute" | "relative" | "unmodified" = "relative";
-  const slashStart = firstPath.at(0) === "/";
-  if (firstPath.startsWith("file:///")) strategy = "unmodified";
-  else {
-    const testUri = `file://${slashStart ? "" : "/"}${firstPath}`;
-    const track = await db.query.tracks.findFirst({
+  // Determine "strategy" (absolute or relative paths).
+  let strategy: "absolute" | "relative" | "unmodified" | undefined;
+  let slashStart = false;
+  for (const path of trackPaths) {
+    if (path.startsWith("file:///")) {
+      strategy = "unmodified";
+      break;
+    }
+
+    slashStart = path.at(0) === "/";
+    const testUri = `file://${slashStart ? "" : "/"}${path}`;
+    const isAbsoluteURI = await db.query.tracks.findFirst({
       where: (fields, { eq }) => eq(fields.uri, testUri),
     });
-    if (track) strategy = "absolute";
+    if (isAbsoluteURI) {
+      strategy = "absolute";
+      break;
+    }
+
+    //? Ensure that this is a relative path and not that the track doesn't exist.
+    const isRelativeURI = await db.query.tracks.findFirst({
+      where: (fields, { eq }) => eq(fields.uri, joinPaths(directory, path)),
+    });
+    if (isRelativeURI) {
+      strategy = "relative";
+      break;
+    }
+  }
+
+  if (!strategy) {
+    throw new Error(
+      "Could not identify any tracks in the M3U file as being in the database.",
+    );
   }
 
   // Get uris so we can search our database.

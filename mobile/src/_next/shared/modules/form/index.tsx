@@ -41,6 +41,8 @@ export type FormProviderArguments<TSchema extends v.ObjectSchema<any, any>> = {
   handleGoBack?: VoidFunction;
   /** Determine if the "Unsaved Changes" prompt can be disabled. Defaults `true`. */
   promptUnsavedChanges?: boolean;
+  /** Pause the prompt and its back handler while this form is covered by an overlay. */
+  pausePrompt?: boolean;
 };
 
 type FormState<TData extends Record<string, any>> = {
@@ -241,7 +243,7 @@ export function FormProvider<TSchema extends v.ObjectSchema<any, any>>(
       >
         <GoBackContext value={handleGoBack}>
           {props.children}
-          <UnsavedChangesPrompt />
+          <UnsavedChangesPrompt pausePrompt={props.pausePrompt ?? false} />
         </GoBackContext>
       </UnsavedChangesContext>
     </FormStateContext>
@@ -291,7 +293,7 @@ export function useSubmitAction() {
 //#endregion
 
 //#region Internal
-function UnsavedChangesPrompt() {
+function UnsavedChangesPrompt({ pausePrompt }: { pausePrompt: boolean }) {
   const { t } = useTranslation();
   const isFocused = useIsFocused();
   const { hasChanged, isSubmitting } = useFormContext();
@@ -312,12 +314,12 @@ function UnsavedChangesPrompt() {
       return true;
     },
     [hasChanged, isSubmitting, promptEnabled, goBack],
-    isFocused,
+    isFocused && !pausePrompt,
   );
 
   return (
     <Dialog
-      visible={promptEnabled && showConfirmation}
+      visible={promptEnabled && showConfirmation && !pausePrompt}
       onClose={() => setShowConfirmation(false)}
     >
       <TText textKey="form.unsaved" />

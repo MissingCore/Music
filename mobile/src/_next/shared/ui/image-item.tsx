@@ -1,6 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { useMemo } from "react";
 import type { ViewStyle } from "react-native";
 import { View } from "react-native";
 
@@ -11,6 +12,7 @@ import { TransitionGradient } from "./gradient";
 import { Text } from "./typography";
 import { useTheme } from "../modules/theme";
 import { cn } from "../modules/theme/utils";
+import { withAlpha } from "../utils/color";
 
 export interface ImageItemProps {
   artwork: string | null;
@@ -54,11 +56,20 @@ export function ImageCard(props: ImageCardProps) {
         pointerEvents="none"
         className="absolute inset-x-0 bottom-2 min-h-8 items-center justify-center px-4"
       >
-        <Text numberOfLines={props.supporting ? 1 : 2} center>
+        <Text
+          numberOfLines={props.supporting ? 1 : 2}
+          center
+          color={props.squircle ? undefined : "#FFF"}
+        >
           {props.label}
         </Text>
         {props.supporting ? (
-          <Text numberOfLines={1} center color="secondaryLabel" size="footnote">
+          <Text
+            numberOfLines={1}
+            center
+            color={props.squircle ? "secondaryLabel" : withAlpha("#FFF", 0.75)}
+            size="footnote"
+          >
             {props.supporting}
           </Text>
         ) : null}
@@ -71,18 +82,34 @@ export function ImageCard(props: ImageCardProps) {
 //#region List Item
 export interface ImageListItemProps extends ImageItemProps {
   onLongPress?: VoidFunction;
+  /** Rendered before `Leading`. */
+  PreLeading?: React.JSX.Element;
+  /** Defaults to rendering `Avatar` based off of provided `artwork`. */
   Leading?: React.JSX.Element;
   Trailing?: React.JSX.Element;
+  /** Renders as `View` with press events ignored. */
+  asView?: boolean;
 }
 
-export function ImageListItem(props: ImageListItemProps) {
+export function ImageListItem({
+  onPress,
+  onLongPress,
+  asView = false,
+  ...props
+}: ImageListItemProps) {
+  const Wrapper = asView ? View : Ripple;
+  const actions = useMemo(
+    () => (asView ? {} : { onPress, onLongPress }),
+    [onPress, onLongPress, asView],
+  );
   return (
-    <Ripple
-      onPress={props.onPress}
-      onLongPress={props.onLongPress}
+    <Wrapper
+      collapsable={!asView}
+      {...actions}
       style={props.style}
       className={cn("h-14 flex-row items-center rounded-lg", props.className)}
     >
+      {props.PreLeading}
       {props.Leading ? (
         props.Leading
       ) : (
@@ -101,7 +128,7 @@ export function ImageListItem(props: ImageListItemProps) {
         ) : null}
       </View>
       {props.Trailing}
-    </Ripple>
+    </Wrapper>
   );
 }
 //#endregion

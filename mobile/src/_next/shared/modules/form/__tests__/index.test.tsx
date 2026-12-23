@@ -3,6 +3,7 @@
 
 import { act, renderHook } from "@testing-library/react-native";
 import type { PropsWithChildren } from "react";
+import { BackHandler } from "react-native";
 import * as v from "valibot";
 
 import {
@@ -204,6 +205,39 @@ describe("FormProvider", () => {
     expect(result.current.data).toEqual(nextInitData);
     expect(result.current.hasChanged).toBe(false);
     expect(result.current.canSubmit).toBe(false);
+  });
+
+  test("pauses and resumes back handling when the prompt is paused", async () => {
+    const addEventListener = jest.spyOn(BackHandler, "addEventListener");
+    let pausePrompt = false;
+    const wrapper = ({ children }: PropsWithChildren) => (
+      <FormProvider
+        schema={schema}
+        initData={initData}
+        onSubmit={jest.fn()}
+        pausePrompt={pausePrompt}
+        promptUnsavedChanges={false}
+      >
+        {children}
+      </FormProvider>
+    );
+    const { rerender, unmount } = await renderHook(
+      () => useFormContext<FormData>(),
+      { wrapper },
+    );
+
+    expect(addEventListener).toHaveBeenCalledTimes(1);
+
+    pausePrompt = true;
+    await rerender(undefined);
+    expect(addEventListener).toHaveBeenCalledTimes(1);
+
+    pausePrompt = false;
+    await rerender(undefined);
+    expect(addEventListener).toHaveBeenCalledTimes(2);
+
+    unmount();
+    addEventListener.mockRestore();
   });
 
   test("includes omitted fields in the validated submission and change set", async () => {

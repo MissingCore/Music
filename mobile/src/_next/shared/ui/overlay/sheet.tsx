@@ -17,6 +17,7 @@ import { useAnimatedRef } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { withUniwind } from "uniwind";
 
+import { GestureHandlerRootView } from "../_primitives/gesture-handler-root-view";
 import type { LegendListProps } from "../_primitives/legend-list";
 import { LegendList } from "../_primitives/legend-list";
 import type { ScrollViewProps } from "../_primitives/scroll-view";
@@ -66,15 +67,8 @@ interface SheetProps extends Pick<
 
   /** Called when sheet is dismissed. */
   onCleanup?: VoidFunction;
-  /** Callback to know if the sheet is presented or not. */
-  setVisibility?: (visible: boolean) => void;
-
-  /**
-   * Deduction of max sheet height. This makes sense for portrait mode as
-   * when in landscape, sheets behind the top-most sheet will resize to
-   * that sheet's height.
-   */
-  stackedOffset?: number;
+  /** Callback to know if the sheet is the topmost presented sheet. */
+  getFocusState?: (focused: boolean) => void;
 }
 
 export function Sheet(props: SheetProps) {
@@ -83,7 +77,7 @@ export function Sheet(props: SheetProps) {
 
   const topOffset = useSafeAreaInsets().top;
   const screenHeight = useWindowDimensions().height;
-  const sheetMaxHeight = screenHeight - topOffset - (props.stackedOffset ?? 0);
+  const sheetMaxHeight = screenHeight - topOffset - 64;
 
   return (
     <ScrollableRefContext value={scrollableRef}>
@@ -95,10 +89,11 @@ export function Sheet(props: SheetProps) {
         scrollableOptions={{ keyboardScrollOffset: 16 }}
         maxContentHeight={sheetMaxHeight}
 
-        onWillPresent={() => props.setVisibility?.(true)}
+        onWillFocus={() => props.getFocusState?.(true)}
+        onWillBlur={() => props.getFocusState?.(false)}
         onDidDismiss={() => {
           props.onCleanup?.();
-          props.setVisibility?.(false);
+          props.getFocusState?.(false);
         }}
 
         header={props.header}
@@ -113,7 +108,11 @@ export function Sheet(props: SheetProps) {
         backgroundColor={backgroundColor}
         style={{ backgroundColor }}
       >
-        <SheetRefContext value={props.ref}>{props.children}</SheetRefContext>
+        <SheetRefContext value={props.ref}>
+          <GestureHandlerRootView className="shrink grow">
+            {props.children}
+          </GestureHandlerRootView>
+        </SheetRefContext>
       </WrappedSheet>
     </ScrollableRefContext>
   );

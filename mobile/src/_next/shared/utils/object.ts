@@ -56,6 +56,20 @@ export function getChangedFields<
   ) as Partial<TAfter>;
 }
 
+/** Returns a copy of the array with the value at the specified index moved. */
+export function moveArray<T>(arr: T[], movement: { from: number; to: number }) {
+  //? Return original array if it's empty or we don't move an item.
+  if (arr.length === 0 || movement.from === movement.to) return arr;
+  //? Throw error if `movement.from` is out of bound.
+  if (movement.from < 0 || movement.from >= arr.length)
+    throw new Error("`movement.from` is outside of bound.");
+
+  const copy = [...arr];
+  const moved = copy.splice(movement.from, 1);
+  //? If `to >= arr.length`, `toSpliced` will behave as an adding function.
+  return copy.toSpliced(movement.to, 0, moved[0]!);
+}
+
 /** Return object without the specified keys. */
 export function omitKeys<T extends Record<string, any>, K extends keyof T>(
   obj: T,

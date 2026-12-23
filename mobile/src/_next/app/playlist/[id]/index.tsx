@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { StaticScreenProps } from "@react-navigation/native";
-import { useNavigation } from "@react-navigation/native";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useShallow } from "zustand/react/shallow";
@@ -15,6 +14,7 @@ import { AdaptiveLayout } from "~/_next/app/_layouts/adaptive-layout";
 import * as MediaListLayout from "~/_next/app/_layouts/media-list-layout";
 import { usePlaylist } from "./_loader";
 import { ExportPlaylistSheet } from "./export";
+import { EditPlaylistSheet } from "./modify";
 
 import type { ExtractQueryData } from "~/lib/react-query";
 import { TrackItem } from "~/_next/features/media/components/track-item";
@@ -37,8 +37,8 @@ export default function Playlist({
   },
 }: Props) {
   const { t } = useTranslation();
-  const navigation = useNavigation();
   const { error, data } = usePlaylist(id);
+  const editSheetRef = useSheetRef();
   const exportSheetRef = useSheetRef();
 
   if (error)
@@ -63,6 +63,15 @@ export default function Playlist({
   return (
     <AdaptiveLayout artwork={renderedArtwork}>
       <MediaListLayout.Accessories searchEnabled />
+      <EditPlaylistSheet
+        ref={editSheetRef}
+        _ctx={{
+          id,
+          name: playlistName,
+          artwork: renderedArtwork,
+          trackIds: data.tracks.map((t) => t.id),
+        }}
+      />
       <ExportPlaylistSheet ref={exportSheetRef} id={id} />
       <ScreenContents
         tracks={data.tracks}
@@ -77,7 +86,7 @@ export default function Playlist({
               ...LeftMostActions,
               <MediaListLayout.EditAction
                 key="edit"
-                onPress={() => navigation.navigate("ModifyPlaylist", { id })}
+                onPress={() => editSheetRef.current?.present()}
               />,
               <BlurIconButton
                 key="export"

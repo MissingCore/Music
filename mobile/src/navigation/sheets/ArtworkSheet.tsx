@@ -1,13 +1,9 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useWindowDimensions } from "react-native";
 
-import { queries as q } from "~/data/keyStore";
-import { updatePlaylist } from "~/data/playlist/api";
-import { usePlaylist } from "~/data/playlist/queries";
 import { updateTrack } from "~/data/track/api";
 import { useTrack } from "~/data/track/queries";
 import { Resynchronize } from "~/stores/Playback/actions";
@@ -22,27 +18,6 @@ import { MediaImage } from "~/modules/media/components/MediaImage";
 import type { MediaType } from "~/stores/Playback/types";
 
 type ArtworkSheetProps = { id: string; ref: TrueSheetRef };
-
-/** Sheet allowing us to change the artwork of a playlist. */
-export function PlaylistArtworkSheet({ id, ref }: ArtworkSheetProps) {
-  const qc = useQueryClient();
-  const { data } = usePlaylist(id);
-  return (
-    <DetachedSheet ref={ref} contentContainerClassName="items-center">
-      <BaseArtworkSheetContent
-        type="playlist"
-        imageSource={data?.artwork ?? null}
-        onUpdateArtwork={(artwork) => updatePlaylist(id, { artwork })}
-        onSuccess={() => {
-          qc.resetQueries({ queryKey: q.playlists._def });
-          qc.invalidateQueries({ queryKey: q.tracks._def });
-          qc.invalidateQueries({ queryKey: q.favorites.lists.queryKey });
-          qc.invalidateQueries({ queryKey: ["search"] });
-        }}
-      />
-    </DetachedSheet>
-  );
-}
 
 /** Sheet allowing us to change the artwork of a track. */
 export function TrackArtworkSheet({ id, ref }: ArtworkSheetProps) {

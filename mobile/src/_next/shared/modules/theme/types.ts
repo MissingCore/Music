@@ -20,9 +20,13 @@ export type DerivedColorRole =
   | "secondaryLabel"
   | "placeholderText"
   | "separator";
+export type FixedColorRole = "dangerBackground" | "dangerLabel";
 
-export type AppColor = ColorRole | DerivedColorRole | HexColor;
-export type ThemeColors = Record<ColorRole | DerivedColorRole, HexColor>;
+export type AppColor = ColorRole | DerivedColorRole | FixedColorRole | HexColor;
+export type ThemeColors = Record<
+  ColorRole | DerivedColorRole | FixedColorRole,
+  HexColor
+>;
 //#endregion
 
 //#region Fonts

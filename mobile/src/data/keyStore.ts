@@ -10,7 +10,7 @@ import { getAlbumsSummary } from "./album/api";
 import { getArtistsSummary } from "./artist/api";
 import { getFavoriteLists } from "./favorite/api";
 import { getGenresSummary } from "./genre/api";
-import { getPlaylist, getPlaylistsSummary } from "./playlist/api";
+import { getPlaylistsSummary } from "./playlist/api";
 import {
   getSortedTracks,
   getTrack,
@@ -79,12 +79,6 @@ export const queries = {
           getPlaylistsSummary(false, [
             ne(playlists.name, FavoritesPlaylistKey),
           ]),
-      });
-    },
-    detail(playlistName: string) {
-      return queryOptions({
-        queryKey: [...this._def, "detail", playlistName],
-        queryFn: () => getPlaylist(playlistName),
       });
     },
   },
