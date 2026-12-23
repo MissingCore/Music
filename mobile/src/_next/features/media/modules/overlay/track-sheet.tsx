@@ -165,7 +165,7 @@ function ArtistsLink({ data: { artists } }: { data: MediaItem.Track }) {
               Leading={
                 <Avatar
                   src={artwork}
-                  fallback="face"
+                  fallback="glyph-face"
                   className="m-0.5 mr-0 size-9 rounded-full"
                 />
               }

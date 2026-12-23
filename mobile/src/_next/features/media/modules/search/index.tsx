@@ -295,7 +295,9 @@ export function ResultsList<TScope extends SearchScope>({
                 <Avatar
                   src={artwork}
                   fallback={
-                    isArtist ? "face" : type === "folder" ? "folder" : "music"
+                    type === "folder"
+                      ? "folder"
+                      : `glyph-${isArtist ? "face" : "music"}`
                   }
                   className={cn("size-14 rounded-lg", {
                     "rounded-full": isArtist,

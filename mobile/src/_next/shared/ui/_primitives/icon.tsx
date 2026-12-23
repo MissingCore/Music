@@ -8,6 +8,7 @@ import { createNanoIconSet } from "react-native-nano-icons";
 import { useColor } from "../../modules/theme";
 import type { AppColor } from "../../modules/theme/types";
 import glyphMap from "../../resources/icons/icons.glyphmap.json";
+import { isNumber } from "../../utils/validation";
 
 const AppIcons = createNanoIconSet(glyphMap);
 
@@ -15,7 +16,7 @@ export type SupportedIconName = React.ComponentProps<typeof AppIcons>["name"];
 
 interface IconProps {
   name: SupportedIconName;
-  size?: number;
+  size?: number | `${number}%`;
   color?: AppColor;
   className?: string;
   style?: ViewStyle;
@@ -33,9 +34,10 @@ export function Icon({
   const renderedComponent = (
     <AppIcons
       name={name}
-      size={size}
+      size={isNumber(size) ? size : undefined}
       color={iconColor}
       allowFontScaling={false}
+      style={!isNumber(size) ? { height: size, width: size } : undefined}
     />
   );
 

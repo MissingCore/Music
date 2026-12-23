@@ -5,8 +5,8 @@ import { useMemo } from "react";
 import type { ViewStyle } from "react-native";
 import { View } from "react-native";
 
+import type { SupportedIconName } from "./_primitives/icon";
 import { Ripple } from "./_primitives/ripple";
-import type { Placeholder } from "./avatar";
 import { Avatar } from "./avatar";
 import { TransitionGradient } from "./gradient";
 import { Text } from "./typography";
@@ -19,7 +19,7 @@ export interface ImageItemProps {
   label: string;
   supporting?: string;
   onPress: VoidFunction;
-  fallback?: Placeholder;
+  fallback?: SupportedIconName;
   className?: string;
   style?: ViewStyle;
 }
@@ -45,7 +45,7 @@ export function ImageCard(props: ImageCardProps) {
     >
       <Avatar
         src={props.artwork}
-        fallback={props.fallback ?? "music"}
+        fallback={props.fallback ?? "glyph-music"}
         className={props.squircle ? "rounded-full" : undefined}
       />
       <TransitionGradient
@@ -115,7 +115,7 @@ export function ImageListItem({
       ) : (
         <Avatar
           src={props.artwork}
-          fallback={props.fallback ?? "music"}
+          fallback={props.fallback ?? "glyph-music"}
           className="size-14 rounded-lg"
         />
       )}

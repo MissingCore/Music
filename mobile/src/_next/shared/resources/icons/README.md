@@ -7,3 +7,7 @@ Icons are currently sourced from [`tabler Icons`](https://tabler.io/icons) using
 - **Color:** `currentColor`
 
 > "Filled" icon will have `-filled` in the file name.
+
+## Custom Icons
+
+- `glyph-face`, `glyph-music`

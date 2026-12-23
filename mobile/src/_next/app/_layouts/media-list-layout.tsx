@@ -464,7 +464,7 @@ export function MixedList<TTrack extends MediaItem.DisplayTrack>({
               onPress={() =>
                 navigation.navigate("Artist", { id: data.id }, { pop: true })
               }
-              fallback="face"
+              fallback="glyph-face"
               squircle
             />
           );
