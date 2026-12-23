@@ -1,6 +1,5 @@
 {
   "language": "繁體中文",
-
   "term": {
     "album": "專輯",
     "albums": "專輯",
@@ -14,7 +13,6 @@
     "playlists": "播放清單",
     "track": "歌曲",
     "tracks": "歌曲",
-
     "play": "播放",
     "pause": "暫停",
     "prev": "上一首",
@@ -22,12 +20,10 @@
     "shuffle": "隨機播放",
     "repeat": "重複播放",
     "repeatOne": "單曲重複",
-
     "favorite": "加入最愛",
     "favorites": "我的最愛",
     "unFavorite": "從最愛中移除",
     "favoriteTracks": "最愛歌曲",
-
     "all": "全部",
     "more": "更多",
     "home": "首頁",
@@ -35,40 +31,31 @@
     "upcoming": "即將播放",
     "playingFrom": "播放來源",
     "library": "音樂庫",
-
     "instructions": "說明",
-
     "disc": "光碟 {{count}}",
     "eps": "EP",
     "singles": "單曲",
-
     "share": "分享",
     "expand": "展開",
     "minimize": "縮小"
   },
-
   "template": {
     "entryAdd": "新增{{- name}}",
     "entryAdded": "已新增{{- name}}",
     "entryRemove": "移除{{- name}}",
     "entryRemoved": "已移除{{- name}}",
-
     "entryManage": "管理{{- name}}",
     "entrySeeMore": "查看更多關於{{- name}}的資訊",
     "notFound": "{{- name}}不存在",
-
     "entryMove": "移動{{- name}}",
     "entryShow": "顯示{{- name}}",
     "entryShowAll": "顯示所有{{- name}}",
     "entryHide": "隱藏{{- name}}",
     "entryEnable": "啟用{{- name}}",
     "entryDisable": "停用{{- name}}",
-
     "countSelected": "已選取 {{count}} 項",
-
     "noContentFound": "找不到{{- name}}"
   },
-
   "plural": {
     "entry_one": "{{count}} 個項目",
     "entry_other": "{{count}} 個項目",
@@ -77,29 +64,24 @@
     "track_one": "{{count}} 首$t(term.track)",
     "track_other": "{{count}} 首$t(term.tracks)"
   },
-
   "form": {
     "apply": "套用變更",
     "back": "返回",
     "cancel": "取消",
     "confirm": "確定",
-
     "unsaved": "你可能有尚未儲存的變更。",
     "stay": "留下",
     "leave": "離開",
     "close": "關閉",
-
     "create": "建立",
     "delete": "刪除",
     "edit": "編輯",
     "clear": "清除",
     "reset": "重設",
-
     "validation": {
       "unique": "不可重複"
     }
   },
-
   "err": {
     "flow": {
       "generic": {
@@ -111,28 +93,23 @@
         "brief": "請附上此畫面的螢幕截圖。"
       }
     },
-
     "msg": {
       "actionCancel": "已取消操作。",
       "invalidStructure": "結構無效。",
       "noSelect": "未選取任何項目。",
       "usedName": "無法使用此名稱。",
-
       "noContent": "找不到內容。",
       "noErrors": "沒有發現錯誤。",
       "noResults": "找不到結果。",
-
       "noAlbums": "找不到專輯。",
       "noArtists": "找不到藝人。",
       "noGenres": "找不到類型。",
       "noPlaylists": "找不到播放清單。",
       "noTracks": "找不到歌曲。",
-
       "noHiddenTracks": "找不到隱藏的歌曲。",
       "noLyrics": "找不到歌詞。"
     }
   },
-
   "feat": {
     "appUpdate": {
       "title": "應用程式更新",
@@ -140,7 +117,6 @@
       "extra": {
         "downloadAPK": "下載最新版 APK",
         "updateGoogle": "透過 Play 商店更新",
-
         "version": "版本",
         "checkUpdates": "檢查更新",
         "rcNotification": "預先發行版本通知"
@@ -162,7 +138,6 @@
         "light": "淺色",
         "dark": "深色",
         "system": "跟隨系統",
-
         "atmosphere": "氛圍效果",
         "opaqueColors": "不透明色彩"
       }
@@ -185,7 +160,6 @@
         "vinylOld": "黑膠唱片（舊版）",
         "none": "無",
         "immersive": "沉浸式",
-
         "alternativeInfoLayout": "另一種資訊版面",
         "standardVinylSpeed": "標準黑膠轉速"
       }
@@ -195,7 +169,6 @@
       "extra": {
         "normal": "$t(feat.equalizer.extra.Normal)",
         "waveform": "波形",
-
         "waveformPurgeCache": "清除波形快取",
         "waveformPurgeCacheBrief": "釋放儲存空間，並重新計算已播放歌曲的波形。",
         "waveformPurgeCacheToast": "已清除波形快取。"
@@ -244,14 +217,11 @@
       "extra": {
         "recapTemplate": "{{- name}} $t(feat.recap.title)",
         "playCount": "播放 {{count}} 次",
-
         "mostPlayed": "最常播放的{{- name}}",
         "top": "熱門{{- name}}",
-
         "timeRange": "時間範圍",
         "allTime": "全部時間",
         "lastDays": "過去 {{amount}} 天",
-
         "listeningTime": "收聽時間",
         "totalListeningTime": "總$t(feat.recap.extra.listeningTime)",
         "totalPlays": "總播放次數",
@@ -411,7 +381,6 @@
       "title": "第三方軟體",
       "brief": "讓這個應用程式得以實現的幕後功臣。"
     },
-
     "onboarding": {
       "extra": {
         "configureSettings": "調整設定",
@@ -420,7 +389,6 @@
         "saveImages": "正在儲存圖片"
       }
     },
-
     "playedRecent": {
       "title": "最近播放",
       "extra": {
@@ -433,7 +401,6 @@
         "searchMedia": "搜尋媒體"
       }
     },
-
     "artwork": {
       "title": "封面",
       "extra": {
@@ -454,7 +421,6 @@
         "m3uExport": "匯出為 M3U",
         "absolute": "絕對路徑",
         "relative": "相對路徑",
-
         "insertionOrder": "將歌曲加到播放清單結尾"
       }
     },
@@ -469,11 +435,9 @@
         "name": "名稱",
         "trackNumber": "曲目編號",
         "year": "年份",
-
         "overrideFields": "在下列欄位中填入值，將覆寫此專輯中所有歌曲的現有值。"
       }
     },
-
     "modalViewPreference": {
       "title": "畫面選項",
       "extra": {
@@ -481,10 +445,8 @@
         "list": "清單",
         "grid": "格狀",
         "compactGrid": "精簡格狀",
-
         "columnSize": "欄寬",
         "columnCount": "欄數：{{count}}",
-
         "sort": "排序方式",
         "asc": "遞增排序",
         "duration": "長度",
@@ -499,9 +461,7 @@
         "filePath": "檔案路徑",
         "sampleRate": "取樣率",
         "size": "大小",
-
         "trackQuickActions": "歌曲快速操作",
-
         "addToPlaylist": "加入播放清單"
       }
     },
@@ -523,9 +483,7 @@
         "add": "加入待播清單",
         "playNext": "下一首播放",
         "playLast": "最後播放",
-
         "toast": "已將「{{- name}}」加入待播清單。",
-
         "queueAwareNext": "依待播清單排列「下一首播放」",
         "queueAwareNextBrief": "嘗試將歌曲加在最後一首「下一首播放」的歌曲之後。"
       }
