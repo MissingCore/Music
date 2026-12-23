@@ -1,491 +1,533 @@
 {
-  "language": null,
+  "language": "繁體中文",
+
   "term": {
-    "album": null,
-    "albums": null,
-    "artist": null,
-    "artists": null,
-    "folder": null,
-    "folders": null,
-    "genre": null,
-    "genres": null,
-    "playlist": null,
-    "playlists": null,
-    "track": null,
-    "tracks": null,
-    "play": null,
-    "pause": null,
-    "prev": null,
-    "next": null,
-    "shuffle": null,
-    "repeat": null,
-    "repeatOne": null,
-    "favorite": null,
-    "favorites": null,
-    "unFavorite": null,
-    "favoriteTracks": null,
-    "all": null,
-    "more": null,
-    "home": null,
-    "settings": null,
-    "upcoming": null,
-    "playingFrom": null,
-    "library": null,
-    "instructions": null,
-    "disc": null,
-    "eps": null,
-    "singles": null,
-    "share": null,
-    "expand": null,
-    "minimize": null
+    "album": "專輯",
+    "albums": "專輯",
+    "artist": "藝人",
+    "artists": "藝人",
+    "folder": "資料夾",
+    "folders": "資料夾",
+    "genre": "類型",
+    "genres": "類型",
+    "playlist": "播放清單",
+    "playlists": "播放清單",
+    "track": "歌曲",
+    "tracks": "歌曲",
+
+    "play": "播放",
+    "pause": "暫停",
+    "prev": "上一首",
+    "next": "下一首",
+    "shuffle": "隨機播放",
+    "repeat": "重複播放",
+    "repeatOne": "單曲重複",
+
+    "favorite": "加入最愛",
+    "favorites": "我的最愛",
+    "unFavorite": "從最愛中移除",
+    "favoriteTracks": "最愛歌曲",
+
+    "all": "全部",
+    "more": "更多",
+    "home": "首頁",
+    "settings": "設定",
+    "upcoming": "即將播放",
+    "playingFrom": "播放來源",
+    "library": "音樂庫",
+
+    "instructions": "說明",
+
+    "disc": "光碟 {{count}}",
+    "eps": "EP",
+    "singles": "單曲",
+
+    "share": "分享",
+    "expand": "展開",
+    "minimize": "縮小"
   },
+
   "template": {
-    "entryAdd": null,
-    "entryAdded": null,
-    "entryRemove": null,
-    "entryRemoved": null,
-    "entryManage": null,
-    "entrySeeMore": null,
-    "notFound": null,
-    "entryMove": null,
-    "entryShow": null,
-    "entryShowAll": null,
-    "entryHide": null,
-    "entryEnable": null,
-    "entryDisable": null,
-    "countSelected": null,
-    "noContentFound": null
+    "entryAdd": "新增{{- name}}",
+    "entryAdded": "已新增{{- name}}",
+    "entryRemove": "移除{{- name}}",
+    "entryRemoved": "已移除{{- name}}",
+
+    "entryManage": "管理{{- name}}",
+    "entrySeeMore": "查看更多關於{{- name}}的資訊",
+    "notFound": "{{- name}}不存在",
+
+    "entryMove": "移動{{- name}}",
+    "entryShow": "顯示{{- name}}",
+    "entryShowAll": "顯示所有{{- name}}",
+    "entryHide": "隱藏{{- name}}",
+    "entryEnable": "啟用{{- name}}",
+    "entryDisable": "停用{{- name}}",
+
+    "countSelected": "已選取 {{count}} 項",
+
+    "noContentFound": "找不到{{- name}}"
   },
+
   "plural": {
-    "entry_one": null,
-    "entry_other": null,
-    "second_one": null,
-    "second_other": null,
-    "track_one": null,
-    "track_other": null
+    "entry_one": "{{count}} 個項目",
+    "entry_other": "{{count}} 個項目",
+    "second_one": "{{count}} 秒",
+    "second_other": "{{count}} 秒",
+    "track_one": "{{count}} 首$t(term.track)",
+    "track_other": "{{count}} 首$t(term.tracks)"
   },
+
   "form": {
-    "apply": null,
-    "back": null,
-    "cancel": null,
-    "confirm": null,
-    "unsaved": null,
-    "stay": null,
-    "leave": null,
-    "close": null,
-    "create": null,
-    "delete": null,
-    "edit": null,
-    "clear": null,
-    "reset": null,
+    "apply": "套用變更",
+    "back": "返回",
+    "cancel": "取消",
+    "confirm": "確定",
+
+    "unsaved": "你可能有尚未儲存的變更。",
+    "stay": "留下",
+    "leave": "離開",
+    "close": "關閉",
+
+    "create": "建立",
+    "delete": "刪除",
+    "edit": "編輯",
+    "clear": "清除",
+    "reset": "重設",
+
     "validation": {
-      "unique": null
+      "unique": "不可重複"
     }
   },
+
   "err": {
     "flow": {
       "generic": {
-        "title": null,
-        "brief": null
+        "title": "發生錯誤",
+        "brief": "發生了未預期的錯誤。"
       },
       "report": {
-        "title": null,
-        "brief": null
+        "title": "回報問題",
+        "brief": "請附上此畫面的螢幕截圖。"
       }
     },
+
     "msg": {
-      "actionCancel": null,
-      "invalidStructure": null,
-      "noSelect": null,
-      "usedName": null,
-      "noContent": null,
-      "noErrors": null,
-      "noResults": null,
-      "noAlbums": null,
-      "noArtists": null,
-      "noGenres": null,
-      "noPlaylists": null,
-      "noTracks": null,
-      "noHiddenTracks": null,
-      "noLyrics": null
+      "actionCancel": "已取消操作。",
+      "invalidStructure": "結構無效。",
+      "noSelect": "未選取任何項目。",
+      "usedName": "無法使用此名稱。",
+
+      "noContent": "找不到內容。",
+      "noErrors": "沒有發現錯誤。",
+      "noResults": "找不到結果。",
+
+      "noAlbums": "找不到專輯。",
+      "noArtists": "找不到藝人。",
+      "noGenres": "找不到類型。",
+      "noPlaylists": "找不到播放清單。",
+      "noTracks": "找不到歌曲。",
+
+      "noHiddenTracks": "找不到隱藏的歌曲。",
+      "noLyrics": "找不到歌詞。"
     }
   },
+
   "feat": {
     "appUpdate": {
-      "title": null,
-      "brief": null,
+      "title": "應用程式更新",
+      "brief": "有新版本可以更新！",
       "extra": {
-        "downloadAPK": null,
-        "updateGoogle": null,
-        "version": null,
-        "checkUpdates": null,
-        "rcNotification": null
+        "downloadAPK": "下載最新版 APK",
+        "updateGoogle": "透過 Play 商店更新",
+
+        "version": "版本",
+        "checkUpdates": "檢查更新",
+        "rcNotification": "預先發行版本通知"
       }
     },
     "appearance": {
-      "title": null
+      "title": "外觀"
     },
     "font": {
-      "title": null,
+      "title": "字型",
       "extra": {
-        "accent": null,
-        "primary": null
+        "accent": "強調字型",
+        "primary": "主要字型"
       }
     },
     "theme": {
-      "title": null,
+      "title": "主題",
       "extra": {
-        "light": null,
-        "dark": null,
-        "system": null,
-        "atmosphere": null,
-        "opaqueColors": null
+        "light": "淺色",
+        "dark": "深色",
+        "system": "跟隨系統",
+
+        "atmosphere": "氛圍效果",
+        "opaqueColors": "不透明色彩"
       }
     },
     "tabsOrder": {
-      "title": null,
-      "brief": null,
+      "title": "分頁順序",
+      "brief": "自訂分頁的順序與顯示狀態。",
       "extra": {
-        "setHomeTab": null,
-        "showNavbar": null
+        "setHomeTab": "啟動應用程式時開啟「{{- name}}」分頁。",
+        "showNavbar": "顯示導覽列"
       }
     },
     "minAlbumLength": {
-      "title": null
+      "title": "專輯長度篩選"
     },
     "nowPlayingDesign": {
       "extra": {
-        "plain": null,
-        "vinyl": null,
-        "vinylOld": null,
-        "none": null,
-        "immersive": null,
-        "alternativeInfoLayout": null,
-        "standardVinylSpeed": null
+        "plain": "簡約",
+        "vinyl": "黑膠唱片",
+        "vinylOld": "黑膠唱片（舊版）",
+        "none": "無",
+        "immersive": "沉浸式",
+
+        "alternativeInfoLayout": "另一種資訊版面",
+        "standardVinylSpeed": "標準黑膠轉速"
       }
     },
     "seekbar": {
-      "title": null,
+      "title": "進度列",
       "extra": {
-        "normal": null,
-        "waveform": null,
-        "waveformPurgeCache": null,
-        "waveformPurgeCacheBrief": null,
-        "waveformPurgeCacheToast": null
+        "normal": "$t(feat.equalizer.extra.Normal)",
+        "waveform": "波形",
+
+        "waveformPurgeCache": "清除波形快取",
+        "waveformPurgeCacheBrief": "釋放儲存空間，並重新計算已播放歌曲的波形。",
+        "waveformPurgeCacheToast": "已清除波形快取。"
       }
     },
     "language": {
-      "title": null,
+      "title": "語言",
       "extra": {
-        "contribute": null,
-        "useLTR": null,
-        "translators": null
+        "contribute": "協助翻譯",
+        "useLTR": "使用由左至右（LTR）版面配置。需要重新啟動。",
+        "translators": "譯者"
       }
     },
     "backup": {
-      "title": null,
-      "description": null,
+      "title": "備份",
+      "description": "透過多個 JSON 檔案，在裝置之間轉移此應用程式中選取的資料。\n\n若要匯入多個檔案，請在選擇檔案時長按。",
       "extra": {
-        "export": null,
-        "exportSuccess": null,
-        "import": null,
-        "importSuccess": null
+        "export": "匯出",
+        "exportSuccess": "匯出完成。",
+        "import": "匯入",
+        "importSuccess": "匯入完成。"
       }
     },
     "insights": {
-      "title": null,
+      "title": "使用統計",
       "extra": {
-        "cache": null,
-        "database": null,
-        "images": null,
-        "other": null,
-        "total": null,
-        "totalDuration": null
+        "cache": "快取",
+        "database": "資料庫",
+        "images": "圖片",
+        "other": "其他",
+        "total": "總計",
+        "totalDuration": "總長度"
       }
     },
     "dbOptimization": {
-      "title": null,
-      "brief": null,
+      "title": "最佳化資料庫",
+      "brief": "有 {{count}} 個可最佳化的項目。",
       "extra": {
-        "start": null,
-        "success": null
+        "start": "正在最佳化…",
+        "success": "最佳化完成。"
       }
     },
     "recap": {
-      "title": null,
-      "brief": null,
+      "title": "回顧",
+      "brief": "你最常聽的歌曲、藝人和播放記錄。",
       "extra": {
-        "recapTemplate": null,
-        "playCount": null,
-        "mostPlayed": null,
-        "top": null,
-        "timeRange": null,
-        "allTime": null,
-        "lastDays": null,
-        "listeningTime": null,
-        "totalListeningTime": null,
-        "totalPlays": null,
-        "uniqueTracks": null,
-        "uniqueArtists": null
+        "recapTemplate": "{{- name}} $t(feat.recap.title)",
+        "playCount": "播放 {{count}} 次",
+
+        "mostPlayed": "最常播放的{{- name}}",
+        "top": "熱門{{- name}}",
+
+        "timeRange": "時間範圍",
+        "allTime": "全部時間",
+        "lastDays": "過去 {{amount}} 天",
+
+        "listeningTime": "收聽時間",
+        "totalListeningTime": "總$t(feat.recap.extra.listeningTime)",
+        "totalPlays": "總播放次數",
+        "uniqueTracks": "不重複歌曲",
+        "uniqueArtists": "不重複藝人"
       }
     },
     "hiddenTracks": {
-      "title": null,
-      "brief": null
+      "title": "隱藏的歌曲",
+      "brief": "不在應用程式中顯示的歌曲。"
     },
     "saveErrors": {
-      "title": null,
-      "brief": null
+      "title": "儲存錯誤",
+      "brief": "查看部分歌曲未能儲存的原因。"
     },
     "playback": {
-      "title": null,
+      "title": "播放",
       "extra": {
-        "delay": null,
-        "options": null,
-        "pitch": null,
-        "speed": null,
-        "restoreVolume": null,
-        "volume": null
+        "delay": "播放延遲",
+        "options": "播放選項",
+        "pitch": "播放音高",
+        "speed": "播放速度",
+        "restoreVolume": "還原應用程式音量",
+        "volume": "應用程式音量"
       }
     },
     "continuePlaybackOnDismiss": {
-      "title": null,
-      "description": null
+      "title": "關閉後繼續播放",
+      "description": "從最近使用的應用程式中關閉此應用程式時，讓音樂繼續播放。若要停止播放，請強制停止應用程式。"
     },
     "repeatOnSkip": {
-      "title": null,
-      "brief": null
+      "title": "切歌時保持重複模式",
+      "brief": "切歌時不要從「單曲重複」切換為「重複播放」。"
     },
     "reshuffleOnLaunch": {
-      "title": null,
-      "brief": null
+      "title": "啟動時重新隨機排序",
+      "brief": "若已啟用隨機播放，啟動應用程式時會重新隨機排序待播清單。"
     },
     "restoreLastPosition": {
-      "title": null
+      "title": "從上次播放的位置繼續"
     },
     "lyrics": {
-      "title": null,
+      "title": "歌詞",
       "extra": {
-        "useEmbedded": null,
-        "providers": null,
-        "source": null,
-        "cached": null,
+        "useEmbedded": "使用內嵌歌詞",
+        "providers": "歌詞提供者",
+        "source": "歌詞來源",
+        "cached": "已快取的歌詞",
         "providersInstructions": {
-          "line1": null,
-          "line2": null
+          "line1": "基於法律因素，我們沒有取得相關授權，因此不會自動提供線上歌詞來源。我們改為支援歌詞提供者，你可以透過它指定要從哪裡取得歌詞。",
+          "line2": "了解如何建立歌詞提供者。"
         }
       }
     },
     "scanning": {
-      "title": null,
+      "title": "掃描",
       "extra": {
-        "useMediaStore": null,
-        "useMediaStoreBrief": null
+        "useMediaStore": "🧪 使用 MediaStore 掃描器",
+        "useMediaStoreBrief": "速度極快，但準確度可能較低。需要 Android 11 以上版本。"
       }
     },
     "rescan": {
-      "title": null,
-      "brief": null,
+      "title": "重新掃描",
+      "brief": "尋找新的媒體。",
       "extra": {
-        "start": null,
-        "success": null,
-        "fail": null
+        "start": "正在重新掃描音樂庫…",
+        "success": "音樂庫重新掃描完成。",
+        "fail": "無法重新掃描音樂庫。"
       }
     },
     "deepRescan": {
-      "title": null,
-      "brief": null
+      "title": "深度重新掃描",
+      "brief": "忽略一般重新掃描用來加快速度的略過機制。"
     },
     "optimizedImageSave": {
-      "title": null,
-      "brief": null,
+      "title": "最佳化圖片儲存",
+      "brief": "歌曲與所屬專輯共用同一張封面。",
       "description": {
-        "line1": null,
-        "line2": null
+        "line1": "停用此功能後，由於封面會儲存在本機，應用程式將占用更多儲存空間，掃描速度也可能變慢。",
+        "line2": "需使用「深度重新掃描」功能才能套用變更。"
       }
     },
     "rescanOnLaunch": {
-      "title": null,
-      "brief": null
+      "title": "啟動時重新掃描",
+      "brief": "若停用此功能，請使用「重新掃描」功能偵測新增、更新及移除的歌曲。"
     },
     "listAllow": {
-      "title": null,
-      "description": null
+      "title": "允許清單",
+      "description": "指定要在哪些位置尋找歌曲。若留空，將搜尋所有位置。"
     },
     "listBlock": {
-      "title": null,
-      "description": null
+      "title": "封鎖清單",
+      "description": "優先順序高於允許清單中的項目。"
     },
     "minTrackDuration": {
-      "title": null,
-      "description": null
+      "title": "歌曲最短長度",
+      "description": "歌曲至少須達到此秒數才會儲存。"
     },
     "separators": {
-      "title": null,
+      "title": "多值分隔符號",
       "description": {
-        "line1": null,
-        "line2": null
+        "line1": "適用於新歌曲。請使用「深度重新掃描」功能更新現有歌曲。",
+        "line2": "警告：這可能導致部分標籤被誤判為含有多個值。不適用於你手動修改過的歌曲。"
       }
     },
     "experimental": {
-      "title": null
+      "title": "實驗性功能"
     },
     "audioEffects": {
-      "title": null
+      "title": "音效"
     },
     "equalizer": {
-      "title": null,
+      "title": "等化器",
       "extra": {
-        "Custom": null,
-        "Normal": null,
-        "Classical": null,
-        "Dance": null,
-        "Flat": null,
-        "Folk": null,
-        "Heavy Metal": null,
-        "Hip Hop": null,
-        "Jazz": null,
-        "Pop": null,
-        "Rock": null
+        "Custom": "自訂",
+        "Normal": "標準",
+        "Classical": "古典",
+        "Dance": "舞曲",
+        "Flat": "平坦",
+        "Folk": "民謠",
+        "Heavy Metal": "重金屬",
+        "Hip Hop": "嘻哈",
+        "Jazz": "爵士",
+        "Pop": "流行",
+        "Rock": "搖滾"
       }
     },
     "replayGain": {
-      "title": null,
+      "title": "ReplayGain",
       "extra": {
-        "preAmp": null,
-        "preAmpDescription": null,
-        "adjustWithTags": null,
-        "adjustWithoutTags": null
+        "preAmp": "ReplayGain 前級增益",
+        "preAmpDescription": "啟用 ReplayGain 時調整響度。部分歌曲可能會出現破音（削波失真）。變更將於下一首歌曲生效。",
+        "adjustWithTags": "有標籤時的調整",
+        "adjustWithoutTags": "無標籤時的調整"
       }
     },
     "sleepTimer": {
-      "title": null,
-      "description": null,
+      "title": "睡眠定時器",
+      "description": "在指定分鐘數後停止播放音訊。",
       "extra": {
-        "start": null,
-        "stopTime": null,
-        "extend": null
+        "start": "開始",
+        "stopTime": "音訊將於 {{- time}} 停止播放。",
+        "extend": "延長定時器直到歌曲播放完畢。"
       }
     },
     "code": {
-      "title": null,
-      "brief": null
+      "title": "GitHub 儲存庫",
+      "brief": "回報問題、參與貢獻或提出新功能需求。"
     },
     "license": {
-      "title": null
+      "title": "授權"
     },
     "privacy": {
-      "title": null
+      "title": "隱私權政策"
     },
     "thirdParty": {
-      "title": null,
-      "brief": null
+      "title": "第三方軟體",
+      "brief": "讓這個應用程式得以實現的幕後功臣。"
     },
+
     "onboarding": {
       "extra": {
-        "configureSettings": null,
-        "startScan": null,
-        "saveTracks": null,
-        "saveImages": null
+        "configureSettings": "調整設定",
+        "startScan": "開始掃描歌曲",
+        "saveTracks": "正在儲存歌曲",
+        "saveImages": "正在儲存圖片"
       }
     },
+
     "playedRecent": {
-      "title": null,
+      "title": "最近播放",
       "extra": {
-        "notFound": null
+        "notFound": "過去 {{amount}} 天內沒有播放任何內容。"
       }
     },
     "search": {
-      "title": null,
+      "title": "搜尋",
       "extra": {
-        "searchMedia": null
+        "searchMedia": "搜尋媒體"
       }
     },
+
     "artwork": {
-      "title": null,
+      "title": "封面",
       "extra": {
-        "change": null,
-        "remove": null,
-        "square": null
+        "change": "變更封面",
+        "remove": "移除封面",
+        "square": "方形封面"
       }
     },
     "directory": {
       "extra": {
-        "add": null,
-        "select": null
+        "add": "新增目錄",
+        "select": "選擇目錄"
       }
     },
     "playlist": {
       "extra": {
-        "m3uImport": null,
-        "m3uExport": null,
-        "absolute": null,
-        "relative": null,
-        "insertionOrder": null
+        "m3uImport": "匯入 M3U 播放清單",
+        "m3uExport": "匯出為 M3U",
+        "absolute": "絕對路徑",
+        "relative": "相對路徑",
+
+        "insertionOrder": "將歌曲加到播放清單結尾"
       }
     },
     "trackMetadata": {
       "description": {
-        "line1": null,
-        "line2": null
+        "line1": "編輯歌曲在此應用程式中的顯示方式。這不會修改檔案本身。",
+        "line2": "注意：如果此檔案有所變動，你的修改可能會被重設。"
       },
       "extra": {
-        "albumArtists": null,
-        "disc": null,
-        "name": null,
-        "trackNumber": null,
-        "year": null,
-        "overrideFields": null
+        "albumArtists": "專輯藝人",
+        "disc": "光碟編號",
+        "name": "名稱",
+        "trackNumber": "曲目編號",
+        "year": "年份",
+
+        "overrideFields": "在下列欄位中填入值，將覆寫此專輯中所有歌曲的現有值。"
       }
     },
+
     "modalViewPreference": {
-      "title": null,
+      "title": "畫面選項",
       "extra": {
-        "layout": null,
-        "list": null,
-        "grid": null,
-        "compactGrid": null,
-        "columnSize": null,
-        "columnCount": null,
-        "sort": null,
-        "asc": null,
-        "duration": null,
-        "added": null,
-        "modified": null,
-        "trackCount": null
+        "layout": "版面配置",
+        "list": "清單",
+        "grid": "格狀",
+        "compactGrid": "精簡格狀",
+
+        "columnSize": "欄寬",
+        "columnCount": "欄數：{{count}}",
+
+        "sort": "排序方式",
+        "asc": "遞增排序",
+        "duration": "長度",
+        "added": "新增日期",
+        "modified": "上次修改時間",
+        "trackCount": "歌曲數"
       }
     },
     "modalTrack": {
       "extra": {
-        "bitrate": null,
-        "filePath": null,
-        "sampleRate": null,
-        "size": null,
-        "trackQuickActions": null,
-        "addToPlaylist": null
+        "bitrate": "位元率",
+        "filePath": "檔案路徑",
+        "sampleRate": "取樣率",
+        "size": "大小",
+
+        "trackQuickActions": "歌曲快速操作",
+
+        "addToPlaylist": "加入播放清單"
       }
     },
     "miniplayer": {
-      "title": null,
+      "title": "迷你播放器",
       "extra": {
-        "dragToDismiss": null,
-        "swipeControls": null
+        "dragToDismiss": "拖曳以關閉",
+        "swipeControls": "滑動控制"
       }
     },
     "nowPlaying": {
-      "title": null,
+      "title": "現正播放",
       "extra": {
-        "artworkPlaybackToggle": null
+        "artworkPlaybackToggle": "點按封面切換播放"
       }
     },
     "queue": {
       "extra": {
-        "add": null,
-        "playNext": null,
-        "playLast": null,
-        "toast": null,
-        "queueAwareNext": null,
-        "queueAwareNextBrief": null
+        "add": "加入待播清單",
+        "playNext": "下一首播放",
+        "playLast": "最後播放",
+
+        "toast": "已將「{{- name}}」加入待播清單。",
+
+        "queueAwareNext": "依待播清單排列「下一首播放」",
+        "queueAwareNextBrief": "嘗試將歌曲加在最後一首「下一首播放」的歌曲之後。"
       }
     }
   }
