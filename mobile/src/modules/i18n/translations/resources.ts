@@ -19,6 +19,7 @@ import ptBR from "./pt-BR.json";
 import ru from "./ru.json";
 import tr from "./tr.json";
 import zhHans from "./zh-Hans.json";
+import zhHant from "./zh-Hant.json";
 
 export const resources = {
   ar: { translation: ar },
@@ -39,4 +40,5 @@ export const resources = {
   ru: { translation: ru },
   tr: { translation: tr },
   "zh-Hans": { translation: zhHans },
+  "zh-Hant": { translation: zhHant },
 } satisfies Record<string, Record<"translation", any>>;

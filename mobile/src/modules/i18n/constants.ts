@@ -181,4 +181,11 @@ export const LANGUAGES = [
       { display: "dgwqc", link: "https://www.github.com/dgwqc" },
     ],
   },
+  {
+    code: "zh-Hant",
+    name: "繁體中文",
+    translators: [
+      { display: "angting-ai", link: "https://github.com/angting-ai" },
+    ],
+  },
 ] satisfies LanguageItem[];
