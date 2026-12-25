@@ -1,10 +1,19 @@
-name: Pull Crowdin Translations
+name: Pull or Sync Crowdin Translations
 
 on:
-  workflow_dispatch: # Allow for manual trigger
+  workflow_dispatch:
+    inputs:
+      task:
+        description: If we want to pull or sync translations from Crowdin.
+        required: true
+        default: "pull"
+        type: choice
+        options:
+          - pull
+          - sync
 
 jobs:
-  pull-from-crowdin:
+  pull-or-sync-crowdin:
     runs-on: ubuntu-latest
 
     steps:
@@ -12,11 +21,11 @@ jobs:
         uses: actions/checkout@v7
 
       - name: crowdin action
-        uses: crowdin/github-action@v2
+        uses: crowdin/github-action@v3
         with:
           config: mobile/crowdin.yml
-          upload_sources: false
-          upload_translations: false
+          upload_sources: ${{ inputs.task == 'sync' }}
+          upload_translations: ${{ inputs.task == 'sync' }}
           download_translations: true
           skip_untranslated_strings: true
           localization_branch_name: l10n_crowdin_translations
