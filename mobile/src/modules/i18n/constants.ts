@@ -130,6 +130,16 @@ export const LANGUAGES = [
     ],
   },
   {
+    code: "ko",
+    name: "한국어",
+    translators: [
+      {
+        display: "장인후 (kkobssos)",
+        link: "https://crowdin.com/profile/kkobssos",
+      },
+    ],
+  },
+  {
     code: "pl",
     name: "Polski",
     translators: [
