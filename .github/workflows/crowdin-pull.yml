@@ -24,8 +24,8 @@ jobs:
         uses: crowdin/github-action@v3
         with:
           config: mobile/crowdin.yml
-          upload_sources: ${{ inputs.task == 'sync' }}
-          upload_translations: ${{ inputs.task == 'sync' }}
+          upload_sources: false
+          upload_translations: false
           download_translations: true
           skip_untranslated_strings: true
           localization_branch_name: l10n_crowdin_translations
