@@ -31,15 +31,24 @@ export function getAudioBrowserOptions(
       appKilledPlaybackBehavior: continuePlaybackOnDismiss
         ? "continue-playback"
         : "stop-playback-and-remove-notification",
+      notificationButtons: {
+        back: "skip-to-previous",
+        forward: "skip-to-next",
+        //? Disables "Jump Backward/Forward" buttons from showing up.
+        overflow: [],
+      },
     },
     capabilities: {
       stop: false,
-      jumpForward: false,
-      jumpBackward: false,
       favorite: false,
       shuffleMode: false,
       repeatMode: false,
       playbackRate: false,
+      //? Enable jump controls in case headphones support media controls
+      //? for it. This is due to disabled capabilities causing Android to
+      //? ignore those commands (ie: Media Notification, Headphone Controls).
+      jumpBackward: true,
+      jumpForward: true,
     },
     progressUpdateEventInterval: 1,
   };
