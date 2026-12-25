@@ -1,5 +1,5 @@
 {
-  "language": null,
+  "language": "한국어",
   "term": {
     "album": null,
     "albums": null,
@@ -40,19 +40,19 @@
     "minimize": null
   },
   "template": {
-    "entryAdd": null,
-    "entryAdded": null,
-    "entryRemove": null,
-    "entryRemoved": null,
-    "entryManage": null,
-    "entrySeeMore": null,
-    "notFound": null,
-    "entryMove": null,
-    "entryShow": null,
-    "entryShowAll": null,
-    "entryHide": null,
-    "entryEnable": null,
-    "entryDisable": null,
+    "entryAdd": "추가 {{- name}}",
+    "entryAdded": "{{- name}} 추가됨",
+    "entryRemove": "삭제 {{- name}}",
+    "entryRemoved": "삭제됨 {{- name}}",
+    "entryManage": "수정 {{- name}}",
+    "entrySeeMore": "더보기 {{- name}}",
+    "notFound": "{{- name}} 존재하지 않음",
+    "entryMove": "옮기기 {{- name}}",
+    "entryShow": "표시 {{- name}}",
+    "entryShowAll": "모두 표시 {{- name}}",
+    "entryHide": "숨기기 {{- name}}",
+    "entryEnable": "활성화 {{- name}}",
+    "entryDisable": "비활성화 {{- name}}",
     "countSelected": null,
     "noContentFound": null
   },
@@ -65,68 +65,68 @@
     "track_other": null
   },
   "form": {
-    "apply": null,
-    "back": null,
-    "cancel": null,
-    "confirm": null,
-    "unsaved": null,
-    "stay": null,
-    "leave": null,
-    "close": null,
-    "create": null,
-    "delete": null,
-    "edit": null,
-    "clear": null,
-    "reset": null,
+    "apply": "변경 사항 적용",
+    "back": "뒤로",
+    "cancel": "취소",
+    "confirm": "확인",
+    "unsaved": "저장하지 않은 변경 사항이 있을 수 있습니다.",
+    "stay": "머물기",
+    "leave": "나가기",
+    "close": "닫기",
+    "create": "창작",
+    "delete": "삭제",
+    "edit": "수정",
+    "clear": "모두 제거",
+    "reset": "재설정",
     "validation": {
-      "unique": null
+      "unique": "특수"
     }
   },
   "err": {
     "flow": {
       "generic": {
-        "title": null,
-        "brief": null
+        "title": "무언가가 잘못되었습니다",
+        "brief": "예기치 못한 오류가 발생했습니다."
       },
       "report": {
-        "title": null,
-        "brief": null
+        "title": "문제 신고",
+        "brief": "이 화면의 스크린샷을 추가해 주세요."
       }
     },
     "msg": {
-      "actionCancel": null,
-      "invalidStructure": null,
-      "noSelect": null,
-      "usedName": null,
-      "noContent": null,
-      "noErrors": null,
-      "noResults": null,
-      "noAlbums": null,
-      "noArtists": null,
-      "noGenres": null,
-      "noPlaylists": null,
-      "noTracks": null,
-      "noHiddenTracks": null,
-      "noLyrics": null
+      "actionCancel": "행동 최소됨.",
+      "invalidStructure": "잘못된 구조.",
+      "noSelect": "선택된 항목이 없습니다.",
+      "usedName": "그 이름은 사용할 수 없습니다.",
+      "noContent": "찾을 수 없습니다.",
+      "noErrors": "문제 사항이 확인되지 않음.",
+      "noResults": "검색 결과 없음.",
+      "noAlbums": "확인된 앨범 없음.",
+      "noArtists": "확인된 아티스트 없음.",
+      "noGenres": "확인된 장르 없음.",
+      "noPlaylists": "확인된 플레이리스트 없음.",
+      "noTracks": "확인된 트랙 없음.",
+      "noHiddenTracks": "확인된 숨겨진 트랙 없음.",
+      "noLyrics": "확인된 가사 없음."
     }
   },
   "feat": {
     "appUpdate": {
-      "title": null,
-      "brief": null,
+      "title": "어플리케이션 업데이트",
+      "brief": "새로운 업데이트가 가능합니다!",
       "extra": {
-        "downloadAPK": null,
-        "updateGoogle": null,
-        "version": null,
-        "checkUpdates": null,
-        "rcNotification": null
+        "downloadAPK": "가장 최근 APK를 다운로드해 주세요",
+        "updateGoogle": "플레이 스토어를 통해 업데이트해 주세요",
+        "version": "버전",
+        "checkUpdates": "업데이트 확인",
+        "rcNotification": "사전 공개 알림"
       }
     },
     "appearance": {
-      "title": null
+      "title": "디자인"
     },
     "font": {
-      "title": null,
+      "title": "폰트",
       "extra": {
         "accent": null,
         "primary": null
@@ -220,9 +220,9 @@
         "mostPlayed": null,
         "top": null,
         "timeRange": null,
-        "allTime": null,
+        "allTime": "올 타임",
         "lastDays": null,
-        "listeningTime": null,
+        "listeningTime": "리스닝 시간",
         "totalListeningTime": null,
         "totalPlays": null,
         "uniqueTracks": null,
