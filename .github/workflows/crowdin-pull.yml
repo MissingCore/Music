@@ -1,19 +1,10 @@
-name: Pull or Sync Crowdin Translations
+name: Pull Crowdin Translations
 
 on:
-  workflow_dispatch:
-    inputs:
-      task:
-        description: If we want to pull or sync translations from Crowdin.
-        required: true
-        default: "pull"
-        type: choice
-        options:
-          - pull
-          - sync
+  workflow_dispatch: # Allow for manual trigger
 
 jobs:
-  pull-or-sync-crowdin:
+  pull-from-crowdin:
     runs-on: ubuntu-latest
 
     steps:
