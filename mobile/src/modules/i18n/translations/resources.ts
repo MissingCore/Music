@@ -14,6 +14,7 @@ import hi from "./hi.json";
 import id from "./id.json";
 import it from "./it.json";
 import ja from "./ja.json";
+import ko from "./ko.json";
 import pl from "./pl.json";
 import ptBR from "./pt-BR.json";
 import ru from "./ru.json";
@@ -35,6 +36,7 @@ export const resources = {
   id: { translation: id },
   it: { translation: it },
   ja: { translation: ja },
+  ko: { translation: ko },
   pl: { translation: pl },
   "pt-BR": { translation: ptBR },
   ru: { translation: ru },
