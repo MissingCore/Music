@@ -1,9 +1,7 @@
 name: Pull or Sync Crowdin Translations
 
 on:
-  push:
-    branches:
-      - ci/consolidate-crowdin-action
+  pull_request:
   workflow_dispatch:
 
 jobs:
