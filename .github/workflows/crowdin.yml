@@ -5,15 +5,6 @@ on:
     branches:
       - ci/consolidate-crowdin-action
   workflow_dispatch:
-    inputs:
-      task:
-        description: If we want to pull or sync translations from Crowdin.
-        required: true
-        default: "pull"
-        type: choice
-        options:
-          - pull
-          - sync
 
 jobs:
   pull-or-sync-crowdin:
