@@ -17,6 +17,7 @@ import { getArtistsWithArtwork } from "~/db/queries/artist";
 import { getPlaylistsWithArtwork } from "~/db/queries/playlist";
 
 import { escapeWildcard, escILike, iAsc } from "~/_next/shared/utils/drizzle";
+import { getFileURI } from "~/_next/shared/utils/file";
 import type { SearchResults, SearchScope } from "./types";
 
 export async function getSearchResults<TScope extends SearchScope>(
@@ -94,7 +95,7 @@ export async function getSearchResults<TScope extends SearchScope>(
           trackFolders.map(({ parentFolder }) => parentFolder),
         );
         const result = matchingFolders.filter(({ path }) =>
-          trackFolderPaths.has(`file:///${path}`),
+          trackFolderPaths.has(getFileURI(path)),
         );
 
         if (result.length > 0) results.folder = result;

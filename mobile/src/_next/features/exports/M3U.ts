@@ -11,7 +11,7 @@ import { tracks } from "~/db/schema";
 
 import { pickDirectory, pickFile } from "~/lib/file-system";
 import { LocalMediaAdapter } from "~/_next/data/local-media";
-import { getFileParts, joinPaths } from "~/_next/shared/utils/file";
+import { getFileParts, getFileURI, joinPaths } from "~/_next/shared/utils/file";
 
 //#region Import
 export async function readM3UPlaylist() {
@@ -39,17 +39,14 @@ export async function readM3UPlaylist() {
 
   // Determine "strategy" (absolute or relative paths).
   let strategy: "absolute" | "relative" | "unmodified" | undefined;
-  let slashStart = false;
   for (const path of trackPaths) {
     if (path.startsWith("file:///")) {
       strategy = "unmodified";
       break;
     }
 
-    slashStart = path.at(0) === "/";
-    const testUri = `file://${slashStart ? "" : "/"}${path}`;
     const isAbsoluteURI = await db.query.tracks.findFirst({
-      where: (fields, { eq }) => eq(fields.uri, testUri),
+      where: (fields, { eq }) => eq(fields.uri, getFileURI(path)),
     });
     if (isAbsoluteURI) {
       strategy = "absolute";
@@ -76,7 +73,7 @@ export async function readM3UPlaylist() {
   const trackUris = Array.from(
     new Set(
       strategy === "absolute"
-        ? trackPaths.map((path) => `file://${slashStart ? "" : "/"}${path}`)
+        ? trackPaths.map((path) => getFileURI(path))
         : strategy === "relative"
           ? trackPaths.map((path) => joinPaths(directory, path))
           : trackPaths,

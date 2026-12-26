@@ -44,6 +44,11 @@ export function getFileParts(uri: string): FileParts {
   return { scheme, authority, path, directory, basename, filename };
 }
 
+/** Convert a path without an authority into a `file://` URI. */
+export function getFileURI(path: string): string {
+  return `file://${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 /** Easily join path components together to create a file. */
 export function joinPaths(dirPath: string, relativeFilePath: string) {
   // Ensure `dirPath` starts with `file:///` and ends with a trailing slash.

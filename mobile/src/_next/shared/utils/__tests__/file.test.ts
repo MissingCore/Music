@@ -1,7 +1,7 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { getFileParts, joinPaths } from "../file";
+import { getFileParts, getFileURI, joinPaths } from "../file";
 
 describe("getFileParts", () => {
   const scheme = "file";
@@ -92,6 +92,21 @@ describe("getFileParts", () => {
       path,
       ...expected,
     });
+  });
+});
+
+describe("getFileURI", () => {
+  test.each([
+    {
+      path: "/storage/emulated/0/Music",
+      uri: "file:///storage/emulated/0/Music",
+    },
+    {
+      path: "storage/emulated/0/Music",
+      uri: "file:///storage/emulated/0/Music",
+    },
+  ])("converts $path to a file URI", ({ path, uri }) => {
+    expect(getFileURI(path)).toBe(uri);
   });
 });
 
