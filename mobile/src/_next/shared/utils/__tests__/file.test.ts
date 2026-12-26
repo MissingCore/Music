@@ -4,78 +4,94 @@
 import { getFileParts, joinPaths } from "../file";
 
 describe("getFileParts", () => {
-  const scheme = "file://";
+  const scheme = "file";
+  const schemePrefix = `${scheme}://`;
   const directory = "/storage/emulated/0";
   const filename = "README";
   const basename = `${filename}.md`;
+  const path = `${directory}/${basename}`;
+  const commonParts = { path, directory, basename, filename };
 
-  test("splits a file URI into scheme, directory, basename, and filename", () => {
-    const result = getFileParts(scheme + directory + "/" + basename);
-    expect(result.scheme).toBe(scheme);
-    expect(result.directory).toBe(directory);
-    expect(result.basename).toBe(basename);
-    expect(result.filename).toBe(filename);
+  test.each([
+    {
+      description: "file URI",
+      uri: `${schemePrefix}${path}`,
+      expected: { scheme, authority: "", ...commonParts },
+    },
+    {
+      description: "file URI with authority",
+      uri: `${schemePrefix}localhost${path}`,
+      expected: { scheme, authority: "localhost", ...commonParts },
+    },
+    {
+      description: "content URI",
+      uri: `content://media${path}`,
+      expected: { scheme: "content", authority: "media", ...commonParts },
+    },
+  ])("splits $description", ({ uri, expected }) => {
+    expect(getFileParts(uri)).toEqual(expected);
   });
 
-  test("returns undefined scheme for a schemeless URI", () => {
-    const result = getFileParts(directory + "/" + basename);
-    expect(result.scheme).toBe(undefined);
-    expect(result.directory).toBe(directory);
-    expect(result.basename).toBe(basename);
+  test.each([
+    { input: path, directory, basename, filename },
+    { input: `/${basename}`, directory: "/", basename, filename },
+    {
+      input: "song.mp3",
+      directory: "",
+      basename: "song.mp3",
+      filename: "song",
+    },
+    {
+      input: "Music/song.mp3",
+      directory: "Music",
+      basename: "song.mp3",
+      filename: "song",
+    },
+    {
+      input: "../song.mp3",
+      directory: "..",
+      basename: "song.mp3",
+      filename: "song",
+    },
+  ])("splits path $input", ({ input, directory, basename, filename }) => {
+    expect(getFileParts(input)).toMatchObject({
+      scheme: undefined,
+      authority: undefined,
+      path: input,
+      directory,
+      basename,
+      filename,
+    });
   });
 
-  test("preserves the basename when there is no file extension", () => {
-    const result = getFileParts(scheme + directory + "/" + filename);
-    expect(result.basename).toBe(filename);
-    expect(result.filename).toBe(filename);
+  test.each([
+    { basename: "README", filename: "README" },
+    { basename: ".gitignore", filename: ".gitignore" },
+    { basename: "archive.tar.gz", filename: "archive.tar" },
+  ])("extracts filename from $basename", ({ basename, filename }) => {
+    expect(
+      getFileParts(`${schemePrefix}${directory}/${basename}`),
+    ).toMatchObject({ basename, filename });
   });
 
-  test("preserves a dotfile basename", () => {
-    const newFilename = ".gitignore";
-    const result = getFileParts(scheme + directory + "/" + newFilename);
-    expect(result.basename).toBe(newFilename);
-    expect(result.filename).toBe(newFilename);
-  });
-
-  test("splits on final dot for multi-dot filename", () => {
-    const newFilename = "archive.tar";
-    const newBasename = `${newFilename}.gz`;
-    const result = getFileParts(scheme + directory + "/" + newBasename);
-    expect(result.basename).toBe(newBasename);
-    expect(result.filename).toBe(newFilename);
-  });
-
-  test("handles spaces in URI", () => {
-    const newDirectory = directory + "/More Media";
-    const newFilename = "Some File";
-    const newBasename = `${newFilename}.md`;
-    const result = getFileParts(scheme + newDirectory + "/" + newBasename);
-    expect(result.directory).toBe(newDirectory);
-    expect(result.basename).toBe(newBasename);
-    expect(result.filename).toBe(newFilename);
-  });
-
-  test("handles content:// scheme", () => {
-    const newScheme = "content://";
-    expect(getFileParts(newScheme + directory + "/" + basename).scheme).toBe(
-      newScheme,
-    );
-  });
-
-  test("handles root-level files", () => {
-    const result = getFileParts(scheme + "/" + basename);
-    expect(result.directory).toBe("/");
-    expect(result.basename).toBe(basename);
-    expect(result.filename).toBe(filename);
-  });
-
-  test("preserves %, #, and spaces in raw file strings", () => {
-    const rawDirectory = "/storage/emulated/0/100% Hits/AC#DC";
-    const rawBasename = "My Song #1%.mp3";
-    const result = getFileParts(scheme + rawDirectory + "/" + rawBasename);
-    expect(result.directory).toBe(rawDirectory);
-    expect(result.basename).toBe(rawBasename);
-    expect(result.filename).toBe("My Song #1%");
+  test.each([
+    {
+      path: `${directory}/More Media/Some File.md`,
+      directory: `${directory}/More Media`,
+      basename: "Some File.md",
+      filename: "Some File",
+    },
+    {
+      path: `${directory}/100% Hits/AC#DC/My Song #1%.mp3`,
+      directory: `${directory}/100% Hits/AC#DC`,
+      basename: "My Song #1%.mp3",
+      filename: "My Song #1%",
+    },
+  ])("preserves raw characters in $basename", ({ path, ...expected }) => {
+    expect(getFileParts(`${schemePrefix}${path}`)).toMatchObject({
+      path,
+      ...expected,
+    });
   });
 });
 

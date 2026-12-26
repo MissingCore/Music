@@ -1,33 +1,47 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-/** Split up URI to its parts. */
-export function getFileParts(uri: string) {
-  let scheme: string | undefined;
-  let schemelessURI = uri;
+export type FileParts = {
+  scheme: string | undefined;
+  authority: string | undefined;
+  path: string;
+  directory: string;
+  basename: string;
+  filename: string;
+};
 
-  try {
-    const { protocol } = new URL(uri);
-    if (protocol) {
-      scheme = `${protocol}//`;
-      schemelessURI = uri.replace(scheme, "");
-    }
-  } catch {
-    // A thrown error means the uri probably doesn't have a "scheme".
+/** Split a `file://` or `content://` URI into its parts. */
+export function getFileParts(uri: string): FileParts {
+  //? `scheme` is everything before the `://`.
+  const schemeMatch = uri.match(/^([a-z][a-z\d+.-]*):\/\//i);
+  const scheme = schemeMatch?.[1];
+
+  //? `authority` everything before the first `/` (can be empty - for
+  //? example, `file://` uris).
+  let authority: string | undefined;
+  let path = uri;
+  if (schemeMatch) {
+    const uriWithoutScheme = uri.slice(schemeMatch[0].length);
+    const pathStart = uriWithoutScheme.indexOf("/");
+    authority =
+      pathStart === -1
+        ? uriWithoutScheme
+        : uriWithoutScheme.slice(0, pathStart);
+    path = pathStart === -1 ? "" : uriWithoutScheme.slice(pathStart);
   }
 
-  const basenameStart = schemelessURI.lastIndexOf("/");
-  let directory = schemelessURI.slice(0, basenameStart);
-  //? Handles situation where file is in root directory.
-  if (directory === "") directory = "/";
-  const basename = schemelessURI.slice(basenameStart + 1);
+  //? `basename` is everything after the last `/`.
+  const basenameStart = path.lastIndexOf("/");
+  let directory = path.slice(0, basenameStart) || "/";
+  if (basenameStart === -1) directory = "";
+  const basename = path.slice(basenameStart + 1);
 
   const fileExtStart = basename.lastIndexOf(".");
   //? `<=0` allows us to handle dotfiles.
   const filename =
     fileExtStart <= 0 ? basename : basename.slice(0, fileExtStart);
 
-  return { scheme, directory, basename, filename };
+  return { scheme, authority, path, directory, basename, filename };
 }
 
 /** Easily join path components together to create a file. */
