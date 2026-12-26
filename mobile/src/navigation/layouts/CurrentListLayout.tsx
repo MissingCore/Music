@@ -349,6 +349,7 @@ function DeferredArtwork(props: ListArtworkProps) {
         type={props.listSource.type}
         source={props.imageSource}
         size={props.size}
+        className="rounded-lg!"
       />
     </Animated.View>
   );
