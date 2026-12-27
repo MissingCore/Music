@@ -4,6 +4,7 @@ minimumReleaseAge: 1440
 nodeLinker: "hoisted"
 
 allowBuilds:
+  "@missingcore/react-native-metadata-retriever@https://codeload.github.com/MissingCore/react-native-metadata-retriever/tar.gz/b595d566abe8c6e50075366085418955f0452f0d": true
   "@sentry/cli": true
   esbuild: false
   msgpackr-extract: false
@@ -14,6 +15,3 @@ patchedDependencies:
   "@lodev09/react-native-true-sheet": "patches/@lodev09__react-native-true-sheet.patch"
   react-native-android-widget: patches/react-native-android-widget.patch
   react-native-material-palette: patches/react-native-material-palette.patch
-
-minimumReleaseAgeExclude:
-  - "@missingcore/react-native-metadata-retriever@4.1.0"
