@@ -7,10 +7,13 @@ allowBuilds:
   "@sentry/cli": true
   esbuild: false
   msgpackr-extract: false
-  react-native-audio-browser@https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/c52d6a7e08b8bea5ec44433b65988115822ae1ba: true
+  react-native-audio-browser@https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/ac83853dcc837d02cf951fd6771fa6730f10c0d9: true
   unrs-resolver: false
 
 patchedDependencies:
   "@lodev09/react-native-true-sheet": "patches/@lodev09__react-native-true-sheet.patch"
   react-native-android-widget: patches/react-native-android-widget.patch
   react-native-material-palette: patches/react-native-material-palette.patch
+
+minimumReleaseAgeExclude:
+  - "@missingcore/react-native-metadata-retriever@4.1.0"
