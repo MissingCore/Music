@@ -110,9 +110,9 @@ async function getMediaCategoryRoute(
           artwork:
             getImageUri(Array.isArray(artwork) ? artwork[0] : artwork) ||
             PlaceholderImageFile,
-          style: { display: "grid" },
         };
       }),
+    style: { display: "grid" },
   };
 }
 
