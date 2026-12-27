@@ -8,7 +8,7 @@ allowBuilds:
   "@sentry/cli": true
   esbuild: false
   msgpackr-extract: false
-  react-native-audio-browser@https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/4e7b3e1f55d39446432d02b92bb5cab7e2990080: true
+  react-native-audio-browser@https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/e6e0551c3c249f8e884b216590376d80bbb79d1a: true
   unrs-resolver: false
 
 patchedDependencies:

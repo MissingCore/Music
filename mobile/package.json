@@ -57,7 +57,7 @@
     "react-i18next": "18.0.3",
     "react-native": "0.88.2",
     "react-native-android-widget": "0.26.1",
-    "react-native-audio-browser": "github:MissingCore/react-native-audio-browser#4e7b3e1f55d39446432d02b92bb5cab7e2990080",
+    "react-native-audio-browser": "github:MissingCore/react-native-audio-browser#e6e0551c3c249f8e884b216590376d80bbb79d1a",
     "react-native-bootsplash": "7.4.1",
     "react-native-gesture-handler": "3.3.0",
     "react-native-keyboard-controller": "1.25.0",
