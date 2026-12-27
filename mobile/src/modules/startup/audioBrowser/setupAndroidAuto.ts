@@ -26,9 +26,9 @@ import type { MediaType, PlayFromSource } from "~/stores/Playback/types";
 /** Structure to represent Android Auto. */
 export const browserConfiguration: BrowserConfiguration = {
   tabs: [
-    { title: "Albums", url: "/album" },
-    { title: "Playlists", url: "/playlist" },
-    { title: "Tracks", url: "/track" },
+    { title: "Albums", path: "/album" },
+    { title: "Playlists", path: "/playlist" },
+    { title: "Tracks", path: "/track" },
   ],
 
   routes: {
@@ -47,7 +47,7 @@ export const browserConfiguration: BrowserConfiguration = {
   //* Triggered when we select a track in Android Auto.
   handleTrackLoad: async ({ track }) => {
     const trackUri = track.src ? decodeURIComponent(track.src) : undefined;
-    const androidAutoURL = track.url; // ie: `/album/srzxiew5ihjsxe6u706siqfq?__trackId=......`
+    const androidAutoURL = track.path; // ie: `/album/srzxiew5ihjsxe6u706siqfq?__trackId=......`
 
     //? Fallback to playing the track in the Playback store if we don't
     //? have context on the selected track & list.
@@ -96,13 +96,13 @@ async function getMediaCategoryRoute(
 ): Promise<ResolvedTrack> {
   const data = await loader();
   return {
-    url: `/${category}`,
+    path: `/${category}`,
     title: `${capitalize(category)}s`,
     children: data
       .filter(({ trackCount }) => trackCount > 0)
       .map(({ artwork, ...item }) => {
         return {
-          url: `/${category}/${encodeURIComponent(item.id ?? item.name)}`,
+          path: `/${category}/${encodeURIComponent(item.id ?? item.name)}`,
           title: item.name,
           description:
             item.artistName ||
@@ -110,7 +110,7 @@ async function getMediaCategoryRoute(
           artwork:
             getImageUri(Array.isArray(artwork) ? artwork[0] : artwork) ||
             PlaceholderImageFile,
-          style: "grid",
+          style: { display: "grid" },
         };
       }),
   };
@@ -131,7 +131,7 @@ function getMediaCategoryEntryRoute(
     const hasDiscLabel = (data.tracks.at(-1)?.disc ?? -1) > 1;
 
     return {
-      url: category === "track" ? "/track" : `/${category}/${id}`,
+      path: category === "track" ? "/track" : `/${category}/${id}`,
       title: data.name,
       children: data.tracks.map((track) => ({
         src: getSafeUri(track.uri),

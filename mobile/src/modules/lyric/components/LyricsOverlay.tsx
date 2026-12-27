@@ -295,7 +295,7 @@ function SynchronizedLyrics({
   parsedLines: SynchronizedLine[];
 }) {
   // Use `usePolledProgress` as `Event.PlaybackProgressUpdated` fires once a second.
-  const { position } = usePolledProgress(50, false);
+  const { position } = usePolledProgress(50);
   const listRef = useFlatListRef();
 
   const currLineIndex = useLyricLineIndex(parsedLines, position);
