@@ -21,6 +21,7 @@ async function setupAudioBrowser() {
     android: {
       allowedArtworkParentPaths: [ImageDirectory, PlaceholderDirectory],
       downsamplingProcessor: true,
+      singleTrackQueue: true,
     },
   });
   AudioBrowser.updateOptions(getAudioBrowserOptions());
