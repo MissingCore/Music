@@ -116,8 +116,8 @@ importers:
         specifier: 0.26.1
         version: 0.26.1(patch_hash=1b539a54e370b751c42017802557a37b9c726edc3e0333b31f7350b48d2af4b6)(expo@58.1.2)(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0)
       react-native-audio-browser:
-        specifier: github:MissingCore/react-native-audio-browser#86179a4508bb1573e625f0b6442afe4bb9109415
-        version: https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/86179a4508bb1573e625f0b6442afe4bb9109415(react-native-nitro-modules@0.37.2(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0)
+        specifier: github:MissingCore/react-native-audio-browser#d884b920ebc7c8afe510927e45880a1c547e5f3c
+        version: https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/d884b920ebc7c8afe510927e45880a1c547e5f3c(react-native-nitro-modules@0.37.2(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0)
       react-native-bootsplash:
         specifier: 7.4.1
         version: 7.4.1(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
@@ -4829,8 +4829,8 @@ packages:
       expo:
         optional: true
 
-  react-native-audio-browser@https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/86179a4508bb1573e625f0b6442afe4bb9109415:
-    resolution: {gitHosted: true, integrity: sha512-QSV0aU2bF1Ii4tla/xGqhrBA7VZ8O1u8tfY4e2i+mw7FvRFYj0w0J2XJlI4omF8xgJZS42hZBe+K526QLlE6Hw==, tarball: https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/86179a4508bb1573e625f0b6442afe4bb9109415}
+  react-native-audio-browser@https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/d884b920ebc7c8afe510927e45880a1c547e5f3c:
+    resolution: {gitHosted: true, integrity: sha512-+V2siJzmRENizdWbnR0z65s4Vkey4hZbt4dFzkY14M+OTs7b12YPnjysEjhdJnQKSfGgc4BtKXyujZlzJuh/xw==, tarball: https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/d884b920ebc7c8afe510927e45880a1c547e5f3c}
     version: 1.1.0
     peerDependencies:
       react: '>=18.2.0'
@@ -10520,7 +10520,7 @@ snapshots:
     optionalDependencies:
       expo: 58.1.2(@babel/core@7.29.7)(@expo/dom-webview@58.0.2)(react-native-worklets@0.14.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
 
-  react-native-audio-browser@https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/86179a4508bb1573e625f0b6442afe4bb9109415(react-native-nitro-modules@0.37.2(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0):
+  react-native-audio-browser@https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/d884b920ebc7c8afe510927e45880a1c547e5f3c(react-native-nitro-modules@0.37.2(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0):
     dependencies:
       react: 19.3.0
       react-native: 0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0)
