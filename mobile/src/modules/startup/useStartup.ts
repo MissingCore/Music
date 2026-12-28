@@ -167,7 +167,7 @@ async function startupFlow() {
   if (repeat === "repeat-one") AudioBrowser.setRepeatMode("track");
   if (restoreVolume) AudioBrowser.setVolume(volume);
   else playbackStore.setState({ volume: 1 }); //? Ensure it's reset after turning setting off.
-  AudioBrowser.setReplayGainStatus(isReplayGainEnabled);
+  AudioBrowser.setReplayGainEnabled(isReplayGainEnabled);
 
   // Ensure equalizer settings are loaded.
   const { enabled, preset } = equalizerStore.getState();
