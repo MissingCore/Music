@@ -176,6 +176,11 @@ export function registerEvents() {
         gaplessPlaybackContext.nextSnapshot = undefined;
       }
 
+      // Always attempt to play the next track as sometimes, we get a misleading
+      // error message from AudioBrowser when we fail to play a local track, for
+      // example: `code = "not-connected-to-internet"`.
+      await Queue.removeIds([erroredTrackObj.id]);
+
       // Delete the track that caused the error from certain scenarios.
       //  - We've encountered no code when AudioBrowser naturally plays
       //  the next track that throws an error because it doesn't exist.
@@ -191,8 +196,6 @@ export function registerEvents() {
             errorInfo: { errorName: e.code, errorMessage },
           },
         ]);
-        // Attempt to play the next track.
-        await Queue.removeIds([erroredTrackObj.id]);
         await AppCleanUp.media();
         clearAllQueries();
 
@@ -203,9 +206,11 @@ export function registerEvents() {
         }
       }
 
-      toast.error(
-        `Something went wrong when playing: ${erroredTrack.title}.\n[${e.code}] ${e.message}`,
-      );
+      //? Don't toast error on misleading error (ie: we get the "not-connected-to-internet"
+      //? error when the track no longer exists while we have no internet connection).
+      const toastMsg = `Something went wrong when playing: ${erroredTrack.title}.\n[${e.code}] ${e.message}`;
+      if (e.code !== "not-connected-to-internet") toast.error(toastMsg);
+      console.warn(toastMsg);
     } else {
       // If we get this event when there's no active track, just reset.
       await playbackStore.getState().reset();
