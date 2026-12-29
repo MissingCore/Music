@@ -116,13 +116,14 @@ async function getMediaCategoryRoute(
   };
 }
 
+type PreFormattedBrowserTrack = CommonTrack & { disc?: number | null };
+
 /** Generate route for list in a given category. */
 function getMediaCategoryEntryRoute(
   category: MediaType,
-  loader: (id: string) => Promise<{
-    name: string;
-    tracks: Array<CommonTrack & { disc?: number | null }>;
-  }>,
+  loader: (
+    id: string,
+  ) => Promise<{ name: string; tracks: PreFormattedBrowserTrack[] }>,
 ): BrowserSource {
   return async ({ routeParams }): Promise<ResolvedTrack> => {
     const id = routeParams!.id!; // Undefined for `/track`, but we return a fixed route.
@@ -130,20 +131,45 @@ function getMediaCategoryEntryRoute(
     // Only available for tracks in "Album" entry.
     const hasDiscLabel = (data.tracks.at(-1)?.disc ?? -1) > 1;
 
+    const formatTrack = (track: PreFormattedBrowserTrack) => {
+      const artistsStr = getArtistsString(track.artists);
+      return {
+        src: getSafeUri(track.uri),
+        title: track.name,
+        description: artistsStr,
+        artist: artistsStr,
+        artwork: getImageUri(track.artwork) || PlaceholderImageFile,
+        duration: track.duration,
+      };
+    };
+
+    const unLabeledTracks: PreFormattedBrowserTrack[] = !hasDiscLabel
+      ? data.tracks
+      : [];
+    const groupedTracks: Record<number, PreFormattedBrowserTrack[]> = {};
+    if (hasDiscLabel) {
+      for (const track of data.tracks) {
+        if (typeof track.disc !== "number") unLabeledTracks.push(track);
+        else {
+          if (!Array.isArray(groupedTracks[track.disc]))
+            groupedTracks[track.disc] = [];
+          groupedTracks[track.disc]!.push(track);
+        }
+      }
+    }
+
+    const sections = Object.entries(groupedTracks).map(
+      ([discNumber, discTracks]) => ({
+        title: `Disc ${discNumber}`,
+        children: discTracks.map(formatTrack),
+      }),
+    );
+
     return {
       path: category === "track" ? "/track" : `/${category}/${id}`,
       title: data.name,
-      children: data.tracks.map((track) => ({
-        src: getSafeUri(track.uri),
-        title: track.name,
-        artist: getArtistsString(track.artists),
-        artwork: getImageUri(track.artwork) || PlaceholderImageFile,
-        duration: track.duration,
-        groupTitle:
-          hasDiscLabel && typeof track.disc === "number"
-            ? `Disc ${track.disc}`
-            : undefined,
-      })),
+      sections: sections.length > 0 ? sections : undefined,
+      children: unLabeledTracks.map(formatTrack),
     };
   };
 }
