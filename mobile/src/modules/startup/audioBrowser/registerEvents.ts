@@ -143,7 +143,7 @@ export function registerEvents() {
     };
 
     //* Playback Session Tracking (Play Count + Time)
-    await TrackListeningSession.start(playbackStore.getState().activeTrack?.id);
+    if (e.track.id) await TrackListeningSession.start(e.track.id);
 
     await revalidateWidgets();
   });

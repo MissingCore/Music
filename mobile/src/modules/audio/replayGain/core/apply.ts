@@ -27,6 +27,7 @@ export async function applyReplayGainToTrack(track: Track, apply = true) {
     : preAmpWOTags;
 
   return {
+    id: track.id,
     src: getSafeUri(track.uri),
     artwork: getImageUri(track.artwork) || PlaceholderImageFile,
     title: track.name,
