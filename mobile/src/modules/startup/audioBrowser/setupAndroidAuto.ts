@@ -27,8 +27,8 @@ import type { MediaType, PlayFromSource } from "~/stores/Playback/types";
 /** Structure to represent Android Auto. */
 export const browserConfiguration: BrowserConfiguration = {
   tabs: [
-    { title: "Albums", path: "/album" },
-    { title: "Playlists", path: "/playlist" },
+    { title: "Albums", path: "/album", style: { display: "grid" } },
+    { title: "Playlists", path: "/playlist", style: { display: "grid" } },
     { title: "Tracks", path: "/track" },
   ],
 
@@ -105,7 +105,7 @@ async function getMediaCategoryRoute(
         return {
           path: `/${category}/${encodeURIComponent(item.id ?? item.name)}`,
           title: item.name,
-          description:
+          subtitle:
             item.artistName ||
             i18next.t("plural.track", { count: item.trackCount }),
           artwork:
@@ -113,7 +113,6 @@ async function getMediaCategoryRoute(
             PlaceholderImageFile,
         };
       }),
-    style: { display: "grid" },
   };
 }
 
@@ -137,7 +136,7 @@ function getMediaCategoryEntryRoute(
       return {
         src: getSafeUri(track.uri),
         title: track.name,
-        description: artistsStr,
+        subtitle: artistsStr,
         artist: artistsStr,
         artwork: getImageUri(track.artwork) || PlaceholderImageFile,
         duration: track.duration,
