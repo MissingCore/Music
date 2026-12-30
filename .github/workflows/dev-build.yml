@@ -27,7 +27,7 @@ jobs:
 
       - name: Set app name to "Music (Dev)"
         run: |
-          sed -i 's|<string name="app_name" translatable="false">Music</string>|<string name="app_name" translatable="false">Music (Dev)</string>|' android/app/src/main/res/values/strings.xml
+          sed -i 's|<string name="app_name">Music</string>|<string name="app_name">Music (Dev)</string>|' android/app/src/main/res/values/strings.xml
 
       - name: Clean generated builds
         run: rm -rf android/app/build/generated/
