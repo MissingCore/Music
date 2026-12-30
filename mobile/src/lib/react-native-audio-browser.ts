@@ -31,7 +31,7 @@ export function getAudioBrowserOptions(
       appKilledPlaybackBehavior: continuePlaybackOnDismiss
         ? "continue-playback"
         : "stop-playback-and-remove-notification",
-      notificationButtons: {
+      remoteButtonLayout: {
         back: "skip-to-previous",
         forward: "skip-to-next",
         //? Disables "Jump Backward/Forward" buttons from showing up.

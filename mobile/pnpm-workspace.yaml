@@ -4,10 +4,11 @@ minimumReleaseAge: 1440
 nodeLinker: "hoisted"
 
 allowBuilds:
+  "@missingcore/react-native-metadata-retriever@https://codeload.github.com/MissingCore/react-native-metadata-retriever/tar.gz/b595d566abe8c6e50075366085418955f0452f0d": true
   "@sentry/cli": true
   esbuild: false
   msgpackr-extract: false
-  react-native-audio-browser@https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/ac538c60782b44151f21e7dc1195a0d449ae8666: true
+  react-native-audio-browser@https://codeload.github.com/MissingCore/react-native-audio-browser/tar.gz/7791a2f0dc27530c55a31cb3379f9dab0bfe80f6: true
   unrs-resolver: false
 
 patchedDependencies:

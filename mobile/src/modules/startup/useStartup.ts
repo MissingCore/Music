@@ -134,7 +134,7 @@ async function startupFlow() {
   //* if it's reusing a prior session.
   //*  - This should be enough as you shouldn't be changing anything
   //*  in the current Android Auto session as should be driving.
-  AudioBrowser.revalidateBrowser();
+  AudioBrowser.invalidateAllContent();
 
   //* Ensure widget has up-to-date data as the Playback store isn't immediately hydrated.
   await revalidateWidgets({ openApp: !playbackStore.getState().isPlaying });
@@ -167,7 +167,7 @@ async function startupFlow() {
   if (repeat === "repeat-one") AudioBrowser.setRepeatMode("track");
   if (restoreVolume) AudioBrowser.setVolume(volume);
   else playbackStore.setState({ volume: 1 }); //? Ensure it's reset after turning setting off.
-  AudioBrowser.setReplayGainStatus(isReplayGainEnabled);
+  AudioBrowser.setReplayGainEnabled(isReplayGainEnabled);
 
   // Ensure equalizer settings are loaded.
   const { enabled, preset } = equalizerStore.getState();
