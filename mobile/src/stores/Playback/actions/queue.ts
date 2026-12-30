@@ -107,6 +107,9 @@ export async function removeIds(ids: string[]) {
     return !isRemoved;
   });
 
+  // Set `newQueuePosition = 0` if it's beyond the available index.
+  if (newQueuePosition > updatedQueue.length - 1) newQueuePosition = 0;
+
   // If no tracks were removed.
   if (queue.length === updatedQueue.length) return;
   // If all tracks were removed.
@@ -116,8 +119,6 @@ export async function removeIds(ids: string[]) {
   // If the active track was removed.
   if (activeTrackRemoved) {
     const newActiveTrackKey = updatedQueue[newQueuePosition];
-    // FIXME: To simplify things, if the next track doesn't exist, but
-    // maybe exists before the current position, we reset.
     if (newActiveTrackKey === undefined) return reset();
     newActiveTrack = await getTrack(newActiveTrackKey);
     // If no track was found, then `reset()` was called.
