@@ -5,6 +5,7 @@ import type {
   BrowserConfiguration,
   BrowserSource,
   ResolvedTrack,
+  Section,
 } from "react-native-audio-browser";
 
 import { db } from "~/db";
@@ -158,18 +159,22 @@ function getMediaCategoryEntryRoute(
       }
     }
 
-    const sections = Object.entries(groupedTracks).map(
+    const formattedUnLabeledTracks = unLabeledTracks.map(formatTrack);
+
+    const sections: Section[] = Object.entries(groupedTracks).map(
       ([discNumber, discTracks]) => ({
         title: `Disc ${discNumber}`,
         children: discTracks.map(formatTrack),
       }),
     );
+    if (sections.length > 0 && unLabeledTracks.length > 0)
+      sections.unshift({ children: formattedUnLabeledTracks });
 
     return {
       path: category === "track" ? "/track" : `/${category}/${id}`,
       title: data.name,
       sections: sections.length > 0 ? sections : undefined,
-      children: unLabeledTracks.map(formatTrack),
+      children: sections.length === 0 ? formattedUnLabeledTracks : undefined,
     };
   };
 }
