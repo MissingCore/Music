@@ -23,8 +23,6 @@ async function setupAudioBrowser() {
       downsamplingProcessor: true,
       singleTrackQueue: true,
     },
-    backwardJumpInterval: 5,
-    forwardJumpInterval: 5,
   });
   AudioBrowser.updateOptions(getAudioBrowserOptions());
 
