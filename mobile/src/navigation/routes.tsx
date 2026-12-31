@@ -18,6 +18,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { PortalHost } from "@rn-primitives/portal";
 import { useCallback, useMemo, useRef } from "react";
 
+import { ENABLE_DEBUG_VIEW } from "~/modules/debug/config";
 import Debug from "~/modules/debug/screen";
 import Home from "./screens/HomeView";
 import Album from "./screens/albums/CurrentView";
@@ -81,7 +82,7 @@ const RootScreenComponents = {
   artist: Artists,
   folder: Folders,
   genre: Genres,
-  home: Debug,
+  home: ENABLE_DEBUG_VIEW ? Debug : Home,
   playlist: Playlists,
   track: Tracks,
 } as const;
