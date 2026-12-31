@@ -64,6 +64,8 @@ export function registerEvents() {
     await PlaybackControls.seekTo(position);
   });
 
+  AudioBrowser.onMediaCallbackEvent.addListener(console.warn);
+
   // Handle unexpected pauses (ie: disconnecting headphones).
   AudioBrowser.onPlaybackChanged.addListener(async (e) => {
     if (e.state === "paused" || e.state === "stopped") {
