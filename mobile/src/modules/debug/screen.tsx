@@ -35,7 +35,7 @@ export default function Debug() {
   }, []);
 
   return (
-    <WrappedSafeAreaView className="grow pb-40">
+    <WrappedSafeAreaView className="grow">
       <View className="flex-row gap-2 p-4">
         <Button onPress={clearLogs} className="flex-1 bg-error">
           <StyledText className="text-onError">Clear</StyledText>
@@ -51,7 +51,7 @@ export default function Debug() {
         renderItem={({ item }) => (
           <StyledText className="text-xs">{JSON.stringify(item)}</StyledText>
         )}
-        contentContainerClassName="gap-1.5 p-4"
+        contentContainerClassName="gap-1.5 p-4 pb-64"
       />
     </WrappedSafeAreaView>
   );
