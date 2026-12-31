@@ -19,6 +19,8 @@ import { router } from "~/navigation/utils/router";
 import { clearAllQueries } from "~/lib/react-query";
 import { bgWait } from "~/utils/promise";
 import { applyReplayGainToTrack } from "~/modules/audio/replayGain/core/apply";
+import { ENABLE_DEBUG_VIEW } from "~/modules/debug/config";
+import { debugStore } from "~/modules/debug/store";
 import { revalidateWidgets } from "~/modules/widget/utils";
 
 //#region "Smooth Playback Transition" Constants
@@ -63,6 +65,14 @@ export function registerEvents() {
   AudioBrowser.handleRemoteSeek(async ({ position }) => {
     await PlaybackControls.seekTo(position);
   });
+
+  if (ENABLE_DEBUG_VIEW) {
+    AudioBrowser.onMediaCallbackEvent.addListener((event) => {
+      debugStore.setState((prev) => ({
+        mediaCallbackEvents: [...prev.mediaCallbackEvents, event],
+      }));
+    });
+  }
 
   // Handle unexpected pauses (ie: disconnecting headphones).
   AudioBrowser.onPlaybackChanged.addListener(async (e) => {
