@@ -19,6 +19,7 @@ import { router } from "~/navigation/utils/router";
 import { clearAllQueries } from "~/lib/react-query";
 import { bgWait } from "~/utils/promise";
 import { applyReplayGainToTrack } from "~/modules/audio/replayGain/core/apply";
+import { debugStore } from "~/modules/debug/store";
 import { revalidateWidgets } from "~/modules/widget/utils";
 
 //#region "Smooth Playback Transition" Constants
@@ -64,7 +65,11 @@ export function registerEvents() {
     await PlaybackControls.seekTo(position);
   });
 
-  AudioBrowser.onMediaCallbackEvent.addListener(console.warn);
+  AudioBrowser.onMediaCallbackEvent.addListener((event) => {
+    debugStore.setState((prev) => ({
+      mediaCallbackEvents: [...prev.mediaCallbackEvents, event],
+    }));
+  });
 
   // Handle unexpected pauses (ie: disconnecting headphones).
   AudioBrowser.onPlaybackChanged.addListener(async (e) => {
