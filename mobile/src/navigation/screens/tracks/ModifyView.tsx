@@ -125,10 +125,13 @@ export default function ModifyTrack({
               "genre",
             ]);
 
-            let derivedAlbumArtist = trackMetadata.albumArtist;
-            if (trackMetadata.albumTitle && !derivedAlbumArtist) {
-              derivedAlbumArtist = albumArtistFallback
-                ? trackMetadata.artist
+            const trimmedArtistName = trackMetadata.artist?.trim() || null;
+
+            const trimmedAlbumTitle = trackMetadata.albumTitle?.trim() || null;
+            let trimmedAlbumArtist = trackMetadata.albumArtist?.trim() || null;
+            if (trimmedAlbumTitle && !trimmedAlbumArtist) {
+              trimmedAlbumArtist = albumArtistFallback
+                ? trimmedArtistName
                 : ALBUM_ARTIST_FALLBACK;
             }
 
@@ -137,12 +140,12 @@ export default function ModifyTrack({
               name:
                 trackMetadata.title ??
                 removeFileExtension(trackQuery.data.uri.split("/").at(-1)!),
-              artists: trackMetadata.artist
-                ? splitOn(trackMetadata.artist, delimiters)
+              artists: trimmedArtistName
+                ? splitOn(trimmedArtistName, delimiters)
                 : [],
-              album: trackMetadata.albumTitle,
-              albumArtists: derivedAlbumArtist
-                ? splitOn(derivedAlbumArtist, delimiters)
+              album: trimmedAlbumTitle,
+              albumArtists: trimmedAlbumArtist
+                ? splitOn(trimmedAlbumArtist, delimiters)
                 : [],
               year: trackMetadata.year,
               disc: trackMetadata.discNumber,
