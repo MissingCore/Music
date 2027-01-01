@@ -47,7 +47,7 @@ const debouncedSeekBy = (function debouncedSeekBy() {
   return (interval: number) => {
     if (timerRef) BackgroundTimer.clearTimeout(timerRef);
     seekDelta += interval;
-    timerRef = setTimeout(() => {
+    timerRef = BackgroundTimer.setTimeout(() => {
       AudioBrowser.seekBy(seekDelta);
       seekDelta = 0;
     }, 250);
