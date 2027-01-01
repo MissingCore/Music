@@ -126,6 +126,7 @@ export const preferenceStore = createPersistedStore<PreferenceStore>(
     listBlock: [],
     minSeconds: 15,
     separators: [],
+    albumArtistFallbackToArtist: true,
 
     insertAtEndOfPlaylist: true,
 
