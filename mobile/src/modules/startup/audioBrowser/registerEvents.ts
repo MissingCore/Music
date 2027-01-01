@@ -66,6 +66,14 @@ export function registerEvents() {
     await PlaybackControls.seekTo(position);
   });
 
+  //? Explictly handle fast-forward & rewind with `AudioBrowser.seekBy` as otherwise,
+  //? headphone controls for this will use Android's default behavior (which doesn't
+  //? respect `backwardJumpInterval` & `forwardJumpInterval`).
+  AudioBrowser.handleRemoteJumpBackward((e) =>
+    AudioBrowser.seekBy(-e.interval),
+  );
+  AudioBrowser.handleRemoteJumpForward((e) => AudioBrowser.seekBy(e.interval));
+
   if (ENABLE_DEBUG_VIEW) {
     AudioBrowser.onMediaCallbackEvent.addListener((event) => {
       debugStore.setState((prev) => ({
