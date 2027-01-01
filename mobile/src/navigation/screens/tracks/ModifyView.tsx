@@ -19,7 +19,7 @@ import { tracksToArtists, tracksToGenres } from "~/db/schema";
 import { Icon } from "~/resources/icons";
 import { upsertAlbums } from "~/data/album/api";
 import type { AlbumSummary } from "~/data/album/types";
-import { AlbumArtistsKey } from "~/data/album/utils";
+import { ALBUM_ARTIST_FALLBACK, AlbumArtistsKey } from "~/data/album/utils";
 import { createArtists } from "~/data/artist/api";
 import { createGenres } from "~/data/genre/api";
 import { updateTrack } from "~/data/track/api";
@@ -63,6 +63,9 @@ export default function ModifyTrack({
   const trackQuery = useTrack(id);
   const trackGenresQuery = useTrackGenres(id);
   const delimiters = usePreferenceStore((s) => s.separators);
+  const albumArtistFallback = usePreferenceStore(
+    (s) => s.albumArtistFallbackToArtist,
+  );
   const { offset, floatingContentProps } = useFloatingContent();
 
   if (
@@ -121,6 +124,14 @@ export default function ModifyTrack({
               "discNumber",
               "genre",
             ]);
+
+            let derivedAlbumArtist = trackMetadata.albumArtist;
+            if (trackMetadata.albumTitle && !derivedAlbumArtist) {
+              derivedAlbumArtist = albumArtistFallback
+                ? trackMetadata.artist
+                : ALBUM_ARTIST_FALLBACK;
+            }
+
             setFields({
               //? Fallback to file name.
               name:
@@ -130,8 +141,8 @@ export default function ModifyTrack({
                 ? splitOn(trackMetadata.artist, delimiters)
                 : [],
               album: trackMetadata.albumTitle,
-              albumArtists: trackMetadata.albumArtist
-                ? splitOn(trackMetadata.albumArtist, delimiters)
+              albumArtists: derivedAlbumArtist
+                ? splitOn(derivedAlbumArtist, delimiters)
                 : [],
               year: trackMetadata.year,
               disc: trackMetadata.discNumber,
