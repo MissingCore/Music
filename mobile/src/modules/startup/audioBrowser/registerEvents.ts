@@ -1,7 +1,6 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import BackgroundTimer from "@boterop/react-native-background-timer";
 import { toast } from "@missingcore/ui/toast";
 import AudioBrowser from "react-native-audio-browser";
 
@@ -39,22 +38,6 @@ let gaplessPlaybackContext = {
 };
 //#endregion
 
-//#region Smooth Seeks
-const debouncedSeekBy = (function debouncedSeekBy() {
-  let timerRef: ReturnType<typeof BackgroundTimer.setTimeout> | undefined;
-  let seekDelta = 0;
-
-  return (interval: number) => {
-    if (timerRef) BackgroundTimer.clearTimeout(timerRef);
-    seekDelta += interval;
-    timerRef = BackgroundTimer.setTimeout(() => {
-      AudioBrowser.seekBy(seekDelta);
-      seekDelta = 0;
-    }, 250);
-  };
-})();
-//#endregion
-
 //#region Error Handling Constants
 /** Errors which should cause us to "delete" a track. */
 const ValidErrors = ["io-file-not-found", "failed-runtime-check"];
@@ -83,8 +66,13 @@ export function registerEvents() {
     await PlaybackControls.seekTo(position);
   });
 
-  AudioBrowser.handleRemoteJumpBackward((e) => debouncedSeekBy(-e.interval));
-  AudioBrowser.handleRemoteJumpForward((e) => debouncedSeekBy(e.interval));
+  //? Explictly handle fast-forward & rewind with `AudioBrowser.seekBy` as otherwise,
+  //? headphone controls for this will use Android's default behavior (which doesn't
+  //? respect `backwardJumpInterval` & `forwardJumpInterval`).
+  AudioBrowser.handleRemoteJumpBackward((e) =>
+    AudioBrowser.seekBy(-e.interval),
+  );
+  AudioBrowser.handleRemoteJumpForward((e) => AudioBrowser.seekBy(e.interval));
 
   if (ENABLE_DEBUG_VIEW) {
     AudioBrowser.onMediaCallbackEvent.addListener((event) => {
