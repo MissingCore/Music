@@ -14,7 +14,7 @@ import type { InvalidTrack } from "~/db/schema";
 import { invalidTracks, tracksToArtists, tracksToGenres } from "~/db/schema";
 
 import { upsertAlbums } from "~/data/album/api";
-import { AlbumArtistsKey } from "~/data/album/utils";
+import { ALBUM_ARTIST_FALLBACK, AlbumArtistsKey } from "~/data/album/utils";
 import { createArtists } from "~/data/artist/api";
 import { createFolders } from "~/data/folder/api";
 import { createGenres } from "~/data/genre/api";
@@ -146,8 +146,11 @@ export async function findAndSaveAudio() {
   // Keep tracks of album ids from reading `artistsKey` & the album name.
   const albumIdMap: Record<string, Record<string, string>> = {};
 
-  const { separators: delimiters, mediaStoreScanner } =
-    preferenceStore.getState();
+  const {
+    separators: delimiters,
+    mediaStoreScanner,
+    albumArtistFallbackToArtist,
+  } = preferenceStore.getState();
 
   const useMediaStoreMethod = mediaStoreScanner && getAPIVersionCode() >= 30;
   const assetQuerier = new (
@@ -158,7 +161,10 @@ export async function findAndSaveAudio() {
   // indexed some content.
   const trackBatches = chunkArray(unstagedTracks, assetQuerier.batchAmount);
   for (const tBatch of trackBatches) {
-    const { results, errors } = await assetQuerier.query(tBatch);
+    const { results, errors } = await assetQuerier.query(
+      tBatch,
+      albumArtistFallbackToArtist,
+    );
 
     scanningProgressStore.setState((prev) => ({
       scannedTracks: prev.scannedTracks + results.length,
@@ -281,7 +287,7 @@ class MediaStoreQuerier {
   }
 
   /** Queries metadata for assets from MediaStore. */
-  async query(assets: Asset[]) {
+  async query(assets: Asset[], albumArtistFallbackToArtist: boolean) {
     const requestedById = new Map(assets.map((a) => [a.id, a]));
     const queryResults = await getAudioAssets({
       first: this.batchAmount,
@@ -296,7 +302,7 @@ class MediaStoreQuerier {
     for (const asset of queryResults.assets) {
       requestedById.delete(asset.id);
       if (asset.metadata === null) errors.push(this.formatError(asset));
-      else results.push(this.formatResult(asset));
+      else results.push(this.formatResult(asset, albumArtistFallbackToArtist));
     }
 
     // Mark results not returned by query as errored.
@@ -312,7 +318,7 @@ class MediaStoreQuerier {
   }
 
   /** Formats `Asset` which has a populated `metadata` field. */
-  private formatResult(asset: Asset) {
+  private formatResult(asset: Asset, albumArtistFallbackToArtist: boolean) {
     const metadata = asset.metadata!;
 
     const trimmedArtistName = metadata.artist?.trim() || null;
@@ -320,7 +326,11 @@ class MediaStoreQuerier {
 
     let newAlbum;
     const trimmedAlbumTitle = metadata.album?.trim() || null;
-    const trimmedAlbumArtist = metadata.albumArtist?.trim() || null;
+    let trimmedAlbumArtist = metadata.albumArtist?.trim() || null;
+    if (trimmedAlbumTitle && !trimmedAlbumArtist)
+      trimmedAlbumArtist = albumArtistFallbackToArtist
+        ? trimmedArtistName
+        : ALBUM_ARTIST_FALLBACK;
     if (trimmedAlbumTitle && trimmedAlbumArtist) {
       const albumArtists = splitOn(trimmedAlbumArtist, this.delimiters);
       const artistsKey = AlbumArtistsKey.from(albumArtists);
@@ -380,12 +390,15 @@ class MetadataRetrieverQuerier {
   }
 
   /** Queries metadata for assets from our MetadataRetriever package. */
-  async query(assets: Asset[]) {
+  async query(assets: Asset[], albumArtistFallbackToArtist: boolean) {
     const queryResults = await Promise.allSettled(
       assets.map(async (asset) => {
         const { id, uri, modificationTime } = asset;
         try {
-          const trackEntry = await this.getTrackMetadata(asset);
+          const trackEntry = await this.getTrackMetadata(
+            asset,
+            albumArtistFallbackToArtist,
+          );
           return Promise.resolve(trackEntry);
         } catch (err) {
           const isError = err instanceof Error;
@@ -421,7 +434,10 @@ class MetadataRetrieverQuerier {
    * **Note:** We return `album`, which is non-standard and should be used
    * to create an Album and then swapped out with the created `albumId`.
    */
-  private async getTrackMetadata(asset: Asset) {
+  private async getTrackMetadata(
+    asset: Asset,
+    albumArtistFallbackToArtist: boolean,
+  ) {
     const { bitrate, sampleRate, ...t } = await getMetadata(
       asset.uri,
       this.wantedMetadata,
@@ -432,7 +448,11 @@ class MetadataRetrieverQuerier {
 
     let newAlbum;
     const trimmedAlbumTitle = t.albumTitle?.trim() || null;
-    const trimmedAlbumArtist = t.albumArtist?.trim() || null;
+    let trimmedAlbumArtist = t.albumArtist?.trim() || null;
+    if (trimmedAlbumTitle && !trimmedAlbumArtist)
+      trimmedAlbumArtist = albumArtistFallbackToArtist
+        ? trimmedArtistName
+        : ALBUM_ARTIST_FALLBACK;
     if (trimmedAlbumTitle && trimmedAlbumArtist) {
       const albumArtists = splitOn(trimmedAlbumArtist, this.delimiters);
       const artistsKey = AlbumArtistsKey.from(albumArtists);

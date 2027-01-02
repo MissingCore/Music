@@ -4,7 +4,7 @@ minimumReleaseAge: 1440
 nodeLinker: "hoisted"
 
 allowBuilds:
-  "@missingcore/react-native-metadata-retriever@https://codeload.github.com/MissingCore/react-native-metadata-retriever/tar.gz/b595d566abe8c6e50075366085418955f0452f0d": true
+  "@missingcore/react-native-metadata-retriever@https://codeload.github.com/MissingCore/react-native-metadata-retriever/tar.gz/eeb9bed7955bf7cbecdf222f70eaa1014759d1fc": true
   "@sentry/cli": true
   esbuild: false
   msgpackr-extract: false

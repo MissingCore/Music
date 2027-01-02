@@ -90,15 +90,6 @@ fun putAssetsInfo(
       // Remove placeholder set for artist.
       if (assetMetadata.getString("artist") == ARTIST_PLACEHOLDER) assetMetadata.putString("artist", null)
 
-      // Have `albumArtist` fallback to `artist` if it's not defined, but only if `artist` & `album` are defined.
-      if (
-        assetMetadata.getString("albumArtist") == null &&
-        assetMetadata.getString("artist") != null &&
-        assetMetadata.getString("album") !== null
-      ) {
-        assetMetadata.putString("albumArtist", assetMetadata.getString("artist"))
-      }
-
       asset.putBundle("metadata", assetMetadata)
     } else {
       asset.putString("metadata", null)

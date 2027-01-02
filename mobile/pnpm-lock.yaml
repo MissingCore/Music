@@ -29,8 +29,8 @@ importers:
         specifier: 3.2.0-beta.5
         version: 3.2.0-beta.5(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
       '@missingcore/react-native-metadata-retriever':
-        specifier: github:MissingCore/react-native-metadata-retriever#b595d566abe8c6e50075366085418955f0452f0d
-        version: https://codeload.github.com/MissingCore/react-native-metadata-retriever/tar.gz/b595d566abe8c6e50075366085418955f0452f0d(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
+        specifier: github:MissingCore/react-native-metadata-retriever#eeb9bed7955bf7cbecdf222f70eaa1014759d1fc
+        version: https://codeload.github.com/MissingCore/react-native-metadata-retriever/tar.gz/eeb9bed7955bf7cbecdf222f70eaa1014759d1fc(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
       '@paralleldrive/cuid2':
         specifier: 3.3.0
         version: 3.3.0
@@ -1582,8 +1582,8 @@ packages:
       react: '*'
       react-native: '*'
 
-  '@missingcore/react-native-metadata-retriever@https://codeload.github.com/MissingCore/react-native-metadata-retriever/tar.gz/b595d566abe8c6e50075366085418955f0452f0d':
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/MissingCore/react-native-metadata-retriever/tar.gz/b595d566abe8c6e50075366085418955f0452f0d}
+  '@missingcore/react-native-metadata-retriever@https://codeload.github.com/MissingCore/react-native-metadata-retriever/tar.gz/eeb9bed7955bf7cbecdf222f70eaa1014759d1fc':
+    resolution: {gitHosted: true, integrity: sha512-qwq56pSCvZx3e5A1WNV5ZZ0i+IA5Jl5MmIr5pInbxykDUWzHVroPhhbs9bQzVx/a6QzuYEW1EzxfTUcHbLAy8w==, tarball: https://codeload.github.com/MissingCore/react-native-metadata-retriever/tar.gz/eeb9bed7955bf7cbecdf222f70eaa1014759d1fc}
     version: 4.1.0
     peerDependencies:
       react: '*'
@@ -7031,7 +7031,7 @@ snapshots:
       react: 19.3.0
       react-native: 0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0)
 
-  '@missingcore/react-native-metadata-retriever@https://codeload.github.com/MissingCore/react-native-metadata-retriever/tar.gz/b595d566abe8c6e50075366085418955f0452f0d(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)':
+  '@missingcore/react-native-metadata-retriever@https://codeload.github.com/MissingCore/react-native-metadata-retriever/tar.gz/eeb9bed7955bf7cbecdf222f70eaa1014759d1fc(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)':
     dependencies:
       react: 19.3.0
       react-native: 0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0)

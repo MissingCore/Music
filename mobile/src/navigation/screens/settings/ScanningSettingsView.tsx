@@ -105,15 +105,28 @@ export function OptimizedImageSavingSetting() {
 export function MediaStoreScannerSetting() {
   const { t } = useTranslation();
   const mediaStoreScanner = usePreferenceStore((s) => s.mediaStoreScanner);
+  const albumArtistFallback = usePreferenceStore(
+    (s) => s.albumArtistFallbackToArtist,
+  );
 
-  return getAPIVersionCode() >= 30 ? (
-    <SegmentedList.Item
-      labelText="feat.scanning.extra.useMediaStore"
-      supportingText={t("feat.scanning.extra.useMediaStoreBrief")}
-      onPress={PreferenceTogglers.toggleKey("mediaStoreScanner")}
-      Trailing={<Switch enabled={mediaStoreScanner} />}
-    />
-  ) : null;
+  return (
+    <SegmentedList>
+      {getAPIVersionCode() >= 30 ? (
+        <SegmentedList.Item
+          labelText="feat.scanning.extra.useMediaStore"
+          supportingText={t("feat.scanning.extra.useMediaStoreBrief")}
+          onPress={PreferenceTogglers.toggleKey("mediaStoreScanner")}
+          Trailing={<Switch enabled={mediaStoreScanner} />}
+        />
+      ) : null}
+      <SegmentedList.Item
+        labelText="feat.albumArtistFallback.title"
+        supportingText={t("feat.albumArtistFallback.description")}
+        onPress={PreferenceTogglers.toggleKey("albumArtistFallbackToArtist")}
+        Trailing={<Switch enabled={albumArtistFallback} />}
+      />
+    </SegmentedList>
+  );
 }
 //#endregion
 
