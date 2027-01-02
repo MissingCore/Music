@@ -327,6 +327,10 @@
         "line2": "Avertissement : cela peut entraîner l'identification erronée de certaines balises comme comportant plusieurs valeurs. Ne s'applique pas aux morceaux que vous avez modifiés manuellement."
       }
     },
+    "albumArtistFallback": {
+      "title": null,
+      "description": null
+    },
     "experimental": {
       "title": "Fonctionnalités expérimentales"
     },

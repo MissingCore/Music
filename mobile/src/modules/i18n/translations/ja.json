@@ -327,6 +327,10 @@
         "line2": "警告: これによって一部のタグが複数の値を持つものとして誤って識別される可能性があります。手動で変更したトラックには適用されません。"
       }
     },
+    "albumArtistFallback": {
+      "title": null,
+      "description": null
+    },
     "experimental": {
       "title": "試験的な機能"
     },

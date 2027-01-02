@@ -327,6 +327,10 @@
         "line2": "Uyarı: Bazı parça etiketlerinin gereksiz yere birden fazla değere bölünmesine sebep olabilir. Elle düzenlediğiniz etiketleri etkilemez."
       }
     },
+    "albumArtistFallback": {
+      "title": null,
+      "description": null
+    },
     "experimental": {
       "title": "Deneysel Özellikler"
     },

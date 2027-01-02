@@ -327,6 +327,10 @@
         "line2": "警告：这可能导致某些标签被错误地识别为具有多个值。此设置不适用于您手动修改的音轨。"
       }
     },
+    "albumArtistFallback": {
+      "title": null,
+      "description": null
+    },
     "experimental": {
       "title": "实验性功能"
     },

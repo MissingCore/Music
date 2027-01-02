@@ -327,6 +327,10 @@
         "line2": "Advertencia: Algunas etiquetas podrían detectarse incorrectamente como si tuvieran múltiples valores. No afecta a las canciones que hayas modificado manualmente."
       }
     },
+    "albumArtistFallback": {
+      "title": null,
+      "description": null
+    },
     "experimental": {
       "title": "Funciones experimentales"
     },
