@@ -29,3 +29,10 @@ export const AlbumArtistsKey = {
     return this.deconstruct(artistsKey).join(", ");
   },
 };
+
+export function shouldDeriveArtistsFromTracks(albumName: string) {
+  const lowerAlbumName = albumName.toLowerCase();
+  return (
+    lowerAlbumName === "unknown artist" || lowerAlbumName === "various artists"
+  );
+}

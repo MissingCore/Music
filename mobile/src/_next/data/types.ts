@@ -69,6 +69,11 @@ export namespace Connector {
         isEP: boolean;
         year: string | null;
         tracks: MediaItem.DisplayTrack[];
+        /**
+         * "Special artist placeholder name" used by album (ie: `Unknown Artist`,
+         * `Various Artists`).
+         */
+        specialPurposeArtistName?: string;
 
         related: {
           artists: MediaItem.SchemaBase[];

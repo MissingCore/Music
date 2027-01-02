@@ -53,12 +53,15 @@ export default function Album({
           id,
           name: data.name,
           artwork: data.artwork,
-          artists: data.related.artists.map((a) => a.name),
+          artists: data.specialPurposeArtistName
+            ? [data.specialPurposeArtistName]
+            : data.related.artists.map((a) => a.name),
           isEP: data.isEP,
         }}
       />
       <ScreenContents
         tracks={data.tracks}
+        specialPurposeArtistName={data.specialPurposeArtistName}
         related={data.related}
         Header={
           <MediaListLayout.Header
@@ -94,8 +97,12 @@ export default function Album({
 function ScreenContents({
   Header,
   tracks,
+  specialPurposeArtistName,
   related,
-}: { Header: React.JSX.Element } & Pick<ScreenData, "tracks" | "related">) {
+}: { Header: React.JSX.Element } & Pick<
+  ScreenData,
+  "tracks" | "specialPurposeArtistName" | "related"
+>) {
   const { t } = useTranslation();
   const source = usePlayFromSource();
   const { trackColCnt } = MediaListLayout.useMixedListColumns();
@@ -180,9 +187,10 @@ function ScreenContents({
       data={combinedData}
       ListHeaderComponent={Header}
       renderTrack={(data) => {
-        const extraArtists = (data.artists ?? []).filter(
-          (a) => !albumArtists.has(a),
-        );
+        const trackArtists = data.artists ?? [];
+        const extraArtists = specialPurposeArtistName
+          ? trackArtists
+          : trackArtists.filter((a) => !albumArtists.has(a));
         let supporting = Seconds.toReadableTime(data.duration);
         if (extraArtists.length > 0)
           supporting += ` • ${extraArtists.join(", ")}`;

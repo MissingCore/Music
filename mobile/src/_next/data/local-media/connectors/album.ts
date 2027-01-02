@@ -10,11 +10,15 @@ import {
   artists,
   genres,
   tracks,
+  tracksToArtists,
   tracksToGenres,
 } from "~/db/schema";
 import { getArtistsWithArtwork } from "~/db/queries/artist";
 
-import { AlbumArtistsKey } from "~/data/album/utils";
+import {
+  AlbumArtistsKey,
+  shouldDeriveArtistsFromTracks,
+} from "~/data/album/utils";
 
 import { iAsc, throwIfNoResults } from "~/_next/shared/utils/drizzle";
 import {
@@ -63,10 +67,34 @@ export const LocalMediaAlbumConnector = {
       .orderBy(iAsc(tracks.disc), iAsc(tracks.track));
 
     //? 4. Get album artists.
-    const albumArtists = await getArtistsWithArtwork()
+    let albumArtists = await getArtistsWithArtwork()
       .innerJoin(albumsToArtists, eq(artists.name, albumsToArtists.artistName))
       .where(eq(albumsToArtists.albumId, id))
       .orderBy(iAsc(artists.name));
+    let specialPurposeArtistName: string | undefined = undefined;
+
+    const firstAlbumArtist = albumArtists[0];
+    if (
+      albumArtists.length === 1 &&
+      firstAlbumArtist &&
+      shouldDeriveArtistsFromTracks(firstAlbumArtist.name)
+    ) {
+      //? Have album artists be derived from track artists if available.
+      specialPurposeArtistName = firstAlbumArtist.name;
+      const trackArtistsView = db
+        .selectDistinct({ artistName: tracksToArtists.artistName })
+        .from(tracksToArtists)
+        .innerJoin(tracks, eq(tracks.id, tracksToArtists.trackId))
+        .where(eq(tracks.albumId, id))
+        .as("track_artists");
+      const trackArtists = await getArtistsWithArtwork()
+        .innerJoin(
+          trackArtistsView,
+          eq(artists.name, trackArtistsView.artistName),
+        )
+        .orderBy(iAsc(artists.name));
+      if (trackArtists.length > 0) albumArtists = trackArtists;
+    }
 
     //? 5. Get the genres the tracks in the album identifies as.
     const albumGenres = await db
@@ -81,6 +109,7 @@ export const LocalMediaAlbumConnector = {
       ...agg,
       year: formatYearRange(minYear, maxYear, null),
       tracks: albumTracks,
+      specialPurposeArtistName,
       related: {
         artists: albumArtists,
         genres: albumGenres.map(({ name }) => name),
