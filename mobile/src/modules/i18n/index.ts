@@ -10,7 +10,7 @@ i18next.use(initReactI18next).init({
   lng: "en",
   fallbackLng: () => ({
     pt: ["pt-BR", "en"],
-    zh: ["zh-Hans", "en"],
+    zh: ["zh-Hans", "zh-Hant", "en"],
     default: ["en"],
   }),
   resources,

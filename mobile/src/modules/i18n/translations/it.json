@@ -327,6 +327,10 @@
         "line2": null
       }
     },
+    "albumArtistFallback": {
+      "title": null,
+      "description": null
+    },
     "experimental": {
       "title": null
     },

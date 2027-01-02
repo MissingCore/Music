@@ -11,7 +11,7 @@ import { clamp } from "~/utils/number";
 export function toggleStatus() {
   const nextState = !playbackStore.getState().isReplayGainEnabled;
   playbackStore.setState({ isReplayGainEnabled: nextState });
-  AudioBrowser.setReplayGainStatus(nextState);
+  AudioBrowser.setReplayGainEnabled(nextState);
 }
 
 export function updatePreAmpWithTags(dB: number) {

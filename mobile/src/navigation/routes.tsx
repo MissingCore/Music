@@ -34,6 +34,8 @@ import { genreQuery } from "~/_next/app/genre/[id]/_loader";
 import Playlist from "~/_next/app/playlist/[id]";
 import { playlistQuery } from "~/_next/app/playlist/[id]/_loader";
 
+import { ENABLE_DEBUG_VIEW } from "~/modules/debug/config";
+import Debug from "~/modules/debug/screen";
 import Home from "./screens/HomeView";
 import Albums from "./screens/albums/View";
 import Artists from "./screens/artists/View";
@@ -97,7 +99,7 @@ const RootScreenComponents = {
   artist: Artists,
   folder: Folders,
   genre: Genres,
-  home: Home,
+  home: ENABLE_DEBUG_VIEW ? Debug : Home,
   playlist: Playlists,
   track: Tracks,
 } as const;

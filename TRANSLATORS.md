@@ -94,3 +94,11 @@
 ## [Português brasileiro] Brazilian Portuguese
 
 - [@joaqmiu](https://www.github.com/joaqmiu)
+
+## [繁體中文] Chinese (Traditional)
+
+[@angting-ai](https://github.com/angting-ai)
+
+## [한국어] Korean
+
+- [장인후 (kkobssos)](https://crowdin.com/profile/kkobssos)

@@ -177,7 +177,7 @@ jobs:
 
       # Save `.aab` as artifact before upload to Play Console incase upload fails.
       - name: Upload AAB as artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: outputAAB
           path: mobile/android/app/build/outputs/bundle/release/*.aab

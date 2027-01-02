@@ -358,6 +358,10 @@
         "line2": "Warning: This may result in some tags being incorrectly identified as having multiple values. Does not apply to tracks you manually modified."
       }
     },
+    "albumArtistFallback": {
+      "title": "Have Album Artist Fallback to Artist",
+      "description": "When disabled, `Unknown Artist` is used. Keeping this disabled may fix disjoint albums caused by bad tag management."
+    },
     "experimental": {
       "title": "Experimental Features"
     },

@@ -327,6 +327,10 @@
         "line2": "Uwaga: To może doprowadzić do błędnego rozpoznania wielu tagów. Nie dotyczy utworów zmodyfikowanych ręcznie."
       }
     },
+    "albumArtistFallback": {
+      "title": null,
+      "description": null
+    },
     "experimental": {
       "title": "Funkcje eksperymentalne"
     },

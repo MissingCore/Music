@@ -19,6 +19,8 @@ import { router } from "~/navigation/utils/router";
 import { clearAllQueries } from "~/lib/react-query";
 import { bgWait } from "~/utils/promise";
 import { applyReplayGainToTrack } from "~/modules/audio/replayGain/core/apply";
+import { ENABLE_DEBUG_VIEW } from "~/modules/debug/config";
+import { debugStore } from "~/modules/debug/store";
 import { revalidateWidgets } from "~/modules/widget/utils";
 
 //#region "Smooth Playback Transition" Constants
@@ -63,6 +65,22 @@ export function registerEvents() {
   AudioBrowser.handleRemoteSeek(async ({ position }) => {
     await PlaybackControls.seekTo(position);
   });
+
+  //? Explictly handle fast-forward & rewind with `AudioBrowser.seekBy` as otherwise,
+  //? headphone controls for this will use Android's default behavior (which doesn't
+  //? respect `backwardJumpInterval` & `forwardJumpInterval`).
+  AudioBrowser.handleRemoteJumpBackward((e) =>
+    AudioBrowser.seekBy(-e.interval),
+  );
+  AudioBrowser.handleRemoteJumpForward((e) => AudioBrowser.seekBy(e.interval));
+
+  if (ENABLE_DEBUG_VIEW) {
+    AudioBrowser.onMediaCallbackEvent.addListener((event) => {
+      debugStore.setState((prev) => ({
+        mediaCallbackEvents: [...prev.mediaCallbackEvents, event],
+      }));
+    });
+  }
 
   // Handle unexpected pauses (ie: disconnecting headphones).
   AudioBrowser.onPlaybackChanged.addListener(async (e) => {
@@ -143,7 +161,7 @@ export function registerEvents() {
     };
 
     //* Playback Session Tracking (Play Count + Time)
-    await TrackListeningSession.start(playbackStore.getState().activeTrack?.id);
+    if (e.track.id) await TrackListeningSession.start(e.track.id);
 
     await revalidateWidgets();
   });
@@ -176,6 +194,11 @@ export function registerEvents() {
         gaplessPlaybackContext.nextSnapshot = undefined;
       }
 
+      // Always attempt to play the next track as sometimes, we get a misleading
+      // error message from AudioBrowser when we fail to play a local track, for
+      // example: `code = "not-connected-to-internet"`.
+      await Queue.removeIds([erroredTrackObj.id]);
+
       // Delete the track that caused the error from certain scenarios.
       //  - We've encountered no code when AudioBrowser naturally plays
       //  the next track that throws an error because it doesn't exist.
@@ -191,8 +214,6 @@ export function registerEvents() {
             errorInfo: { errorName: e.code, errorMessage },
           },
         ]);
-        // Attempt to play the next track.
-        await Queue.removeIds([erroredTrackObj.id]);
         await AppCleanUp.media();
         clearAllQueries();
 
@@ -203,9 +224,11 @@ export function registerEvents() {
         }
       }
 
-      toast.error(
-        `Something went wrong when playing: ${erroredTrack.title}.\n[${e.code}] ${e.message}`,
-      );
+      //? Don't toast error on misleading error (ie: we get the "not-connected-to-internet"
+      //? error when the track no longer exists while we have no internet connection).
+      const toastMsg = `Something went wrong when playing: ${erroredTrack.title}.\n[${e.code}] ${e.message}`;
+      if (e.code !== "not-connected-to-internet") toast.error(toastMsg);
+      console.warn(toastMsg);
     } else {
       // If we get this event when there's no active track, just reset.
       await playbackStore.getState().reset();

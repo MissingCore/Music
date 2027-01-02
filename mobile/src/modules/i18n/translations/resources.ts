@@ -14,11 +14,13 @@ import hi from "./hi.json";
 import id from "./id.json";
 import it from "./it.json";
 import ja from "./ja.json";
+import ko from "./ko.json";
 import pl from "./pl.json";
 import ptBR from "./pt-BR.json";
 import ru from "./ru.json";
 import tr from "./tr.json";
 import zhHans from "./zh-Hans.json";
+import zhHant from "./zh-Hant.json";
 
 export const resources = {
   ar: { translation: ar },
@@ -34,9 +36,11 @@ export const resources = {
   id: { translation: id },
   it: { translation: it },
   ja: { translation: ja },
+  ko: { translation: ko },
   pl: { translation: pl },
   "pt-BR": { translation: ptBR },
   ru: { translation: ru },
   tr: { translation: tr },
   "zh-Hans": { translation: zhHans },
+  "zh-Hant": { translation: zhHant },
 } satisfies Record<string, Record<"translation", any>>;

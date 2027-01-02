@@ -5,6 +5,7 @@ import type {
   BrowserConfiguration,
   BrowserSource,
   ResolvedTrack,
+  Section,
 } from "react-native-audio-browser";
 
 import { db } from "~/db";
@@ -26,9 +27,9 @@ import type { MediaType, PlayFromSource } from "~/stores/Playback/types";
 /** Structure to represent Android Auto. */
 export const browserConfiguration: BrowserConfiguration = {
   tabs: [
-    { title: "Albums", url: "/album" },
-    { title: "Playlists", url: "/playlist" },
-    { title: "Tracks", url: "/track" },
+    { title: "Albums", path: "/album", style: { display: "grid" } },
+    { title: "Playlists", path: "/playlist", style: { display: "grid" } },
+    { title: "Tracks", path: "/track" },
   ],
 
   routes: {
@@ -47,7 +48,7 @@ export const browserConfiguration: BrowserConfiguration = {
   //* Triggered when we select a track in Android Auto.
   handleTrackLoad: async ({ track }) => {
     const trackUri = track.src ? decodeURIComponent(track.src) : undefined;
-    const androidAutoURL = track.url; // ie: `/album/srzxiew5ihjsxe6u706siqfq?__trackId=......`
+    const androidAutoURL = track.path; // ie: `/album/srzxiew5ihjsxe6u706siqfq?__trackId=......`
 
     //? Fallback to playing the track in the Playback store if we don't
     //? have context on the selected track & list.
@@ -96,33 +97,33 @@ async function getMediaCategoryRoute(
 ): Promise<ResolvedTrack> {
   const data = await loader();
   return {
-    url: `/${category}`,
+    path: `/${category}`,
     title: `${capitalize(category)}s`,
     children: data
       .filter(({ trackCount }) => trackCount > 0)
       .map(({ artwork, ...item }) => {
         return {
-          url: `/${category}/${encodeURIComponent(item.id ?? item.name)}`,
+          path: `/${category}/${encodeURIComponent(item.id ?? item.name)}`,
           title: item.name,
-          description:
+          subtitle:
             item.artistName ||
             i18next.t("plural.track", { count: item.trackCount }),
           artwork:
             getImageUri(Array.isArray(artwork) ? artwork[0] : artwork) ||
             PlaceholderImageFile,
-          style: "grid",
         };
       }),
   };
 }
 
+type PreFormattedBrowserTrack = CommonTrack & { disc?: number | null };
+
 /** Generate route for list in a given category. */
 function getMediaCategoryEntryRoute(
   category: MediaType,
-  loader: (id: string) => Promise<{
-    name: string;
-    tracks: Array<CommonTrack & { disc?: number | null }>;
-  }>,
+  loader: (
+    id: string,
+  ) => Promise<{ name: string; tracks: PreFormattedBrowserTrack[] }>,
 ): BrowserSource {
   return async ({ routeParams }): Promise<ResolvedTrack> => {
     const id = routeParams!.id!; // Undefined for `/track`, but we return a fixed route.
@@ -130,20 +131,49 @@ function getMediaCategoryEntryRoute(
     // Only available for tracks in "Album" entry.
     const hasDiscLabel = (data.tracks.at(-1)?.disc ?? -1) > 1;
 
-    return {
-      url: category === "track" ? "/track" : `/${category}/${id}`,
-      title: data.name,
-      children: data.tracks.map((track) => ({
+    const formatTrack = (track: PreFormattedBrowserTrack) => {
+      const artistsStr = getArtistsString(track.artists);
+      return {
         src: getSafeUri(track.uri),
         title: track.name,
-        artist: getArtistsString(track.artists),
+        subtitle: artistsStr,
+        artist: artistsStr,
         artwork: getImageUri(track.artwork) || PlaceholderImageFile,
         duration: track.duration,
-        groupTitle:
-          hasDiscLabel && typeof track.disc === "number"
-            ? `Disc ${track.disc}`
-            : undefined,
-      })),
+      };
+    };
+
+    const unLabeledTracks: PreFormattedBrowserTrack[] = !hasDiscLabel
+      ? data.tracks
+      : [];
+    const groupedTracks: Record<number, PreFormattedBrowserTrack[]> = {};
+    if (hasDiscLabel) {
+      for (const track of data.tracks) {
+        if (typeof track.disc !== "number") unLabeledTracks.push(track);
+        else {
+          if (!Array.isArray(groupedTracks[track.disc]))
+            groupedTracks[track.disc] = [];
+          groupedTracks[track.disc]!.push(track);
+        }
+      }
+    }
+
+    const formattedUnLabeledTracks = unLabeledTracks.map(formatTrack);
+
+    const sections: Section[] = Object.entries(groupedTracks).map(
+      ([discNumber, discTracks]) => ({
+        title: `Disc ${discNumber}`,
+        children: discTracks.map(formatTrack),
+      }),
+    );
+    if (sections.length > 0 && unLabeledTracks.length > 0)
+      sections.unshift({ children: formattedUnLabeledTracks });
+
+    return {
+      path: category === "track" ? "/track" : `/${category}/${id}`,
+      title: data.name,
+      sections: sections.length > 0 ? sections : undefined,
+      children: sections.length === 0 ? formattedUnLabeledTracks : undefined,
     };
   };
 }

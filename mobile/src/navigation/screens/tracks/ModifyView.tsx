@@ -19,7 +19,7 @@ import { tracksToArtists, tracksToGenres } from "~/db/schema";
 import { Icon } from "~/resources/icons";
 import { upsertAlbums } from "~/data/album/api";
 import type { AlbumSummary } from "~/data/album/types";
-import { AlbumArtistsKey } from "~/data/album/utils";
+import { ALBUM_ARTIST_FALLBACK, AlbumArtistsKey } from "~/data/album/utils";
 import { createArtists } from "~/data/artist/api";
 import { createGenres } from "~/data/genre/api";
 import { updateTrack } from "~/data/track/api";
@@ -63,6 +63,9 @@ export default function ModifyTrack({
   const trackQuery = useTrack(id);
   const trackGenresQuery = useTrackGenres(id);
   const delimiters = usePreferenceStore((s) => s.separators);
+  const albumArtistFallback = usePreferenceStore(
+    (s) => s.albumArtistFallbackToArtist,
+  );
   const { offset, floatingContentProps } = useFloatingContent();
 
   if (
@@ -121,17 +124,28 @@ export default function ModifyTrack({
               "discNumber",
               "genre",
             ]);
+
+            const trimmedArtistName = trackMetadata.artist?.trim() || null;
+
+            const trimmedAlbumTitle = trackMetadata.albumTitle?.trim() || null;
+            let trimmedAlbumArtist = trackMetadata.albumArtist?.trim() || null;
+            if (trimmedAlbumTitle && !trimmedAlbumArtist) {
+              trimmedAlbumArtist = albumArtistFallback
+                ? trimmedArtistName
+                : ALBUM_ARTIST_FALLBACK;
+            }
+
             setFields({
               //? Fallback to file name.
               name:
                 trackMetadata.title ??
                 removeFileExtension(trackQuery.data.uri.split("/").at(-1)!),
-              artists: trackMetadata.artist
-                ? splitOn(trackMetadata.artist, delimiters)
+              artists: trimmedArtistName
+                ? splitOn(trimmedArtistName, delimiters)
                 : [],
-              album: trackMetadata.albumTitle,
-              albumArtists: trackMetadata.albumArtist
-                ? splitOn(trackMetadata.albumArtist, delimiters)
+              album: trimmedAlbumTitle,
+              albumArtists: trimmedAlbumArtist
+                ? splitOn(trimmedAlbumArtist, delimiters)
                 : [],
               year: trackMetadata.year,
               disc: trackMetadata.discNumber,

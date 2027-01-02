@@ -19,9 +19,12 @@ async function setupAudioBrowser() {
   //? Seems like we can setup the playback service in the background/headlessly.
   await AudioBrowser.setupPlayer({
     android: {
-      allowedArtworkParentPaths: [ImageDirectory, PlaceholderDirectory],
+      artworkParentPaths: [ImageDirectory, PlaceholderDirectory],
       downsamplingProcessor: true,
+      singleTrackQueue: true,
     },
+    backwardJumpInterval: 5,
+    forwardJumpInterval: 5,
   });
   AudioBrowser.updateOptions(getAudioBrowserOptions());
 

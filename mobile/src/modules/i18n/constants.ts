@@ -130,6 +130,16 @@ export const LANGUAGES = [
     ],
   },
   {
+    code: "ko",
+    name: "한국어",
+    translators: [
+      {
+        display: "장인후 (kkobssos)",
+        link: "https://crowdin.com/profile/kkobssos",
+      },
+    ],
+  },
+  {
     code: "pl",
     name: "Polski",
     translators: [
@@ -179,6 +189,13 @@ export const LANGUAGES = [
     translators: [
       { display: "yang1206", link: "https://www.github.com/yang1206" },
       { display: "dgwqc", link: "https://www.github.com/dgwqc" },
+    ],
+  },
+  {
+    code: "zh-Hant",
+    name: "繁體中文",
+    translators: [
+      { display: "angting-ai", link: "https://github.com/angting-ai" },
     ],
   },
 ] satisfies LanguageItem[];

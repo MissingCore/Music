@@ -1,6 +1,8 @@
 // Copyright (C) 2024 - present, MissingCore
 // SPDX-License-Identifier: AGPL-3.0-only
 
+export const ALBUM_ARTIST_FALLBACK = "Unknown Artist";
+
 export const KEY_SEPARATOR = "[joiner]";
 
 /** Helper functions for generating & using `artistsKey`. */

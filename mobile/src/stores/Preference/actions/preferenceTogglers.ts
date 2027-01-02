@@ -14,6 +14,7 @@ import { getAudioBrowserOptions } from "~/lib/react-native-audio-browser";
 import { setSharedConfig } from "~/_next/shared/config";
 
 type ToggleableKey =
+  | "albumArtistFallbackToArtist"
   | "alternativeInfoLayout"
   | "atmosphereEffect"
   | "checkForUpdates"

@@ -28,7 +28,7 @@ jobs:
         run: cd android && chmod +x gradlew && ./gradlew assembleRelease
 
       - name: Upload APKs as artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: outputAPKs
           path: mobile/android/app/build/outputs/apk/release/*.apk

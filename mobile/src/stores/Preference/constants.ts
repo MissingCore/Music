@@ -118,6 +118,8 @@ export interface PreferenceStore {
   minSeconds: number;
   /** Strings used to determine multi-value items. */
   separators: string[];
+  /** If `albumArtist` fallback to `artist`. Otherwise, we use `Unknown Artist`. */
+  albumArtistFallbackToArtist: boolean;
 
   /** If tracks are inserted at the end of the playlist. */
   insertAtEndOfPlaylist: boolean;
