@@ -20,8 +20,8 @@ importers:
         specifier: 3.10.0
         version: 3.10.0(patch_hash=449c23997da75b3e953982a17953b2d7f55660a65afb6fb57bb0488c58b8f4fd)(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
       '@lodev09/react-native-true-sheet':
-        specifier: 4.2.3
-        version: 4.2.3(a08f6891ac087cbc96ec4e4faa109523)
+        specifier: 4.3.0
+        version: 4.3.0(a08f6891ac087cbc96ec4e4faa109523)
       '@missingcore/react-native-actual-path':
         specifier: 0.1.0
         version: 0.1.0(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
@@ -128,8 +128,8 @@ importers:
         specifier: 0.2.3
         version: 0.2.3(react-native-reanimated@4.8.1(react-native-worklets@0.14.3(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
       react-native-gesture-handler:
-        specifier: 3.5.1
-        version: 3.5.1(patch_hash=e8c2331eb11fef5e270df3b69d1f829070a1e6b1345ed71e963bd1cbbdf2b34c)(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
+        specifier: 3.5.2
+        version: 3.5.2(patch_hash=e8c2331eb11fef5e270df3b69d1f829070a1e6b1345ed71e963bd1cbbdf2b34c)(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
       react-native-keyboard-controller:
         specifier: 1.25.1
         version: 1.25.1(react-native-reanimated@4.8.1(react-native-worklets@0.14.3(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
@@ -186,8 +186,8 @@ importers:
         specifier: 5.109.0
         version: 5.109.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3)
       '@testing-library/react-native':
-        specifier: 14.1.1
-        version: 14.1.1(jest@30.5.2(@types/node@26.6.12))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)(test-renderer@1.3.0(@types/react@19.3.4)(react@19.3.0))
+        specifier: 14.2.0
+        version: 14.2.0(jest@30.5.2(@types/node@26.6.12))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)(test-renderer@1.3.0(@types/react@19.3.4)(react@19.3.0))
       '@types/jest':
         specifier: 30.0.0
         version: 30.0.0
@@ -213,14 +213,14 @@ importers:
         specifier: 58.0.4
         version: 58.0.4(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3)
       eslint-config-prettier:
-        specifier: 10.2.0
-        version: 10.2.0(eslint@9.39.4(jiti@2.7.0))
+        specifier: 10.3.0
+        version: 10.3.0(eslint@9.39.4(jiti@2.7.0))
       eslint-plugin-drizzle:
         specifier: 0.2.3
         version: 0.2.3(eslint@9.39.4(jiti@2.7.0))
       eslint-plugin-prettier:
         specifier: 5.5.7
-        version: 5.5.7(eslint-config-prettier@10.2.0(eslint@9.39.4(jiti@2.7.0)))(eslint@9.39.4(jiti@2.7.0))(prettier@3.10.3)
+        version: 5.5.7(eslint-config-prettier@10.3.0(eslint@9.39.4(jiti@2.7.0)))(eslint@9.39.4(jiti@2.7.0))(prettier@3.10.3)
       expo-build-properties:
         specifier: 58.0.12
         version: 58.0.12(expo@58.1.5)
@@ -228,8 +228,8 @@ importers:
         specifier: 30.5.2
         version: 30.5.2(@types/node@26.6.12)
       jest-expo:
-        specifier: 58.0.17
-        version: 58.0.17(@babel/core@7.29.7)(@react-native/jest-preset@0.88.2(@babel/core@7.29.7)(react@19.3.0))(@types/react@19.3.4)(expo@58.1.5)(jest@30.5.2(@types/node@26.6.12))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
+        specifier: 58.0.18
+        version: 58.0.18(@babel/core@7.29.7)(@react-native/jest-preset@0.88.2(@babel/core@7.29.7)(react@19.3.0))(@types/react@19.3.4)(expo@58.1.5)(jest@30.5.2(@types/node@26.6.12))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
       license-checker-rseidelsohn:
         specifier: 4.4.2
         version: 4.4.2
@@ -1796,8 +1796,8 @@ packages:
       react-native:
         optional: true
 
-  '@lodev09/react-native-true-sheet@4.2.3':
-    resolution: {integrity: sha512-Yx5acMibW/fU6i/Y+oyITyfLKltfA5AdgE4lIgbE8bWERDdvHApDCC9U0+77hMCoXhWO6IvwUXhah7osVoO4ew==}
+  '@lodev09/react-native-true-sheet@4.3.0':
+    resolution: {integrity: sha512-g2n5GwbISLdG6mv3J8aqHOvfR9SGiO2/TAvCkjjfRd8oN4QhlCNanI+PAruq9Oy99B/bEcMGBpBndePpKygkIA==}
     peerDependencies:
       '@radix-ui/react-dialog': '>=1'
       '@radix-ui/react-presence': '>=1'
@@ -2498,8 +2498,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@testing-library/react-native@14.1.1':
-    resolution: {integrity: sha512-93qSPzqiZhSttjmLNYo8kl/2eSNGvue+/l9ovox981DzdvRbu9FhnikZb2mcwHFlzGaD2VDjTgpjsLWcZAYS+A==}
+  '@testing-library/react-native@14.2.0':
+    resolution: {integrity: sha512-JXADac9gRBkqQtQzjPhLHgNf/v87gQTK+ehvYkJ6HskGRy6/HRjwm4cml4uxINXOzy68SXeZ46ffcddTRp+RIg==}
     engines: {node: ^22.13.0 || >=24}
     peerDependencies:
       jest: '>=29.0.0'
@@ -3623,8 +3623,8 @@ packages:
     peerDependencies:
       eslint: '>=8.10'
 
-  eslint-config-prettier@10.2.0:
-    resolution: {integrity: sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA==}
+  eslint-config-prettier@10.3.0:
+    resolution: {integrity: sha512-eJ3JpQvSw06A4l9S+W+XrOV7ZvDRACHJHibU232CvdU++1dZ5LlbSwi6zbsajrloLpF8TX4uxCTIskIRVeKClQ==}
     hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
@@ -4515,8 +4515,8 @@ packages:
     resolution: {integrity: sha512-Ciz4KgTGIbojxSKpuFImgWJj5EyqfE8xMq9NxWmOXnQywHHS03H9Mv+vaCB29J5pr3JBrY27WbRV18rBdjh8Dg==}
     engines: {node: ^18.14.0 || ^20.0.0 || ^22.0.0 || >=24.0.0}
 
-  jest-expo@58.0.17:
-    resolution: {integrity: sha512-E9KhzXY5IcnlQIge9h5DR0gVIjm7fdTGhVob/BSWtSfuz4UetAiE2iCnOeY5+uxvbpZg3QVbPCL14rfbZI7www==}
+  jest-expo@58.0.18:
+    resolution: {integrity: sha512-4c+jJrCBH5HN7l31lM+G5x88nb5pBoWej6fpxJHTCq0bt0P7P1mwM2/ZYOcKq1dPMPqgvpW9QmZZY+AbfYLpBQ==}
     hasBin: true
     peerDependencies:
       '@react-native/jest-preset': ^0.88.2
@@ -5738,8 +5738,8 @@ packages:
       react-native-reanimated:
         optional: true
 
-  react-native-gesture-handler@3.5.1:
-    resolution: {integrity: sha512-2zkQx6LSoYX8Bvw/TM+E5VoCjrH6i7xaaZoK8lASinZy57JbGFf6UYNjwt/57crefvGoqwX5oXIZiHeZ4QlAqg==}
+  react-native-gesture-handler@3.5.2:
+    resolution: {integrity: sha512-+mwEQdtan708O+5ohbcqfy1oUM4QbVRbbD2nuXovqHJ2hA+9Dasxd/zX2Vhi2g/Bk4Bny3zpq1PqOcUxSIijSg==}
     peerDependencies:
       react: '*'
       react-native: '*'
@@ -8433,7 +8433,7 @@ snapshots:
     optionalDependencies:
       react-native: 0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0)
 
-  '@lodev09/react-native-true-sheet@4.2.3(a08f6891ac087cbc96ec4e4faa109523)':
+  '@lodev09/react-native-true-sheet@4.3.0(a08f6891ac087cbc96ec4e4faa109523)':
     dependencies:
       react: 19.3.0
       react-native: 0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0)
@@ -9066,7 +9066,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.4
 
-  '@testing-library/react-native@14.1.1(jest@30.5.2(@types/node@26.6.12))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)(test-renderer@1.3.0(@types/react@19.3.4)(react@19.3.0))':
+  '@testing-library/react-native@14.2.0(jest@30.5.2(@types/node@26.6.12))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)(test-renderer@1.3.0(@types/react@19.3.4)(react@19.3.0))':
     dependencies:
       jest-matcher-utils: 30.5.2
       picocolors: 1.1.1
@@ -10266,7 +10266,7 @@ snapshots:
       '@typescript-eslint/eslint-plugin': 8.79.0(@typescript-eslint/parser@8.79.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/parser': 8.79.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3)
       eslint: 9.39.4(jiti@2.7.0)
-      eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0)(eslint@9.39.4(jiti@2.7.0))
+      eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.79.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.4(jiti@2.7.0)))(eslint@9.39.4(jiti@2.7.0))
       eslint-plugin-expo: 1.2.1(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3)
       eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.79.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1)(eslint@9.39.4(jiti@2.7.0))
       eslint-plugin-react: 7.37.5(eslint@9.39.4(jiti@2.7.0))
@@ -10280,7 +10280,7 @@ snapshots:
       - tsrs
       - typescript
 
-  eslint-config-prettier@10.2.0(eslint@9.39.4(jiti@2.7.0)):
+  eslint-config-prettier@10.3.0(eslint@9.39.4(jiti@2.7.0)):
     dependencies:
       eslint: 9.39.4(jiti@2.7.0)
 
@@ -10292,7 +10292,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0)(eslint@9.39.4(jiti@2.7.0)):
+  eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.79.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.4(jiti@2.7.0)))(eslint@9.39.4(jiti@2.7.0)):
     dependencies:
       '@nolyfill/is-core-module': 1.0.39
       debug: 4.4.3
@@ -10307,14 +10307,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-module-utils@2.14.0(@typescript-eslint/parser@8.79.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-node@0.3.10)(eslint-import-resolver-typescript@3.10.1)(eslint@9.39.4(jiti@2.7.0)):
+  eslint-module-utils@2.14.0(@typescript-eslint/parser@8.79.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-node@0.3.10)(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.79.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.4(jiti@2.7.0)))(eslint@9.39.4(jiti@2.7.0)))(eslint@9.39.4(jiti@2.7.0)):
     dependencies:
       debug: 3.2.7
     optionalDependencies:
       '@typescript-eslint/parser': 8.79.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3)
       eslint: 9.39.4(jiti@2.7.0)
       eslint-import-resolver-node: 0.3.10
-      eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0)(eslint@9.39.4(jiti@2.7.0))
+      eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.79.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.4(jiti@2.7.0)))(eslint@9.39.4(jiti@2.7.0))
     transitivePeerDependencies:
       - supports-color
 
@@ -10344,7 +10344,7 @@ snapshots:
       doctrine: 2.1.0
       eslint: 9.39.4(jiti@2.7.0)
       eslint-import-resolver-node: 0.3.10
-      eslint-module-utils: 2.14.0(@typescript-eslint/parser@8.79.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-node@0.3.10)(eslint-import-resolver-typescript@3.10.1)(eslint@9.39.4(jiti@2.7.0))
+      eslint-module-utils: 2.14.0(@typescript-eslint/parser@8.79.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-node@0.3.10)(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.79.0(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.4(jiti@2.7.0)))(eslint@9.39.4(jiti@2.7.0)))(eslint@9.39.4(jiti@2.7.0))
       hasown: 2.0.4
       is-core-module: 2.19.0
       is-glob: 4.0.3
@@ -10362,14 +10362,14 @@ snapshots:
       - eslint-import-resolver-webpack
       - supports-color
 
-  eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.2.0(eslint@9.39.4(jiti@2.7.0)))(eslint@9.39.4(jiti@2.7.0))(prettier@3.10.3):
+  eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.3.0(eslint@9.39.4(jiti@2.7.0)))(eslint@9.39.4(jiti@2.7.0))(prettier@3.10.3):
     dependencies:
       eslint: 9.39.4(jiti@2.7.0)
       prettier: 3.10.3
       prettier-linter-helpers: 1.0.1
       synckit: 0.12.6
     optionalDependencies:
-      eslint-config-prettier: 10.2.0(eslint@9.39.4(jiti@2.7.0))
+      eslint-config-prettier: 10.3.0(eslint@9.39.4(jiti@2.7.0))
 
   eslint-plugin-react-hooks@7.1.1(eslint@9.39.4(jiti@2.7.0)):
     dependencies:
@@ -11348,7 +11348,7 @@ snapshots:
       jest-util: 30.5.1
       jest-validate: 30.5.1
 
-  jest-expo@58.0.17(@babel/core@7.29.7)(@react-native/jest-preset@0.88.2(@babel/core@7.29.7)(react@19.3.0))(@types/react@19.3.4)(expo@58.1.5)(jest@30.5.2(@types/node@26.6.12))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0):
+  jest-expo@58.0.18(@babel/core@7.29.7)(@react-native/jest-preset@0.88.2(@babel/core@7.29.7)(react@19.3.0))(@types/react@19.3.4)(expo@58.1.5)(jest@30.5.2(@types/node@26.6.12))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0):
     dependencies:
       '@jest/create-cache-key-function': 30.5.1
       '@jest/globals': 30.5.2
@@ -12823,7 +12823,7 @@ snapshots:
     optionalDependencies:
       react-native-reanimated: 4.8.1(react-native-worklets@0.14.3(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
 
-  react-native-gesture-handler@3.5.1(patch_hash=e8c2331eb11fef5e270df3b69d1f829070a1e6b1345ed71e963bd1cbbdf2b34c)(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0):
+  react-native-gesture-handler@3.5.2(patch_hash=e8c2331eb11fef5e270df3b69d1f829070a1e6b1345ed71e963bd1cbbdf2b34c)(react-native@0.88.2(@babel/core@7.29.7)(@react-native/metro-config@0.88.2(@babel/core@7.29.7))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0):
     dependencies:
       '@types/react-test-renderer': 19.3.1
       invariant: 2.2.4
