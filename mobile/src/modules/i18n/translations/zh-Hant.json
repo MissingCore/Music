@@ -327,6 +327,10 @@
         "line2": "警告：這可能導致部分標籤被誤判為含有多個值。不適用於你手動修改過的歌曲。"
       }
     },
+    "albumArtistFallback": {
+      "title": null,
+      "description": null
+    },
     "experimental": {
       "title": "實驗性功能"
     },

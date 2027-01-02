@@ -327,6 +327,10 @@
         "line2": "Advarsel: Dette kan resultere i, at nogle tags fejlagtigt identificeres som at have flere værdier. Gælder ikke for sange, du manuelt har ændret."
       }
     },
+    "albumArtistFallback": {
+      "title": null,
+      "description": null
+    },
     "experimental": {
       "title": "Eksperimentelle Funktioner"
     },

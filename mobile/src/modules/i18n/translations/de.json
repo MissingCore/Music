@@ -327,6 +327,10 @@
         "line2": "Warnung: Dies kann dazu führen, dass einige Tags fälschlicherweise mehrere Werte zugewiesen bekommen. Dies betrifft keine Titel, die manuell bearbeitet wurden."
       }
     },
+    "albumArtistFallback": {
+      "title": null,
+      "description": null
+    },
     "experimental": {
       "title": "Experimentelle Funktionen"
     },
